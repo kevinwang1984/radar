@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>雷达简报 2026-12-05</title>
+<title>雷达简报 2026-12-06</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -192,161 +192,57 @@ details.rej[open] summary::before{content:"▾ "}
   <div class="drift">⚠️ 本地技能补丁漂移：implement、code-review（详情：radar\skill-drift.md）</div>
   <div class="head">
     <div class="kickerrow">
-      <span class="kicker">雷达简报 · 2026-12-05</span>
+      <span class="kicker">雷达简报 · 2026-12-06</span>
       <button class="themebtn" id="themebtn" type="button">◐ 自动</button>
     </div>
-    <h1>6 条 · 先扫，再展开</h1>
-    <div class="strap">候选 219 条 / 36 源（34 成功，其中 2 个 0 条 · 2 源失败）· 新增 198 条 · seen（往期已出现）21 条 · 正文 6 条 · 折叠 1 条 · 中概股 0 · 预判回看 0 · 财富拾贝 0（源失败）· 砍掉 212 条。</div>
+    <h1>5 条 · 先扫，再展开</h1>
+    <div class="strap">候选 193 条 / 36 源（31 成功，其中 2 个 0 条 · 5 源失败）· 新增 175 条 · seen（往期已出现）18 条 · 正文 5 条 · 折叠 1 条 · 中概股 0 · 预判回看 0 · 财富拾贝 0（源失败）· 砍掉 187 条。</div>
     <div class="segs">
-      <button class="seg" data-f="all" aria-pressed="true">全部 6</button>
-      <button class="seg" data-f="fast" aria-pressed="false">15 分钟 2</button>
-      <button class="seg" data-f="tool" aria-pressed="false">技能工具 1</button>
+      <button class="seg" data-f="all" aria-pressed="true">全部 5</button>
+      <button class="seg" data-f="fast" aria-pressed="false">15 分钟 3</button>
+      <button class="seg" data-f="tool" aria-pressed="false">技能工具 0</button>
       <button class="seg" data-f="fav" aria-pressed="false">★ 收藏 <span id="favn">0</span></button>
     </div>
   </div>
-  <div class="count" id="cnt">显示 6 / 6 条</div>
+  <div class="count" id="cnt">显示 5 / 5 条</div>
   <details class="favbox" id="favbox" style="display:none">
     <summary>我的收藏 <span id="favcnt">0</span></summary>
     <div class="favlist" id="favlist"></div>
     <button class="favcopy" id="favcopy" type="button">复制清单</button>
   </details>
   
-    <details class="row" data-fast="1" data-tool="1">
+    <details class="row" data-fast="1" data-tool="0">
       <summary class="hit">
         <span class="n">01</span>
         <span class="tt">
-          <span class="t1">ai-avatar-video：把照片和文案变成会说话的数字人</span>
-          <span class="t1b">让一张正脸照按音频开口说话，输出短视频。</span>
+          <span class="t1">Claude Code 代码模式：让模型写 JavaScript 编排工具</span>
+          <span class="t1b">让模型写一段脚本，批量编排工具调用。</span>
           <span class="t2">
-            <span class="chip skill">技能</span>
-            <span class="cost fast">需要申请 key</span>
-            <span class="src">skills:trending</span>
-          </span>
-        </span>
-        <span class="car">›</span>
-        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-05-01" data-date="2026-12-05" data-t="ai-avatar-video：把照片和文案变成会说话的数字人"
-          data-o="让一张正脸照按音频开口说话，输出短视频。" data-hd="1">☆</button>
-      </summary>
-      <div class="det">
-        <span class="k">是什么</span>inference.sh 上的一个技能包，装好它的命令行工具（belt，一条命令调各种模型）后，用 `infsh app run` 选模型：字节的 OmniHuman 1.5 / 1.0（支持多人照片里指定谁说话）、fal 的 Fabric 1.0、PixVerse Lipsync；也可以先跑 Kokoro TTS 把文案转成语音，再喂给数字人。做外语配音时，先用 Whisper 转写原视频、翻译、再生成新语音，最后用 LatentSync 1.6 对原视频做口型同步。
-        <span class="k">为什么值得你花时间</span>你做「一句话成片」和自动分镜，数字人口播是最常见的交付形态之一；这条把「选模型、传图、传音、等结果」压成几条命令，且一个 key 能调多家模型，方便按质量 / 价格切换。价格是明码的：OmniHuman 约 $0.12/秒，可灵 Avatar 标准 $0.056/秒、专业 $0.112/秒，Fabric 480p $0.08/秒、720p $0.15/秒；一条 15 秒口播大约 $0.84–1.80。今天拿一张你自己的正脸照 + 15 秒中文文案试：先跑 OmniHuman 1.5，再跑可灵 std，比较口型、牙齿、手部、背景稳定性，以及中文断句。边界：这是第三方 API 聚合，不是本地模型；要登录并充值，照片和音频会上传到 inference.sh；多人照片只有 OmniHuman 1.5 支持指定角色；长音频要自己切段。
-        <span class="k">上手成本</span>需要申请 key（跑通约 15 分钟）
-        <span class="k">入口</span><a href="https://www.skills.sh/qu-skills/superpowers/ai-avatar-video" target="_blank" rel="noopener noreferrer">https://www.skills.sh/qu-skills/superpowers/ai-avatar-video</a>
-        <a class="more" href="detail/2026-12-05-01.html">读详情（翻译 + 要点）→</a>
-      </div>
-    </details>
-
-    <details class="row" data-fast="1" data-tool="0">
-      <summary class="hit">
-        <span class="n">02</span>
-        <span class="tt">
-          <span class="t1">Weavon：9.3 MB 的 Pandoc 替代品，不装 TeX 也能出 PDF</span>
-          <span class="t1b">单文件文档转换器，不装 TeX 也能出 PDF。</span>
-          <span class="t2">
-            <span class="chip tool">小而美</span>
+            <span class="chip cn">中文</span>
             <span class="cost fast">15 分钟</span>
-            <span class="src">hn:show</span>
-          </span>
-        </span>
-        <span class="car">›</span>
-        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-05-02" data-date="2026-12-05" data-t="Weavon：9.3 MB 的 Pandoc 替代品，不装 TeX 也能出 PDF"
-          data-o="单文件文档转换器，不装 TeX 也能出 PDF。" data-hd="1">☆</button>
-      </summary>
-      <div class="det">
-        <span class="k">是什么</span>一个用 Rust 重写 Pandoc 3.13 的独立文档转换器，单个 9.26 MB 二进制（macOS ARM64），支持 52 种输入、77 种输出格式，带 Lua 5.4、citeproc 和 194 种语法高亮语言；在 65,937 个 Pandoc 基线用例里对上 65,891 个（99.93%），1 MB Markdown 转 HTML 比 Pandoc 快 15.3–49.7 倍、峰值内存低 5.6–19.2 倍。0.2.0 加了内置 PDF 1.7 引擎（不用 TeX Live）、DOCX/PPTX 无损往返、Word 修订痕迹 diff、沙箱 WASM 过滤器、MCP/LSP 服务、浏览器预览，以及 Python/Node 绑定。
-        <span class="k">为什么值得你花时间</span>你的内容平台迟早要把 Markdown 稿件导出成 PDF / DOCX 给客户或审核，Pandoc 的痛点是 195 MB 二进制加几个 GB 的 TeX Live；Weavon 把这条链压到 9 MB，且能当 `pandoc` 直接替换（`--compat=pandoc-3.13`）。今天拿你仓库里最长的一篇带表格、代码块、脚注的中文稿试：`weavon report.md --pdf-engine=embedded`，对比 PDF 分页、表格、代码高亮和字体；再跑一次 DOCX 往返，看修订和样式会不会丢。边界：中文 / 日文 / 阿拉伯文的内置 PDF 字体要额外 `weavon setup --fonts`，否则要外挂 TeX；作者承认是用 AI 工具、以 Pandoc 二进制为黑盒参照重写，社区正在质疑 GPL 边界与长期维护，重要产线先并行跑一段、别立刻拆掉 Pandoc。
-        <span class="k">上手成本</span>15 分钟
-        <span class="k">入口</span><a href="https://weavon.org/" target="_blank" rel="noopener noreferrer">https://weavon.org/</a>
-        <a class="more" href="detail/2026-12-05-02.html">读详情（翻译 + 要点）→</a>
-      </div>
-    </details>
-
-    <details class="row" data-fast="0" data-tool="0">
-      <summary class="hit">
-        <span class="n">03</span>
-        <span class="tt">
-          <span class="t1">豆包工作 AI 同事：能进飞书群接活的团队智能体</span>
-          <span class="t1b">在飞书群里接任务、跨系统查数填表的数字员工。</span>
-          <span class="t2">
-            <span class="chip cn">中文</span>
-            <span class="cost slow">1 小时</span>
-            <span class="src">cn:qbitai</span>
-          </span>
-        </span>
-        <span class="car">›</span>
-        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-05-03" data-date="2026-12-05" data-t="豆包工作 AI 同事：能进飞书群接活的团队智能体"
-          data-o="在飞书群里接任务、跨系统查数填表的数字员工。" data-hd="1">☆</button>
-      </summary>
-      <div class="det">
-        <span class="k">是什么</span>字节把 9 月发布的「豆包工作伙伴」升级成有组织身份的 AI 同事：在飞书通讯录里有工牌、部门和直属上级，管理员按岗位授权它能看哪些群、改哪些表、进哪些业务系统；群里 @ 它就能接任务，能跨群找上下文、读写云文档和多维表格、进简道云 / WMS / CRM 查数填单、走审批。量子位用一场「照片转视频」新功能上线做实测：只给一张花瓶照片和一句模糊指令，它自己从群聊里拼出活动规则、灰度数据和素材授权，30 分钟交活动页、主图和 15 秒短视频，并把过审结果回写台账。
-        <span class="k">为什么值得你花时间</span>你做 AIGC 内容平台，最缺的往往不是再一个生成按钮，而是「从一句需求到活动页 + 主图 + 短视频 + 送审」的整条流水线；豆包这条把内容生成嵌进了飞书协作现场，而且权限、审批、留痕都是企业能接受的形态。12 月 3 日已对所有飞书企业客户全量开放，送 14 天免费试用——今天就能拉一个群、建一个 AI 同事，用你手头一个真实的小活动试：只给目标和一张素材图，看它能不能自己找齐上下文、卡权限时会不会停下来找人、交付物能不能直接改。边界：必须企业管理员开通并走审批，个人账号建不了；它依赖飞书和已授权的第三方系统，跨群读消息涉及隐私边界；实测是媒体侧的单案例，30 分钟和「物料好看」不能当基准。
-        <span class="k">上手成本</span>1 小时（需企业管理员开通，14 天免费）
-        <span class="k">入口</span><a href="https://www.qbitai.com/2026/12/514978.html" target="_blank" rel="noopener noreferrer">https://www.qbitai.com/2026/12/514978.html</a>
-        <a class="more" href="detail/2026-12-05-03.html">读详情（翻译 + 要点）→</a>
-      </div>
-    </details>
-
-    <details class="row" data-fast="0" data-tool="0">
-      <summary class="hit">
-        <span class="n">04</span>
-        <span class="tt">
-          <span class="t1">Qwen 4 35B-A3B：Apache 2.0 的多模态 MoE，1M 上下文能本地跑</span>
-          <span class="t1b">能本地跑、读文字图片视频的开源多模态模型。</span>
-          <span class="t2">
-            <span class="chip model">模型</span>
-            <span class="cost slow">1 小时</span>
-            <span class="src">hf-org:Qwen</span>
-          </span>
-        </span>
-        <span class="car">›</span>
-        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-05-04" data-date="2026-12-05" data-t="Qwen 4 35B-A3B：Apache 2.0 的多模态 MoE，1M 上下文能本地跑"
-          data-o="能本地跑、读文字图片视频的开源多模态模型。" data-hd="1">☆</button>
-      </summary>
-      <div class="det">
-        <span class="k">是什么</span>阿里 Qwen 团队 12 月开源的 Qwen4-35B-A3B：原生多模态 MoE，总参约 35B、每词元激活约 3.8B，另有约 20.5B 的逐层 n-gram 嵌入（合计约 56B），256 个路由专家、每次激活 8 个加 1 个共享专家；文本、图像、视频输入，原生 1,048,576 词元上下文，Apache-2.0。架构是 10 组「3 层 Gated DeltaNet + 1 层 Qwen 稀疏注意力」，稀疏注意力每次最多看 512 个块 / 2,048 个词元；HF 首日支持 transformers、llama.cpp、vLLM、SGLang、MLX，提供 BF16 / FP8 / GGUF / oMLX 权重。官方给了 vLLM 单卡 H200 的数字：单请求约 330 词元/秒、首词元约 90 ms，64 并发约 2,660 输出词元/秒。
-        <span class="k">为什么值得你花时间</span>你做参考图解析、分镜和视频理解，过去要么调闭源 API，要么用 7B 级小模型凑合；Qwen4-35B-A3B 把「原生视频输入 + 1M 上下文 + Apache 2.0 + 单卡 H200 可服务」放在同一个模型上，且 3.8B 激活让本地 / 私有化成本可控。今天先别急着全量部署：用 vLLM 或 llama.cpp 起一个实例，拿你真实的三类输入试——一张带文字的参考图、一段 30 秒分镜视频、一份长剧本，记录中文 OCR、镜头 / 动作描述、长上下文召回和单次成本；再和现用的闭源视觉模型对比。边界：35B 总参加 20.5B PLE 不是「手机端小模型」，量化后仍要不少内存；官方基准是厂商口径，HF 博客的「on-device」指本地部署而非手机；中文能力要自己测，别只看英文榜。
-        <span class="k">上手成本</span>1 小时（云端单卡 H200；本地量化另加半天）
-        <span class="k">入口</span><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener noreferrer">https://huggingface.co/Qwen/Qwen4-35B-A3B</a>
-        <a class="more" href="detail/2026-12-05-04.html">读详情（翻译 + 要点）→</a>
-      </div>
-    </details>
-
-    <details class="row" data-fast="0" data-tool="0">
-      <summary class="hit">
-        <span class="n">05</span>
-        <span class="tt">
-          <span class="t1">AWS Lambda GPU：事件函数直接跑推理，48 个并发共享一张卡</span>
-          <span class="t1b">让 Lambda 事件函数按需拉起 GPU 跑推理。</span>
-          <span class="t2">
-            <span class="chip cn">中文</span>
-            <span class="cost slow">1 小时</span>
             <span class="src">cn:infoq</span>
           </span>
         </span>
         <span class="car">›</span>
         <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-05-05" data-date="2026-12-05" data-t="AWS Lambda GPU：事件函数直接跑推理，48 个并发共享一张卡"
-          data-o="让 Lambda 事件函数按需拉起 GPU 跑推理。" data-hd="1">☆</button>
+          data-id="2026-12-06-01" data-date="2026-12-06" data-t="Claude Code 代码模式：让模型写 JavaScript 编排工具"
+          data-o="让模型写一段脚本，批量编排工具调用。" data-hd="1">☆</button>
       </summary>
       <div class="det">
-        <span class="k">是什么</span>AWS 给 Lambda 托管实例加了 GPU：事件函数可以跑在 EC2 G 系列（G4dn、G5、G6、G6f、Gr6、Gr6f、G6e）上，以容器镜像部署，事件源和普通函数一样；同一个执行环境里的并发调用共享 GPU 内存中的同一份模型，每个环境最多 48 个并发。官方提供 CUDA、CuPy、PyTorch、vLLM、SGLang 五种基础镜像，两个推理镜像不用写 handler，改 `MODEL_ID` 指向 Hugging Face / ModelScope / S3 就能换模型。定价是 EC2 按需费率加 9.75% 管理费，再加每百万次请求 $0.20；限制包括镜像 32 GB、临时存储 32 GB、内存 2–32 GB、加速器内存 3–48 GB、单容量提供者 15,000 vCPU、异步 / 事件源调用最长 90 分钟。
-        <span class="k">为什么值得你花时间</span>你的内容平台有大量「事件驱动、突发、不必常驻」的 GPU 活：上传一张图做超分 / 抠图、来一段视频做抽帧 / 转写、批量生成缩略图。过去要么养一台常驻 GPU，要么自己拼队列加弹性伸缩；Lambda GPU 把「一个镜像、一个函数、按事件触发、并发共享模型」做成了托管能力。社区实测：g6.2xlarge（L4）上跑 Gemma 4 E2B 的 vLLM 镜像，48 并发全成功，单请求约 130 词元/秒，48 并发合计 3,400–3,600 词元/秒；但版本生效花了 484 秒，冷启动不适合实时聊天。今天先挑一个离线批处理任务（比如上传后自动生成 3 张缩略图），用 g6.2xlarge 跑一遍，记录冷启动、单次成本、并发上限和 90 分钟超时是否够。边界：只支持事件函数，不支持 Web 函数 / 流式；Terraform 和 Cloud Control 还不支持 `AcceleratorConfig`，新账号 GPU vCPU 配额为 0；实例会持续计费，不是纯按调用。
-        <span class="k">上手成本</span>1 小时（需 AWS 账号与 GPU 配额）
-        <span class="k">入口</span><a href="https://www.infoq.cn/article/keBc1W1jA3yC3lf48Zt2" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/keBc1W1jA3yC3lf48Zt2</a>
-        <a class="more" href="detail/2026-12-05-05.html">读详情（翻译 + 要点）→</a>
+        <span class="k">是什么</span>Anthropic 给 Claude Code 加的开关式实验功能：模型不再一条条发 Bash（命令行）、Read（读文件）、Edit（改文件）这类工具调用，而是写一段 JavaScript 脚本，在脚本里并行跑命令、把结果传给下一步，只把需要的输出交回模型。要求 v2.1.323 或更高，设环境变量 `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` 打开；脚本里的每次调用仍走拒绝 / 询问规则和 PreToolUse 钩子（工具执行前的检查点），但自动模式下分类器是在脚本运行前审查整段脚本，看不到运行时算出来的值。只在原生交互式终端生效，支持 Opus 5.5、Sonnet 5.5、Haiku 5.5 或 Fable 5.2，需要 Claude 订阅或 Console 账号；不支持 `-p`、Agent SDK、VS Code 面板、桌面端、Amazon Bedrock、网关和零数据保留组织，团队要用 v2.1.326。同步执行的代码最长 10 分钟，自动 / 权限绕过模式下可放后台最长 2 小时。
+        <span class="k">为什么值得你花时间</span>你每天让智能体读文件、跑测试、改多文件，普通模式每一步都把完整结果塞回上下文，长任务越跑越贵。有人用 Sonnet 5.5 做了 8 次交互式对比：上下文少 20%–25%，大任务 token 少 37%、成本低 19%，但并不会更快；小任务反而更贵。另一位开发者的判断更关键：它不会让 MCP（模型调用外部工具的协议）过时，认证、授权、审计都没变，变的是「有多少上下文进入模型窗口、有多少可以被丢掉」。今天挑一个跨 5 个文件的批量改名或改 API 任务，用同一模型跑两遍（开关各一次），记录 token、成本和实际耗时。边界：默认关闭且可能被任意版本移除；项目设置不能开启，管理员可禁用；自动模式下钩子必须检查命令的每一段（例如 `cd app &amp;&amp; git push`），不能只看开头；不支持 Bedrock / 网关，团队要 v2.1.326。
+        <span class="k">上手成本</span>15 分钟（需 Claude 订阅或 Console 账号）
+        <span class="k">入口</span><a href="https://www.infoq.cn/article/HUdVL13figaTiIIyb0Nh" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/HUdVL13figaTiIIyb0Nh</a>
+        <a class="more" href="detail/2026-12-06-01.html">读详情（翻译 + 要点）→</a>
       </div>
     </details>
 
     <details class="row" data-fast="0" data-tool="0">
       <summary class="hit">
-        <span class="n">06</span>
+        <span class="n">02</span>
         <span class="tt">
-          <span class="t1">上下文工程实战：给智能体做预算、裁剪和观测</span>
-          <span class="t1b">用预算、优先级和日志管住智能体的上下文。</span>
+          <span class="t1">多会话并行控 Chrome：标签归属、桌面租约与第六色状态灯</span>
+          <span class="t1b">让多个智能体会话各管各的浏览器标签。</span>
           <span class="t2">
             <span class="chip cn">中文</span>
             <span class="cost slow">1 小时</span>
@@ -355,26 +251,104 @@ details.rej[open] summary::before{content:"▾ "}
         </span>
         <span class="car">›</span>
         <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-05-06" data-date="2026-12-05" data-t="上下文工程实战：给智能体做预算、裁剪和观测"
-          data-o="用预算、优先级和日志管住智能体的上下文。" data-hd="1">☆</button>
+          data-id="2026-12-06-02" data-date="2026-12-06" data-t="多会话并行控 Chrome：标签归属、桌面租约与第六色状态灯"
+          data-o="让多个智能体会话各管各的浏览器标签。" data-hd="1">☆</button>
       </summary>
       <div class="det">
-        <span class="k">是什么</span>掘金一篇偏实操的长文，把生产级智能体的上下文拆成六类：系统指令、工具定义、检索知识、会话历史、工具返回、输出预留；先给每类划 token 预算（例如系统指令 5–10%、工具定义 5–20%、检索 20–40%、历史 20–30%、工具返回 10–25%、输出预留 10–15%），超预算时按优先级压缩或丢弃，而不是让拼接字符串被服务端默默截断。文章给了约 60 行的 Python 组装器：`Segment` 带优先级和 `pinned`，`assemble()` 先保钉住的段，再按优先级填，放不下就调 `shrink`，最后返回 `stats`（used / dropped / shrunk）；还给了工具结果「保头尾、砍中间」、大结果转 artifact 句柄，以及每次调用记录填充率 / 裁剪率 / 引用率 / 首 token 延迟 / 单轮成本的做法。
-        <span class="k">为什么值得你花时间</span>你每天让智能体读 AGENTS.md、技能文件、issue 和代码，上下文一乱就表现为「模型变笨」：该看的没看到、该丢的没丢、账单越跑越高。这篇的价值不是又一个框架，而是把「预算、优先级、裁剪、观测」写成可直接抄的 60 行代码，并且指出两个最容易被忽略的坑——不给输出留位置、把动态内容插进系统提示导致前缀缓存失效。今天先在你现有的一条智能体链路上加 `stats`：记录每轮 dropped 了哪些段、检索段被裁了几次、回答有没有引用检索片段；跑三天，再决定要不要接它的组装器。边界：文章是个人实践，不是对照实验；token 估算是粗略的（中文约 1.5 字/词元），生产要换真 tokenizer；不同模型的缓存和注意力特性不同，预算比例要按你的模型重调。
+        <span class="k">是什么</span>掘金一篇实战：三四个 `agy`（Google Antigravity 的命令行智能体）会话共用一个调试 Chrome 时，先翻 `chrome-devtools-mcp`（Chrome 调试工具的 MCP 服务）源码，发现 `pageId` 只是每个子进程从 1 开始的局部计数，不能跨进程用；真正唯一的是 CDP（Chrome 调试协议）`/json/list` 返回的 `targetId`。作者把懒加载脚本改成双向 MCP 代理：新建标签页时用前后快照的差集认领 `targetId`，共享锁文件只存 `targetId → owner_pid`，`list_pages` 给自己的标签加 `[yours]`、给别人的加 `[owned by another active session - DO NOT TOUCH]`，越权点击 / 关闭直接在代理层短路成错误；`select_page` 的 `bringToFront` 被强制改成 `false`，避免抢焦点。物理鼠标键盘用词法级 Hook + 租约互斥锁排队（60 秒 TTL、最多等 20 秒），终端标题栏加了第 6 色 🟠 和 15 秒防闪烁窗。
+        <span class="k">为什么值得你花时间</span>你经常同时开几个终端让智能体干活，只要两个同时控浏览器，就会互踩标签、抢窗口焦点；这套做法的原则很清楚——能按资源粒度隔离的（标签页）并行隔离，天生全局唯一的物理键鼠才串行加锁，而且保留共享登录态、不额外吃内存。今天先做最小一步：给 `list_pages` 的响应加归属标注，观察一天模型会不会自己避开别人的标签；如果还会误点，再上硬拦截。边界：绑定 AGY 的 `hooks.json` 和 `~/.gemini` 路径，换工具要改挂载；Hook 只在会话启动时加载，改完要新开会话；代理收到 `SIGTERM` 要主动退出主线程，否则归属表会残留；文章没有给 Windows 的真机数据，只写了自动切 `msvcrt.locking`。
         <span class="k">上手成本</span>1 小时
-        <span class="k">入口</span><a href="https://juejin.cn/post/7715284568967233586" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7715284568967233586</a>
-        <a class="more" href="detail/2026-12-05-06.html">读详情（翻译 + 要点）→</a>
+        <span class="k">入口</span><a href="https://juejin.cn/post/7715391159489839104" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7715391159489839104</a>
+        <a class="more" href="detail/2026-12-06-02.html">读详情（翻译 + 要点）→</a>
+      </div>
+    </details>
+
+    <details class="row" data-fast="1" data-tool="0">
+      <summary class="hit">
+        <span class="n">03</span>
+        <span class="tt">
+          <span class="t1">MiniCPM5-15B-A2.5B：手机能跑的双奥数金牌开源模型</span>
+          <span class="t1b">能在手机和电脑本地跑的开源 15B 模型。</span>
+          <span class="t2">
+            <span class="chip cn">中文</span>
+            <span class="cost fast">15 分钟</span>
+            <span class="src">cn:qbitai</span>
+          </span>
+        </span>
+        <span class="car">›</span>
+        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
+          data-id="2026-12-06-03" data-date="2026-12-06" data-t="MiniCPM5-15B-A2.5B：手机能跑的双奥数金牌开源模型"
+          data-o="能在手机和电脑本地跑的开源 15B 模型。" data-hd="1">☆</button>
+      </summary>
+      <div class="det">
+        <span class="k">是什么</span>面壁智能的稀疏 MoE（混合专家，每次只激活一小部分参数）端侧模型：总参 15B、每词元激活 2.5B，28 层、160 个路由专家每次激活 16 个加 1 个共享专家，原生 524,288 词元上下文，Apache-2.0；权重有 BF16、GGUF、MLX 4bit、GPTQ、LiteRT 等格式，官方还给了 llama.cpp、vLLM、SGLang、Ollama、LM Studio 的部署手册和对应的智能体技能。官方称它是首个达到 IMO 金牌线的端侧模型：CMO 2026 正式赛 123/126 拿官方金牌，IMO 2026 自评 32/42（金牌线 29）；IMO-ProofBench 64.1 分，同表其余模型最高 35.8；AA-Index 11 分，20B 以下第一。iPhone 18 Pro Max 上无内存限制 52 token/s，约 3GB 内存时 30 token/s。
+        <span class="k">为什么值得你花时间</span>你做参考图解析、分镜和视频理解，过去要么调闭源 API，要么用小模型凑合；这条把「能写证明、能调工具、524K 上下文、Apache-2.0」放进一台 24GB 内存的笔记本就能跑的范围。官方验证过 Claude Code、Codex、DeepSeek Harness、WorkBuddy 四种智能体外壳，意味着它可以当本地执行器，把剧本、分镜描述、镜头表这类文本活留在本机。今天用 llama.cpp b12847 以上拉 Q4_K_M 的 GGUF，在一台 24GB Mac 上起 `llama-server`，喂你手头一份长剧本和一段分镜描述，看中文长上下文召回、工具调用和「像不像导演助理」；它是纯文本模型，图片要先转成文字描述再喂。边界：官方基准是厂商口径；15B 总参 4bit 量化后仍要占约 10GB 内存，手机 3GB 是 Q3 量化加专门的前瞻专家调度；纯文本，不是多模态；长上下文和中文能力要拿自己的素材测。
+        <span class="k">上手成本</span>15 分钟（llama.cpp 跑 Q4；手机端另算）
+        <span class="k">入口</span><a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B" target="_blank" rel="noopener noreferrer">https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B</a>
+        <a class="more" href="detail/2026-12-06-03.html">读详情（翻译 + 要点）→</a>
+      </div>
+    </details>
+
+    <details class="row" data-fast="0" data-tool="0">
+      <summary class="hit">
+        <span class="n">04</span>
+        <span class="tt">
+          <span class="t1">EwokOS / KUDA：一个人手搓的微内核与 CUDA 兼容层</span>
+          <span class="t1b">一个人写了 8 年的操作系统，能跑模型。</span>
+          <span class="t2">
+            <span class="chip cn">中文</span>
+            <span class="cost slow">1 小时</span>
+            <span class="src">cn:qbitai</span>
+          </span>
+        </span>
+        <span class="car">›</span>
+        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
+          data-id="2026-12-06-04" data-date="2026-12-06" data-t="EwokOS / KUDA：一个人手搓的微内核与 CUDA 兼容层"
+          data-o="一个人写了 8 年的操作系统，能跑模型。" data-hd="1">☆</button>
+      </summary>
+      <div class="det">
+        <span class="k">是什么</span>先把标题里的误会说清：不是英伟达开源了 CUDA（英伟达的 GPU 编程接口），而是一位中国开发者用 8 年、近 8,000 次提交、约 60 万行代码写的 Apache-2.0 微内核系统 EwokOS；上层 KUDA 提供 CUDA 驱动接口的源码级兼容，底下同时有英伟达 GA10B、高通 Adreno 690、博通 VideoCore VII 三套 GPU 驱动。README 里写得很清楚：内核、用户态服务、图形栈、C 库都是从头写的，不是 Linux 分支；支持 QEMU、树莓派、x86、RISC-V、高通 8gen3、Jetson Orin Nano 等，QEMU 里 `make` + `make run` 就能跑。作者在 Jetson Orin Nano Super（8GB）上对比 4bit 量化的 llama.cpp（CUDA 后端）和英伟达 TensorRT Edge-LLM 0.12.0：Llama-3.2-1B 和 Qwen3-4B 上解码速度是 llama.cpp 的 1.46–1.53 倍、TensorRT 的 1.10–1.48 倍；Gemma4-E4B 因为 Linux 开机就吃掉约 1.5GB 而两边都跑不起来，EwokOS 常驻约 330MB。
+        <span class="k">为什么值得你花时间</span>你做引擎接入和端侧生成，最怕的是「芯片选好了，软件栈被 CUDA 锁死」；这条把兼容层和操作系统一起重写，给出了「同一块板子、不改模型文件、换底层 GPU」的实物证据，也解释了微内核为什么适合 AI 时代：内核小到智能体能读完整、驱动可热替换、应用可热插拔。它不是下周就能上产线的东西，但值得花一小时在 QEMU 里跑一遍，判断它是不是你端侧路线图里可以拿去和供应商讨论的替代栈。今天先 `git clone` 后进 `porting.qemu/system` 跑 `make x &amp;&amp; make sd`，再进 `porting.qemu/kernel` 跑 `make &amp;&amp; make run`，看桌面、网络和 KUDA 的 CPU 模拟后端能不能起来。边界：个人项目，60 万行不可能逐行审；性能是项目方自测，只在 Orin Nano 上、只测了三个模型；三套 GPU 驱动不等于所有 NVIDIA / 高通 / 博通芯片都能跑；生产要先做驱动热替换和内存安全的压力测试。
+        <span class="k">上手成本</span>1 小时（QEMU 跑起来；上板另算）
+        <span class="k">入口</span><a href="https://github.com/MisaZhu/ewokos" target="_blank" rel="noopener noreferrer">https://github.com/MisaZhu/ewokos</a>
+        <a class="more" href="detail/2026-12-06-04.html">读详情（翻译 + 要点）→</a>
+      </div>
+    </details>
+
+    <details class="row" data-fast="1" data-tool="0">
+      <summary class="hit">
+        <span class="n">05</span>
+        <span class="tt">
+          <span class="t1">缓存账单：Claude 的 5 分钟和 GPT 的 30 分钟差在哪</span>
+          <span class="t1b">算清编码智能体闲置几分钟的缓存账单。</span>
+          <span class="t2">
+            <span class="chip method">方法</span>
+            <span class="cost fast">15 分钟</span>
+            <span class="src">hn:stories</span>
+          </span>
+        </span>
+        <span class="car">›</span>
+        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
+          data-id="2026-12-06-05" data-date="2026-12-06" data-t="缓存账单：Claude 的 5 分钟和 GPT 的 30 分钟差在哪"
+          data-o="算清编码智能体闲置几分钟的缓存账单。" data-hd="1">☆</button>
+      </summary>
+      <div class="det">
+        <span class="k">是什么</span>Requesty 对 30 天（10 月 24 日–11 月 22 日）Claude Code、OpenCode、Codex、Pi、Kilo 生产流量的账单分析：Claude 默认提示词缓存 5 分钟、GPT-5.6 起默认至少 30 分钟；两边都是 1.25 倍写、0.05 倍读，但 5–30 分钟的停顿让 Claude 丢掉 15.2% 的账单、GPT 只丢 0.8%。Claude 的 5–10 分钟停顿一项就吃掉 8.0%，比所有超过 1 小时的停顿加起来还多。给出的修法是：空闲 4.5 分钟后重发上一次请求、把 `max_tokens` 设 0 做保活（让缓存计时器重新开始），按轮次深度限制次数，净省 8%–9%。
+        <span class="k">为什么值得你花时间</span>你每天让编码智能体跑长任务，账单里很大一块不是模型多贵，而是你读 diff、开会、吃饭时缓存过期。这篇把「停顿长度 → 丢多少钱」算成了表：一个 210K 词元的 Opus 5.5 会话，8 分钟停顿会把 $0.04 的缓存读变成 $1.05 的缓存写；同样是 $2/$10 的 Sonnet 5.5 和 GPT-6.1 Sol，每次 5–30 分钟停顿的期望成本是 $0.28 对 $0.008，差 34 倍。今天先拉自己一周的 usage 日志，按 300 秒切一刀，统计 `cache_read` 掉到近 0 的续轮占比和金额；再决定要不要加保活。边界：数据来自一家网关的客户，不是全行业；Claude 的 1 小时缓存按 2.0 倍写，从第 1 轮开会让 87%–89% 的会话更贵，热缓存中途切 1 小时会整段重写；`max_tokens: 0` 与 thinking、结构化输出、强制工具选择不兼容；保活要保存最后一次请求最多 30 分钟，终端 ping 可能白花钱。
+        <span class="k">上手成本</span>15 分钟（读 + 改一个保活函数）
+        <span class="k">入口</span><a href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache" target="_blank" rel="noopener noreferrer">https://www.requesty.ai/blog/claude-5-minute-prompt-cache</a>
+        <a class="more" href="detail/2026-12-06-05.html">读详情（翻译 + 要点）→</a>
       </div>
     </details>
   <div class="empty" id="empty" style="display:none">这个筛选下没有条目。</div>
   
   
   
-  <div class="fold">还有 1 条：①【知情】Claude Code 的「不再询问」会把含密钥的 shell 命令写进 `.claude/settings.local.json`：Apiiro 在公开仓库里找到 1,122 个密钥，GitGuardian 又找到 31,088 个（5,343 个仍有效），影响 63 个组织；处置是 `git rm --cached` 该文件、加进 `.gitignore`、轮换所有出现过的凭证（https://www.infoq.cn/article/OequZ00OwqBQwNlcaJgz）。</div>
+  <div class="fold">还有 1 条：①【知情】OpenAI 与 Anthropic 联合披露现有公钥加密（HTTPS、代码签名背后的加密体系）的部分弱点，称 NIST（美国国家标准与技术研究院）的后量子标准不受影响，并支持加速迁移；对平台的直接动作是盘点 TLS（HTTPS 的加密协议）、代码签名和密钥存储的量子迁移计划（https://openai.com/index/joint-statement-recent-advances-cryptography）。</div>
   <div class="foot">
-    <b>每源今日条数</b><br>✅ hf-org:deepseek-ai 3 · ✅ hf-org:Qwen 3（1 条 seen） · ✅ hf-org:zai-org 3 · ✅ hf-org:MiniMaxAI 3（2 条 seen） · ✅ hf-org:moonshotai 3（2 条 seen） · ✅ vendor:openai 15 · ✅ vendor:deepmind 10（2 条 seen） · ✅ vendor:mistral 10（2 条 seen） · ✅ skills:trending 12（6 条 seen） · ✅ repo:anthropics/claude-code 3 · ✅ repo:openai/codex 3 · ✅ repo:google-gemini/gemini-cli 3 · ✅ repo:github/spec-kit 3 · ✅ repo:sst/opencode 3 · ✅ repo:modelcontextprotocol/servers 3（3 条 seen） · ✅ repo:mattpocock/skills 3 · ✅ repo:deepseek-ai/deepseek-harness 3 · ✅ commit:deepseek-ai/deepseek-harness 6 · ✅ docs:deepseek-api 0（今天没变化，非死源） · ✅ hn:show 12（正文 02） · ✅ hf:spaces-trending 20（1 条 seen） · ✅ people:simonwillison 12 · ✅ hn:stories 8 · ✅ cn:juejin 10（正文 06） · ✅ cn:sspai 10 · ✅ cn:qbitai 10（正文 03） · ✅ cn:infoq 10（正文 05、折叠 1） · ❌ market:hxc 0（失败：fetch failed (UND_ERR_SOCKET)） · ✅ market:verify 0（没有预判账本） · ✅ people:latent-space 6 · ✅ people:interconnects 6 · ✅ people:hf-blog 8（1 条 seen；Qwen 4 博客与正文 04 同题） · ✅ people:import-ai 5 · ✅ people:baoyu 5（1 条 seen） · ✅ people:one-useful-thing 5 · ❌ people:xhs-财富拾贝 0（失败：页面被风控拦截，未取到 __INITIAL_STATE__）
-    <details class="rej"><summary>被过滤器砍掉的 32 条（信任雷达的依据）</summary>
-        <div class="rejrow"><span class="t">3 条（DeepSeek-V4.1-Flash-1017、V4.1-Flash、V4-Flash-Vision-Exp）</span><span class="r">8–10 月旧版，无新能力</span></div><div class="rejrow"><span class="t">2 条（Qwen4-35B-A3B-FP8、Qwen-Image-2.1-Turbo）</span><span class="r">FP8 是同模型精度变体；Turbo 已 seen</span></div><div class="rejrow"><span class="t">3 条（GLM-5.3-Flash-BF16、GLM-5.3-BF16、GLM-5.3-Flash）</span><span class="r">8 月旧版；两条 BF16 只是同一模型的精度格式</span></div><div class="rejrow"><span class="t">3 条（MiniMax-H3-Image-PE、H3-Image、M3.1-Flash）</span><span class="r">2 条 seen；M3.1-Flash 是 10 月旧版</span></div><div class="rejrow"><span class="t">3 条（Kimi-K3.1-Pro、Kimi-K3、Kimi-K2.7-Code）</span><span class="r">2 条 seen；K2.7-Code 是 6 月旧版</span></div><div class="rejrow"><span class="t">15 条（frontier intelligence、Salesforce 合作、dots 扩量、AWS 合作、客户案例、政策、科学等）</span><span class="r">客户案例 / 政策 / 科学，无本业新入口</span></div><div class="rejrow"><span class="t">10 条（CellGemma、Antigravity 文献、Mass Spec、量子算法、Gemini 4 Neon / Live / Genie 4 / Hydrogen、AlphaGenome 2、Carbon）</span><span class="r">2 条 seen；Neon / Genie 4 11-19 已评，Hydrogen 11-13、Carbon 11-16、Live 12-03 已评；其余科学 / 量子 / 机器人</span></div><div class="rejrow"><span class="t">10 条（Crash Dynamics、Keyrings/TextOrca、GLM-5.4 上云、Voxtral 深挖、Multimodal Embed、Le Chonk Studio、NVIDIA 合作等）</span><span class="r">2 条 seen；Crash Dynamics 权重 2027 年 1 月才放、且是汽车碰撞仿真；水印 / 上云 / 嵌入本周已评</span></div><div class="rejrow"><span class="t">11 条（ai-video-generation、design-mobile-apps、agent-browser、website-builder、find-skills、video-edit、reddit-automation、ai-music、hyperframes、remotion-best-practices、ui-design）</span><span class="r">6 条 seen；ai-video-generation 11-15 已评（同技能换 owner），design-mobile-apps 近日已判重复；website-builder 是 doany.ai 付费建站导流，find-skills 是已有 CLI 的薄封装；其余剪辑 / 音乐 / 前端设计</span></div><div class="rejrow"><span class="t">3 条（v2.1.335–337）</span><span class="r">版本号流水；v2.1.335 的 mcp add --web 只是把远程 MCP 服务器加成 claude.ai 连接器</span></div><div class="rejrow"><span class="t">3 条（0.176.0-alpha.11–13）</span><span class="r">alpha 版本号流水</span></div><div class="rejrow"><span class="t">3 条（v0.73.0-nightly ×2、preview.2）</span><span class="r">nightly / preview 版本号流水</span></div><div class="rejrow"><span class="t">3 条（Spec Kit 1.4.6–1.4.8）</span><span class="r">版本号流水，无新可上手入口</span></div><div class="rejrow"><span class="t">3 条（v2.4.4、v2.4.5、vscode-v1.0.1）</span><span class="r">版本号流水；v2.4.5 的 MCP 断线重连是稳定性修补</span></div><div class="rejrow"><span class="t">3 条（v2.4.0、v2.5.0、v2.6.0）</span><span class="r">3 条 seen，近几天已评</span></div><div class="rejrow"><span class="t">3 条（v1.3.0–1.3.2）</span><span class="r">10 月旧版</span></div><div class="rejrow"><span class="t">3 条（v0.2.3-alpha.1–3）</span><span class="r">alpha 版本号流水</span></div><div class="rejrow"><span class="t">6 条（release、vendor 版本、测试、文档提交）</span><span class="r">发布 / 测试 / 文档提交，无新增可上手能力</span></div><div class="rejrow"><span class="t">11 条（tiny SFO、misa77、ArchLang、DraftMux、kanji、DAW、Luciole Mono、guitar、Pryzmera、Archive95、Nixorium）</span><span class="r">游戏 / 可视化 / 字体 / 音乐 / 建筑 / 运维；misa77 12-04 已评，DraftMux 12-03 已评，Pryzmera 是付费闭源</span></div><div class="rejrow"><span class="t">20 条（Kandinsky 超分、Unlimited SVG、looped-transformers、H3-Image、换脸、Krea2T、pi-H3、Swarms、PyBot、Qwen Studio、LTX-2.3、uncensored 等）</span><span class="r">1 条 seen；Kandinsky 11-29 已评；其余换脸 / NSFW / 旧演示 / 端侧教学</span></div><div class="rejrow"><span class="t">12 条（Matthew Prince 引语、Datasette Charts、datasette ×3、CSV 导入、ty 1.0、AT Protocol、播客、newsletter 等）</span><span class="r">版本流水 / 观点 / Python 工具与栈无关；ty 1.0 12-04 已判无关</span></div><div class="rejrow"><span class="t">8 条（Claude 破坏研究 ×2、矮行星、prompt cache、jailbreak、Personal Finance、Luciole Mono、GovCloud）</span><span class="r">社交讨论 / 观点 / 字体 / 付费功能；Claude 破坏与 prompt cache 12-02、12-04 已评；安全主题另选更具体的泄露事件折叠</span></div><div class="rejrow"><span class="t">9 条（两篇上下文工程同题、OpenTelemetry Java、Kibana、Redis Cluster、Java 日志、长安汽车、Android 17、Antigravity 技巧）</span><span class="r">正文 06；两篇同题重复（选最长的一篇），其余工程细节 / 汽车 / 安卓 / 工具技巧</span></div><div class="rejrow"><span class="t">10 条（App Store Awards、新玩意、Oura Ring、派早报 ×2、Windows 11、感冒、社区速递、东京购物等）</span><span class="r">消费 / 文娱 / 早报 / 生活，与本业无关</span></div><div class="rejrow"><span class="t">9 条（Grok Build 重获 GPT-6、SuperLink、面壁、开源中国融资、AICon、Poke-Aurora、腾讯 Apexio、Claude 数学、黑客认输）</span><span class="r">正文 03；Grok Build 是模型接入与定价变化、不是新模型，其余融资 / 会议 / 机器人 / 人物 / 数学</span></div><div class="rejrow"><span class="t">8 条（OpenAI/Anthropic 架构、数据治理大会、百度模型交易、EvoMap、Agoda、Agent Compute Engine、re:Invent 视频、Grafana）</span><span class="r">正文 05、折叠 1；Agent Compute Engine 要到未来几个月才预览、无价格；其余行业 / 会议 / 工程细节</span></div><div class="rejrow"><span class="t">6 条（Ode、Artificial Analysis v5、AINews Cognition、Grok Bot、AINews PQC、LLM 科学方法）</span><span class="r">访谈 / 通讯 / 榜单 / 观点，无本业可执行入口</span></div><div class="rejrow"><span class="t">6 条（Ergo 播客、post-training 演讲、Open-source AI without Jensen、开放模型经济、安全复盘、AA v5）</span><span class="r">观点 / 通讯 / 榜单，无本业可执行入口</span></div><div class="rejrow"><span class="t">8 条（Qwen 4 博客、Ash、Molmo 3、VisionPsy2、EVA-Bench、Voice Code Bench、CUGA、State of Open Source）</span><span class="r">Qwen 4 博客与正文 04 同题；Molmo 3 seen；Ash 是机器人；VisionPsy2 12-04 已判端侧；其余评测 / 报告 / 已评</span></div><div class="rejrow"><span class="t">5 条（Google 自愈数据中心、华为内核、无人机、科学基准、太空经济）</span><span class="r">周报；无本业入口</span></div><div class="rejrow"><span class="t">5 条（GPT 6 桃花源记、电商 Agent 解剖、AI 原生思维、Warp 自进化、NotebookLM 视频）</span><span class="r">1 条 seen；8–9 月旧文，无新可上手入口</span></div><div class="rejrow"><span class="t">5 条（Fable 5.2、30 个月曲线、Dot and Swarm、Overhang、Agency）</span><span class="r">8–11 月观点文，无新入口</span></div>
+    <b>每源今日条数</b><br>✅ hf-org:deepseek-ai 3 · ✅ hf-org:Qwen 3（2 条 seen） · ✅ hf-org:zai-org 3 · ✅ hf-org:MiniMaxAI 3（2 条 seen） · ✅ hf-org:moonshotai 3（2 条 seen） · ✅ vendor:openai 15 · ❌ vendor:deepmind 0（失败：fetch failed (ENOTFOUND)） · ❌ vendor:mistral 0（失败：fetch failed (ENOTFOUND)） · ✅ skills:trending 12（7 条 seen） · ✅ repo:anthropics/claude-code 3 · ✅ repo:openai/codex 3 · ✅ repo:google-gemini/gemini-cli 3 · ✅ repo:github/spec-kit 3 · ✅ repo:sst/opencode 3 · ✅ repo:modelcontextprotocol/servers 3（2 条 seen） · ✅ repo:mattpocock/skills 3 · ✅ repo:deepseek-ai/deepseek-harness 3 · ✅ commit:deepseek-ai/deepseek-harness 6 · ✅ docs:deepseek-api 0（今天没变化，非死源） · ✅ hn:show 12 · ✅ hf:spaces-trending 20（1 条 seen） · ✅ people:simonwillison 12 · ✅ hn:stories 7 · ✅ cn:juejin 10 · ✅ cn:sspai 10 · ✅ cn:qbitai 10 · ✅ cn:infoq 10 · ❌ market:hxc 0（失败：fetch failed (UND_ERR_SOCKET)） · ✅ market:verify 0（没有预判账本） · ✅ people:latent-space 6 · ✅ people:interconnects 6 · ✅ people:hf-blog 8（1 条 seen） · ❌ people:import-ai 0（失败：fetch failed (ENOTFOUND)） · ✅ people:baoyu 5（1 条 seen） · ✅ people:one-useful-thing 5 · ❌ people:xhs-财富拾贝 0（失败：页面里没有 __INITIAL_STATE__，可能被风控拦了）
+    <details class="rej"><summary>被过滤器砍掉的 29 条（信任雷达的依据）</summary>
+        <div class="rejrow"><span class="t">3 条（DeepSeek-V4.1-Flash-1017、V4.1-Flash、V4-Flash-Vision-Exp）</span><span class="r">8–10 月旧版，无新能力</span></div><div class="rejrow"><span class="t">3 条（Qwen4-35B-A3B-FP8、Qwen4-35B-A3B、Qwen-Image-2.1-Turbo）</span><span class="r">FP8 是同一模型的精度变体；两条 seen</span></div><div class="rejrow"><span class="t">3 条（GLM-5.3-Flash-BF16、GLM-5.3-BF16、GLM-5.3-Flash）</span><span class="r">8 月旧版；两条 BF16 只是同一模型的精度格式</span></div><div class="rejrow"><span class="t">3 条（MiniMax-H3-Image-PE、H3-Image、M3.1-Flash）</span><span class="r">两条 seen；M3.1-Flash 是 10 月旧版</span></div><div class="rejrow"><span class="t">3 条（Kimi-K3.1-Pro、Kimi-K3、Kimi-K2.7-Code）</span><span class="r">两条 seen；K2.7-Code 是 6 月旧版</span></div><div class="rejrow"><span class="t">14 条（客户案例、政策、渠道合作、消费者功能等）</span><span class="r">客户案例 / 政策 / 渠道合作 / 消费者功能；后量子 9 家联合声明与折叠知情同题，只留最新一条</span></div><div class="rejrow"><span class="t">12 条（ai-video-generation ×2、design-mobile-apps、website-builder、video-edit、ai-music、reddit-automation、ai-image-generation、image-to-video、find-skills、agent-browser、hyperframes）</span><span class="r">7 条 seen；ai-video-generation 11-15 已评（同技能换 owner）；design-mobile-apps 是前端设计；website-builder 是付费建站导流；reddit-automation 是社区运营；find-skills 是已有 CLI 的薄封装</span></div><div class="rejrow"><span class="t">3 条（v2.1.335–337）</span><span class="r">版本号流水；v2.1.335 的 `mcp add --web` 只是把远程 MCP 服务器加成 claude.ai 连接器</span></div><div class="rejrow"><span class="t">3 条（0.176.0-alpha.20–22）</span><span class="r">alpha 版本号流水</span></div><div class="rejrow"><span class="t">3 条（v0.73.0-nightly ×3）</span><span class="r">nightly 版本号流水</span></div><div class="rejrow"><span class="t">3 条（1.4.6–1.4.8）</span><span class="r">版本号流水，无新可上手入口</span></div><div class="rejrow"><span class="t">3 条（v2.4.4、v2.4.5、vscode-v1.0.1）</span><span class="r">版本号流水；v2.4.5 的 MCP 断线重连是稳定性修补</span></div><div class="rejrow"><span class="t">3 条（v2.5.0–2.7.0）</span><span class="r">两条 seen；v2.7.0 是包版本更新</span></div><div class="rejrow"><span class="t">3 条（v1.3.0–1.3.2）</span><span class="r">10 月旧版</span></div><div class="rejrow"><span class="t">3 条（v0.2.3-alpha.2–4）</span><span class="r">alpha 版本号流水</span></div><div class="rejrow"><span class="t">6 条（release、vendor 版本、测试、反馈修复）</span><span class="r">提交级修补，无新增可上手能力</span></div><div class="rejrow"><span class="t">12 条（Weavon、misa77、ArchLang、DraftMux、Device、Pryzmera、Nixorium、Scene、Gully Cricket、dungeon-bang、kanly、guitar）</span><span class="r">Weavon、misa77、DraftMux 近两天已评；ArchLang 是建筑平面图；Pryzmera 付费闭源；Scene 是手册、不是可执行工具；其余游戏 / 音乐 / 字体 / 运维</span></div><div class="rejrow"><span class="t">20 条（Kandinsky 超分、Unlimited SVG、CellGemma、looped-transformers、H3-Image、换脸、Krea2T、pi-H3、inkling、CodecOPSD、QWEN_EDIT_IMAGE、Flux.2、LTX-2.3、uncensored 等）</span><span class="r">1 条 seen；Kandinsky 11-29 已评；其余换脸 / NSFW / 旧演示 / 端侧教学 / 旧版</span></div><div class="rejrow"><span class="t">12 条（Matthew Prince、Datasette Charts、datasette ×3、CSV 导入、ty 1.0、AT Protocol、播客、newsletter 等）</span><span class="r">版本流水 / 观点 / Python 工具，与 AIGC 栈无关</span></div><div class="rejrow"><span class="t">6 条（Claude 破坏、矮行星、越狱、个人理财、Dario 家人、GovCloud Mythos）</span><span class="r">社交讨论 / 观点 / 消费者功能；Claude 破坏 12-02 已折叠</span></div><div class="rejrow"><span class="t">9 条（WorkBuddy ×3、WebRTC、ImporOS、AGY 备份、.agent 隔离、蜜标、后量子科普）</span><span class="r">`.agent 隔离` 与正文 02 同作者，按硬规则 4 只留 1 席；蜜标与正文 01 同 owner（Anthropic），按硬规则 4 去重；其余医疗 / 本地工作台 / 网络 / 自制语言 / 备份</span></div><div class="rejrow"><span class="t">10 条（App Store Awards、新玩意、Oura Ring、派早报 ×2、Windows 11、感冒、社区速递、东京购物等）</span><span class="r">消费 / 文娱 / 早报 / 生活，与本业无关</span></div><div class="rejrow"><span class="t">8 条（循环 Transformer、Claude 曲线、国产 Agent 旧论文、庞加莱、失眠、黄仁勋、机器人时薪、克雷）</span><span class="r">循环 Transformer 是论文、未给代码；Claude 曲线是知情级；其余数学 / 人物 / 机器人 / 生活，无本业入口</span></div><div class="rejrow"><span class="t">9 条（Rust 安全、金融级大模型、电商广告、OpenAI/Anthropic 架构、观测大会、百度模型交易、EvoMap、Agoda、Agent Compute Engine）</span><span class="r">正文 01；EvoMap 是演讲、无仓库；Agent Compute Engine 未来预览、无价格；其余行业 / 会议 / 工程细节</span></div><div class="rejrow"><span class="t">6 条（AINews Anthropic 预训练曲线、Ode、Artificial Analysis v5、AINews Cognition、Grok Bot、AINews PQC）</span><span class="r">访谈 / 通讯 / 榜单 / 观点，无本业入口</span></div><div class="rejrow"><span class="t">6 条（Ergo 播客、post-training 演讲、Open-source AI without Jensen、开放模型经济、安全复盘、AA v5）</span><span class="r">播客 / 观点 / 榜单，无本业入口</span></div><div class="rejrow"><span class="t">8 条（Ash、Qwen 4、Molmo 3、VisionPsy2、EVA-Bench、Voice Code Bench、CUGA/Vakra、State of Open Source）</span><span class="r">Qwen 4 12-05 已评；Molmo 3 seen；Ash 是机器人；VisionPsy2 12-04 已判端侧；EVA-Bench / Voice Code Bench 是评测；CUGA 与 12-02 同题；State of Open Source 是报告</span></div><div class="rejrow"><span class="t">5 条（GPT 6 桃花源记、电商 Agent 解剖、AI 原生思维、Warp 自进化、NotebookLM 视频）</span><span class="r">1 条 seen；其余 8–9 月旧文</span></div><div class="rejrow"><span class="t">5 条（Fable 5.2、30 个月曲线、Dot and Swarm、Overhang、The Organizational AI Gap）</span><span class="r">9–11 月观点文，无新入口</span></div>
       </details>
   </div>
 </div>
