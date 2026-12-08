@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Harness Leaderboard：同一个模型，换个外壳差多少 · 雷达详情</title>
+<title>Cohere Transcribe 2：Apache 2.0 的开源语音转写，450M 版能跑在端侧 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>Harness Leaderboard：同一个模型，换个外壳差多少</h1>
+      <h1>Cohere Transcribe 2：Apache 2.0 的开源语音转写，450M 版能跑在端侧</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-08-02" data-date="2026-12-08" data-t="Harness Leaderboard：同一个模型，换个外壳差多少"
-        data-o="同一模型换编码外壳，看谁跑分高、谁更省。" data-hd="1">☆</button>
+        data-id="2026-12-08-02" data-date="2026-12-08" data-t="Cohere Transcribe 2：Apache 2.0 的开源语音转写，450M 版能跑在端侧"
+        data-o="开源语音转写模型，音视频转带时间戳字幕。" data-hd="1">☆</button>
     </div>
-    <div class="lead">同一模型换编码外壳，看谁跑分高、谁更省。</div>
+    <div class="lead">开源语音转写模型，音视频转带时间戳字幕。</div>
     <div class="metaline">
       <span class="chip tool">小而美</span>
-      <span class="cost fast">15 分钟（看榜 + 对照你常用的模型/外壳）</span>
+      <span class="cost fast">15 分钟（HF Space 网页试；本地跑需 Python 3.11+）</span>
       <span class="src">hf:spaces-trending</span>
     </div>
-    <img src="https://harness-hub-harness-leaderboard.hf.space/static/og.png?v=v0.1.16" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>Harness Leaderboard 是 Joel Niklaus 维护在 Hugging Face 上的公开榜，回答「同一个开源模型，放在哪个编码智能体外壳里跑得最好」。它固定模型权重、推理档、任务文本、时限和联网条件，只换外壳；每个任务跑三次，给 95% 置信区间，并把「同一外壳重跑的波动」和「换外壳的差异」分开，分不出高低的归为并列组。榜单覆盖 20 个外壳（Claude Code、Codex、Pi、OpenCode、Hermes Agent、mini-swe-agent、Kimi Code、Qwen Code、OpenClaw、DeepSeek Harness、Grok Build、fx、oh-my-pi、Antigravity CLI、Mistral Vibe、ZCode、Reasonix、Copilot CLI、Cline、OpenHands SDK）和 6 个模型，跑 Terminal-Bench 2.1 与 DeepSWE v1.1。</p><p>具体数字（榜单 v0.1.16，今天生成）：DeepSeek Harness 在 DeepSeek-V4.1-Flash 高推理档综合分 92.07、解决率 71.5%、每次 0.084 美元，和第一组并列；在 GLM-5.3-Flash 高档 84.0、Qwen4-35B-A3B-FP8 高档 79.64，也在第一组。但同一外壳放到 Flint 上只有 62.45、排第 8，放到 Ripple-65B-Preview 上 78.25、也排第 8。反过来，Claude Code 在 GLM-5.3-Flash 低档第一组（91.51），Codex 在 Flint 上第一（67.1）。这说明「哪个外壳好」没有单一答案，必须按「模型 × 外壳 × 推理档」配对看。</p><p>读法：先选你手上的模型，再看它那一列；综合分默认 70% 成绩 + 30% 成本，拖动权重排名会变，所以别只看总分。每个格子还能展开「三次全过」「至少一次过」、每次成本和公开轨迹；轨迹是排查「是外壳的工具循环问题，还是模型能力问题」最有用的一手材料。边界：只覆盖 2 个基准、6 个模型；「作弊算失败」是榜主自定规则；部分 DeepSWE 早期在线试跑保留，方法页有说明。</p>
-    <h2>要点</h2><ul><li>20 个编码外壳 × 6 个模型，同一权重/推理档、三次尝试、95% 置信区间；Terminal-Bench 2.1 + DeepSWE v1.1。</li><li>DSH 在 DeepSeek-V4.1-Flash 高档综合 92.07（解决率 71.5%，$0.084/次），第一组；GLM-5.3-Flash 高档 84.0、Qwen4 FP8 高档 79.64，也在第一组。</li><li>DSH 在 Flint 第 8（62.45）、Ripple 第 8（78.25）——外壳优势随模型变。</li><li>榜单同时给「三次全过 / 至少一次过」、每次成本和公开轨迹；读到隐藏测试/参考解算失败。</li><li>综合分默认 70% 成绩 + 30% 成本，换权重排名会变；只覆盖 2 个基准。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你每天在 DSH、Claude Code、Codex 之间切，这张榜把「同一模型换外壳」的差异量化了，还给了每次成本和公开轨迹。最值得看的是 DSH 的位置：它在 DeepSeek 自家模型高档、GLM-5.3-Flash 高档、Qwen4 FP8 高档都在第一组，但在 Flint / Ripple 上掉到第 8——说明「DSH 好」只在某些模型上成立，选型要按「模型 × 外壳 × 推理档」配对，不要按单一总分。你可以拿它的公开轨迹对照自己在 DSH 里的失败样例，分开「外壳的工具循环问题」和「模型能力问题」。边界：只覆盖 20 个外壳、6 个模型、2 个基准；「作弊算失败」是榜主自定规则；综合分默认 70% 成绩 + 30% 成本，换权重排名会变。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://huggingface.co/spaces/harness-hub/harness-leaderboard" target="_blank" rel="noopener noreferrer">https://huggingface.co/spaces/harness-hub/harness-leaderboard</a></p>
+    <img src="https://static.simonwillison.net/static/2026/cohere-transcribe-basic.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>Cohere 12-07 发布 Transcribe 2 家族，两个模型都按 Apache 2.0 开放权重：完整版 2B（4.32GB）和 Nano 450M（933MB）。两者都支持 14 种语言（含中文普通话）、词级时间戳、自动语种识别、逐字保留语气词或清洁文本两种模式，还能当强制对齐器（给已有文稿标每个词的时间）。Nano 用四分之一的参数，在 14 语言 FLEURS 上把上一代 2B 的 5.33% 平均错误率降到 4.51%。</p><p>官方榜上，完整版英文 7 个公开集平均词错率 4.39%、FLEURS 14 语言 2.99%、中文 CER 6.84%；Nano 分别是 5.22%、4.51%、8.83%。吞吐上，Nano 在单张 H100 的 vLLM 上长音频 8,120 RTFx，带 80ms 时间戳 6,115 RTFx。Simon Willison 用 Claude 搭了一个本地 Web 应用（simonw/cohere-transcribe-ui），支持上传、录音和「边说边出字」的实时模式；实时并非模型原生能力，而是检测停顿、反复重转最近 20 秒的工程做法。</p><p>边界：没有原生流式、没有说话人分离、不支持自由提示词或自定义词表；词级时间戳只在英/法/荷上评测过；中文 CER 8.83%（Nano）仍高于 Whisper large-v3 的 7.61%（同一张 FLEURS 表），追求中文精度优先用 2B。</p>
+    <h2>要点</h2><ul><li>2B / 450M 两档，Apache 2.0，14 语言含中文</li><li>英文 7 集 WER 4.39% / 5.22%；FLEURS 14 语言 2.99% / 4.51%</li><li>中文 FLEURS CER 6.84%（2B）/ 8.83%（Nano）</li><li>单 H100 vLLM 长音频 8,120 RTFx（Nano）；10ms 词级时间戳</li><li>无原生流式、无说话人分离、无自定义词表</li></ul>
+    <h2>为什么值得你花时间</h2><p>你做视频生成和画布，字幕、口播稿、分镜台词转写是每条片子都要过的一环。过去要么按分钟付费调 API（应用程序接口），要么用 Whisper 本地跑；现在 450M 的 Nano 能在端侧或单卡跑，中文在支持列表里，词级时间戳可以直接对齐字幕轨，Apache 2.0 也能进商业产品。今天拿一条 1 分钟中文样片，在 Hugging Face Space（在线演示页）或本地 transformers（Hugging Face 的模型库）里跑，重点比它和 Whisper large-v3 的断句、标点、时间戳；如果你要做「边说边出字」，注意它不是原生流式，Simon 的做法是检测停顿、反复重转最近 20 秒。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0" target="_blank" rel="noopener noreferrer">https://huggingface.co/CohereLabs/cohere-transcribe-2.0</a></p>
     <div class="who">雷达简报 2026-12-08 · 条目 2026-12-08-02</div>
   </div>
 </div>
