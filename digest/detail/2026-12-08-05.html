@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LLM UI Smells：把「AI 味」界面清单变成一次审查 · 雷达详情</title>
+<title>Harness Adapters：给每个智能体外壳训一层 LoRA · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>LLM UI Smells：把「AI 味」界面清单变成一次审查</h1>
+      <h1>Harness Adapters：给每个智能体外壳训一层 LoRA</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-08-05" data-date="2026-12-08" data-t="LLM UI Smells：把「AI 味」界面清单变成一次审查"
-        data-o="一份让智能体自查界面「AI 味」的清单。" data-hd="1">☆</button>
+        data-id="2026-12-08-05" data-date="2026-12-08" data-t="Harness Adapters：给每个智能体外壳训一层 LoRA"
+        data-o="给智能体外壳补一小层权重，让它更会用工具。" data-hd="1">☆</button>
     </div>
-    <div class="lead">一份让智能体自查界面「AI 味」的清单。</div>
+    <div class="lead">给智能体外壳补一小层权重，让它更会用工具。</div>
     <div class="metaline">
       <span class="chip people">跟人</span>
-      <span class="cost fast">15 分钟（粘进智能体跑一遍）</span>
-      <span class="src">people:simonwillison</span>
+      <span class="cost slow">1 小时（读配方 + 试现成适配器；自己训需 GPU）</span>
+      <span class="src">people:hf-blog</span>
     </div>
-    
-    <h2>摘要 · 译自原文</h2><p>这份 Gist 由 Taylor Finley 整理、Simon Willison 在 12-07 推荐，标题是「LLM UI Smells &amp; How to Avoid Them」。它借电影里的「有动机的镜头」作类比：镜头移动、灯光、构图都要服务叙事；界面的每个视觉元素也要服务「用户知道这是什么、现在在哪、下一步做什么」，否则就是噪音。文章先解释模型为什么会生成这类界面：训练分布让它们收敛到最常见的 Tailwind / Dribbble 模板、人类反馈又偏向「看起来花了功夫」的炫技、加上模型会把提示词里的实现细节漏进用户文案。</p><p>清单里的典型「味道」：等宽字体的全大写小标题（monospace eyebrows）、把实现细节写进用户文案（「所有文件都在浏览器本地处理」「没有 mock」）、没有状态变化却一直闪的 LIVE/ACTIVE 徽章、无来由的紫色渐变和极光背景、卡片顶部多出来的「指甲盖」标签和卡片套卡片、每个标题都加 emoji、以及像创业公司落地页一样的营销腔。每条都给了「为什么发生」和「怎么改」，核心是删掉不承载状态或注意力的装饰，用留白、分隔线和字号层级代替。</p><p>用法：Gist 明确设计成可以直接粘进智能体，让它按清单对现有界面跑一遍审查。Simon 说他拿自己的项目试了一次，抓到了他还没清理掉的一处。适合刚用 AI 生成完一批页面、准备评审或上线前做一次「去 AI 味」；不替代无障碍、性能和交互逻辑审查。已有 1,181 星、116 次 fork，说明这套清单在开发者里已经有共识。</p>
-    <h2>要点</h2><ul><li>1,181 星、116 fork 的 Gist，设计成可直接粘进智能体做 UI 审查。</li><li>典型味道：等宽全大写小标题、实现细节漏进文案、常亮/闪烁徽章、紫色极光渐变、卡片套卡片、emoji 过度装饰、营销腔。</li><li>判断标准：每个视觉元素都要有动机——不帮助理解状态或下一步的就是噪音。</li><li>适用于 AI 生成的前端页面；不替代无障碍/性能审查。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你们的画布和生成界面如果有大量 AI 写的组件，这类「AI 味」不影响功能，但会让产品看起来像 demo，评审时最容易被挑。今天花 15 分钟把 Gist 粘进你的编码智能体，让它按清单审一遍最近改的页面，重点看三处：有没有把内部实现（本地处理、无 mock、队列状态）写进用户文案；有没有无意义的常亮徽章；有没有为了「科技感」加的紫色渐变和等宽小标题。边界：这是审美 / 可用性清单，不是无障碍或性能审查；它给的是判断标准，不是自动修复，改完仍要人看。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://simonwillison.net/2026/Dec/7/llm-ui-smells/" target="_blank" rel="noopener noreferrer">https://simonwillison.net/2026/Dec/7/llm-ui-smells/</a></p>
+    <img src="https://huggingface.co/blog/assets/harness-adapters-for-all/thumbnail.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>Hugging Face 12-07 的教程与实验，主题是「给每个外壳训一小层适配器」。背景：同一个开源模型在 Pi、Codex CLI、DSH 里表现不同，因为每个外壳给的提示词、工具和循环不一样；如果模型没练过这个外壳，它会花很多步试错。做法是保持外壳不变，只训一小层 LoRA（低秩适配，只更新新增的一小块权重），模型本体冻结；训练用 TRL 的异步 GRPO，按同一任务多次尝试的相对好坏更新，奖励对工具调用次数做惩罚。</p><p>结果：Pi 适配器在 Terminal-Bench 2.1 的 89 个任务上，三次内至少过一次的比例 70.8%，基座 56.2%；Hermes 适配器在 SWE-bench Pro 的 50 个难题上过 42 个，基座 36 个；在两边都解出的任务上，输出词元少 37%–40%。Hub 上已有约 200 个公开适配器，配方和 1.7B 小模型的训练脚本都给了，官方说在 Hugging Face Jobs 上训一个 1.7B 适配器约 10 美元。</p><p>文章里对 DSH 用户最有用的是「坑」清单：DSH 默认 65k 压缩余量是按 1M 上下文设的，放到 131k 窗口会把压缩阈值压到 32k，19 次 Terminal-Bench 试跑里压缩 452 次、占掉 72% 时间，86 次里 41 次超时（其他外壳 1–14 次）；把额外余量归零后恢复。还有 Codex 的辅助步被误判、Pi 的隐藏 16,384 token 上限等，都是「看起来像模型不行、其实是外壳配置」的例子。</p>
+    <h2>要点</h2><ul><li>六种外壳（Pi/Hermes/Codex/OMP/OpenCode/DSH）的 Inkling 2 Mini 适配器</li><li>Pi：Terminal-Bench 2.1 三次内过 70.8% vs 基座 56.2%</li><li>Hermes：SWE-bench Pro 50 题过 42 vs 36；同解任务省 37%–40% 输出词元</li><li>~200 个公开适配器；1.7B 配方在 HF Jobs 上约 10 美元</li><li>DSH 65k 压缩余量在 131k 窗口把阈值压到 32k：452 次压缩、72% 时间、41/86 超时</li></ul>
+    <h2>为什么值得你花时间</h2><p>你每天在 DSH、Claude Code、Codex 之间切，同一个模型换个外壳表现差很多，这条把「差在哪、怎么补」讲透了，还给了可直接复用的训练配方和 200 个现成适配器。最该今天看的是 DSH 的压缩问题：默认 65k 压缩余量（历史超过「窗口减 65k」就开始压缩）是按 1M 上下文窗口设的，放到 131k 窗口会把压缩阈值压到 32k，19 次 Terminal-Bench 试跑里压缩了 452 次、占掉 72% 时间，86 次里 41 次超时（其他外壳只有 1–14 次）。你在 DSH 里跑长任务前，先检查这个余量；配方里还有「归零额外余量」的修法链接。边界：适配器绑定「模型 + 外壳 + 任务分布」，换模型或换外壳要重训；读配方和试现成适配器是 1 小时，自己训要显卡（GPU）加数小时到半天。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://huggingface.co/blog/harness-adapters-for-all" target="_blank" rel="noopener noreferrer">https://huggingface.co/blog/harness-adapters-for-all</a></p>
     <div class="who">雷达简报 2026-12-08 · 条目 2026-12-08-05</div>
   </div>
 </div>
