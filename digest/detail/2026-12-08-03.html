@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Harness Adapters：给每个智能体外壳训一层 LoRA · 雷达详情</title>
+<title>Clipstral：把图片、视频和文字放进同一个检索空间 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>Harness Adapters：给每个智能体外壳训一层 LoRA</h1>
+      <h1>Clipstral：把图片、视频和文字放进同一个检索空间</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-08-03" data-date="2026-12-08" data-t="Harness Adapters：给每个智能体外壳训一层 LoRA"
-        data-o="给智能体外壳训一小层权重，让它更会用工具。" data-hd="1">☆</button>
+        data-id="2026-12-08-03" data-date="2026-12-08" data-t="Clipstral：把图片、视频和文字放进同一个检索空间"
+        data-o="开源嵌入模型，用一套向量搜图片、视频和文字。" data-hd="1">☆</button>
     </div>
-    <div class="lead">给智能体外壳训一小层权重，让它更会用工具。</div>
+    <div class="lead">开源嵌入模型，用一套向量搜图片、视频和文字。</div>
     <div class="metaline">
-      <span class="chip people">跟人</span>
-      <span class="cost slow">1 小时（读配方 + 试现成适配器；自己训需 GPU）</span>
-      <span class="src">people:hf-blog</span>
+      <span class="chip model">模型</span>
+      <span class="cost slow">1 小时（拉权重或调 API 跑一轮检索评测）</span>
+      <span class="src">vendor:mistral</span>
     </div>
-    <img src="https://huggingface.co/blog/assets/harness-adapters-for-all/thumbnail.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>Hugging Face 的 harness adapter 思路：不改模型本体，只给某个外壳（harness，包在模型外面、负责提示词、工具和任务循环的那层程序）训一小层 LoRA（低秩适配，一种只训练少量新增权重的方法）。训练时外壳照常跑任务、代理记录模型生成的词元、验证器判分，TRL 的异步 GRPO（按同一任务多次尝试的相对好坏来更新权重）只更新这层 LoRA；奖励会给「用更少工具调用就成功」的尝试更高分。Hub 上已有约 200 个公开 run，覆盖 Pi、Hermes Agent、Codex CLI、Oh My Pi、OpenCode、DeepSeek Harness 六个外壳。</p><p>结果：Inkling 2 Mini 的 Pi 适配器在 Terminal-Bench 2.1 的 89 个任务上，三次内至少过一次的比例 70.8%，基座 56.2%；即使把时限放到 4 小时、基座追平通过率，适配器仍少用 38% 输出词元（token，模型读写文本的基本单位）和 22% 工具调用。Hermes 适配器在 SWE-bench Pro 的 50 个难题上过 42 个，基座 36 个；两边都解出的 18 题上输出词元少 37%。文章还讲了怎么挑任务：用目标模型在目标外壳里先跑一遍，把任务分成「全过 / 混合 / 全败」，只有混合组能给 GRPO 提供学习信号；UltraTerminal 现在约 5,000 个任务，UltraTerminal Hard 覆盖 Terminal-Bench 4.1 的七个领域。</p><p>最值得 DSH 用户看的是「坑」那一节：DeepSeek Harness 默认的 65k 压缩余量是按 1M 上下文窗口设的，放到 131k 窗口会把压缩阈值压到 32k；19 次 Terminal-Bench 试跑里智能体压缩了 452 次、花掉 72% 的尝试时间，86 次里 41 次超时，而其他外壳只有 1–14 次，直到把多余余量清零。另有 Codex 的辅助步骤被代理误标、Pi 的隐藏 16,384 词元单次上限和「任务以 - 开头被当命令行参数」等坑，修复合进了 OpenEnv 主分支。</p>
-    <h2>要点</h2><ul><li>六个外壳：Pi、Hermes Agent、Codex CLI、Oh My Pi、OpenCode、DeepSeek Harness；Hub 上约 200 个公开适配器 run。</li><li>Pi 适配器 Terminal-Bench 2.1 三次内至少过一次 70.8% vs 基座 56.2%（89 题、1 小时上限）。</li><li>4 小时时限下基座追平通过率，适配器仍少 38% 输出词元、22% 工具调用；Hermes 在 SWE-bench Pro 50 难题过 42 vs 36。</li><li>DSH 压缩坑：65k 余量按 1M 上下文设，131k 窗口把阈值压到 32k；19 次试跑压缩 452 次、占 72% 时间，86 次中 41 次超时。</li><li>配方：TRL 异步 GRPO + 只训 LoRA；任务按「全过/混合/全败」筛，只有混合组有学习信号；OpenEnv 修了各外壳的兼容问题。</li></ul>
-    <h2>为什么值得你花时间</h2><p>11-21 我们评过 harness adapters 的概念，这次是完整配方、六个外壳的实测，以及一个直接落在 DSH 上的坑。你每天在 DSH、Claude Code、Codex 之间切，同一个模型换个外壳表现差很多，这条把「差在哪、怎么补」讲透了，还给了可直接复用的训练配方和 200 个现成适配器。最该今天看的是 DSH 的压缩问题：默认 65k 压缩余量是按 1M 上下文设的，放到 131k 窗口会把压缩阈值压到 32k，19 次 Terminal-Bench 试跑里压缩了 452 次、占掉 72% 时间，86 次里 41 次超时（其他外壳只有 1–14 次）；你在 DSH 里跑长任务前，先检查这个余量。边界：适配器绑定「模型 + 外壳 + 任务分布」，换模型或换外壳要重训；读配方和试现成适配器是 1 小时，自己训要 GPU 加数小时到半天。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://huggingface.co/blog/harness-adapters-for-all" target="_blank" rel="noopener noreferrer">https://huggingface.co/blog/harness-adapters-for-all</a></p>
+    
+    <h2>摘要 · 译自原文</h2><p>Mistral 11-30 发布 Clipstral（文档里也叫 Mistral Multimodal Embed），1.2B 参数、Apache 2.0 的开源多模态嵌入模型。它把图片、视频和多语言文本映射到同一个表示空间，目标是用一个模型完成跨模态检索和零样本分类，而不是图片一套 CLIP（一种图文匹配模型）、文字一套文本嵌入。</p><p>部署上支持本地、VPC 或 Mistral API；上下文约 1,000 个词元，长文档要先切段。Dataconomy 的报道把它定位为 Pixtral（图像/文本）与 mistral-embed（纯文本）的延伸，并提醒目前是公开预览，功能、价格和性能都可能变。</p><p>对内容平台的实际意义是素材检索：用中文查询直接找英文素材或视频片段，1.2B 也能私有化。但官方页本次未抓到，以上据 Dataconomy 报道；没有第三方复现，中文检索效果要自己抽测。</p>
+    <h2>要点</h2><ul><li>1.2B 参数、Apache 2.0，图像/视频/多语言文本同一空间</li><li>支持本地、VPC、API 三种部署</li><li>上下文约 1,000 token，长文档需切段</li><li>公开预览，功能/价格可能变</li><li>官方页本次未抓到，以上据 Dataconomy 报道</li></ul>
+    <h2>为什么值得你花时间</h2><p>你的画布和素材库迟早要面对「用一句话找到某张图/某段视频」——过去图片用一套视觉索引、文字用另一套文本索引，两套难对齐；Clipstral 把三种模态放进同一空间，可以用中文查询直接搜英文素材或视频片段，1.2B 也能私有化部署。今天花 1 小时拿你素材库里 20 张图 + 5 段视频 + 20 条中文描述跑一次检索，重点看跨语言和「动作/场景」类查询的召回，再决定要不要替掉现有的两套索引。边界：公开预览，1,000 词元上下文对长文档不友好；官方榜单之外没有第三方复现；中文检索效果要自己抽测。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://mistral.ai/news/mistral-multimodal-embed/" target="_blank" rel="noopener noreferrer">https://mistral.ai/news/mistral-multimodal-embed/</a></p>
     <div class="who">雷达简报 2026-12-08 · 条目 2026-12-08-03</div>
   </div>
 </div>
