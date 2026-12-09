@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Elastic 记忆 API：让智能体记住、忘掉、按预算召回 · 雷达详情</title>
+<title>结构化输出的账单：钱烧在引号和重试上 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>Elastic 记忆 API：让智能体记住、忘掉、按预算召回</h1>
+      <h1>结构化输出的账单：钱烧在引号和重试上</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-09-06" data-date="2026-12-09" data-t="Elastic 记忆 API：让智能体记住、忘掉、按预算召回"
-        data-o="四个接口给智能体做可召回的记忆。" data-hd="1">☆</button>
+        data-id="2026-12-09-06" data-date="2026-12-09" data-t="结构化输出的账单：钱烧在引号和重试上"
+        data-o="让模型按固定格式返回，钱多花在哪。" data-hd="1">☆</button>
     </div>
-    <div class="lead">四个接口给智能体做可召回的记忆。</div>
+    <div class="lead">让模型按固定格式返回，钱多花在哪。</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost slow">需要申请 key（Elastic Cloud 试用 + 预览权限）</span>
+      <span class="cost slow">1 小时（拿一条真实请求逐词元对账）</span>
       <span class="src">cn:juejin</span>
     </div>
-    <img src="https://p6-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/7beb3d4464224cb48c1eb9ffbb3ff80e~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-4Yy6IEAgRWxhc3RpY3NlYXJjaA==:q75.awebp?rk3s=f64ab15b&amp;x-expires=1797376850&amp;x-signature=XAK%2Fok5jv3k%2B2BYYxC0bf%2FsdmCo%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>Elastic Context Engine 在 Serverless 上提供四个记忆接口：`_remember` 把智能体笔记写进会话记忆存储，`_save_event` 保存原始会话事件（用户、助手、工具调用都带时间戳与序号），`_forget` 把记忆标记为删除、后续召回跳过，`_recall` 在设定的词元预算内同时检索会话记忆、事件和知识文档。Context Engine 还会预生成上下文，存进独立的 AI 索引。</p><p>后台「做梦」流程负责提炼：它从会话记忆里抽出情景记忆（某次会话发生过什么）和语义记忆（已知的事实、关系、实体），写进 AI 索引；异步、非阻塞，不影响正在进行的对话。开发者可以给指令，定义要生成的知识文档类型，或按会话、按用户分组处理。</p><p>边界：目前是实验性功能，要开 `contextEngine:enabled` 和 `memoryEnabled`，并申请预览；记忆按认证用户归属，跨用户读写要 `contextEngine:manage_memory` 权限；`_recall` 支持 json / text 两种返回格式；提炼质量取决于你给的指令。</p>
-    <h2>要点</h2><ul><li>四个接口：`_remember` / `_save_event` / `_forget` / `_recall`</li><li>`_recall` 支持 token_budget、include 类型、user_id</li><li>「做梦」异步提炼情景记忆 + 语义记忆到 AI 索引</li><li>记忆按用户归属，跨用户访问要 manage_memory 权限</li><li>Serverless 实验性功能，需申请预览</li></ul>
-    <h2>为什么值得你花时间</h2><p>你的画布或智能体如果要做「接着昨天的会话继续」，最大的问题是上下文塞不下、重复搜同样的东西。这套接口把「原始事件」和「提炼后的知识」分开存，召回时用 token_budget 控制返回量，任何框架都能通过 HTTP 接。今天花 1 小时读 `_recall` 的请求和返回示例，拿你现有的一条会话日志灌进去，试 6,000 词元预算下的召回质量。边界：实验性功能，要申请预览；依赖 Elastic Cloud Serverless；「做梦」的提炼质量取决于你给的指令；权限模型比自建记忆复杂。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7716830688976830502" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7716830688976830502</a></p>
+    
+    <h2>摘要 · 译自原文</h2><p>作者用一个 20 轮的笔记检索对话，把「让模型说人话」和「让模型按 JSON Schema（一种约定字段名和类型的返回格式）返回」两种做法逐词元对账。结论：结构化输出比说人话贵约 60%，算上一次解析失败是 67.4%；但贵出来的部分几乎与 schema 无关——20 轮里 schema 净贡献只有 508 单位，JSON 的引号、字段名和缩进贡献了 97%。</p><p>拆开看：同样 5 条笔记，纯文本 221 token（词元，模型计费的最小单位），JSON 356 token，多 135 token；输出按 5 倍价，单次多 675 单位。更隐蔽的是复利：这 135 token 会留在对话历史里，后面每轮都要重读，20 轮累计多 4,837 单位；加上输出当下多花的 13,500，总共多 18,337。失败一次更贵：多一句客套话或少一个引号，重试成本是一次成功的 2.2–2.3 倍。</p><p>能直接省钱的动作：字段名改短（summary → s）、删掉冗余的 description、不要缩进、别把模型返回的完整 JSON 原样塞回历史（解析成对象后用紧凑格式存）。边界：价格是假设量级（输入 1x、缓存 0.1x、输出 5x），分词器用 cl100k_base（OpenAI 的分词工具），失败率没测，别把 67.4% 直接套到自己的项目。</p>
+    <h2>要点</h2><ul><li>20 轮实测：结构化比说人话贵 60%，含一次失败贵 67.4%</li><li>schema 净贡献仅 508 单位；JSON 啰嗦贡献 18,337（97%）</li><li>JSON 单次多 135 token（221 → 356），输出按 5 倍价</li><li>啰嗦会复利：输出当下 13,500 + 历史重读 4,837</li><li>省钱：短字段名、删 description、不缩进、历史里别存原始 JSON；失败率未测</li></ul>
+    <h2>为什么值得你花时间</h2><p>你做内容平台，智能体的每次生成、审核、检索都可能走结构化输出，账单会被「引号税」和失败重试放大。这篇给了三个今天就能改的动作：字段名改短、删掉冗余的 description、不要缩进；再加一条最容易被忽略的：别把模型返回的完整 JSON 原样塞回历史，解析成对象后用紧凑格式存，能砍掉近 5,000 单位的复利。今天花 1 小时拿一条你真实的结构化请求，按人话版和 JSON 版各跑 20 轮，看看差多少。边界：价格是假设量级（输入 1x、缓存 0.1x、输出 5x），分词器是 cl100k_base（OpenAI 的分词工具），失败率没测，别直接套 67.4%。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7716865082382499878" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7716865082382499878</a></p>
     <div class="who">雷达简报 2026-12-09 · 条目 2026-12-09-06</div>
   </div>
 </div>
