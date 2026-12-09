@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>agent swarm：20 个 Codex 并行 20 小时重写 SQLite 和 Redis · 雷达详情</title>
+<title>三家官方指南盘点：8 个过时的提示词习惯 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>agent swarm：20 个 Codex 并行 20 小时重写 SQLite 和 Redis</h1>
+      <h1>三家官方指南盘点：8 个过时的提示词习惯</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-09-05" data-date="2026-12-09" data-t="agent swarm：20 个 Codex 并行 20 小时重写 SQLite 和 Redis"
-        data-o="用 20 个编码智能体并行重写大型项目。" data-hd="1">☆</button>
+        data-id="2026-12-09-05" data-date="2026-12-09" data-t="三家官方指南盘点：8 个过时的提示词习惯"
+        data-o="把提示词里的空强调换成真约束。" data-hd="1">☆</button>
     </div>
-    <div class="lead">用 20 个编码智能体并行重写大型项目。</div>
+    <div class="lead">把提示词里的空强调换成真约束。</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost slow">1 小时（读方案 + 用现成 goal.json 改一个模块）</span>
+      <span class="cost fast">15 分钟（改一遍 AGENTS.md 并跑一次验证）</span>
       <span class="src">cn:juejin</span>
     </div>
-    <img src="https://p3-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/02c228a22d974f0b9c08ef0287cbafd1~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-4Yy6IEAg5ZGo5pyr56iL5bqP54y_:q75.awebp?rk3s=f64ab15b&amp;x-expires=1797344118&amp;x-signature=wVmnV3g77%2Bbj8Rey%2BSNuDsCVdgY%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>作者「周末程序猿」用 agent swarm 调度多个 Codex，并行把 SQLite 和 Redis 用 Rust 重写。最终 SQLite 上游 13,386 个用例过了 12,863 个（96% 以上），Redis 上游 1,656 个全过；总计约 70 亿词元、跑了 20 多个小时，最多 20 个 Codex 同时运行。</p><p>三个工具各管一段：agent swarm 是纯 Python 的本地编排器，负责调度与状态，用 SQLite WAL + flock 保证单写者，派工状态在提示词发出前就提交（发出去再失败只能记 uncertain / cancelled，避免重复执行）；每个任务是独立 Codex 进程，走 ACP stdio，用私有 HOME 避免配置和登录态互相覆盖，无人值守靠 bypassPermissions，越权交给 worktree 和测试兜；git worktree 按模块隔离，只有 integrator 能 merge、push 和勾任务。</p><p>harness 是这套东西的核心：自建差分用例抓回归，上游套件抓真实行为（作者举了 conformance 全绿但文件库已坏的例子）；两个 verify 脚本只输出 metrics / FAIL / summary 三类行，goal 按 FAIL 的 pattern 把失败路由成下一轮任务；openspec 管 proposal、design 和 tasks，任务行自带验收命令。停止条件写死：同签名 sqlite 3 次、redis 4 次，连续 3 轮无进展，或 40 轮兜底；三条红线是不许改裁判、不许自己宣布成功、不许绕过契约改跨 crate 接口。</p>
-    <h2>要点</h2><ul><li>SQLite 上游 13,386 用例过 12,863（96%+）；Redis 1,656 全过</li><li>约 70 亿词元、20 多小时，最多 20 个 Codex 并行</li><li>三件套：agent swarm 调度 + Codex 执行 + git worktree 隔离</li><li>无人值守靠 bypassPermissions + worktree 白名单 + 测试兜底</li><li>停止条件：同签名 3/4 次、连续 3 轮无进展、40 轮兜底</li></ul>
-    <h2>为什么值得你花时间</h2><p>你在 wayfinder 和内容平台上迟早会遇到「一个大改造能不能拆给一群智能体」。这篇把坑写得很实：agent 不可信（单帧超 1 MB 杀进程组、结果超 256 KB 截断）；只有 integrator 能 merge 和勾任务；不许改测试或 golden 过关；连续 3 轮没进展、同签名反复出现或 40 轮兜底就停。今天花 1 小时读它的 goal.json 和 verify 脚本约定，挑一个你手头「测试覆盖足够」的模块，先跑 2 个 worktree 的并行改写。边界：这是个人项目，没有公开仓库；70 亿词元的成本不低；96% 通过率意味着还有 490 个上游失败，别把「跑通」当成「等价」。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7716808229380997147" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7716808229380997147</a></p>
+    <img src="https://p9-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/2206670f711946ce8ffb53e0f3347436~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAgWnpU:q75.awebp?rk3s=f64ab15b&amp;x-expires=1797392821&amp;x-signature=ZaoyTPFwSf1nzBrbDeSStjlHOPI%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>作者把 Claude Code、OpenAI Codex、Google Antigravity（命令行叫 agy）三家最新的官方最佳实践翻了一遍，结论是前两年社区流行的不少提示词技巧已经被官方列为过时或误区，并用一个叫 git-wrapped（作者搭的「Git 提交年度报告」演示项目）做了实测。</p><p>8 条里最值得改的：在 CLAUDE.md / AGENTS.md 里堆 IMPORTANT、NEVER FORGET 不会带来确定性，硬规则应放进 deny 规则（拒绝清单）、hook（钩子）或沙箱（隔离环境）；写 think harder 不会触发隐藏的推理预算，应该显式设 reasoning effort（推理力度档位）或开 Plan Mode（先出计划再执行）；规则文件不要手写完整目录树，只留构建 / 测试命令和代码里看不出的约束；复杂多文件任务先规划再动手；并行任务用 worktree（同一仓库的多个独立工作目录）隔离，别在同一目录同时改。</p><p>落地就三步：先给规则文件瘦身，再把验收命令写进每次 prompt 的结尾（例如「改完跑 npm test 并全部通过」），最后把敏感文件保护、危险命令拦截迁到权限策略或沙箱。作者实测三家把单次 prompt 从十几行压到三四行，返工率下降；这是系列第 1 篇，后面还有 8 条核心原则与迁移速查。</p>
+    <h2>要点</h2><ul><li>基于 Claude Code / Codex / Antigravity 三家官方最佳实践，配 git-wrapped 演示项目</li><li>8 个误区：IMPORTANT / think harder / 目录树 / 重复粘贴规范 / 不给测试命令 / 跳过规划 / 长会话跑偏 / 全权限并行</li><li>硬规则迁到 deny / hook / sandbox；推理深度用 reasoning effort 或 Plan Mode</li><li>规则文件只留构建测试命令与隐藏约束；并行任务用 worktree</li><li>单次 prompt 从十几行压到三四行；三步落地：瘦身、验收命令、红线迁出文本</li></ul>
+    <h2>为什么值得你花时间</h2><p>你每天用 DSH、Claude Code、Codex，规则文件和提示词写法直接决定返工率。这篇最值得今天就改的是三条：把「禁止读 .env、禁止跳测试」这类硬规则从 AGENTS.md 迁到 deny 规则（拒绝清单）、hook（钩子）或沙箱（隔离环境）；把推理深度改成显式的 reasoning effort（推理力度档位）或 Plan Mode（先出计划再执行）；每次派活都在结尾附一条确定性验收命令。今天花 15 分钟给自己的 AGENTS.md 瘦身，删掉目录树和重复强调，只留构建 / 测试命令与三条以内硬禁忌。边界：这是系列第 1 篇，实测版本是 Codex 0.162.1、agy 1.5.24、Claude Code 2.1.x；三家的配置路径不同，照抄命令前先看自己版本。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7716917277488414758" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7716917277488414758</a></p>
     <div class="who">雷达简报 2026-12-09 · 条目 2026-12-09-05</div>
   </div>
 </div>
