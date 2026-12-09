@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Earshot：290 MB 的转写模型，在浏览器里离线跑 · 雷达详情</title>
+<title>Kitesurf：Cloudflare 开源的智能体浏览器引擎 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>Earshot：290 MB 的转写模型，在浏览器里离线跑</h1>
+      <h1>Kitesurf：Cloudflare 开源的智能体浏览器引擎</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-09-03" data-date="2026-12-09" data-t="Earshot：290 MB 的转写模型，在浏览器里离线跑"
-        data-o="浏览器里离线转写，还带说话人区分。" data-hd="1">☆</button>
+        data-id="2026-12-09-03" data-date="2026-12-09" data-t="Kitesurf：Cloudflare 开源的智能体浏览器引擎"
+        data-o="让智能体在云端跑网页，不用装浏览器。" data-hd="1">☆</button>
     </div>
-    <div class="lead">浏览器里离线转写，还带说话人区分。</div>
+    <div class="lead">让智能体在云端跑网页，不用装浏览器。</div>
     <div class="metaline">
-      <span class="chip people">跟人</span>
-      <span class="cost fast">15 分钟（打开 HF Space 试跑）</span>
-      <span class="src">people:simonwillison</span>
+      <span class="chip cn">中文</span>
+      <span class="cost fast">15 分钟（pnpm run dev 起本地，接一次 CDP）</span>
+      <span class="src">cn:infoq</span>
     </div>
     
-    <h2>摘要 · 译自原文</h2><p>Earshot 是 Robert Wittams 12-08 发布的网页工具，把 Cohere Transcribe 2 Nano 导出成 ONNX、再量化到 4 位，模型从 1.75 GB 压到约 290 MB，音频不离开本机。它能转写麦克风、预置媒体、另一个标签页或窗口，并做说话人区分；说话人分类器效果不好后，作者改用 WeSpeaker 处理音频分段。</p><p>工程上最值得看的是性能：作者用自写的 WGSL 内核替换 ONNX Runtime 的解码器，绕开 CPU 调度开销，每词元解码从 18ms 降到 1.5ms，在 M4 Mac 上比 WASM 快约 14 倍；还绕过了 ORT 通过 WASM 堆加载数据不释放的问题（在 iPhone 15 Pro 上会直接把标签页杀掉）。4 位量化后词错率从 17.76% 降到 17.60%，作者认为这个差异在噪声范围内。</p><p>边界：作者只在 Chrome 和 Mobile Safari 实测；中文能力沿用 Cohere Nano（官方中文 CER 8.83%），不是专门为中文优化；4 位量化对罕见名词、标点可能有损。Hugging Face Space 演示页本次没打开，以上据作者原帖与 Simon 的链接帖。</p>
-    <h2>要点</h2><ul><li>模型 1.75 GB → 约 290 MB（ONNX + 4 位量化）</li><li>浏览器内离线转写，音频不上传，带说话人区分</li><li>WebGPU 解码 1.5ms/词元（原 18ms），M4 上约 14 倍于 WASM</li><li>词错率 17.76% → 17.60%（作者称在噪声范围）</li><li>源码在 github.com/rjwittams/earshot，演示在 HF Space</li></ul>
-    <h2>为什么值得你花时间</h2><p>你做视频，字幕、口播稿、访谈整理是每条片子的固定开销。过去要么上传云端按分钟付费，要么本地装 Whisper；Earshot 是打开网页就能用、音频不离开机器，适合处理还没发布的素材或客户访谈。今天拿一段 3 分钟中文样片在 Chrome 里跑，重点看三件事：中文断句和标点、说话人切换有没有串、WebGPU 没开时能不能忍。边界：作者只在 Chrome 和 Mobile Safari 实测；中文沿用 Cohere Nano 的能力（官方中文 CER 8.83%），不是专门为中文优化；4 位量化对罕见名词可能有损。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://huggingface.co/spaces/rjwittams/earshot" target="_blank" rel="noopener noreferrer">https://huggingface.co/spaces/rjwittams/earshot</a></p>
+    <h2>摘要 · 译自原文</h2><p>Cloudflare 11-12 开源的轻量浏览器引擎，Apache 2.0，专为 AI 智能体（agent）设计。它不启动完整的桌面浏览器，而是在 Cloudflare Workers（Cloudflare 的无服务器运行环境）上加载网页并执行 JavaScript；能返回页面截图，也支持 Chrome DevTools Protocol（CDP，浏览器调试与自动化协议），所以 Puppeteer（一个浏览器自动化库）这类现成自动化客户端可以直接连上来。</p><p>内部拆成三块：Engine 管浏览器会话和客户端连接，PageScript 执行页面脚本，PageRenderer 把结果渲染成图。实现用 Rust 编译成 WebAssembly（一种可在浏览器 / 边缘环境里跑的二进制指令格式）：Blitz 负责 HTML / DOM / 布局 / 渲染，Stylo 负责 CSS，Linebender 系列做文字排版和 2D 图形，Krilla 输出 PDF；页面 JS 主要跑在 Cloudflare 的 Dynamic Workers（按页面开隔离运行环境的 Workers）上，跑不了时回退到 Boa（一个 WebAssembly 版 JS 引擎）。</p><p>本地跑：clone 仓库、pnpm install、pnpm run dev，开发服务器在 127.0.0.1:8787，可接 CDP；部署用 pnpm run deploy，需要 Workers 付费计划（因为要给每个页面开隔离的 Dynamic Worker）。边界：不是 Chromium（Chrome 的内核），Chrome DevTools 的功能没有全支持；复杂的现代前端页面可能出现兼容问题。</p>
+    <h2>要点</h2><ul><li>11-12 开源，Apache 2.0，仓库 github.com/cloudflare/kitesurf</li><li>在 Cloudflare Workers 上加载页面、执行 JS、返回截图，不跑完整桌面浏览器</li><li>支持 CDP，Puppeteer 等自动化客户端可直连</li><li>Rust → WebAssembly：Blitz / Stylo / Linebender / Krilla；JS 走 Dynamic Workers，回退 Boa</li><li>本地 pnpm run dev（127.0.0.1:8787）；部署需 Workers 付费计划；DevTools 功能不全</li></ul>
+    <h2>为什么值得你花时间</h2><p>你在 wayfinder 和内容平台上迟早要让智能体去操作网页：登录后台、找参考素材、走发布流程。Kitesurf 把「跑一个浏览器」从装 Chromium、管进程，变成一次 Workers 调用，本地还能用 pnpm run dev 起在 127.0.0.1:8787 接 CDP（上面那个浏览器自动化协议）。今天花 15 分钟 clone 仓库跑本地，用 Puppeteer 连上去打开你内容平台的后台，看两件事：登录态能不能保持、页面里的异步渲染能不能等到。边界：不是 Chromium（Chrome 的内核），DevTools 功能没有全支持；部署要 Workers 付费计划；复杂现代前端可能不兼容。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://www.infoq.cn/article/X9zGk2th5TVrLs90qAMN" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/X9zGk2th5TVrLs90qAMN</a></p>
     <div class="who">雷达简报 2026-12-09 · 条目 2026-12-09-03</div>
   </div>
 </div>
