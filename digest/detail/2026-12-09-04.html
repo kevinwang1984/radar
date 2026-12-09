@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>find-skills：让智能体自己去技能市场找工具 · 雷达详情</title>
+<title>Earshot：290 MB 的转写模型，在浏览器里离线跑 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>find-skills：让智能体自己去技能市场找工具</h1>
+      <h1>Earshot：290 MB 的转写模型，在浏览器里离线跑</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-09-04" data-date="2026-12-09" data-t="find-skills：让智能体自己去技能市场找工具"
-        data-o="按需求搜索并安装现成智能体技能。" data-hd="1">☆</button>
+        data-id="2026-12-09-04" data-date="2026-12-09" data-t="Earshot：290 MB 的转写模型，在浏览器里离线跑"
+        data-o="录音不上传，也能实时出字幕。" data-hd="1">☆</button>
     </div>
-    <div class="lead">按需求搜索并安装现成智能体技能。</div>
+    <div class="lead">录音不上传，也能实时出字幕。</div>
     <div class="metaline">
-      <span class="chip skill">技能</span>
-      <span class="cost fast">15 分钟（npx skills add 后试一次搜索）</span>
-      <span class="src">skills:trending</span>
+      <span class="chip people">跟人</span>
+      <span class="cost fast">15 分钟（打开 HF Space（Hugging Face 的在线演示页）或在手机 Safari 试跑）</span>
+      <span class="src">people:simonwillison</span>
     </div>
     
-    <h2>摘要 · 译自原文</h2><p>find-skills 是 vercel-labs/skills 仓库里的官方技能，页面标注 24 小时榜第 11（1.54 万次安装）、总安装 470 万、仓库 4.28 万星。它的 SKILL.md 定义了一个很窄的职责：当用户说「怎么做一个 X」「有没有做 X 的技能」「能不能做 X」时，先去开放技能生态里找，而不是直接手写。</p><p>流程是 `npx skills find &lt;query&gt;` 交互搜索，找到后用 `npx skills add &lt;package&gt;` 从 GitHub 或其他来源安装；选择标准写死在提示词里：优先 1K+ 安装、官方来源（Vercel、Anthropic 这类）、GitHub 星数，并先查 skills.sh 榜单再看命令行结果。</p><p>边界：它只是「发现 + 安装」的流程，不保证技能质量；页面上的 Snyk 审计是 Warn，Agent Trust Hub 和 Socket 是 Pass；装进来的技能会引入第三方代码和指令，仍要自己读一遍 SKILL.md 再授权。</p>
-    <h2>要点</h2><ul><li>vercel-labs/skills 官方技能，24h 榜第 11（1.54 万安装）</li><li>总安装 470 万、仓库 4.28 万星</li><li>流程：`npx skills find &lt;query&gt;` → `npx skills add &lt;package&gt;`</li><li>选择偏好：1K+ 安装、官方来源、GitHub 星数</li><li>Snyk 审计为 Warn，其余两项 Pass</li></ul>
-    <h2>为什么值得你花时间</h2><p>你手上技能不少，但「这个需求有没有现成技能」每次都要靠记忆或翻榜单。装上它之后，智能体会在开工前先搜一遍，省掉重新造轮子的时间；对给 wayfinder 加能力也有用。今天花 15 分钟装到 DSH 或 Claude Code，给它一个你最近手写过的任务（比如「把长视频切成带字幕的短片」），看它能不能找到一个比你自己写更省事的技能。边界：它只负责搜索和安装，不保证找到的技能质量；Snyk 审计对它是 Warn（不是 Pass）；装进来的技能会引入第三方代码，仍要自己读一遍 SKILL.md 再授权。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://www.skills.sh/vercel-labs/skills/find-skills" target="_blank" rel="noopener noreferrer">https://www.skills.sh/vercel-labs/skills/find-skills</a></p>
+    <h2>摘要 · 译自原文</h2><p>Robert Wittams 做的浏览器端语音转写工具。他把 Cohere 的 4.5 亿参数 Transcribe 2 Nano 转成 ONNX（一种通用模型格式）再做 4 位量化（把模型权重压到 4 位精度，体积更小），模型从 Simon 之前在 Mac 上用的 933 MB 压到约 286–290 MB，于是能在网页里下载并本地推理，音频不上传。Simon 用 iPhone 的 Safari 跑通了实时转写。</p><p>它优先用 WebGPU（浏览器调用显卡的接口），不可用才回退 WebAssembly（浏览器里的另一种运行格式）；作者在 WebGPU 路径里写了自定义解码器，把每词元解码从约 18 毫秒降到 1.5 毫秒。25 秒英文录音在 M4 Mac 的 Chrome 上处理约 0.31 秒，实时更新中位数约 0.2 秒，通常等约 1 秒静音才定稿。</p><p>边界：286 MB 要先下载，首次加载的峰值内存可能让手机标签页被系统杀掉（开发者早期在 iPhone 15 Pro 上遇到过）；iPhone 实际走 WebGPU 还是 WebAssembly，Simon 没说明；给说话人命名后，声纹嵌入会留在浏览器里，可在 Voices → Forget 删除。</p>
+    <h2>要点</h2><ul><li>Cohere Transcribe 2 Nano（450M 参数）→ ONNX → 4 位量化，约 286–290 MB</li><li>音频不上传，在浏览器本地推理；iPhone Safari 已跑通</li><li>WebGPU 优先、WebAssembly 回退；解码 18ms → 1.5ms/词元</li><li>25 秒录音 M4 Chrome 约 0.31 秒；实时更新中位数约 0.2 秒，约 1 秒静音定稿</li><li>首次下载 286 MB；声纹嵌入留在本地，可 Voices → Forget 删除</li></ul>
+    <h2>为什么值得你花时间</h2><p>你做视频，字幕、口播稿、访谈整理是每条片子的固定开销。过去要么上传云端按分钟付费，要么本地装 Whisper；Earshot 是打开网页就能用、音频不出机器，适合处理还没发布的素材或客户访谈。今天拿一段 3 分钟中文样片在 Chrome 或手机 Safari 里跑，重点看三件事：中文断句和标点、说话人切换有没有串、WebGPU（浏览器调用显卡的接口）没开时回退 WebAssembly（浏览器里的另一种运行格式）能不能忍。边界：首次要下载 286 MB；手机加载的峰值内存可能让标签页被系统杀掉；中文沿用 Cohere Nano 的能力，不是专门为中文优化。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://simonwillison.net/2026/Dec/8/earshot/" target="_blank" rel="noopener noreferrer">https://simonwillison.net/2026/Dec/8/earshot/</a></p>
     <div class="who">雷达简报 2026-12-09 · 条目 2026-12-09-04</div>
   </div>
 </div>
