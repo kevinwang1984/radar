@@ -222,18 +222,18 @@ details.rej[open] summary::before{content:"▾ "}
       <h1>Nano Banana 3：把一张图拆成图层，还能改字和放大到 8K</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
         data-id="2026-12-09-01" data-date="2026-12-09" data-t="Nano Banana 3：把一张图拆成图层，还能改字和放大到 8K"
-        data-o="谷歌图像模型，能把图拆成图层、改字、放大 8K。" data-hd="1">☆</button>
+        data-o="把 AI 生成的死图变成可编辑资产。" data-hd="1">☆</button>
     </div>
-    <div class="lead">谷歌图像模型，能把图拆成图层、改字、放大 8K。</div>
+    <div class="lead">把 AI 生成的死图变成可编辑资产。</div>
     <div class="metaline">
       <span class="chip model">模型</span>
       <span class="cost fast">15 分钟（Gemini 应用里免费试一次拆层）</span>
       <span class="src">vendor:deepmind</span>
     </div>
-    <img src="https://nimg.ws.126.net/?url=http%3A%2F%2Fdingyue.ws.126.net%2F2026%2F1209%2Fa90c0c9aj00tpr0gt00abd200u0009lg00u0009l.jpg&amp;thumbnail=660x2147483647&amp;quality=80&amp;type=jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>Nano Banana 3 是谷歌 12-08 上线的图像模型，主打「非破坏性编辑」：点选、涂鸦或文字描述就能锁定画面里的单个物体，只改这一处，其他像素不动；能把一张成品图按前后遮挡拆成 3–6 层透明 PNG，被挡住的石板路、樱花树这类背景会自动脑补补全；还能直出可编辑的 SVG，挪动物体或改写文字时，玻璃折射和墙面阴影会按光源方向实时重算。像素级精修支持精确 HEX 色号、指定字体、二值硬蒙版和原生透明底。</p><p>入口分两层：Gemini App 全球免费，Pro / Ultra 订阅一次最多并排生成 10 张，可保存品牌配色和字体成「风格包」，聊天里用 @mybrand 调用；API 定价与上一代 Nano Banana 2.1 一致，图像输出 30 美元/百万词元、Batch 批量 15 美元。模型同时接入 Google 搜索、Lens、Gemini Notebook、Google Pics、Flow、AI Studio，以及 Adobe Firefly、Figma、ComfyUI、虚幻引擎。官方说 Nano Banana 系列累计生图已超过 500 亿张。</p><p>边界要写清：8K 是放大输出，不是原生 8K；官方对比 GPT-Image-2.5 Sunburst，拆层、分层 SVG、透明底三项领先，但色彩控制和字体控制仍落后（1033 比 1146、1034 比 1045）；所有输出带 SynthID 水印。DeepMind 官方页本次被网络拦截，以上据 cnBeta 与「新智元」两篇中文报道。</p>
-    <h2>要点</h2><ul><li>12-08 上线，Gemini App 全球免费；系列累计生图超 500 亿张</li><li>一键拆 3–6 层透明 PNG，被遮挡背景自动补全</li><li>直出可编辑 SVG，改字/挪物时折射与阴影实时重算</li><li>支持 HEX 换色、指定字体、二值硬蒙版、原生透明底</li><li>1K/2K 原生，单次最多 14 张参考图与 8K 放大；API 价格 30/15 美元每百万词元</li></ul>
-    <h2>为什么值得你花时间</h2><p>你做图像生成和画布，最大的断点是「模型出的是扁平图，改一个字就得重画或进 Photoshop」。图层拆解 + 可编辑 SVG 把「生成 → 可编辑资产」接上了：一张海报可以拆成人物、背景、文字层，导出后按品牌色号改，再塞进画布节点。今天拿一张你已有的商品图或海报，在 Gemini 里试一次 Expand 拆层 + 改一处文字，重点看三件事：遮挡边缘补得自不自然、中文字形有没有错、拆出的层能不能在 Figma / ComfyUI 里继续用。边界：8K 是放大不是原生；官方对比里色彩控制（1033 比 1146）和字体控制（1034 比 1045）仍落后 GPT-Image；所有输出带 SynthID 水印；免费额度与 API 付费档是两套入口。</p>
+    <img src="https://upload.chinaz.com/2026/1209/6393240741484813253785763.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>谷歌 12-08（美国时间）发布的图像生成与编辑模型，发布日起向 18 岁以上的 Gemini 用户陆续开放，也接进了 Google Flow、Antigravity、Adobe Firefly 和 Figma Weave。它把「整图输出」改成「可拆解的设计资产」：人物、文字、背景可以拆成透明背景 PNG，被挡住的背景自动补全；也能导出分层 SVG（矢量图，放大不糊），文字可重新编辑，挪动物体时阴影跟着重算。</p><p>编辑侧支持点选或涂抹局部修改、用「@」调用自定义风格库，普通用户一次最多出 4 张、Pro / Ultra 最多 10 张。原生 1K / 2K，可放大到 4K / 8K；API 标准出图单价约 0.034 美元（1K）到 0.34 美元（8K）。所有输出带 SynthID 水印和 C2PA 内容凭证。</p><p>边界：第三方实测提到多轮连续编辑时小字会糊、之前改过的字体偶尔回退；8K 是放大不是原生；官方页本次被网络拦截，以上据站长之家（AIbase）12-09 报道。</p>
+    <h2>要点</h2><ul><li>12-08 发布，Gemini 18+ 用户陆续开放，同步进入 Flow / Antigravity / Adobe Firefly / Figma Weave</li><li>支持要素级拆层为透明 PNG、背景补全、分层 SVG 导出（文字可编辑、阴影随动）</li><li>原生 1K / 2K，可放大 4K / 8K；API 约 $0.034/张（1K）到 $0.34/张（8K）</li><li>普通用户一次 4 张、Pro / Ultra 10 张；支持 @ 风格库与点选 / 涂抹编辑</li><li>所有输出带 SynthID 与 C2PA；多轮编辑仍有小字模糊、字体回退</li></ul>
+    <h2>为什么值得你花时间</h2><p>你做图像生成和画布，最大的断点是「模型出的是扁平图，改一个字就得重画」。图层拆解 + 可编辑 SVG 把「生成 → 可编辑资产」接上了：一张海报可以拆成人物、背景、文字层，导出后按品牌色改，再塞进画布节点。今天拿一张你已有的商品图或海报，在 Gemini 里试一次拆层 + 改一处文字，重点看三件事：遮挡边缘补得自不自然、中文字形有没有错、拆出的层能不能在 Figma / ComfyUI 里继续用。边界：8K 是放大不是原生；第三方实测提到多轮编辑小字会糊、字体偶尔回退；所有输出带 SynthID 水印。</p>
     <h2>原文</h2><p><a class="src-link" href="https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/" target="_blank" rel="noopener noreferrer">https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/</a></p>
     <div class="who">雷达简报 2026-12-09 · 条目 2026-12-09-01</div>
   </div>
