@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phonon TTS：40M 参数、15 种语言的端侧语音合成 · 雷达详情</title>
+<title>Gemini Transcribe 1：8 小时长音频批量转写 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>Phonon TTS：40M 参数、15 种语言的端侧语音合成</h1>
+      <h1>Gemini Transcribe 1：8 小时长音频批量转写</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-11-04" data-date="2026-12-11" data-t="Phonon TTS：40M 参数、15 种语言的端侧语音合成"
-        data-o="在本地把文字合成 15 种语言的语音。" data-hd="1">☆</button>
+        data-id="2026-12-11-04" data-date="2026-12-11" data-t="Gemini Transcribe 1：8 小时长音频批量转写"
+        data-o="批量把长音频转成带时间戳的文字。" data-hd="1">☆</button>
     </div>
-    <div class="lead">在本地把文字合成 15 种语言的语音。</div>
+    <div class="lead">批量把长音频转成带时间戳的文字。</div>
     <div class="metaline">
-      <span class="chip people">跟人</span>
-      <span class="cost slow">1 小时（下 40M 权重，接进现有 TTS 管线）</span>
-      <span class="src">people:hf-blog</span>
+      <span class="chip model">模型</span>
+      <span class="cost slow">需要申请 key（Google Cloud 开通转写 API）</span>
+      <span class="src">vendor:deepmind</span>
     </div>
-    <img src="https://gradium.ai/_next/image?url=%2Fblog-asset%2Fthumbnails%2Fphonon-15-languages-dec-2026.2616cb35.webp&amp;w=3840&amp;q=75" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>Gradium 12-10 把 Phonon 从 5 种语言扩到 15 种，新增阿拉伯语、荷兰语、芬兰语、印地语、意大利语、日语、韩语、挪威语、波兰语和瑞典语。每个新模型约 40M 参数，仍是端侧 TTS（文字转语音）：权重在 Hugging Face 开放，下载后在手机或笔记本上离线合成，不用按分钟付费。</p><p>官方数据：Phonon 系列在 Hugging Face 累计 1.03M 下载、最近 30 天 675K、834 likes（点赞数）；母语者盲测里，Phonon 在能测的每种语言都赢过对比的端侧模型，表达句偏好 78%–97%；十个新语言在 Hugging Face Open TTS Leaderboard 上全部排第一；连同原有语言共 45+ 种口音。官方还给了阿拉伯语、荷兰语、芬兰语、印地语、意大利语、日语、韩语、挪威语、波兰语的试听句。</p><p>边界：以上均为 Gradium 自测与官方口径，没有独立复现；中文不在 15 种语言内；权重的商用许可与实时首包延迟文中没有写清，接生产前要单独确认。</p>
-    <h2>要点</h2><ul><li>15 种语言，新增阿、荷、芬、印地、意、日、韩、挪、波、瑞 10 种。</li><li>每个模型约 40M 参数，端侧离线跑，权重开放。</li><li>Hugging Face 累计 1.03M 下载、30 天 675K、834 likes。</li><li>母语者盲测偏好 78%–97%；十个新语言在 Open TTS Leaderboard 排第一。</li><li>边界：官方自测；不含中文；商用许可与延迟未确认。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你做视频配音，按分钟计费的云 TTS 会把长片成本放大；Phonon 的 40M 体积适合塞进本地批处理，15 种语言覆盖了日韩、阿拉伯和印度这几个出海重点市场。今天花 1 小时接进现有配音管线跑一段 30 秒对白，重点看三件事：日语和韩语的断句与语气是否自然、同一角色跨语言音色是否稳定、离线批量的速度能不能接受。边界：官方自测，母语者盲测偏好 78%–97%；Hugging Face 页面显示累计 1.03M 下载、30 天 675K；中文不在 15 种语言内；权重的商用许可文中没写清，接生产前要单独确认。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://gradium.ai/blog/phonon-15-languages-dec-2026" target="_blank" rel="noopener noreferrer">https://gradium.ai/blog/phonon-15-languages-dec-2026</a></p>
+    
+    <h2>摘要 · 译自原文</h2><p>（未能抓取原文，以下据二手转载与模型卡标题）谷歌 12-10 发布两款转写模型。Gemini Transcribe 1 面向长音频批处理：单次最长 8 小时，提供词级时间戳，15 分钟以内的录音最多识别 8 位说话人；Gemini Transcribe Live 1 面向实时流式语音智能体和实时电话通话，按流式音频块输入。</p><p>同场还更新了 SynthID 检测工具，可检查图像、视频、音频里的 C2PA 内容凭证和 SynthID 数字水印，供公司和合作伙伴使用；Gemini 平台新增 70 多个互联应用。对视频工作流来说，8 小时上限意味着一部电影或一整门课可以一次跑完，词级时间戳能直接对齐字幕轴；说话人区分则决定访谈、多人对白能不能少一次人工拆轨。</p><p>边界：官方博客在当前网络被域名解析拦截，以上据二手报道与 DeepMind 模型卡标题，没有读到官方全文；93 种语言、每小时 0.19 美元只在二手报道出现，未独立核实；调用要走 Google Cloud 的 API，需要开通账号和 key（程序调用凭证）。</p>
+    <h2>要点</h2><ul><li>Transcribe 1：最长 8 小时批量转写，词级时间戳。</li><li>15 分钟以内录音最多区分 8 位说话人。</li><li>Live 1：面向实时流式语音智能体与实时电话。</li><li>SynthID 检测扩展到图像、视频、音频的 C2PA 凭证。</li><li>边界：官方页被网络拦截；语言数与价格未独立核实。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你做视频，字幕、访谈整理、口播切片都卡在「谁在什么时候说了哪个词」；8 小时上限意味着一部电影或一整门课可以一次跑完，词级时间戳能直接对齐字幕轴。今天花 15 分钟拿一段 10 分钟中英混说音频跑一次，重点看三件事：中文专有名词错多少、多人对话的说话人有没有串、时间戳和剪映/FFmpeg 的轴能不能对上。边界：官方博客在当前网络被拦，以下据二手报道与模型卡标题；需要 Google Cloud 的 API key（程序调用凭证），要开账号；93 种语言、每小时 0.19 美元只在二手报道里看到，未独立核实。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/" target="_blank" rel="noopener noreferrer">https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/</a></p>
     <div class="who">雷达简报 2026-12-11 · 条目 2026-12-11-04</div>
   </div>
 </div>
