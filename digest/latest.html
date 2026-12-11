@@ -237,9 +237,35 @@ details.rej[open] summary::before{content:"▾ "}
       </div>
     </details>
 
-    <details class="row" data-fast="1" data-tool="1">
+    <details class="row" data-fast="0" data-tool="0">
       <summary class="hit">
         <span class="n">02</span>
+        <span class="tt">
+          <span class="t1">导出到剪映不重启：隐藏暂存目录 + 目录级原子改名</span>
+          <span class="t1b">让剪映不重启就收录导出草稿的写法。</span>
+          <span class="t2">
+            <span class="chip cn">中文</span>
+            <span class="cost slow">1 小时</span>
+            <span class="src">cn:juejin</span>
+          </span>
+        </span>
+        <span class="car">›</span>
+        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
+          data-id="2026-12-11-02" data-date="2026-12-11" data-t="导出到剪映不重启：隐藏暂存目录 + 目录级原子改名"
+          data-o="让剪映不重启就收录导出草稿的写法。" data-hd="1">☆</button>
+      </summary>
+      <div class="det">
+        <span class="k">是什么</span>LiveMix Studio 是开源的 Qt/C++ 直播切片工具（仓库 Chyona/live-mixer）；它导出到剪映时，先把配置、素材和改写后的 JSON 全部写进草稿根目录下的隐藏暂存目录 `.livemix-staging`，全部就绪后再用一次同盘 `QDir::rename` 把整个目录发布成正式草稿，剪映的目录监听因此只会看到完整草稿。
+        <span class="k">为什么值得你花时间</span>你的平台如果要「导出到剪映」，最贵的 bug 不是下载失败，而是半成品目录被剪映索引后不再重扫，用户只能重启；这篇把不变量写清楚了：`QDir::rename` 之前正式目录绝不出现，失败就留在隐藏暂存目录里等重试。今天花 1 小时读 `downloadDraft()` 的 Config / Assets / Writing 三段和路径本地化，重点看三件事：暂存目录是否和草稿根同盘（跨盘 rename 会退化成复制加删除）、`draft_meta_info.json` 写的是不是最终路径、失败重试会不会复用已完成的素材。边界：仓库是 Qt/C++ 桌面端，Web 后端要自己翻译成「临时目录 + 同盘 rename」；文章是作者自述，没有第三方复现。
+        <span class="k">上手成本</span>1 小时（读这篇 + 对照仓库代码）
+        <span class="k">入口</span><a href="https://github.com/Chyona/live-mixer" target="_blank" rel="noopener noreferrer">https://github.com/Chyona/live-mixer</a>
+        <a class="more" href="detail/2026-12-11-02.html">读详情（翻译 + 要点）→</a>
+      </div>
+    </details>
+
+    <details class="row" data-fast="1" data-tool="1">
+      <summary class="hit">
+        <span class="n">03</span>
         <span class="tt">
           <span class="t1">frontend-design：让智能体别再做「AI 味」界面</span>
           <span class="t1b">让智能体做出不像模板的前端界面。</span>
@@ -251,7 +277,7 @@ details.rej[open] summary::before{content:"▾ "}
         </span>
         <span class="car">›</span>
         <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-11-02" data-date="2026-12-11" data-t="frontend-design：让智能体别再做「AI 味」界面"
+          data-id="2026-12-11-03" data-date="2026-12-11" data-t="frontend-design：让智能体别再做「AI 味」界面"
           data-o="让智能体做出不像模板的前端界面。" data-hd="1">☆</button>
       </summary>
       <div class="det">
@@ -259,13 +285,13 @@ details.rej[open] summary::before{content:"▾ "}
         <span class="k">为什么值得你花时间</span>你搭画布和内容平台，界面「一眼 AI 味」会直接拉低付费意愿；这个技能把「先定方向、再写代码」固化成流程，安装只要一条 `npx skills add`（npx 是随 Node.js 安装的包运行器），今天花 15 分钟让它重做你现有的一屏工具面板，重点看三件事：它选的视觉方向是否贴合业务、中文排版有没有崩、生成的代码能不能直接进你的组件库。边界：它是设计约束与提示词，不是组件库；页面显示 1.2M 安装、206.7K star（收藏数），三项安全审计全过。
         <span class="k">上手成本</span>15 分钟（装 skill 后重做一屏）
         <span class="k">入口</span><a href="https://www.skills.sh/anthropics/skills/frontend-design" target="_blank" rel="noopener noreferrer">https://www.skills.sh/anthropics/skills/frontend-design</a>
-        <a class="more" href="detail/2026-12-11-02.html">读详情（翻译 + 要点）→</a>
+        <a class="more" href="detail/2026-12-11-03.html">读详情（翻译 + 要点）→</a>
       </div>
     </details>
 
     <details class="row" data-fast="0" data-tool="0">
       <summary class="hit">
-        <span class="n">03</span>
+        <span class="n">04</span>
         <span class="tt">
           <span class="t1">Gemini Transcribe 1：8 小时长音频批量转写</span>
           <span class="t1b">批量把长音频转成带时间戳的文字。</span>
@@ -277,21 +303,21 @@ details.rej[open] summary::before{content:"▾ "}
         </span>
         <span class="car">›</span>
         <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-11-03" data-date="2026-12-11" data-t="Gemini Transcribe 1：8 小时长音频批量转写"
+          data-id="2026-12-11-04" data-date="2026-12-11" data-t="Gemini Transcribe 1：8 小时长音频批量转写"
           data-o="批量把长音频转成带时间戳的文字。" data-hd="1">☆</button>
       </summary>
       <div class="det">
         <span class="k">是什么</span>谷歌 12-10 发布的转写模型：Transcribe 1 支持最长 8 小时批量转写、词级时间戳，15 分钟以内的录音最多区分 8 位说话人；同场发布的 Live 1 面向实时流式语音智能体（Agent，能自己调工具的 AI 程序）和实时电话。
-        <span class="k">为什么值得你花时间</span>你做视频，字幕、访谈整理、口播切片都卡在「谁在什么时候说了哪个词」；8 小时上限意味着一部电影或一整门课可以一次跑完，词级时间戳能直接对齐字幕轴。今天花 15 分钟拿一段 10 分钟中英混说音频跑一次，重点看三件事：中文专有名词错多少、多人对话的说话人有没有串、时间戳和剪映/FFmpeg 的轴能不能对上。边界：官方博客在当前网络被拦，以下据财联社转载与模型卡标题；需要 Google Cloud 的 API key（程序调用凭证），要开账号；93 种语言、每小时 0.19 美元只在二手报道里看到，未独立核实。
+        <span class="k">为什么值得你花时间</span>你做视频，字幕、访谈整理、口播切片都卡在「谁在什么时候说了哪个词」；8 小时上限意味着一部电影或一整门课可以一次跑完，词级时间戳能直接对齐字幕轴。今天花 15 分钟拿一段 10 分钟中英混说音频跑一次，重点看三件事：中文专有名词错多少、多人对话的说话人有没有串、时间戳和剪映/FFmpeg 的轴能不能对上。边界：官方博客在当前网络被拦，以下据二手报道与模型卡标题；需要 Google Cloud 的 API key（程序调用凭证），要开账号；93 种语言、每小时 0.19 美元只在二手报道里看到，未独立核实。
         <span class="k">上手成本</span>需要申请 key（Google Cloud 开通转写 API）
         <span class="k">入口</span><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/" target="_blank" rel="noopener noreferrer">https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/</a>
-        <a class="more" href="detail/2026-12-11-03.html">读详情（翻译 + 要点）→</a>
+        <a class="more" href="detail/2026-12-11-04.html">读详情（翻译 + 要点）→</a>
       </div>
     </details>
 
     <details class="row" data-fast="0" data-tool="0">
       <summary class="hit">
-        <span class="n">04</span>
+        <span class="n">05</span>
         <span class="tt">
           <span class="t1">Phonon TTS：40M 参数、15 种语言的端侧语音合成</span>
           <span class="t1b">在本地把文字合成 15 种语言的语音。</span>
@@ -303,21 +329,21 @@ details.rej[open] summary::before{content:"▾ "}
         </span>
         <span class="car">›</span>
         <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-11-04" data-date="2026-12-11" data-t="Phonon TTS：40M 参数、15 种语言的端侧语音合成"
+          data-id="2026-12-11-05" data-date="2026-12-11" data-t="Phonon TTS：40M 参数、15 种语言的端侧语音合成"
           data-o="在本地把文字合成 15 种语言的语音。" data-hd="1">☆</button>
       </summary>
       <div class="det">
         <span class="k">是什么</span>Gradium 12-10 把端侧语音合成（TTS，文字转语音）模型 Phonon 扩到 15 种语言，新增阿拉伯语、荷兰语、芬兰语、印地语、意大利语、日语、韩语、挪威语、波兰语和瑞典语；每个模型约 40M 参数，权重开放，可在手机或笔记本上离线跑。
         <span class="k">为什么值得你花时间</span>你做视频配音，按分钟计费的云 TTS 会把长片成本放大；Phonon 的 40M 体积适合塞进本地批处理，15 种语言覆盖了日韩、阿拉伯和印度这几个出海重点市场。今天花 1 小时接进现有配音管线跑一段 30 秒对白，重点看三件事：日语和韩语的断句与语气是否自然、同一角色跨语言音色是否稳定、离线批量的速度能不能接受。边界：官方自测，母语者盲测偏好 78%–97%；Hugging Face 页面显示累计 1.03M 下载、30 天 675K；中文不在 15 种语言内；权重的商用许可文中没写清，接生产前要单独确认。
         <span class="k">上手成本</span>1 小时（下 40M 权重，接进现有 TTS 管线）
-        <span class="k">入口</span><a href="https://huggingface.co/collections/gradium/phonon" target="_blank" rel="noopener noreferrer">https://huggingface.co/collections/gradium/phonon</a>
-        <a class="more" href="detail/2026-12-11-04.html">读详情（翻译 + 要点）→</a>
+        <span class="k">入口</span><a href="https://gradium.ai/blog/phonon-15-languages-dec-2026" target="_blank" rel="noopener noreferrer">https://gradium.ai/blog/phonon-15-languages-dec-2026</a>
+        <a class="more" href="detail/2026-12-11-05.html">读详情（翻译 + 要点）→</a>
       </div>
     </details>
 
     <details class="row" data-fast="1" data-tool="0">
       <summary class="hit">
-        <span class="n">05</span>
+        <span class="n">06</span>
         <span class="tt">
           <span class="t1">QVAC TranscribePsy2：188 MB 的离线转写模型</span>
           <span class="t1b">在手机和笔记本上离线转写 25 种语言。</span>
@@ -329,7 +355,7 @@ details.rej[open] summary::before{content:"▾ "}
         </span>
         <span class="car">›</span>
         <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-11-05" data-date="2026-12-11" data-t="QVAC TranscribePsy2：188 MB 的离线转写模型"
+          data-id="2026-12-11-06" data-date="2026-12-11" data-t="QVAC TranscribePsy2：188 MB 的离线转写模型"
           data-o="在手机和笔记本上离线转写 25 种语言。" data-hd="1">☆</button>
       </summary>
       <div class="det">
@@ -337,32 +363,6 @@ details.rej[open] summary::before{content:"▾ "}
         <span class="k">为什么值得你花时间</span>你做海外短剧字幕，把音频传云既按分钟收费又担心素材外流；QVAC 的 4-bit 版本 188–431 MB，17 分钟有声书在 5 年前的 iPhone 上 42 秒跑完，适合做本地批处理。今天花 15 分钟下一份 4-bit 权重转一段 5 分钟对白，重点看三件事：目标语种的专有名词错多少、无标点长句能不能读、手机端发热和耗电是否可接受。边界：只支持 25 种欧洲语言，没有中文；当前是整段批处理，不支持边说边转；clean mode 会删填充词，需要逐字稿时别开；QVAC SDK 支持还没到；权重写 Apache 2.0，但原文又限定研究与教育用途，商用前要确认。
         <span class="k">上手成本</span>15 分钟（下 4-bit GGUF，转一段 5 分钟音频）
         <span class="k">入口</span><a href="https://qvac.tether.io/blog/on-device-speech-recognition-transcribepsy2" target="_blank" rel="noopener noreferrer">https://qvac.tether.io/blog/on-device-speech-recognition-transcribepsy2</a>
-        <a class="more" href="detail/2026-12-11-05.html">读详情（翻译 + 要点）→</a>
-      </div>
-    </details>
-
-    <details class="row" data-fast="0" data-tool="0">
-      <summary class="hit">
-        <span class="n">06</span>
-        <span class="tt">
-          <span class="t1">删掉 21 张表之后：AI 客户端如何改成纯本地</span>
-          <span class="t1b">一份把 AI 客户端改成纯本地的架构复盘。</span>
-          <span class="t2">
-            <span class="chip cn">中文</span>
-            <span class="cost slow">1 小时</span>
-            <span class="src">cn:juejin</span>
-          </span>
-        </span>
-        <span class="car">›</span>
-        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-11-06" data-date="2026-12-11" data-t="删掉 21 张表之后：AI 客户端如何改成纯本地"
-          data-o="一份把 AI 客户端改成纯本地的架构复盘。" data-hd="1">☆</button>
-      </summary>
-      <div class="det">
-        <span class="k">是什么</span>掘金 12-10 的复盘：作者把 Electron（桌面应用框架）45 + React 19 + TypeScript 的 AI 办公客户端，从「必须登录、必须连自家后台」改成拔网线也能用；删掉 5 个目录、21 张数据库表和一整套 JWT（登录令牌）会话，只留一个可选的无状态模型代理。
-        <span class="k">为什么值得你花时间</span>你维护内容平台的桌面端或内部工具，这篇把「本地优先」拆成可抄的五个动作：用 Provider（模型提供方）注册表替掉写死的云端网关、SSE（服务器推送的流式响应）按行缓冲解析而不是按块切、三档推理强度显式下发 `reasoning_effort`（推理强度参数）、Windows 的 UTF-8 BOM 与 `py -3 -B` 顺序、以及不造数据的文档生成。今天花 1 小时读仓库里的 `docs/PROVIDER-ARCHITECTURE.md` 并跑一次本地 mock（模拟服务），重点看三件事：你的流式解析会不会丢最后几个字、Key 是否只留在主进程、断网时核心功能还能不能用。边界：这是办公客户端，不是视频/图像生成器，可复用的是装配层与流式链路；仓库 v1.7.0，安装包 150–240 MB。
-        <span class="k">上手成本</span>1 小时（读架构文档 + 跑本地 mock）
-        <span class="k">入口</span><a href="https://github.com/WelliJohn/AI-Mate" target="_blank" rel="noopener noreferrer">https://github.com/WelliJohn/AI-Mate</a>
         <a class="more" href="detail/2026-12-11-06.html">读详情（翻译 + 要点）→</a>
       </div>
     </details>
@@ -370,11 +370,11 @@ details.rej[open] summary::before{content:"▾ "}
   
   
   
-  <div class="fold">还有 1 条：【知情】英国 AISI 的网络攻防靶场测评：Kimi K3.1 Pro 与 Claude Mythos 5 表现相当（449p，https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges）。</div>
+  <div class="fold">还有 1 条：【知情】英国 AISI 的网络攻防靶场测评：Kimi K3.1 Pro 与 Claude Mythos 5 表现相当（451p，https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges）。</div>
   <div class="foot">
     <b>每源今日条数</b><br>✅ hf-org:deepseek-ai 3 · ✅ hf-org:Qwen 3（1 条 seen） · ✅ hf-org:zai-org 3 · ✅ hf-org:MiniMaxAI 3（2 条 seen） · ✅ hf-org:moonshotai 3（2 条 seen） · ✅ vendor:openai 15（1 条 seen） · ✅ vendor:deepmind 10（1 条 seen） · ✅ vendor:mistral 10（3 条 seen） · ✅ skills:trending 12（3 条 seen） · ✅ repo:anthropics/claude-code 3 · ✅ repo:openai/codex 3 · ✅ repo:google-gemini/gemini-cli 3 · ✅ repo:github/spec-kit 3 · ✅ repo:sst/opencode 3 · ✅ repo:modelcontextprotocol/servers 3（2 条 seen） · ✅ repo:mattpocock/skills 3 · ✅ repo:deepseek-ai/deepseek-harness 3 · ✅ commit:deepseek-ai/deepseek-harness 6 · ✅ docs:deepseek-api 0（今天没变化，非死源） · ✅ hn:show 12（1 条 seen） · ✅ hf:spaces-trending 20（3 条 seen） · ✅ people:simonwillison 12 · ✅ hn:stories 10 · ✅ cn:juejin 10 · ✅ cn:sspai 10 · ✅ cn:qbitai 10 · ✅ cn:infoq 10 · ❌ market:hxc 0（失败：行情缺 15/15 只，拒绝输出残缺快照） · ✅ market:verify 0（没有预判账本） · ✅ people:latent-space 6 · ✅ people:interconnects 6 · ✅ people:hf-blog 8 · ✅ people:import-ai 5 · ✅ people:baoyu 5（1 条 seen） · ✅ people:one-useful-thing 5 · ❌ people:xhs-财富拾贝 0（失败：页面里没有 __INITIAL_STATE__（页面初始化数据），可能被风控拦）
     <details class="rej"><summary>被过滤器砍掉的 20 条（信任雷达的依据）</summary>
-        <div class="rejrow"><span class="t">15 条（5 个 hf-org 各 3 条）</span><span class="r">5 条 seen；Qwen4-FP8 是已评 Qwen4 的 8 位精度变体；其余是 8–10 月旧模型，没有新入口</span></div><div class="rejrow"><span class="t">15 条</span><span class="r">1 条 seen；企业案例、合作、政策与安全实践，没有可执行入口</span></div><div class="rejrow"><span class="t">9 条</span><span class="r">1 条 seen；Gemini Transcribe 进正文；其余是科研、旧模型与无入口文章</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">3 条 seen；Crash Dynamics 是汽车碰撞专用、Keyrings/TextOrca 是论文级水印、GLM-5.4 上云是分发消息、Voxtral 深潜已评、Le Chonk/NVIDIA 旧文</span></div><div class="rejrow"><span class="t">11 条</span><span class="r">3 条 seen；frontend-design 进正文；ai-video-generation、find-skills、agent-browser 已评；design-mobile-apps、microsoft-foundry 与 AIGC 不直接相关；grilling、grill-me、domain-modeling 本地已装</span></div><div class="rejrow"><span class="t">30 条（8 个 repo 各 3 条 + DSH 提交 6 条）</span><span class="r">版本号流水 / nightly（每夜构建）/ alpha（内部测试版）/ 发布提交，按规则 7 不进正文</span></div><div class="rejrow"><span class="t">12 条</span><span class="r">1 条 seen；Postbird 已评；其余是城市模型、加密启动、Lua 编译器、硬件固件等，与 AIGC 栈距离远</span></div><div class="rejrow"><span class="t">20 条</span><span class="r">3 条 seen；Kandinsky 超分、H3-Image、Qwen4 已评；含 NSFW（不适宜工作场合）与换脸；其余是旧演示、科研 demo、WebGPU 演示</span></div><div class="rejrow"><span class="t">12 条</span><span class="r">Earshot 12-09 已评；其余是 Datasette / sqlite-utils 版本流水、dbshare.town 与观点引语；sqlite-utils migrations 与本业距离远</span></div><div class="rejrow"><span class="t">9 条</span><span class="r">Knuth 讲座 ×2、Claude 账单 / 越狱 / 无人机 / 理财 / Dario / Coke 等社交讨论或消费功能，没有可执行入口；Kimi 测评进折叠行</span></div><div class="rejrow"><span class="t">9 条</span><span class="r">AI-Mate 进正文；其余是前端性能、DSP、儿童迷宫、Antigravity 登录、LangChain 等，与 AIGC 开发无直接入口</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">消费、文娱、生活、会员文章；Nano Banana 3 早报与正文同题；无 AIGC 开发入口</span></div><div class="rejrow"><span class="t">9 条</span><span class="r">天工配音台进正文；秘塔、SkyAudio 12-09/12-10 已评；灵巧手、VLA、AI4S、黄仁勋、大会是行业与硬件</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">Nano Banana 3、SkyAudio 已评；CANN、PrivateLink、NetWasm 是基础设施；Yelp 备份、Vercel UI、谷歌 Agent 无完整正文或无可执行入口</span></div><div class="rejrow"><span class="t">6 条</span><span class="r">访谈、通讯、榜单、观点，无可执行入口</span></div><div class="rejrow"><span class="t">6 条</span><span class="r">播客、观点、开放模型经济，无本业入口</span></div><div class="rejrow"><span class="t">6 条</span><span class="r">Phonon、TranscribePsy2 进正文；Nemotron 数据、Olmo TPU、Color、EU 评测、Lenovo 小模型、CUGA 是科研/训练/硬件/智能体框架，无本业入口或抓不到原文</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">通讯、观点，无可执行入口</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">1 条 seen；其余 8–10 月旧文，无新入口</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">9–11 月观点文，无新入口</span></div>
+        <div class="rejrow"><span class="t">15 条（5 个 hf-org 各 3 条）</span><span class="r">5 条 seen；Qwen4-FP8 是已评 Qwen4 的 8 位精度变体；其余是 8–10 月旧模型，没有新入口</span></div><div class="rejrow"><span class="t">15 条</span><span class="r">1 条 seen；企业案例、合作、政策与安全实践，没有可执行入口</span></div><div class="rejrow"><span class="t">9 条</span><span class="r">1 条 seen；Gemini Transcribe 进正文；其余是科研、旧模型与无入口文章</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">3 条 seen；Crash Dynamics 是汽车碰撞专用、Keyrings/TextOrca 是论文级水印、GLM-5.4 上云是分发消息、Voxtral 深潜已评、Le Chonk/NVIDIA 旧文</span></div><div class="rejrow"><span class="t">11 条</span><span class="r">3 条 seen；frontend-design 进正文；ai-video-generation、find-skills、agent-browser 已评；design-mobile-apps、microsoft-foundry 与 AIGC 不直接相关；grilling、grill-me、domain-modeling 本地已装</span></div><div class="rejrow"><span class="t">30 条（8 个 repo 各 3 条 + DSH 提交 6 条）</span><span class="r">版本号流水 / nightly（每夜构建）/ alpha（内部测试版）/ 发布提交，按规则 7 不进正文</span></div><div class="rejrow"><span class="t">12 条</span><span class="r">1 条 seen；Postbird 已评、Weavon 12-05 已评；其余是城市模型、加密启动、Lua 编译器、硬件固件等，与 AIGC 栈距离远</span></div><div class="rejrow"><span class="t">20 条</span><span class="r">3 条 seen；Kandinsky 超分、H3-Image、Qwen4 已评；含 NSFW（不适宜工作场合）与换脸；其余是旧演示、科研 demo、WebGPU 演示</span></div><div class="rejrow"><span class="t">12 条</span><span class="r">Earshot 12-09 已评；其余是 Datasette / sqlite-utils 版本流水、dbshare.town 与观点引语；sqlite-utils migrations 与本业距离远</span></div><div class="rejrow"><span class="t">9 条</span><span class="r">Knuth 讲座、Claude 账单 / 越狱 / 无人机 / 恢复 WiFi / Dario / Coke 等社交讨论或消费功能，没有可执行入口；Kimi 测评进折叠行</span></div><div class="rejrow"><span class="t">9 条</span><span class="r">LiveMix 进正文；其余是 6 篇 Python 入门系列、Tauri 打包、sleep 实测、ERP 错题工具与一篇情绪化观点，与 AIGC 无直接入口</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">消费、文娱、生活、会员文章；Nano Banana 3 / SkyAudio 早报与已评条目同题；无 AIGC 开发入口</span></div><div class="rejrow"><span class="t">9 条</span><span class="r">天工配音台进正文；秘塔、SkyAudio 12-09/12-10 已评；灵巧手、VLA、AI4S、黄仁勋、大会、OmAI、PPIO 是行业与硬件</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">Nano Banana 3、SkyAudio 已评；CANN、JDK ZGC 是基础设施；Anthropic/OpenAI 换 Git、AI Friendly、UI 交付、Yelp 备份、Vercel UI、快手验证多为大会分享或没有可执行入口</span></div><div class="rejrow"><span class="t">6 条</span><span class="r">访谈、通讯、榜单、观点，无可执行入口</span></div><div class="rejrow"><span class="t">6 条</span><span class="r">播客、观点、开放模型经济，无本业入口</span></div><div class="rejrow"><span class="t">6 条</span><span class="r">Phonon、TranscribePsy2 进正文；Nemotron 数据、Olmo TPU、Color、EU 评测、Lenovo 小模型、CUGA 是科研/训练/硬件/智能体框架，无本业入口或抓不到原文</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">通讯、观点，无可执行入口</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">1 条 seen；其余 8–10 月旧文，无新入口</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">9–11 月观点文，无新入口</span></div>
       </details>
   </div>
 </div>
