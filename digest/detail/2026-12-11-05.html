@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QVAC TranscribePsy2：188 MB 的离线转写模型 · 雷达详情</title>
+<title>Phonon TTS：40M 参数、15 种语言的端侧语音合成 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>QVAC TranscribePsy2：188 MB 的离线转写模型</h1>
+      <h1>Phonon TTS：40M 参数、15 种语言的端侧语音合成</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-11-05" data-date="2026-12-11" data-t="QVAC TranscribePsy2：188 MB 的离线转写模型"
-        data-o="在手机和笔记本上离线转写 25 种语言。" data-hd="1">☆</button>
+        data-id="2026-12-11-05" data-date="2026-12-11" data-t="Phonon TTS：40M 参数、15 种语言的端侧语音合成"
+        data-o="在本地把文字合成 15 种语言的语音。" data-hd="1">☆</button>
     </div>
-    <div class="lead">在手机和笔记本上离线转写 25 种语言。</div>
+    <div class="lead">在本地把文字合成 15 种语言的语音。</div>
     <div class="metaline">
       <span class="chip people">跟人</span>
-      <span class="cost fast">15 分钟（下 4-bit GGUF，转一段 5 分钟音频）</span>
+      <span class="cost slow">1 小时（下 40M 权重，接进现有 TTS 管线）</span>
       <span class="src">people:hf-blog</span>
     </div>
-    <img src="https://qvac-dev-website-s3-prod-ydwbe.sevalla.storage/banner-fixed.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>Tether AI Research 的 QVAC 12-10 发布第二代开源语音识别模型 TranscribePsy2，两个规格：627M 参数的 0.6B 覆盖 25 种欧洲语言，254M 的 250M-EU-sub 覆盖荷兰语、英语、法语、德语、意大利语、波兰语、葡萄牙语和西班牙语 8 种。权重以 GGUF（一种本地推理模型文件格式）和 NeMo 检查点发布，可在手机、笔记本 CPU/GPU 和 NVIDIA GPU 上跑。</p><p>速度与准确率：5 年前的 iPhone 13 上，0.6B 的 8-bit 版本 42 秒转完 17 分钟有声书，约 24 倍实时；250M 版本 23 秒。0.6B 在 Open ASR Leaderboard 七个英语测试集平均词错误率（WER，错词占比，越低越好）5.28，Parakeet-TDT-0.6B-v3 是 6.54；多语轨 4.39 对 5.27，英语少 19% 错误、多语少 17%。Common Voice 24 种语言里 21 种更好，平均少 20% 错误；250M 比第一代英语少 27%、多语少 25%。4-bit 版本 0.6B 431 MB、250M 188 MB；H100 上 250M 英语吞吐 17,068 倍实时。</p><p>边界：只支持 25 种欧洲语言，没有中文；当前是整段批处理，不支持边说边转；clean mode 会删填充词，逐字稿场景别开；QVAC SDK 支持要等后续版本；许可证写 Apache 2.0，但原文同时限定研究与教育用途，商用前要确认。</p>
-    <h2>要点</h2><ul><li>0.6B 覆盖 25 种欧洲语言；254M 覆盖 8 种；GGUF/NeMo，Apache 2.0（限研究教育）。</li><li>iPhone 13：17 分钟有声书 42 秒（0.6B）/ 23 秒（250M）。</li><li>英语 WER 5.28 对 Parakeet 6.54；多语 4.39 对 5.27。</li><li>4-bit：431 MB（0.6B）/ 188 MB（250M）；H100 上 250M 达 17,068 倍实时。</li><li>边界：无中文、非流式、clean mode 会改字。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你做海外短剧字幕，把音频传云既按分钟收费又担心素材外流；QVAC 的 4-bit 版本 188–431 MB，17 分钟有声书在 5 年前的 iPhone 上 42 秒跑完，适合做本地批处理。今天花 15 分钟下一份 4-bit 权重转一段 5 分钟对白，重点看三件事：目标语种的专有名词错多少、无标点长句能不能读、手机端发热和耗电是否可接受。边界：只支持 25 种欧洲语言，没有中文；当前是整段批处理，不支持边说边转；clean mode 会删填充词，需要逐字稿时别开；QVAC SDK 支持还没到；权重写 Apache 2.0，但原文又限定研究与教育用途，商用前要确认。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://qvac.tether.io/blog/on-device-speech-recognition-transcribepsy2" target="_blank" rel="noopener noreferrer">https://qvac.tether.io/blog/on-device-speech-recognition-transcribepsy2</a></p>
+    <img src="https://gradium.ai/assets/ten-new-languages-dec-2026/poster.7e65b0f9.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>Gradium 12-10 把 Phonon 从 5 种语言扩到 15 种，新增阿拉伯语、荷兰语、芬兰语、印地语、意大利语、日语、韩语、挪威语、波兰语和瑞典语；连同原有的英语、法语、德语、西班牙语、葡萄牙语，共 15 种、45+ 种口音。每个新模型约 40M 参数，仍是端侧 TTS（文字转语音）：权重在 Hugging Face 开放，下载后在手机或笔记本上离线合成，不用按分钟付费。</p><p>官方数据：Phonon 系列在 Hugging Face 累计 1.03M 下载、最近 30 天 675K、834 likes（点赞数）；母语者盲测里，Phonon 在能测的每种语言都赢过对比的端侧模型，表达句偏好 78%–97%；十个新语言在 Hugging Face Open TTS Leaderboard 上全部排第一。官方还给了十个新语言的试听句。</p><p>边界：以上均为 Gradium 自测与官方口径，没有独立复现；中文不在 15 种语言内；权重的商用许可与实时首包延迟文中没有写清，接生产前要单独确认。页面里的 1.03M / 675K / 834 是 2026-12-10 的滚动统计。</p>
+    <h2>要点</h2><ul><li>15 种语言，新增阿、荷、芬、印地、意、日、韩、挪、波、瑞 10 种。</li><li>每个模型约 40M 参数，端侧离线跑，权重开放。</li><li>Hugging Face 累计 1.03M 下载、30 天 675K、834 likes。</li><li>母语者盲测偏好 78%–97%；十个新语言在 Open TTS Leaderboard 排第一。</li><li>边界：官方自测；不含中文；商用许可与延迟未确认。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你做视频配音，按分钟计费的云 TTS 会把长片成本放大；Phonon 的 40M 体积适合塞进本地批处理，15 种语言覆盖了日韩、阿拉伯和印度这几个出海重点市场。今天花 1 小时接进现有配音管线跑一段 30 秒对白，重点看三件事：日语和韩语的断句与语气是否自然、同一角色跨语言音色是否稳定、离线批量的速度能不能接受。边界：官方自测，母语者盲测偏好 78%–97%；Hugging Face 页面显示累计 1.03M 下载、30 天 675K；中文不在 15 种语言内；权重的商用许可文中没写清，接生产前要单独确认。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://gradium.ai/blog/phonon-15-languages-dec-2026" target="_blank" rel="noopener noreferrer">https://gradium.ai/blog/phonon-15-languages-dec-2026</a></p>
     <div class="who">雷达简报 2026-12-11 · 条目 2026-12-11-05</div>
   </div>
 </div>
