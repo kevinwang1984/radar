@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gemini Transcribe 1：8 小时长音频批量转写 · 雷达详情</title>
+<title>frontend-design：让智能体别再做「AI 味」界面 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>Gemini Transcribe 1：8 小时长音频批量转写</h1>
+      <h1>frontend-design：让智能体别再做「AI 味」界面</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-11-03" data-date="2026-12-11" data-t="Gemini Transcribe 1：8 小时长音频批量转写"
-        data-o="批量把长音频转成带时间戳的文字。" data-hd="1">☆</button>
+        data-id="2026-12-11-03" data-date="2026-12-11" data-t="frontend-design：让智能体别再做「AI 味」界面"
+        data-o="让智能体做出不像模板的前端界面。" data-hd="1">☆</button>
     </div>
-    <div class="lead">批量把长音频转成带时间戳的文字。</div>
+    <div class="lead">让智能体做出不像模板的前端界面。</div>
     <div class="metaline">
-      <span class="chip model">模型</span>
-      <span class="cost slow">需要申请 key（Google Cloud 开通转写 API）</span>
-      <span class="src">vendor:deepmind</span>
+      <span class="chip skill">技能</span>
+      <span class="cost fast">15 分钟（装 skill 后重做一屏）</span>
+      <span class="src">skills:trending</span>
     </div>
     
-    <h2>摘要 · 译自原文</h2><p>谷歌 12-10 发布两款转写模型。Gemini Transcribe 1 面向长音频批处理：单次最长 8 小时，提供词级时间戳，15 分钟以内的录音最多识别 8 位说话人；Gemini Transcribe Live 1 面向实时流式语音智能体和实时电话通话，按流式音频块输入。</p><p>同场还更新了 SynthID 检测工具，可检查图像、视频、音频里的 C2PA 内容凭证和 SynthID 数字水印，供公司和合作伙伴使用；Gemini 平台新增 70 多个互联应用。对视频工作流来说，8 小时上限意味着一部电影或一整门课可以一次跑完，词级时间戳能直接对齐字幕轴；说话人区分则决定访谈、多人对白能不能少一次人工拆轨。</p><p>边界：官方博客在当前网络被域名解析拦截，以上据财联社 12-11 的转载与 DeepMind 模型卡标题，没有读到官方全文；93 种语言、每小时 0.19 美元只在二手报道出现，未独立核实；调用要走 Google Cloud 的 API，需要开通账号和 key（程序调用凭证）。</p>
-    <h2>要点</h2><ul><li>Transcribe 1：最长 8 小时批量转写，词级时间戳。</li><li>15 分钟以内录音最多区分 8 位说话人。</li><li>Live 1：面向实时流式语音智能体与实时电话。</li><li>SynthID 检测扩展到图像、视频、音频的 C2PA 凭证。</li><li>边界：官方页被网络拦截；语言数与价格未独立核实。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你做视频，字幕、访谈整理、口播切片都卡在「谁在什么时候说了哪个词」；8 小时上限意味着一部电影或一整门课可以一次跑完，词级时间戳能直接对齐字幕轴。今天花 15 分钟拿一段 10 分钟中英混说音频跑一次，重点看三件事：中文专有名词错多少、多人对话的说话人有没有串、时间戳和剪映/FFmpeg 的轴能不能对上。边界：官方博客在当前网络被拦，以下据财联社转载与模型卡标题；需要 Google Cloud 的 API key（程序调用凭证），要开账号；93 种语言、每小时 0.19 美元只在二手报道里看到，未独立核实。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/" target="_blank" rel="noopener noreferrer">https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/</a></p>
+    <h2>摘要 · 译自原文</h2><p>frontend-design 是 Anthropic 官方 skills（技能包，给智能体的一份可安装操作说明）仓库里的前端设计技能。它要求智能体先像设计工作室的负责人那样，选定一个明确的美学方向——粗野主义、极繁主义、复古未来、奢华、自然等——再开始写代码；如果需求里没说明产品是什么，先自己提出一个具体主题、受众和页面的主要任务，跟使用者确认。</p><p>技能把排版、用 CSS 变量（一组可复用的样式变量）做配色、动效、空间构图和纹理列为核心；要求标题字体和正文字体有明确区分、默认行宽小于 80 字符、衬线正文给更大行高；产出可以是 HTML/CSS/JS，也可以是 React（一个前端界面库）或 Vue，复杂度和所选美学匹配。它明确避开被用滥的字体、套路化配色和可预测布局。</p><p>页面数据显示 1.2M 安装、仓库 206.7K star（收藏数）、2026-01-19 首次收录；Gen Agent Trust Hub、Socket、Snyk 三项安全审计均通过。它是设计方法与约束，不是组件库，也不包含现成的设计系统。</p>
+    <h2>要点</h2><ul><li>安装：`npx skills add https://github.com/anthropics/skills --skill frontend-design`。</li><li>先定美学方向，再写代码；覆盖字体、配色、动效、构图、纹理。</li><li>支持 HTML/CSS/JS、React、Vue；默认行宽小于 80 字符。</li><li>1.2M 安装、206.7K star；三项安全审计全过。</li><li>不是组件库，产出仍需人工验收中文排版与可访问性。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你搭画布和内容平台，界面「一眼 AI 味」会直接拉低付费意愿；这个技能把「先定方向、再写代码」固化成流程，安装只要一条 `npx skills add`（npx 是随 Node.js 安装的包运行器），今天花 15 分钟让它重做你现有的一屏工具面板，重点看三件事：它选的视觉方向是否贴合业务、中文排版有没有崩、生成的代码能不能直接进你的组件库。边界：它是设计约束与提示词，不是组件库；页面显示 1.2M 安装、206.7K star（收藏数），三项安全审计全过。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://www.skills.sh/anthropics/skills/frontend-design" target="_blank" rel="noopener noreferrer">https://www.skills.sh/anthropics/skills/frontend-design</a></p>
     <div class="who">雷达简报 2026-12-11 · 条目 2026-12-11-03</div>
   </div>
 </div>
