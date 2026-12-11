@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>删掉 21 张表之后：AI 客户端如何改成纯本地 · 雷达详情</title>
+<title>QVAC TranscribePsy2：188 MB 的离线转写模型 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>删掉 21 张表之后：AI 客户端如何改成纯本地</h1>
+      <h1>QVAC TranscribePsy2：188 MB 的离线转写模型</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-11-06" data-date="2026-12-11" data-t="删掉 21 张表之后：AI 客户端如何改成纯本地"
-        data-o="一份把 AI 客户端改成纯本地的架构复盘。" data-hd="1">☆</button>
+        data-id="2026-12-11-06" data-date="2026-12-11" data-t="QVAC TranscribePsy2：188 MB 的离线转写模型"
+        data-o="在手机和笔记本上离线转写 25 种语言。" data-hd="1">☆</button>
     </div>
-    <div class="lead">一份把 AI 客户端改成纯本地的架构复盘。</div>
+    <div class="lead">在手机和笔记本上离线转写 25 种语言。</div>
     <div class="metaline">
-      <span class="chip cn">中文</span>
-      <span class="cost slow">1 小时（读架构文档 + 跑本地 mock）</span>
-      <span class="src">cn:juejin</span>
+      <span class="chip people">跟人</span>
+      <span class="cost fast">15 分钟（下 4-bit GGUF，转一段 5 分钟音频）</span>
+      <span class="src">people:hf-blog</span>
     </div>
-    
-    <h2>摘要 · 译自原文</h2><p>这是一篇架构复盘：作者把 Electron 45 + React 19 + TypeScript 的 AI 办公客户端 AI-Mate，从「必须登录、必须连自家后台」改成拔掉网线也能用。做法不是加离线模式，而是把后端从核心链路删掉：删 5 个目录、21 张数据库表、JWT + Redis 会话和整套登录页，只保留一个可选的无状态模型代理；判断标准是「删掉某个组件后用户仍能完整使用核心能力，它就不该在核心链路上」。</p><p>关键动作有五个：用 Provider 注册表替代写死的云端网关（任何 OpenAI 兼容的 baseURL 都能接，Key 只存主进程的 safeStorage/Keychain/DPAPI）；SSE 流式解析改成跨 chunk（数据块）的行缓冲（原实现按块切，长回答约 5% 概率丢最后几个字）；三档执行强度显式下发 reasoning_effort，并用「条数 + token（模型计费与上下文的基本单位）」双预算；跨平台集中在 macOS/Windows 的编码、路径、启动器和字体；文档生成没有数据源就不画图表。验收用本地零依赖 mock（模拟服务）、六项验收矩阵和 grep（文本搜索命令）残留标识三层。</p><p>边界：这是 AI 办公客户端，不是视频/图像生成器；可复用的是装配层抽象、流式链路和本地优先的验收方法。仓库 v1.7.0，安装包约 150–240 MB，README 写 MIT/Apache 2.0 双许可。</p>
-    <h2>要点</h2><ul><li>Electron 45 + React 19 + TypeScript；删 5 目录、21 表、JWT 会话，保留可选无状态代理。</li><li>Provider 注册表：OpenAI 兼容 baseURL；Key 只在主进程加密存储。</li><li>SSE 跨 chunk 行缓冲，解决约 5% 的尾字丢失。</li><li>三档 reasoning_effort 显式下发 + 条数/token 双预算。</li><li>边界：办公客户端，不是 AIGC 生成器；仓库 v1.7.0。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你维护内容平台的桌面端或内部工具，这篇把「本地优先」拆成可抄的五个动作：用 Provider（模型提供方）注册表替掉写死的云端网关、SSE（服务器推送的流式响应）按行缓冲解析而不是按块切、三档推理强度显式下发 `reasoning_effort`（推理强度参数）、Windows 的 UTF-8 BOM 与 `py -3 -B` 顺序、以及不造数据的文档生成。今天花 1 小时读仓库里的 `docs/PROVIDER-ARCHITECTURE.md` 并跑一次本地 mock（模拟服务），重点看三件事：你的流式解析会不会丢最后几个字、Key 是否只留在主进程、断网时核心功能还能不能用。边界：这是办公客户端，不是视频/图像生成器，可复用的是装配层与流式链路；仓库 v1.7.0，安装包 150–240 MB。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7717555238781992987" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7717555238781992987</a></p>
+    <img src="https://qvac-dev-website-s3-prod-ydwbe.sevalla.storage/banner-fixed.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>Tether AI Research 的 QVAC 12-10 发布第二代开源语音识别模型 TranscribePsy2，两个规格：627M 参数的 0.6B 覆盖 25 种欧洲语言，254M 的 250M-EU-sub 覆盖荷兰语、英语、法语、德语、意大利语、波兰语、葡萄牙语和西班牙语 8 种。权重以 GGUF（一种本地推理模型文件格式）和 NeMo 检查点发布，可在手机、笔记本 CPU/GPU 和 NVIDIA GPU 上跑。</p><p>速度与准确率：5 年前的 iPhone 13 上，0.6B 的 8-bit 版本 42 秒转完 17 分钟有声书，约 24 倍实时；250M 版本 23 秒。0.6B 在 Open ASR Leaderboard 七个英语测试集平均词错误率（WER，错词占比，越低越好）5.28，Parakeet-TDT-0.6B-v3 是 6.54；多语轨 4.39 对 5.27，英语少 19% 错误、多语少 17%。Common Voice 24 种语言里 21 种更好，平均少 20% 错误；250M 比第一代英语少 27%、多语少 25%。4-bit 版本 0.6B 431 MB、250M 188 MB；H100 上 250M 英语吞吐 17,068 倍实时。</p><p>边界：只支持 25 种欧洲语言，没有中文；当前是整段批处理，不支持边说边转；clean mode 会删填充词，逐字稿场景别开；QVAC SDK 支持要等后续版本；许可证写 Apache 2.0，但原文同时限定研究与教育用途，商用前要确认。</p>
+    <h2>要点</h2><ul><li>0.6B 覆盖 25 种欧洲语言；254M 覆盖 8 种；GGUF/NeMo，Apache 2.0（限研究教育）。</li><li>iPhone 13：17 分钟有声书 42 秒（0.6B）/ 23 秒（250M）。</li><li>英语 WER 5.28 对 Parakeet 6.54；多语 4.39 对 5.27。</li><li>4-bit：431 MB（0.6B）/ 188 MB（250M）；H100 上 250M 达 17,068 倍实时。</li><li>边界：无中文、非流式、clean mode 会改字。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你做海外短剧字幕，把音频传云既按分钟收费又担心素材外流；QVAC 的 4-bit 版本 188–431 MB，17 分钟有声书在 5 年前的 iPhone 上 42 秒跑完，适合做本地批处理。今天花 15 分钟下一份 4-bit 权重转一段 5 分钟对白，重点看三件事：目标语种的专有名词错多少、无标点长句能不能读、手机端发热和耗电是否可接受。边界：只支持 25 种欧洲语言，没有中文；当前是整段批处理，不支持边说边转；clean mode 会删填充词，需要逐字稿时别开；QVAC SDK 支持还没到；权重写 Apache 2.0，但原文又限定研究与教育用途，商用前要确认。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://qvac.tether.io/blog/on-device-speech-recognition-transcribepsy2" target="_blank" rel="noopener noreferrer">https://qvac.tether.io/blog/on-device-speech-recognition-transcribepsy2</a></p>
     <div class="who">雷达简报 2026-12-11 · 条目 2026-12-11-06</div>
   </div>
 </div>
