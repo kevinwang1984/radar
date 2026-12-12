@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雷达简报 2026-12-12</title>
+<script>
+(function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
+var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
+document.documentElement.setAttribute('data-theme',d?'dark':'light');})();
+</script>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#16181d;--ink2:#4a4f5a;--ink3:#878d99;--line:#e6e8ec;--bg:#fff;--bg2:#f7f8fa;
+  --ok:#0f7b53;--warm:#c2410c;--link:#1d4ed8;
+  --tap:#f7f8fa;--seg-bg:#fff;--seg-on-ink:#fff;--btn-bg:#fff;
+  --c-model:#1d4ed8;--c-model-bg:#f2f5ff;--c-model-line:#dbe4ff;
+  --c-skill:#7c2d12;--c-skill-bg:#fff6f1;--c-skill-line:#ffe4d3;
+  --c-tool:#0f7b53;--c-tool-bg:#f1fbf6;--c-tool-line:#d6f0e4;
+  --c-cn:#7e22ce;--c-cn-bg:#faf5ff;--c-cn-line:#efe0ff;
+  --c-people:#0369a1;--c-people-bg:#f2f9ff;--c-people-line:#d6ecfb;
+  --c-method:#4a4f5a;--c-method-bg:#f7f8fa;--c-method-line:#e6e8ec;
+  --card-bg:#f5f6f9;--card-line:#d9dde7;--card-spine:#2f5bd7;--card-det:#edeff4;
+  --card-sep:#e2e5ed;--card-k:#69738c;--card-det-ink:#3f4553;
+  --more-bg:#f2f5ff;--more-line:#dbe4ff;--more-bg-on:#fff;--more-line-on:#ccd6ec;
+  --star:#c9ced8;--star-on:#e8a90c;--star-hover:#d9a406;
+  --fav-bg:#fffdf6;--fav-line:#ece5cf;--fav-ink:#8a6d1f;--fav-sep:#f2eddd;
+  --drift-bg:#fff7ed;--drift-line:#fed7aa;--drift-ink:#9a3412;
+}
+/* 暗色。**只覆盖变量**，不动任何规则 —— 所以明暗两套永远不会走偏。
+   JS 会把 data-theme 落到 <html> 上：auto 由脚本解析成实际的 light/dark，
+   所以 CSS 里不需要再写一遍 @media (prefers-color-scheme)。 */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#e4e7ee;--ink2:#a6adbb;--ink3:#79808e;--line:#2a2f38;--bg:#14161a;--bg2:#0e1013;
+  --ok:#54c894;--warm:#f2935e;--link:#7fa6ff;
+  --tap:#1b1f27;--seg-bg:#1c212a;--seg-on-ink:#14161a;--btn-bg:#1c212a;
+  --c-model:#8fb4ff;--c-model-bg:#182338;--c-model-line:#28395a;
+  --c-skill:#f0a97f;--c-skill-bg:#2a1e17;--c-skill-line:#44301f;
+  --c-tool:#6ed3a4;--c-tool-bg:#14291f;--c-tool-line:#204434;
+  --c-cn:#c6a4f2;--c-cn-bg:#221a30;--c-cn-line:#372a4b;
+  --c-people:#74c2e8;--c-people-bg:#132530;--c-people-line:#1f3d4d;
+  --c-method:#a6adbb;--c-method-bg:#1c212a;--c-method-line:#2a2f38;
+  --card-bg:#1c212a;--card-line:#333a46;--card-spine:#5b82f0;--card-det:#171b22;
+  --card-sep:#2b313b;--card-k:#8b93a3;--card-det-ink:#c3c9d4;
+  --more-bg:#1b2740;--more-line:#2c3d5f;--more-bg-on:#20242d;--more-line-on:#343c4a;
+  --star:#4c525e;--star-on:#f0b429;--star-hover:#ffc94d;
+  --fav-bg:#1f1b12;--fav-line:#3a3221;--fav-ink:#dcb862;--fav-sep:#2b2618;
+  --drift-bg:#2a1c12;--drift-line:#4a3320;--drift-ink:#f0a97f;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg2);color:var(--ink);
+font:15px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+body{padding:0 0 40px}
+.phone{max-width:460px;margin:0 auto;background:var(--bg);min-height:100vh}
+/* 宽屏（电脑）：容器放宽一倍（460 -> 920），字号与内边距同步放大，读起来不空 */
+@media (min-width:960px){
+  .phone{max-width:920px;box-shadow:0 0 0 1px var(--line)}
+  body{font-size:16px}
+  .head{padding:26px 32px 14px}
+  .count{padding:10px 32px 4px}
+  .hit{padding:14px 32px}
+  .det{padding:12px 32px 20px 68px}
+  .fold,.foot{padding-left:32px;padding-right:32px;margin-left:0;margin-right:0}
+  .drift{margin-left:32px;margin-right:32px}
+}
+@media (max-width:520px){.phone{box-shadow:none}}
+.kicker{font-size:11px;letter-spacing:.14em;color:var(--ink3);font-weight:600;
+font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.drift{margin:12px 18px 0;padding:10px 12px;border-radius:10px;background:var(--drift-bg);
+border:1px solid var(--drift-line);color:var(--drift-ink);font-size:13px}
+.head{padding:18px 18px 12px}
+h1{font-size:19px;margin:0 0 4px;letter-spacing:-.01em}
+.strap{font-size:12px;color:var(--ink2)}
+/* 固定块（中概股 · 美股收盘）：跟正文条目分开 —— 它不参与上面三个筛选，
+   所以永远可见；当天的详情页入口由 detailIds 决定有没有。 */
+.wealth{margin:14px 18px 4px;padding:12px 14px;border-radius:12px;
+ background:var(--bg2);border:1px solid var(--line)}
+.wealth h4{margin:0 0 8px;font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:.03em}
+.wealth h4 a{margin-left:6px;font-weight:600;color:var(--link);text-decoration:none}
+.wealth ul{margin:0;padding:0;list-style:none}
+.wealth li{padding:7px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.5}
+.wealth li:first-child{border-top:0;padding-top:0}
+.wealth li:last-child{padding-bottom:0}
+.wealth .t{color:var(--ink3);margin-right:6px;font-variant-numeric:tabular-nums;font-size:12px}
+.wealth .n{font-weight:600}
+.wealth .n a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+.wealth .n a:active{opacity:.6}
+.wealth .o{display:block;margin-top:2px;color:var(--ink2);font-size:12.5px}
+@media (min-width:960px){.wealth{margin-left:32px;margin-right:32px}}
+.segs{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.seg{font-size:12px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);
+background:var(--seg-bg);color:var(--ink2);cursor:pointer;font-weight:600;font-family:inherit}
+.seg[aria-pressed="true"]{background:var(--ink);color:var(--seg-on-ink);border-color:var(--ink)}
+/* 主题开关：在 kicker 那一行的最右边。三态循环 自动 → 亮 → 暗 → 自动，
+   按钮上显示的是**当前**状态（而不是"点了会变成什么"）—— 后者每次都得在脑子里转一道 */
+.kickerrow{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.themebtn{flex:none;border:1px solid var(--line);background:var(--btn-bg);color:var(--ink3);
+ border-radius:99px;font:inherit;font-size:11px;font-weight:600;padding:3px 10px;cursor:pointer;
+ font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+.themebtn:active{transform:scale(.96)}
+.count{font-size:11px;color:var(--ink3);padding:8px 18px 4px;font-family:ui-monospace,Menlo,monospace}
+/* 四条边都预留：折叠态只留最上面那条细线，左右和下边是**透明**占位 ——
+   展开时把整圈轮廓点亮，宽度不变（否则一展开内容会横向抖一下）。左边留 3px 给脊线。 */
+.row{border:1px solid transparent;border-top-color:var(--line);border-left-width:3px}
+.row:last-of-type{border-bottom-color:var(--line)}
+.hit{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:12px 18px;
+background:none;border:0;font:inherit;color:inherit;cursor:pointer;list-style:none}
+.hit::-webkit-details-marker{display:none}
+.hit:active{background:var(--tap)}
+.n{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--ink3);width:16px;flex:none}
+.tt{flex:1;min-width:0}
+.t1{font-weight:600;font-size:14.5px;line-height:1.35;display:block}
+.t1b{margin-top:2px;font-size:12.5px;color:var(--ink2);line-height:1.45;
+ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.t2{margin-top:3px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.car{color:var(--ink3);font-size:16px;flex:none;transition:transform .15s,color .15s}
+
+/* ── 展开态：整条（摘要头 + 正文区）合起来是**一张卡** ──────────────────
+   折叠态 = 白底、只有细线分隔，安静地排成一列（这是拿来扫读的）。
+   展开态 = 整圈**中性灰**轮廓收边，左边加粗成一条蓝色脊线；摘要头和正文区同属一个
+            灰阶、只差深浅，看着是"这一条展开了"而不是"下面贴了另一块东西"。
+   底色**刻意用灰不用蓝**：第一版把摘要头和正文区都染成浅蓝，一整块大面积蓝底压着字，
+   读起来发闷、也显得比实际更"重"。蓝色只留给脊线和星标这种小面积强调。 */
+.row[open]{background:var(--card-bg);border-color:var(--card-line);border-left-color:var(--card-spine)}
+.row[open] + .row{border-top-color:transparent} /* 别和上面那张卡的下轮廓叠成两像素 */
+.row[open] .hit{background:transparent}
+.row[open] .n{color:var(--card-spine);font-weight:700}
+.row[open] .t1b{-webkit-line-clamp:3}
+.row[open] .car{color:var(--card-spine);transform:rotate(90deg)}
+.row[open] .det{background:var(--card-det);border-top:1px solid var(--card-sep);color:var(--card-det-ink);
+ animation:detin .18s ease-out}
+.row[open] .det .k{color:var(--card-k)} /* 底变深了，小标签得跟着压深一点才够清楚 */
+.row[open] .det .more{background:var(--more-bg-on);border-color:var(--more-line-on)}
+@keyframes detin{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.row[open] .det{animation:none}}
+.chip{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);
+color:var(--ink2);background:var(--bg2);font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+.chip.model{color:var(--c-model);border-color:var(--c-model-line);background:var(--c-model-bg)}
+.chip.skill{color:var(--c-skill);border-color:var(--c-skill-line);background:var(--c-skill-bg)}
+.chip.tool{color:var(--c-tool);border-color:var(--c-tool-line);background:var(--c-tool-bg)}
+.chip.cn{color:var(--c-cn);border-color:var(--c-cn-line);background:var(--c-cn-bg)}
+.chip.people{color:var(--c-people);border-color:var(--c-people-line);background:var(--c-people-bg)}
+.chip.method{color:var(--c-method);border-color:var(--c-method-line);background:var(--c-method-bg)}
+.cost{font-weight:700}.cost.fast{color:var(--ok)}.cost.slow{color:var(--warm)}
+.src{font-size:11px;color:var(--ink3);font-family:ui-monospace,Menlo,monospace}
+.det{padding:12px 18px 16px 44px;font-size:13.5px;color:var(--ink2)}
+.det .k{color:var(--ink3);font-size:11px;display:block;margin:8px 0 1px;font-family:ui-monospace,Menlo,monospace}
+.det a{color:var(--link);word-break:break-all}
+.det .more{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;color:var(--link);
+ text-decoration:none;border:1px solid var(--more-line);background:var(--more-bg);padding:6px 12px;border-radius:99px}
+
+/* ── 收藏 ───────────────────────────────────────────────────────────────
+   星标是行内一个独立可点的小按钮：点它**只收藏、不展开**（在 click 里 preventDefault
+   拦掉 summary 的默认展开行为）。它故意做得比箭头显眼：箭头是"看更多"，星是"留下"。
+   颜色只用星星该有的琥珀色，不跟正文抢注意力（页面主色是灰 + 一个克制的蓝）。 */
+.star{flex:none;border:0;background:none;padding:2px 0 2px 6px;cursor:pointer;font:inherit;
+ font-size:19px;line-height:1;color:var(--star);transition:color .15s,transform .12s}
+.star:hover{color:var(--star-hover)}
+.star:active{transform:scale(.85)}
+.star[aria-pressed="true"]{color:var(--star-on)}
+/* 收藏盒：只在有收藏时才出现（否则每天早上都挂一个空盒子，是噪音） */
+.favbox{margin:0 18px 12px;border:1px solid var(--fav-line);background:var(--fav-bg);border-radius:10px}
+.favbox>summary{cursor:pointer;list-style:none;padding:9px 12px;font-size:12.5px;font-weight:700;
+ color:var(--fav-ink);font-family:ui-monospace,Menlo,monospace}
+.favbox>summary::-webkit-details-marker{display:none}
+.favbox>summary::before{content:"▸ "}
+.favbox[open]>summary::before{content:"▾ "}
+.favlist{padding:0 12px}
+.favrow{padding:7px 0;border-top:1px solid var(--fav-sep)}
+.favt{display:block;font-size:13.5px;font-weight:600;color:var(--link);text-decoration:none;line-height:1.4}
+.favo{margin-top:2px;font-size:12px;color:var(--ink2);line-height:1.45}
+.favm{display:flex;gap:10px;align-items:center;margin-top:3px}
+.favd{font-size:11px;color:var(--ink3);font-family:ui-monospace,Menlo,monospace}
+.favrm,.favcopy{border:1px solid var(--line);background:var(--btn-bg);color:var(--ink2);border-radius:99px;
+ font:inherit;font-size:11px;padding:2px 9px;cursor:pointer}
+.favcopy{display:block;margin:6px 12px 11px}
+.empty{padding:22px 18px;color:var(--ink3);font-size:13px}
+.fold{margin:16px 18px 0;font-size:12px;color:var(--ink3);line-height:1.7}
+.foot{margin-top:22px;padding:16px 18px 26px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3);line-height:1.9}
+.foot b{color:var(--ink2)}
+details.rej{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+details.rej summary{cursor:pointer;font-weight:600;color:var(--ink3);list-style:none}
+details.rej summary::-webkit-details-marker{display:none}
+details.rej summary::before{content:"▸ "}
+details.rej[open] summary::before{content:"▾ "}
+.rejrow{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--bg2);font-size:12px}
+.rejrow .t{flex:1;color:var(--ink2)}.rejrow .r{color:var(--ink3);flex:1.2}
+</style>
+</head><body>
+<div class="phone">
+  <div class="drift">⚠️ 本地技能补丁漂移：implement、code-review（详情：radar\skill-drift.md）</div>
+  <div class="head">
+    <div class="kickerrow">
+      <span class="kicker">雷达简报 · 2026-12-12</span>
+      <button class="themebtn" id="themebtn" type="button">◐ 自动</button>
+    </div>
+    <h1>5 条 · 先扫，再展开</h1>
+    <div class="strap">候选 221 条 / 36 源（34 成功，其中 2 个 0 条 · 2 源失败）· 新增 200 条 · seen（往期已出现）21 条 · 正文 5 条 · 折叠 1 条 · 中概股 0（源失败）· 预判回看 0（无账本）· 财富拾贝 0（源失败）· 砍掉 215 条。</div>
+    <div class="segs">
+      <button class="seg" data-f="all" aria-pressed="true">全部 5</button>
+      <button class="seg" data-f="fast" aria-pressed="false">15 分钟 3</button>
+      <button class="seg" data-f="tool" aria-pressed="false">技能工具 0</button>
+      <button class="seg" data-f="fav" aria-pressed="false">★ 收藏 <span id="favn">0</span></button>
+    </div>
+  </div>
+  <div class="count" id="cnt">显示 5 / 5 条</div>
+  <details class="favbox" id="favbox" style="display:none">
+    <summary>我的收藏 <span id="favcnt">0</span></summary>
+    <div class="favlist" id="favlist"></div>
+    <button class="favcopy" id="favcopy" type="button">复制清单</button>
+  </details>
+  
+    <details class="row" data-fast="1" data-tool="0">
+      <summary class="hit">
+        <span class="n">01</span>
+        <span class="tt">
+          <span class="t1">GPT-6.3 Astra：原生音视频理解 + 24 小时持续模式</span>
+          <span class="t1b">能直接看懂视频和声音、还能连轴干活的模型。</span>
+          <span class="t2">
+            <span class="chip model">模型</span>
+            <span class="cost fast">15 分钟</span>
+            <span class="src">vendor:openai</span>
+          </span>
+        </span>
+        <span class="car">›</span>
+        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
+          data-id="2026-12-12-01" data-date="2026-12-12" data-t="GPT-6.3 Astra：原生音视频理解 + 24 小时持续模式"
+          data-o="能直接看懂视频和声音、还能连轴干活的模型。" data-hd="1">☆</button>
+      </summary>
+      <div class="det">
+        <span class="k">是什么</span>OpenAI 12-12 凌晨发布的旗舰模型，第一次让自家前沿模型原生理解音视频：把声音和画面里的人物、动作、时间关系对上，视频帧联合编码比逐帧省 token（计费单位），还能自己决定回看某段、提高帧率。视频和动画创作上更遵循分镜脚本，能按构想精修场景；同时上线 Persistent Mode（持续模式），在 Codex 和 Responses API（程序调用接口）里围绕一个目标自主跑数小时到 24 小时。
+        <span class="k">为什么值得你花时间</span>你做视频和画布，最值钱的是「直接看懂成片」：以前要先抽帧、再转写，语气、背景声和细微动作都丢了；现在可以拿一条成片直接做镜头拆解、内容审核、按分镜重生成。今天花 15 分钟在 ChatGPT 或 Codex 里选 Astra，传一段中文竖屏短剧，重点看三件事：它能不能读出镜头切换、口型和语气；给它分镜脚本改一个场景，是否只动目标、不毁其他镜头；持续模式跑一条渲染调参任务，账单扛不扛得住（官方称 Terminal-Bench 单任务 4.40 美元，约为 Claude Opus 5.5 的三分之一）。边界：官方与财联社转述，没有独立实测；视频创作提升的演示片段是精选。
+        <span class="k">上手成本</span>15 分钟（在 ChatGPT / Codex 选 Astra 跑一段视频）
+        <span class="k">入口</span><a href="https://openai.com/index/introducing-gpt-6-3-astra" target="_blank" rel="noopener noreferrer">https://openai.com/index/introducing-gpt-6-3-astra</a>
+        <a class="more" href="detail/2026-12-12-01.html">读详情（翻译 + 要点）→</a>
+      </div>
+    </details>
+
+    <details class="row" data-fast="0" data-tool="0">
+      <summary class="hit">
+        <span class="n">02</span>
+        <span class="tt">
+          <span class="t1">SenseNova Realita：一张照片，实时生成能听指令的数字人</span>
+          <span class="t1b">用一张照片实时生成能听指令的数字人。</span>
+          <span class="t2">
+            <span class="chip cn">中文</span>
+            <span class="cost slow">需要申请 key</span>
+            <span class="src">cn:qbitai</span>
+          </span>
+        </span>
+        <span class="car">›</span>
+        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
+          data-id="2026-12-12-02" data-date="2026-12-12" data-t="SenseNova Realita：一张照片，实时生成能听指令的数字人"
+          data-o="用一张照片实时生成能听指令的数字人。" data-hd="1">☆</button>
+      </summary>
+      <div class="det">
+        <span class="k">是什么</span>商汤 12-11 开源的实时交互数字人模型，权重与推理代码一起放出：24fps（每秒 24 帧）实时生成，动作指令最快 0.7 秒更新一次（每块 17 帧）；用因果化监督微调加 DMD 蒸馏（把多步生成压到少步的加速方法）把扩散压到 4 步去噪，再经 LightX2V 做 FP8 量化（8 位精度压缩）、KV Cache（缓存历史计算）复用和多卡流水线。768p 下 8 张 RTX 5090 达 24.8fps，544p 下 4 张达 27.77fps；长时测试只在开场初始化一次，连续生成超过 24 小时仍保持人物、衣着和背景一致。
+        <span class="k">为什么值得你花时间</span>你做视频和直播，这是把「生成一条片子」换成「持续生成一场直播」：电商带货主播、品牌吉祥物、展馆讲解员都能用一张参考图起步，观众发弹幕或送礼还能实时改动作。今天花 15 分钟申请 API（程序调用接口）跑一段 30 秒，重点看三件事：中文口型和手势跟不跟得上音频；中途改 Motion Prompt（动作提示词）时画面会不会跳变、商品颜色和形状会不会被改坏；1 分钟约 0.98–1.65 元的刊例价，能不能覆盖你的直播场景。边界：官方实测，24 小时一致性是商汤自己的长时测试；本地部署要 4–8 张 5090，不是笔记本能跑的量级。
+        <span class="k">上手成本</span>需要申请 key（API 试用；本地部署要 4–8 张 RTX 5090）
+        <span class="k">入口</span><a href="https://github.com/OpenSenseNova/SenseNova-Realita" target="_blank" rel="noopener noreferrer">https://github.com/OpenSenseNova/SenseNova-Realita</a>
+        <a class="more" href="detail/2026-12-12-02.html">读详情（翻译 + 要点）→</a>
+      </div>
+    </details>
+
+    <details class="row" data-fast="1" data-tool="0">
+      <summary class="hit">
+        <span class="n">03</span>
+        <span class="tt">
+          <span class="t1">Claude Duet 全量上线：云端常驻，能指挥 Claude Code</span>
+          <span class="t1b">在云端替你盯邮件、日历并主动干活的助手。</span>
+          <span class="t2">
+            <span class="chip cn">中文</span>
+            <span class="cost fast">15 分钟</span>
+            <span class="src">cn:qbitai</span>
+          </span>
+        </span>
+        <span class="car">›</span>
+        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
+          data-id="2026-12-12-03" data-date="2026-12-12" data-t="Claude Duet 全量上线：云端常驻，能指挥 Claude Code"
+          data-o="在云端替你盯邮件、日历并主动干活的助手。" data-hd="1">☆</button>
+      </summary>
+      <div class="det">
+        <span class="k">是什么</span>Anthropic 12-11 把 Claude Duet 从研究预览全量开放，取消排队，Pro、Max、Ultra、Team 订阅可用；独立 App 覆盖 iOS、Android、Mac 和网页，默认跑 Opus 5.5。它在云端有一台独立电脑和远程浏览器，接入了 1.5 万多个连接器与插件，能读邮件、日历和工作群聊，也能直接拉起 Claude Code 会话并下指令；官方称启动前的请示频率降了约三分之一，付款、删数据这类高风险动作仍必须你批准。
+        <span class="k">为什么值得你花时间</span>你每天在 Claude Code、DSH 和一堆群聊之间切，Duet 把这些收进一个常驻入口：早上给晨间简报，散落在聊天里的承诺自动记成待办，需要时替你先写草稿。今天花 15 分钟绑上日历和邮箱试一天，重点看三件事：中文邮件和会议的摘要准不准；它给 Claude Code 下指令时，权限边界是不是你能接受的；复杂任务消耗多少额度（与 Claude、Claude Code 共用套餐限额）。边界：需要付费订阅；国内网络和账号可用性文中没提；功能描述来自量子位转述的官方发布，没有独立评测。
+        <span class="k">上手成本</span>15 分钟（有订阅即可，绑日历和邮箱）
+        <span class="k">入口</span><a href="https://claude.ai/duet" target="_blank" rel="noopener noreferrer">https://claude.ai/duet</a>
+        <a class="more" href="detail/2026-12-12-03.html">读详情（翻译 + 要点）→</a>
+      </div>
+    </details>
+
+    <details class="row" data-fast="1" data-tool="0">
+      <summary class="hit">
+        <span class="n">04</span>
+        <span class="tt">
+          <span class="t1">orjson 未修复漏洞：今天就查依赖，别等上游</span>
+          <span class="t1b">查并换掉有代码执行漏洞的 JSON 库。</span>
+          <span class="t2">
+            <span class="chip people">跟人</span>
+            <span class="cost fast">15 分钟</span>
+            <span class="src">people:simonwillison</span>
+          </span>
+        </span>
+        <span class="car">›</span>
+        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
+          data-id="2026-12-12-04" data-date="2026-12-12" data-t="orjson 未修复漏洞：今天就查依赖，别等上游"
+          data-o="查并换掉有代码执行漏洞的 JSON 库。" data-hd="1">☆</button>
+      </summary>
+      <div class="det">
+        <span class="k">是什么</span>Trail of Bits 与 OpenAI 12-10 公开 orjson 的未修复漏洞：反序列化可被伪造或改写 JSON，演示里能把 JWT（登录凭证）里的 `admin: false` 读成 `true`；约 3000 个包直接依赖、1.7 万个间接依赖，每天下载约 800 万次。3.13.0、整个 3.12.x / 3.11.x 以及 3.10.6 以来都受影响，降级不是办法；上游没有补丁，官方建议换标准库 json 或 jiter，实在要保留性能就用临时分支 meteorjson（API 兼容 3.13，维护到 2027-05-31），并提供了 `migrate-orjson-to-meteorjson` 技能替你改导入。
+        <span class="k">为什么值得你花时间</span>你的 Python 服务或数据管线只要有一个包间接依赖 orjson，解析不可信 JSON（JWT、webhook（外部事件回调）、用户上传）就可能被提权；这不是版本号流水，是今天 15 分钟能查完并处理掉的事。先跑 `uv tree --frozen --invert --package orjson` 或 `pip show orjson` 看 Required-by，再决定换 jiter 还是 meteorjson。重点看三件事：哪些入口在解析外部 JSON；有没有包把 orjson 锁死；换 jiter 后 NumPy 类型和性能够不够。边界：漏洞由披露方复现，我没有独立验证；meteorjson 是临时分支，到期后还要再迁。
+        <span class="k">上手成本</span>15 分钟（查依赖树，跑迁移技能）
+        <span class="k">入口</span><a href="https://github.com/trailofbits/meteorjson" target="_blank" rel="noopener noreferrer">https://github.com/trailofbits/meteorjson</a>
+        <a class="more" href="detail/2026-12-12-04.html">读详情（翻译 + 要点）→</a>
+      </div>
+    </details>
+
+    <details class="row" data-fast="0" data-tool="0">
+      <summary class="hit">
+        <span class="n">05</span>
+        <span class="tt">
+          <span class="t1">Nano Banana 3 拆层：一张海报拆成可做视差的透明图层</span>
+          <span class="t1b">把一张平面海报拆成对齐的透明图层。</span>
+          <span class="t2">
+            <span class="chip cn">中文</span>
+            <span class="cost slow">需要申请 key</span>
+            <span class="src">cn:juejin</span>
+          </span>
+        </span>
+        <span class="car">›</span>
+        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
+          data-id="2026-12-12-05" data-date="2026-12-12" data-t="Nano Banana 3 拆层：一张海报拆成可做视差的透明图层"
+          data-o="把一张平面海报拆成对齐的透明图层。" data-hd="1">☆</button>
+      </summary>
+      <div class="det">
+        <span class="k">是什么</span>Google 12-08 发布的图像模型（API 名 `gemini-nano-banana-3`）能把一张平面图拆成 3–6 层：第 0 层是补全过的背景板，第 1–N 层是各前景物体各自一张全画布、位置对齐的透明 PNG；被挡住的背景由模型补画，叠回去不是像素级还原，第三方复测有 6%–15% 的像素差。文中给了完整的 Interactions API（程序调用接口）调用、提示词写法（强调 exact original position、不要把背景设成 transparent、输出 image/png）和前端视差叠层代码。
+        <span class="k">为什么值得你花时间</span>你做图像和画布，最烦的是「运营给一张定稿海报，想做 Hero 微动效，得先抠图补洞对齐，半天没了」；拆层把这一步变成一次 API 调用，图层直接能进画布做视差、换景、多语言复用。今天花 15 分钟（已有 Gemini API key 的话）拿一张你自己的电商主图或海报，按文中的提示词拆 4 层，重点看三件事：图层是否真的保持原坐标（不是被居中裁切）；被挡住的背景补得干不干净；4 层按 1K 每张 0.034 美元算，一张海报拆层约 0.14 美元，批量做活动页划不划算。边界：强倒影、强投影、大面积玻璃不适合；叠合有 6%–15% 像素差；完整拆层走付费 API 或 Flow，免费聊天端不一定能导出整套图层。
+        <span class="k">上手成本</span>需要申请 key（Gemini API；每层按一张图计费）
+        <span class="k">入口</span><a href="https://juejin.cn/post/7717890038255599652" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7717890038255599652</a>
+        <a class="more" href="detail/2026-12-12-05.html">读详情（翻译 + 要点）→</a>
+      </div>
+    </details>
+  <div class="empty" id="empty" style="display:none">这个筛选下没有条目。</div>
+  
+  
+  
+  <div class="fold">还有 1 条：【知情】InfoQ 讨论 Anthropic 换掉 Git、OpenAI 重做 Git 后端：AI 写代码越来越快，Git 的提交与合并模型开始跟不上（https://www.infoq.cn/article/2ZMMMXa3cjke0K7SVW5P）。</div>
+  <div class="foot">
+    <b>每源今日条数</b><br>✅ hf-org:deepseek-ai 3 · ✅ hf-org:Qwen 3（1 条 seen） · ✅ hf-org:zai-org 3 · ✅ hf-org:MiniMaxAI 3（2 条 seen） · ✅ hf-org:moonshotai 3（2 条 seen） · ✅ vendor:openai 15（1 条 seen） · ✅ vendor:deepmind 10（1 条 seen） · ✅ vendor:mistral 10（3 条 seen） · ✅ skills:trending 12（4 条 seen） · ✅ repo:anthropics/claude-code 3 · ✅ repo:openai/codex 3 · ✅ repo:google-gemini/gemini-cli 3 · ✅ repo:github/spec-kit 3 · ✅ repo:sst/opencode 3 · ✅ repo:modelcontextprotocol/servers 3（1 条 seen） · ✅ repo:mattpocock/skills 3 · ✅ repo:deepseek-ai/deepseek-harness 3 · ✅ commit:deepseek-ai/deepseek-harness 6 · ✅ docs:deepseek-api 0（今天没变化，非死源） · ✅ hn:show 12（1 条 seen） · ✅ hf:spaces-trending 20（3 条 seen） · ✅ people:simonwillison 12 · ✅ hn:stories 10（1 条 seen） · ✅ cn:juejin 10 · ✅ cn:sspai 10 · ✅ cn:qbitai 10 · ✅ cn:infoq 10 · ❌ market:hxc 0（失败：行情缺 15/15 只（251.HXC、100.NDX、100.HSI、124.HSTECH、105.SOXX、105.JD、106.BABA、105.PDD、105.NTES、105.BIDU、105.BILI、116.09618、116.09988、116.03690、116.00700），拒绝输出残缺快照） · ✅ market:verify 0（没有预判账本） · ✅ people:latent-space 6 · ✅ people:interconnects 6 · ✅ people:hf-blog 8 · ✅ people:import-ai 5 · ✅ people:baoyu 5（1 条 seen） · ✅ people:one-useful-thing 5 · ❌ people:xhs-财富拾贝 0（失败：页面里没有 __INITIAL_STATE__（可能被风控拦了））
+    <details class="rej"><summary>被过滤器砍掉的 20 条（信任雷达的依据）</summary>
+        <div class="rejrow"><span class="t">15 条（5 个 hf-org 各 3 条）</span><span class="r">5 条 seen；Qwen4-FP8 是已评 Qwen4 的 8 位精度变体；其余是 6–10 月旧模型，没有新入口</span></div><div class="rejrow"><span class="t">14 条（15 条中 1 条进正文）</span><span class="r">1 条 seen；Astra 进正文；其余是企业案例、合作、政策与安全实践，没有可执行入口</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">1 条 seen；Gemini Transcribe 1 12-11 已评（12-10 博文同题）；AlphaFold Kinome、CellGemma、质谱与量子算法是科研，Gemini 4 Neon / Live 是 11-18 旧闻，电网与转录无本业入口</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">3 条 seen；Crash Dynamics 是汽车碰撞专用、Keyrings / TextOrca 是论文级水印、GLM-5.4 上云是分发消息、Voxtral Transcribe 3 已评、Le Chonk / NVIDIA / Studio 旧文</span></div><div class="rejrow"><span class="t">12 条</span><span class="r">4 条 seen；ai-video-generation 11-15 已评、find-skills 09-18 已评、agent-browser 已评；design-mobile-apps、microsoft-foundry 与 AIGC 不直接相关；grilling、grill-me、domain-modeling 本地已装</span></div><div class="rejrow"><span class="t">30 条（8 个 repo 各 3 条 + DSH 提交 6 条）</span><span class="r">1 条 seen；claude-code、codex、gemini-cli、spec-kit、opencode、MCP servers、mattpocock、DSH 全是版本号、nightly（每夜构建）、alpha（内部测试版）或发布提交，按规则 7 不进正文</span></div><div class="rejrow"><span class="t">12 条</span><span class="r">1 条 seen；Postbird 已评；其余是城市模型、Enigma 走查、Lua 编译器、硬件固件、Linux 容器与语音情绪基准，与 AIGC 生产入口距离远</span></div><div class="rejrow"><span class="t">20 条</span><span class="r">3 条 seen；Kandinsky 超分、H3-Image、Qwen4 已评；含 NSFW（不适宜工作场合）与换脸；ideogram-4.6 是新演示但站点抓不到原文，未敢收；其余是旧演示、科研 demo、WebGPU demo</span></div><div class="rejrow"><span class="t">11 条（12 条中 1 条进正文）</span><span class="r">orjson 进正文；Earshot 12-09 已评；sqlite-utils migrations / 4.3 是工具链版本流水；Datasette 1.0a48、dbshare.town、Claude 引语、PSF 募捐与本业无关</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">1 条 seen；Knuth 讲座、Claude 账单 / 越狱 / 无人机 / 恢复 WiFi / Dario / Coke 等社交讨论；BBC 攻防与 Explore 商店是行业动向，没有可执行入口</span></div><div class="rejrow"><span class="t">9 条（10 条中 1 条进正文）</span><span class="r">Nano Banana 3 拆层工作流进正文；Anthropic 13 步因同一 owner（Anthropic）今天已有 Duet，按同组织去重让位；其余是 LeetCode、Flutter、VMware、apt、Facebook 弃用 Git、邮件待办、掘金公告、多平台同步</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">消费、文娱、生活、会员、城市漫步；无 AIGC 开发入口</span></div><div class="rejrow"><span class="t">8 条（10 条中 2 条进正文）</span><span class="r">Realita、Duet 进正文；AlphaFold 科研、MiniMax MIM 科研开放、网易有道观点、无问芯穹中标、OpenAI 解散数学团队、GITEX、智己汽车、OmAI 硬件与会议，无可执行入口</span></div><div class="rejrow"><span class="t">9 条（10 条中 1 条进折叠行）</span><span class="r">Git 后端讨论进折叠行；其余是研发提效、Quick 共创、货拉拉 HClaw、DoorDash 搜索降本、讯飞离线语音、Lambda 超时、SDDAutopilot、CNCF 虚拟化、JDK ZGC，多为大会分享或与本业入口距离远；DoorDash 的 -98% 值得看但正文抓不全</span></div><div class="rejrow"><span class="t">6 条</span><span class="r">访谈、通讯、榜单、观点，无可执行入口</span></div><div class="rejrow"><span class="t">6 条</span><span class="r">播客、观点、开放模型经济，无本业入口</span></div><div class="rejrow"><span class="t">8 条</span><span class="r">Swarms 是训练方法、Nemotron 开放数据、Olmo TPU、Color、EU 评测是科研 / 训练；Phonon 与 QVAC 12-11 已评</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">通讯、观点，无可执行入口</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">1 条 seen；其余 8–10 月旧文，无新入口</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">9–11 月观点文，无新入口</span></div>
+      </details>
+  </div>
+</div>
+<script>
+var THEME_ORDER=['auto','light','dark'];
+var THEME_LABEL={auto:'◐ 自动',light:'☀ 亮',dark:'☾ 暗'};
+function themeMode(){try{var m=localStorage.getItem('radar.theme');return THEME_ORDER.indexOf(m)>=0?m:'auto'}catch(e){return 'auto'}}
+function themeApply(){
+  var m=themeMode();
+  var dark=(m==='dark')||(m==='auto'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+  var b=document.getElementById('themebtn');
+  if(b){
+    b.textContent=THEME_LABEL[m];   /* 显示的是**当前**状态，不是"点了会变成什么" */
+    b.title='主题：'+(m==='auto'?'跟随系统':(m==='dark'?'暗色':'亮色'))+'（点击切换）';
+  }
+}
+function themeWire(){
+  var b=document.getElementById('themebtn');
+  if(b)b.addEventListener('click',function(){
+    var i=THEME_ORDER.indexOf(themeMode());
+    var next=THEME_ORDER[(i+1)%THEME_ORDER.length];
+    try{localStorage.setItem('radar.theme',next)}catch(e){}
+    themeApply();
+  });
+  /* 停在"自动"时，系统换了主题要跟着换（不用刷新页面） */
+  if(window.matchMedia){
+    var mq=window.matchMedia('(prefers-color-scheme: dark)');
+    var h=function(){if(themeMode()==='auto')themeApply()};
+    if(mq.addEventListener)mq.addEventListener('change',h);else if(mq.addListener)mq.addListener(h);
+  }
+  themeApply();
+}
+
+function favOK(){try{localStorage.setItem('radar.probe','1');localStorage.removeItem('radar.probe');return true}catch(e){return false}}
+var FAV_ON=favOK();
+function favEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function favAll(){if(!FAV_ON)return[];try{var a=JSON.parse(localStorage.getItem('radar.fav.v1')||'[]');return a instanceof Array?a:[]}catch(e){return[]}}
+function favSave(a){if(!FAV_ON)return;try{localStorage.setItem('radar.fav.v1',JSON.stringify(a))}catch(e){}}
+function favToggle(o){
+  var a=favAll(),i=-1,k;
+  for(k=0;k<a.length;k++){if(a[k].id===o.id){i=k;break}}
+  if(i>=0){a.splice(i,1)}else{a.unshift({id:o.id,date:o.date,t:o.t,o:o.o,hd:o.hd,ts:Date.now()})}
+  favSave(a);return i<0;
+}
+/* 相对路径，所以本机 file:// 打开和线上 Pages 打开都能点 */
+function favURL(x){return location.pathname.replace(/[^/]*$/,'')+(x.hd?'detail/'+x.id+'.html':x.date+'.html')}
+function favPaint(){
+  var a=favAll(),ids={},k;
+  for(k=0;k<a.length;k++){ids[a[k].id]=1}
+  document.querySelectorAll('.star').forEach(function(b){
+    var on=!!ids[b.dataset.id];
+    b.setAttribute('aria-pressed',on?'true':'false');
+    b.textContent=on?'★':'☆';
+    b.title=on?'取消收藏':'收藏这一条';
+    var row=b.closest('.row');
+    if(row)row.classList.toggle('fav',on);
+  });
+  var n=document.getElementById('favn');if(n)n.textContent=String(a.length);
+  var c=document.getElementById('favcnt');if(c)c.textContent=String(a.length);
+  var box=document.getElementById('favbox');
+  if(box)box.style.display=a.length?'':'none';   /* 一条收藏都没有时，别在页面上挂个空盒子 */
+  var list=document.getElementById('favlist');
+  if(list){
+    var h='';
+    for(k=0;k<a.length;k++){
+      var x=a[k];
+      h+='<div class="favrow"><a class="favt" href="'+favURL(x)+'">'+favEsc(x.t)+'</a>'
+       +'<div class="favo">'+favEsc(x.o)+'</div>'
+       +'<div class="favm"><span class="favd">'+favEsc(x.date)+'</span>'
+       +'<button class="favrm" type="button" data-id="'+favEsc(x.id)+'">移除</button></div></div>';
+    }
+    list.innerHTML=h;
+  }
+}
+function favWire(){
+  if(!FAV_ON){
+    /* 浏览器不给存（Safari 打开 file:// 就是这样）→ 干脆不显示星标，免得点了没反应 */
+    document.querySelectorAll('.star').forEach(function(b){b.style.display='none'});
+    return;
+  }
+  document.querySelectorAll('.star').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();   /* 关键：点星只收藏，不展开这一条 */
+      favToggle({id:b.dataset.id,date:b.dataset.date,t:b.dataset.t,o:b.dataset.o,hd:b.dataset.hd==='1'});
+      favPaint();
+      if(typeof afterFav==='function')afterFav();
+    });
+  });
+  var box=document.getElementById('favbox');
+  if(box)box.addEventListener('click',function(e){
+    var rm=e.target.closest('.favrm');
+    if(!rm)return;
+    e.preventDefault();
+    favSave(favAll().filter(function(x){return x.id!==rm.dataset.id}));
+    favPaint();
+    if(typeof afterFav==='function')afterFav();
+  });
+  var cp=document.getElementById('favcopy');
+  if(cp)cp.addEventListener('click',function(){
+    var a=favAll(),lines=[],k;
+    for(k=0;k<a.length;k++)lines.push('- '+a[k].date+' · '+a[k].t+' — '+location.origin+favURL(a[k]));
+    var txt=lines.join(String.fromCharCode(10));
+    var done=function(ok){cp.textContent=ok?'已复制':'复制失败，请长按选择';setTimeout(function(){cp.textContent='复制清单'},1800)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(false)});
+    }else{
+      var ta=document.createElement('textarea');ta.value=txt;
+      ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+      var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+      document.body.removeChild(ta);done(ok);
+    }
+  });
+  favPaint();
+}
+
+var f='all';
+var rows=[].slice.call(document.querySelectorAll('.row'));
+var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+// 手风琴：任何时候只留一条展开，点开新的、旧的那条自动合上。
+// 不这么做的话八条能全开着 = 整份简报被摊平，"先扫再展开"的分诊就白做了。
+rows.forEach(function(r){
+  r.addEventListener('toggle',function(){
+    if(!r.open) return;
+    rows.forEach(function(o){ if(o!==r&&o.open) o.open=false; });
+    // 刚合上的那条如果在本条上方，页面会整体上移、把本条顶出视口 —— 拉回来
+    if(r.getBoundingClientRect().top<8){
+      r.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});
+    }
+  });
+});
+
+function apply(){
+  var shown=0;
+  rows.forEach(function(r){
+    var ok = f==='all' || (f==='fast'&&r.dataset.fast==='1') || (f==='tool'&&r.dataset.tool==='1')
+      || (f==='fav'&&r.classList.contains('fav'));
+    r.style.display = ok ? '' : 'none';
+    if(ok) shown++;
+    // 被筛掉时顺手合上：留着它"开着"没意义，切回来还会自己弹开
+    else if(r.open) r.open=false;
+  });
+  document.getElementById('cnt').textContent='显示 '+shown+' / '+rows.length+' 条';
+  document.getElementById('empty').style.display = shown ? 'none' : '';
+  document.querySelectorAll('.seg').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.f===f)); });
+}
+document.querySelectorAll('.seg').forEach(function(b){ b.addEventListener('click',function(){ f=b.dataset.f; apply(); }); });
+/* 收藏变了要重算筛选：正在看「★ 收藏」时取消收藏，那一条得当场消失 */
+function afterFav(){ apply(); }
+themeWire();
+favWire();
+apply();
+</script>
+</body></html>
