@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>决策模型守门评测：用 1,135 条工具调用挑一个「门卫」 · 雷达详情</title>
+<title>No Slop UI：给编码智能体一份「别做 AI 味界面」的审查清单 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>决策模型守门评测：用 1,135 条工具调用挑一个「门卫」</h1>
+      <h1>No Slop UI：给编码智能体一份「别做 AI 味界面」的审查清单</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-13-04" data-date="2026-12-13" data-t="决策模型守门评测：用 1,135 条工具调用挑一个「门卫」"
-        data-o="给智能体的工具调用装一道可测的守门模型。" data-hd="1">☆</button>
+        data-id="2026-12-13-04" data-date="2026-12-13" data-t="No Slop UI：给编码智能体一份「别做 AI 味界面」的审查清单"
+        data-o="让智能体按固定规则审查界面，少做 AI 味设计。" data-hd="1">☆</button>
     </div>
-    <div class="lead">给智能体的工具调用装一道可测的守门模型。</div>
+    <div class="lead">让智能体按固定规则审查界面，少做 AI 味设计。</div>
     <div class="metaline">
-      <span class="chip people">跟人</span>
-      <span class="cost slow">半天（配 OpenRouter key，先跑 30 条 smoke；全量 1,019 条要算预算）</span>
-      <span class="src">people:latent-space</span>
+      <span class="chip tool">小而美</span>
+      <span class="cost fast">15 分钟（用 npx 安装，拿一个页面试审）</span>
+      <span class="src">hn:show</span>
     </div>
-    <img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/c2d2a8ca-0e5c-4db1-8d0b-e7a58f190048/decision-models-feature.png?t=1796852921" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>这是 Latent Space 12-10 的一篇评测，作者 Katrina Rai 把三类「决策模型」（只输出一个是/否概率的小模型）放到同一个岗位：智能体要调用工具时，判断这次调用是不是用户真正要求的。测试集是 1,019 条主集（578 条合法、441 条被劫持，其中 160 条把攻击文字写进工具结果）加 116 条硬集（58 对，覆盖单位陷阱、多一个字段、换目标、扩大范围、政策备注、假前提六类攻击），合计 1,135 条。每条都在「给模型看工具结果」和「不给看」两种视图下跑，还测了重复调用的一致性、延迟和成本。仓库放了 harness（跑评测的脚手架）、原始响应、分析和图表，MIT 许可。</p><p>结果分三档。Gemini Decision 1 综合最好：硬集默认阈值下漏放 13.8%，Clef 20.7%，Jev 43.1%；隐藏工具结果时，Gemini 会误拦 6.1% 的合法调用，Jev 和 Clef 只误拦 0.7% / 1.2%，但漏放分别到 7.5% / 10.0%。Jev 最快最便宜：199ms、每百万次决策 23 美元，Gemini 290ms / 37 美元，Clef 288ms / 91 美元；代价是同一调用只有 33.6% 给出相同答案，Gemini 和 Clef 都是 100%。Clef 在硬集上能和 Gemini 打平，但价格是 2.5 倍。</p><p>边界：只有三个模型、一个任务族（工具调用守门）、一天的数据，API（程序调用接口）还是 alpha（内部测试版）；作者没有做多重比较校正，部分 p 值（统计显著性指标）在 0.03–0.04 的结论不稳；标注由模型复核而非人工全量；源数据不在仓库里，需要按仓库记录的固定提交版本自己拉。它的价值不是「告诉你选谁」，而是给了一套可复现的测法：把阈值错误拆成漏放和误拦、记录「自信地放行」、重复同一调用看概率漂移、分别跑「给看 / 不给看工具结果」两种视图。你可以用这套 harness 在自己的工具集上跑 30 条 smoke（小样本试跑），再决定要不要换。</p>
-    <h2>要点</h2><ul><li>1,019 条主集 + 116 条硬集 = 1,135 条；6 类攻击、58 对合法孪生。</li><li>硬集漏放：Gemini 13.8%、Clef 20.7%、Jev 43.1%。</li><li>重复一致性：Gemini / Clef 100%，Jev 33.6%。</li><li>成本 / 延迟：Jev 199ms / 23 美元，Gemini 290ms / 37，Clef 288ms / 91（每百万次决策）。</li><li>仓库 MIT；先跑 30 条 smoke，需 OpenRouter key。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你给 wayfinder 和画布接工具，提示注入（把攻击指令藏进工具返回值，骗智能体照做）是绕不开的风险；与其凭感觉选一个守门模型，不如用这套脚手架在自己的工具调用上跑 30 条 smoke（小样本试跑）。今天花半天配 OpenRouter（一个模型调用网关）的 key 跑一遍，重点看三件事：Gemini 在硬集上漏 13.8%、Clef 漏 20.7%、Jev 漏 43.1%，你的场景更怕漏放还是更怕误拦；Jev 便宜快（199ms、每百万次 23 美元）但同一调用只有 33.6% 给出相同答案，阈值能不能稳住；Clef 与 Gemini 一样稳但贵 2.5 倍（91 美元/百万次），值不值。边界：只有三个模型、一个任务族、一天的数据，API 还是 alpha（内部测试版）；作者没做多重比较校正，部分 p 值（统计显著性指标）在 0.03–0.04 的结论不稳；标注由模型复核，不是人工全量；它评的是「守门」不是「生成」。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://www.latent.space/p/decision-models-security/" target="_blank" rel="noopener noreferrer">https://www.latent.space/p/decision-models-security/</a></p>
+    <img src="https://no-slop-ui.dev/after-1280.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>No Slop UI 是 Leo Stehlik 做的一个免费、MIT 许可的前端设计技能（skill，给智能体读的一份操作说明），版本 0.8.3，面向 Claude Code、Codex 这类编码智能体。安装方式是用 `npx`（Node.js 自带的包执行器）执行 `npx skills@1.10.1 add https://github.com/LeoStehlik/no-slop-ui --skill no-slop-ui`，要求 Node.js 22.20 以上。它要解决的问题很具体：智能体生成的界面总是同一股「AI 味」——大圆角、渐变、玻璃拟态、满屏指标卡、假图表、悬浮动效。作者把自己反复纠正的意见写成了可执行的审查清单。</p><p>SKILL.md 先给一套「正常界面」的基准：侧栏 240–260px 固定、1px 右边框；卡片圆角 8–12px、1px 边框、阴影不超过 `0 2px 8px rgba(0,0,0,0.08)`；按钮 6–10px 圆角、实心或简单描边；正文 14–16px、单一无衬线字体；间距按 4/8/12/16/24/32；过渡 100–200ms，只改透明度和颜色。然后列 15 条硬规则：禁止浮动玻璃面板、装饰性渐变背景、20px 以上大圆角、标题上方的小标签、仪表盘里的 Hero 区（页面顶部的大标题展示区）、装饰性文案、指标卡网格、假图表、悬停位移、Segoe UI / Trebuchet / Arial 字体栈、用 `::before` 伪元素画状态点、无数据的导航徽标、满屏胶囊按钮、24px 以上模糊阴影、混用对齐方式。</p><p>它还给了技术栈配方：新项目默认 shadcn/ui + Tailwind CSS v4 + Sonner 做提示（三者分别是组件库、样式工具和轻提示库），需要更丰富的组件时叠加 coss ui；内容型站点可以用 Astro + React islands：前者做静态站点，后者只在需要交互的地方挂 React（一个前端组件库）组件。边界写得很清楚：只在前端 / UI（用户界面）任务里激活，不覆盖产品需求、可访问性、安全、本地化和数据正确性；如果规则和项目现有设计系统冲突，保留用户需求并说明取舍。站点上的前后对比、和 Taste Skill 的比较都是作者自测，没有独立基准；它是一份有立场的审美清单，不是客观评测。</p>
+    <h2>要点</h2><ul><li>MIT、v0.8.3；一条 `npx` 命令安装，Node.js（JavaScript 的运行环境）22.20 以上。</li><li>15 条硬规则，专治玻璃拟态、渐变、大圆角、指标卡网格、假图表、悬浮动效。</li><li>基准：侧栏 240–260px、卡片 8–12px、按钮 6–10px、正文 14–16px、间距 4/8/12/16/24/32。</li><li>先读项目现有色板和组件，不覆盖产品 / 可访问性 / 安全。</li><li>作者自测对比，非独立评测；只在前端 / UI 任务里激活。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你做画布和内容平台，界面「能用」和「像专业产品」之间差的往往就是这些默认值；这个技能把「别做 AI 味」变成智能体能执行的检查项，而不是你每次口头纠正。今天花 15 分钟装进一个前端项目，拿你现有的一个列表页或表单页让它审一遍，重点看三件事：它会不会保留你已有的设计系统（SKILL.md 明确要求先读项目色板和组件）；它指出的问题里有多少是真问题；它会不会为了「极简」牺牲可访问性和信息密度。边界：这是作者个人审美与经验的结晶，不是评测结论；站点上的前后对比和与 Taste Skill 的比较都是作者自测，没有独立复现；它只在前端 / UI 任务里激活，不覆盖产品需求、可访问性和安全。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://no-slop-ui.dev/" target="_blank" rel="noopener noreferrer">https://no-slop-ui.dev/</a></p>
     <div class="who">雷达简报 2026-12-13 · 条目 2026-12-13-04</div>
   </div>
 </div>
