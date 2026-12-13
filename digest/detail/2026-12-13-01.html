@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Qwen-SVG：一份矢量代码，同时写出画面、字幕和声音 · 雷达详情</title>
+<title>Ideogram 4.6 Dev：93 亿参数开源图像编辑，单卡 24GB 能跑 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>Qwen-SVG：一份矢量代码，同时写出画面、字幕和声音</h1>
+      <h1>Ideogram 4.6 Dev：93 亿参数开源图像编辑，单卡 24GB 能跑</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-13-01" data-date="2026-12-13" data-t="Qwen-SVG：一份矢量代码，同时写出画面、字幕和声音"
-        data-o="用纯代码同时生成图像、视频、字幕和声音。" data-hd="1">☆</button>
+        data-id="2026-12-13-01" data-date="2026-12-13" data-t="Ideogram 4.6 Dev：93 亿参数开源图像编辑，单卡 24GB 能跑"
+        data-o="本地跑 9.3B 图像编辑模型，改一处不动其余。" data-hd="1">☆</button>
     </div>
-    <div class="lead">用纯代码同时生成图像、视频、字幕和声音。</div>
+    <div class="lead">本地跑 9.3B 图像编辑模型，改一处不动其余。</div>
     <div class="metaline">
-      <span class="chip cn">中文</span>
-      <span class="cost slow">1 小时（读仓库样例并改一处；权重与推理入口待确认）</span>
-      <span class="src">cn:qbitai</span>
+      <span class="chip tool">小而美</span>
+      <span class="cost slow">1 小时（下 21GB fp8 权重，单卡 24GB；需在 Hugging Face 接受许可）</span>
+      <span class="src">hf:spaces-trending</span>
     </div>
-    <img src="https://i.qbitai.com/wp-content/uploads/2026/12/b39b9683a8bc72989eea5595cb11e82e.gif" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>Qwen-SVG 是阿里 Qwen 团队 12 月公布的多模态生成方案，核心主张是「不要先生成像素再压缩成语义，而是直接生成一份可读、可改、可执行的代码」。它把图像、视频、文字、声音都放进同一份 SVG（可缩放矢量图形，一种用标签描述图形的格式）里：浏览器负责渲染画面，JavaScript（网页脚本语言）解码器负责把代码里的音频参数还原成波形。仓库放出了代码、样例 SVG、技术报告和论文，项目页可以直接打开「哆啦 A 梦喝茶」的示例，画面、动作、字幕和声音都在一个文件里。</p><p>四条生成线各有分工。CodeImage 用 `&lt;path&gt;` 画轮廓、`&lt;linearGradient&gt;` 做光影、`&lt;g&gt;` 按物体和部件分组；CodeVideo 用 `&lt;animateTransform&gt;` 或 CSS `@keyframes` 控制平移、旋转、缩放；CodeLanguage 用 `&lt;text&gt;` 排版，用 `&lt;path&gt;` 描字形和笔顺，因此能做到可编辑的多语言文字和书法；CodeAudio 用 C-DCT（面向代码的离散余弦变换，把声波拆成频率系数）把 16kHz 音频切成 64ms 窗、32ms 步长，`&lt;cosine&gt;` 存量化后的频率系数，`&lt;band&gt;` 存背景噪声能量，浏览器里的纯 JavaScript 解码器逐窗重建再叠加。官方示例里 107 行代码重建了 73,168 个采样点。</p><p>它能做的任务有 9 类：文生文字、文生图、图生图、文生视频、图生视频、视频转矢量动画、文生音频、文生有声视频、图生有声视频。真正的价值不在「又一个生成模型」，而在「改一处」：花瓣换色、茶杯变形、蝴蝶扇翅变慢，都可以定位到代码里的一个分组或一个系数。限制也很明确：SVG 的表达力装不下真实世界的全部复杂度，作者自己说这是初步探索；仓库首页没有写模型规模、权重和许可证，能不能直接拿来生成、要多大显存，原文没有给，我这次只读了代码和样例，没有跑生成。</p>
-    <h2>要点</h2><ul><li>同一份 SVG 里同时有图、动画、字幕、声音；浏览器渲染 + JavaScript 解码。</li><li>9 类任务，覆盖文生文字 / 图 / 视频 / 音频，以及图生视频、视频转矢量动画等。</li><li>CodeAudio 用 C-DCT / MDCT（改进型离散余弦变换），16kHz、64ms 窗、32ms 步长；`&lt;cosine&gt;` 存频率系数，`&lt;band&gt;` 存背景能量。</li><li>107 行代码重建 73,168 个采样点；官方示例一份 SVG 同时含画面、动作、字幕和语音。</li><li>价值在局部可编辑：改一个 `&lt;g&gt;` 或一个系数，不用整段重生成；限制是 SVG 表达力，且权重 / 许可证未在仓库首页说明。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你做视频和画布，最贵的是「改一处、整段重生成」；Qwen-SVG 把「改哪一笔」变成改代码里的一个 `&lt;g&gt;` 或一个系数——花瓣换色、茶杯变形、蝴蝶扇翅变慢都能局部改。今天花 15 分钟打开仓库里的样例 SVG（茶话会那段同时有画面、动作、字幕和语音），重点看三件事：同一份代码里四类内容是否真的对齐；改一个 `&lt;cosine&gt;` 的系数，声音变化是否可预期；把一段 10 秒中文旁白拆成代码后，体积和可读性能不能接受。边界：原文明确说 SVG 表达力有限，只是初步探索；仓库首页没有写模型规模、权重和许可证，能不能直接拿来生成要再确认，我这次只读了代码与样例，没有跑生成。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://qwen.ai/blog?id=qwen-svg" target="_blank" rel="noopener noreferrer">https://qwen.ai/blog?id=qwen-svg</a></p>
+    <img src="https://raw.githubusercontent.com/ideogram-oss/ideogram4.6/main/assets/demo/mural_build.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>Ideogram 4.6 Dev 是 Ideogram 12-09 放出的开放权重图像生成与编辑模型，9.3B 参数，采用完全单流的 DiT（Diffusion Transformer，一种把文字、参考图和输出图拼进同一条序列的扩散模型）架构：34 层 Transformer（一种主流的神经网络结构）同时处理文本、参考图和输出图 token（模型处理的最小图像单元），不再为每个模态单开分支。文本编码器不是 CLIP / T5（两种常见的纯文本编码器），而是 Qwen3-VL-8B-Instruct，取 13 个中间层的隐藏状态拼接；VAE（变分自编码器，负责把图片压到潜空间再还原）用 flux2-vae。它支持一张或多张参考图、自然语言或 JSON（一种结构化数据格式）提示词、边界框排版、最多 4096×4096 的 4K 输出，采样 12 步、不用 CFG（无分类器引导，一种常见的双路推理技巧）。</p><p>官方主打的不是「一次生成一张好图」，而是「连续改同一张图不跑偏」：一次只描述一个改动，把上一轮结果作为下一轮输入；官方示例展示了换西装颜色、加墨镜、改发型和表情、把商品放到模特身上等多轮编辑后，身份、颜色和质感仍然保持。Rapidata 的多步图像编辑榜上，Ideogram 4.6 得 1,818，高于 Ideogram 4.5 的 1,799、Seedream 5.5 的 1,729、FLUX 3 Image 的 1,648 和 Nano Banana 3 的 1,517。权重有三种精度：bf16 38GB、fp8 21GB、nf4 14GB（三种数值精度，越往后越省显存）；fp8 / nf4 可以塞进单张 24GB 显卡。官方给了命令行和 Diffusers 两条推理入口，还带一个 magic prompt（把自然语言改写成结构化 JSON 的 LoRA，低秩适配器），默认用 Qwen3-VL 本地跑，不需要 API（程序调用接口）key。</p><p>许可证是重点：代码 Apache-2.0，权重是 Ideogram 4.6 Non-Commercial——非商用可以，商用仅限年营收（含关联公司）低于 100 万美元；拿它对外提供 API 或托管服务不在许可内，要另签协议。官方榜单用的是带未公开系统的生产版，Dev 版复现不一定同分；托管 API 和本地开源代码的行为也不完全一致。我这次只读了模型卡，没有下权重、没有出图，实际质量和单卡耗时需要你本地复核。</p>
+    <h2>要点</h2><ul><li>9.3B、34 层单流 DiT、Qwen3-VL-8B 文本编码器、flux2-vae。</li><li>12 步、无 CFG、最高 4096×4096、支持多参考图和 JSON 提示词。</li><li>权重 38GB bf16 / 21GB fp8 / 14GB nf4；fp8 / nf4 单卡 24GB 可跑。</li><li>Rapidata 多步编辑 1,818，高于 Nano Banana 3 的 1,517（官方口径）。</li><li>商用门槛：年营收低于 100 万美元；对外 API / 托管需另签协议。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你做电商图、海报和角色一致性，最怕「改口红把脸也改了」；这个模型把「只改目标、保留其余」当卖点，而且能本地跑：bf16 38GB、fp8 21GB、nf4 14GB（三种数值精度，越往后越省显存），fp8 / nf4 单张 24GB 显卡就够，官方仓库给了命令行与 Diffusers（Hugging Face 的扩散模型推理库）两条入口。今天花 1 小时下 fp8 权重，拿一张你的人像或商品图连做 5 次编辑（换口红、换耳环、换衣服颜色、加墨镜、换背景），重点看三件事：第 5 次后身份和颜色有没有漂；JSON 提示词能不能把「只改左袖」说准；12 步采样在 24GB 卡上的单张耗时。边界：权重是 Ideogram 4.6 非商用许可，年营收 100 万美元以下才可商用，拿它对外提供 API 或托管服务要另签协议；官方榜单用的是带未公开系统的生产版，Dev 版结果可能不同；托管 API 与本地代码行为也不完全一致。我这次只读了模型卡，没有下权重、没有出图。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://huggingface.co/ideogram-ai/Ideogram-4.6-dev" target="_blank" rel="noopener noreferrer">https://huggingface.co/ideogram-ai/Ideogram-4.6-dev</a></p>
     <div class="who">雷达简报 2026-12-13 · 条目 2026-12-13-01</div>
   </div>
 </div>
