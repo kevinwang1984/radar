@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>No Slop UI：给编码智能体一份「别做 AI 味界面」的审查清单 · 雷达详情</title>
+<title>Qwen-SVG：一份矢量代码，同时写出画面、字幕和声音 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>No Slop UI：给编码智能体一份「别做 AI 味界面」的审查清单</h1>
+      <h1>Qwen-SVG：一份矢量代码，同时写出画面、字幕和声音</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-13-03" data-date="2026-12-13" data-t="No Slop UI：给编码智能体一份「别做 AI 味界面」的审查清单"
-        data-o="让智能体按固定规则审查界面，少做 AI 味设计。" data-hd="1">☆</button>
+        data-id="2026-12-13-03" data-date="2026-12-13" data-t="Qwen-SVG：一份矢量代码，同时写出画面、字幕和声音"
+        data-o="用纯代码同时生成图像、视频、字幕和声音。" data-hd="1">☆</button>
     </div>
-    <div class="lead">让智能体按固定规则审查界面，少做 AI 味设计。</div>
+    <div class="lead">用纯代码同时生成图像、视频、字幕和声音。</div>
     <div class="metaline">
-      <span class="chip tool">小而美</span>
-      <span class="cost fast">15 分钟（用 npx 安装，拿一个页面试审）</span>
-      <span class="src">hn:show</span>
+      <span class="chip cn">中文</span>
+      <span class="cost slow">1 小时（读仓库样例并改一处；权重与推理入口待确认）</span>
+      <span class="src">cn:qbitai</span>
     </div>
-    <img src="https://no-slop-ui.dev/after-1280.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>No Slop UI 是 Leo Stehlik 做的一个免费、MIT 许可的前端设计技能（skill，给智能体读的一份操作说明），版本 0.8.3，面向 Claude Code、Codex 这类编码智能体。安装方式是用 `npx`（Node.js 自带的包执行器）执行 `npx skills@1.10.1 add https://github.com/LeoStehlik/no-slop-ui --skill no-slop-ui`。它要解决的问题很具体：智能体生成的界面总是同一股「AI 味」——大圆角、渐变、玻璃拟态、满屏指标卡、假图表、悬浮动效。作者把自己反复纠正的意见写成了可执行的审查清单。</p><p>SKILL.md 先给一套「正常界面」的基准：侧栏 240–260px 固定、1px 右边框；卡片圆角 8–12px、1px 边框、阴影不超过 `0 2px 8px rgba(0,0,0,0.08)`；按钮 6–10px 圆角、实心或简单描边；正文 14–16px、单一无衬线字体；间距按 4/8/12/16/24/32；过渡 100–200ms，只改透明度和颜色。然后列 15 条硬规则：禁止浮动玻璃面板、装饰性渐变背景、20px 以上大圆角、标题上方的小标签、仪表盘里的 Hero 区（页面顶部的大标题展示区）、装饰性文案、指标卡网格、假图表、悬停位移、Segoe UI / Trebuchet / Arial 字体栈、用 `::before` 伪元素画状态点、无数据的导航徽标、满屏胶囊按钮、24px 以上模糊阴影、混用对齐方式。</p><p>它还给了技术栈配方：新项目默认 shadcn/ui + Tailwind CSS v4 + Sonner 做提示（三者分别是组件库、样式工具和轻提示库），需要更丰富的组件时叠加 coss ui；内容型站点可以用 Astro + React islands：前者做静态站点，后者只在需要交互的地方挂 React（一个前端组件库）组件。边界写得很清楚：只在前端 / UI（用户界面）任务里激活，不覆盖产品需求、可访问性、安全、本地化和数据正确性；如果规则和项目现有设计系统冲突，保留用户需求并说明取舍。站点上的前后对比、和 Taste Skill 的比较都是作者自测，没有独立基准；它是一份有立场的审美清单，不是客观评测。</p>
-    <h2>要点</h2><ul><li>MIT、v0.8.3；一条 `npx` 命令安装，Node.js（JavaScript 的运行环境）22.20 以上。</li><li>15 条硬规则，专治玻璃拟态、渐变、大圆角、指标卡网格、假图表、悬浮动效。</li><li>基准：侧栏 240–260px、卡片 8–12px、按钮 6–10px、正文 14–16px、间距 4/8/12/16/24/32。</li><li>先读项目现有色板和组件，不覆盖产品 / 可访问性 / 安全。</li><li>作者自测对比，非独立评测；只在前端 / UI 任务里激活。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你做画布和内容平台，界面「能用」和「像专业产品」之间差的往往就是这些默认值；这个技能把「别做 AI 味」变成智能体能执行的检查项，而不是你每次口头纠正。今天花 15 分钟装进一个前端项目，拿你现有的一个列表页或表单页让它审一遍，重点看三件事：它会不会保留你已有的设计系统（SKILL.md 明确要求先读项目色板和组件）；它指出的问题里有多少是真问题；它会不会为了「极简」牺牲可访问性和信息密度。边界：这是作者个人审美与经验的结晶，不是评测结论；站点上的前后对比和与 Taste Skill 的比较都是作者自测，没有独立复现；它只在前端 / UI 任务里激活，不覆盖产品需求、可访问性和安全。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://no-slop-ui.dev/" target="_blank" rel="noopener noreferrer">https://no-slop-ui.dev/</a></p>
+    <img src="https://i.qbitai.com/wp-content/uploads/2026/12/0b5a8f1bce66ac48588ed5bc5c2f51ae.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>Qwen-SVG 是阿里 Qwen 团队 12 月上旬公布的多模态生成方案，核心主张是「不要先生成像素再压缩成语义，而是直接生成一份可读、可改、可执行的代码」。它把图像、视频、文字、声音都放进同一份 SVG（可缩放矢量图形，一种用标签描述图形的格式）里：浏览器负责渲染画面，JavaScript（网页脚本语言）解码器负责把代码里的音频参数还原成波形。仓库放出了代码、样例 SVG、技术报告和论文，项目页可以直接打开「哆啦 A 梦喝茶」的示例，画面、动作、字幕和声音都在一个文件里。</p><p>四条生成线各有分工。CodeImage 用 `&lt;path&gt;` 画轮廓、`&lt;linearGradient&gt;` 做光影、`&lt;g&gt;` 按物体和部件分组；CodeVideo 用 `&lt;animateTransform&gt;` 或 CSS `@keyframes` 控制平移、旋转、缩放；CodeLanguage 用 `&lt;text&gt;` 排版，用 `&lt;path&gt;` 描字形和笔顺，因此能做到可编辑的多语言文字和书法；CodeAudio 用 C-DCT（面向代码的离散余弦变换，把声波拆成频率系数）把 16kHz 音频切成 64ms 窗、32ms 步长，`&lt;cosine&gt;` 存量化后的频率系数，`&lt;band&gt;` 存背景噪声能量，浏览器里的纯 JavaScript 解码器逐窗重建再叠加。官方示例里 107 行代码重建了 73,168 个采样点。</p><p>它能做的任务有 9 类：文生文字、文生图、图生图、文生视频、图生视频、视频转矢量动画、文生音频、文生有声视频、图生有声视频。真正的价值不在「又一个生成模型」，而在「改一处」：花瓣换色、茶杯变形、蝴蝶扇翅变慢，都可以定位到代码里的一个分组或一个系数。限制也很明确：SVG 的表达力装不下真实世界的全部复杂度，作者自己说这是初步探索；仓库首页没有写模型规模、权重和许可证，能不能直接拿来生成、要多大显存，原文没有给，我这次只读了代码和样例，没有跑生成。</p>
+    <h2>要点</h2><ul><li>同一份 SVG 里同时有图、动画、字幕、声音；浏览器渲染 + JavaScript 解码。</li><li>9 类任务，覆盖文生文字 / 图 / 视频 / 音频，以及图生视频、视频转矢量动画等。</li><li>CodeAudio 用 C-DCT / MDCT（改进型离散余弦变换），16kHz、64ms 窗、32ms 步长；`&lt;cosine&gt;` 存频率系数，`&lt;band&gt;` 存背景能量。</li><li>107 行代码重建 73,168 个采样点；官方示例一份 SVG 同时含画面、动作、字幕和语音。</li><li>价值在局部可编辑：改一个 `&lt;g&gt;` 或一个系数，不用整段重生成；限制是 SVG 表达力，且权重 / 许可证未在仓库首页说明。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你做视频和画布，最贵的是「改一处、整段重生成」；Qwen-SVG 把「改哪一笔」变成改代码里的一个 `&lt;g&gt;` 或一个系数——花瓣换色、茶杯变形、蝴蝶扇翅变慢都能局部改。今天花 1 小时打开仓库里的样例 SVG（茶话会那段同时有画面、动作、字幕和语音），重点看三件事：同一份代码里四类内容是否真的对齐；改一个 `&lt;cosine&gt;` 的系数，声音变化是否可预期；把一段 10 秒中文旁白拆成代码后，体积和可读性能不能接受。边界：原文明确说 SVG 表达力有限，只是初步探索；仓库首页没有写模型规模、权重和许可证，能不能直接拿来生成要再确认，我这次只读了代码与样例，没有跑生成。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://www.qbitai.com/2026/12/516721.html" target="_blank" rel="noopener noreferrer">https://www.qbitai.com/2026/12/516721.html</a></p>
     <div class="who">雷达简报 2026-12-13 · 条目 2026-12-13-03</div>
   </div>
 </div>
