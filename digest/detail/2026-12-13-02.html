@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ideogram 4.6 Dev：93 亿参数开源图像编辑，单卡 24GB 能跑 · 雷达详情</title>
+<title>透明底素材流水线：一次生成，四季活动页和 PPT 都能复用 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>Ideogram 4.6 Dev：93 亿参数开源图像编辑，单卡 24GB 能跑</h1>
+      <h1>透明底素材流水线：一次生成，四季活动页和 PPT 都能复用</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-13-02" data-date="2026-12-13" data-t="Ideogram 4.6 Dev：93 亿参数开源图像编辑，单卡 24GB 能跑"
-        data-o="本地跑的 9.3B 图像编辑模型，改一处不动其余。" data-hd="1">☆</button>
+        data-id="2026-12-13-02" data-date="2026-12-13" data-t="透明底素材流水线：一次生成，四季活动页和 PPT 都能复用"
+        data-o="一次生成带透明通道的素材，换底不抠图。" data-hd="1">☆</button>
     </div>
-    <div class="lead">本地跑的 9.3B 图像编辑模型，改一处不动其余。</div>
+    <div class="lead">一次生成带透明通道的素材，换底不抠图。</div>
     <div class="metaline">
-      <span class="chip tool">小而美</span>
-      <span class="cost slow">1 小时（下 21GB fp8 权重，单卡 24GB；需在 Hugging Face 接受许可）</span>
-      <span class="src">hf:spaces-trending</span>
+      <span class="chip cn">中文</span>
+      <span class="cost slow">1 小时（配 OpenAI key，跑通一个场景并做 Alpha 质检）</span>
+      <span class="src">cn:juejin</span>
     </div>
-    <img src="https://raw.githubusercontent.com/ideogram-oss/ideogram4.6/main/assets/demo/mural_build.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>Ideogram 4.6 Dev 是 Ideogram 12-09 放出的开放权重图像生成与编辑模型，9.3B 参数，采用完全单流的 DiT（Diffusion Transformer，一种把文字、参考图和输出图拼进同一条序列的扩散模型）架构：34 层 Transformer（一种主流的神经网络结构）同时处理文本、参考图和输出图 token（模型处理的最小图像单元），不再为每个模态单开分支。文本编码器不是 CLIP / T5（两种常见的纯文本编码器），而是 Qwen3-VL-8B-Instruct，取 13 个中间层的隐藏状态拼接；VAE（变分自编码器，负责把图片压到潜空间再还原）用 flux2-vae。它支持一张或多张参考图、自然语言或 JSON（一种结构化数据格式）提示词、边界框排版、最多 4096×4096 的 4K 输出，采样 12 步、不用 CFG（无分类器引导，一种常见的双路推理技巧）。</p><p>官方主打的不是「一次生成一张好图」，而是「连续改同一张图不跑偏」：一次只描述一个改动，把上一轮结果作为下一轮输入；换口红、换耳环、换衣服颜色、加墨镜，15 次编辑后仍保持身份、颜色和质感。Rapidata 的多步图像编辑榜上，Ideogram 4.6 得 1,818，高于 Ideogram 4.5 的 1,799、Seedream 5.5 的 1,729、FLUX 3 Image 的 1,648 和 Nano Banana 3 的 1,517。权重有三种精度：bf16 38GB、fp8 21GB、nf4 14GB（三种数值精度，越往后越省显存）；fp8 / nf4 可以塞进单张 24GB 显卡。官方还给了 magic prompt（把自然语言改写成结构化 JSON 的 LoRA，低秩适配器），默认用 Qwen3-VL 本地跑，不需要 API（程序调用接口）key。</p><p>许可证是重点：代码 Apache-2.0，权重是 Ideogram 4.6 Non-Commercial——非商用可以，商用仅限年营收（含关联公司）低于 100 万美元；拿它对外提供 API（程序调用接口）或托管服务不在许可内，要另签协议。官方榜单用的是带未公开系统的生产版，Dev 版复现不一定同分；托管 API 和本地开源代码的行为也不完全一致。ComfyUI（一个可视化跑图像的界面）已经接了这套权重，想快速试可以直接用工作流。</p>
-    <h2>要点</h2><ul><li>9.3B、34 层单流 DiT、Qwen3-VL-8B 文本编码器、flux2-vae。</li><li>12 步、无 CFG、最高 4096×4096、支持多参考图和 JSON 提示词。</li><li>权重 38GB bf16 / 21GB fp8 / 14GB nf4；fp8 / nf4 单卡 24GB 可跑。</li><li>Rapidata 多步编辑 1,818，高于 Nano Banana 3 的 1,517（官方口径）。</li><li>商用门槛：年营收低于 100 万美元；对外 API / 托管需另签协议。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你做电商图、海报和角色一致性，最怕「改口红把脸也改了」；这个模型把「只改目标、保留其余」当卖点，而且能本地跑：bf16 38GB、fp8 21GB、nf4 14GB（三种数值精度，越往后越省显存），fp8 / nf4 单张 24GB 显卡就够，ComfyUI（一个可视化跑图像的界面）已接。今天花 1 小时下 fp8 权重，拿一张你的人像或商品图连做 5 次编辑（换口红、换耳环、换衣服颜色、加墨镜、换背景），重点看三件事：第 5 次后身份和颜色有没有漂；JSON 提示词能不能把「只改左袖」说准；12 步采样在 24GB 卡上的单张耗时。边界：权重是 Ideogram 4.6 非商用许可，年营收 100 万美元以下才可商用，拿它对外提供 API 或托管要另签协议；官方榜单用的是带未公开系统的生产版，Dev 版结果可能不同；托管 API 与本地代码行为也不完全一致。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://huggingface.co/ideogram-ai/Ideogram-4.6-dev" target="_blank" rel="noopener noreferrer">https://huggingface.co/ideogram-ai/Ideogram-4.6-dev</a></p>
+    <img src="https://p3-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/633118285681414f8ab91f000c7c57af~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-4Yy6IEAgb2ls5qyn5ZOf:q75.awebp?rk3s=f64ab15b&amp;x-expires=1797732391&amp;x-signature=IVHrA9165r8lOFZ%2FHng%2Fw5zi190%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>这篇 12-13 的掘金文章译自 OpenAI Cookbook，原作者 Tiger He（OpenAI 团队），中文精译和工程概念补充由欧呦完成。它要解决的是一条很具体的流水线：让生图模型直接输出带原生透明通道的 PNG（一种支持透明通道的图片格式），而不是先生成实心背景再手工抠图。文章默认用 `gpt-image-2.5-flare`，调用时同时设置 `background=&quot;transparent&quot;`、`output_format=&quot;png&quot;`、`quality=&quot;high&quot;`，跑四个高频场景：跨季节电商活动页、企业品牌演示文稿、在线设计模板组件、按需印花周边（POD）。之所以强调「原生」，是因为事后抠图遇到玻璃、薄纱、细纤维这些半透明边缘时，很容易留下白边、光晕，或者把通透的玻璃抠成不透明色块。</p><p>文章最值钱的是几个工程细节。第一，提示词里的文字指令优先级高于 `background=&quot;transparent&quot;` 参数：只要你在提示词里描述背景、桌面、幕布或环境底色，模型就会照着画，透明背景直接失效；所以提示词必须聚焦孤立的主体，并在文本里也明确写「透明背景、无底座、无投影」。第二，它给了可自动化的质检：用 Pillow（Python 的图像处理库）读 RGBA（红绿蓝加透明度四个通道），取 `getchannel(&quot;A&quot;).histogram()[0]` 统计完全透明像素的占比；如果结果是 0%，说明模型画了一张假透明的实心图。文中实测四件商品图的完全透明像素占 45.84%–77.47%，两张图表是 69.28% / 74.35%。第三，下游交给 Codex（OpenAI 的编码智能体，能自己读代码、改代码）生成可切换四季的落地页和可编辑的 PPT，再用多模态视觉模型按一张检查表做批量巡检，重点抓四类缺陷：假透明 / 残留实心底板、主体边缘被裁、印花位置比例失调、图表文字和源数据不符。</p><p>边界也要说清楚：跑这套流水线需要 OpenAI API key（调用接口的密钥）；文中的示例图和截图保留自 GPT Image 2 版本，不是 2.5 的实测跑分；生图模型画出的图表文字、数值和柱高比例必须人工核对，正式财务报表还是用 Matplotlib / ECharts（两种用代码画图表的工具）这类确定性代码渲染。全文约 22 分钟阅读，代码按场景拆成四段，可以只挑一段跑。</p>
+    <h2>要点</h2><ul><li>`gpt-image-2.5-flare` + `background=&quot;transparent&quot;` + `output_format=&quot;png&quot;`，直接出原生透明 PNG。</li><li>四个场景：跨季节电商页、企业 PPT、设计模板组件、按需印花周边；尺寸分别有 1024×1536、1536×1024、1024×1024。</li><li>提示词文字会覆盖 `background` 参数；不要描述背景、底座、投影，主体要孤立且明确要求透明。</li><li>Alpha 质检：`image.getchannel(&quot;A&quot;).histogram()[0]`；实测商品图透明像素 45.84%–77.47%，图表 69.28% / 74.35%。</li><li>需 OpenAI key；示例来自 GPT Image 2 版本；图表文字和数值必须人工复核；全文约 22 分钟。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你做 AIGC 内容和电商素材，最耗时的一步常常是「生成一张好图，再手工去背」；这套流水线把去背变成生成参数，并且给了可自动化的质检：用 Pillow（Python 的图像处理库）读 RGBA，取 `getchannel(&quot;A&quot;).histogram()[0]` 统计完全透明像素占比，防止模型把灰白棋盘格画成实心像素。文中实测四件商品图的完全透明像素占 45.84%–77.47%，两张图表是 69.28% / 74.35%。今天花 1 小时配好 OpenAI API key（调用接口的密钥），挑「跨季节活动页」跑一遍：先只改提示词、不改代码，看四张商品图能否复用同一套品牌后缀；再用 Alpha 质检脚本判断哪张是假透明；最后让 Codex（OpenAI 的编码智能体，能自己读代码、改代码）把四张图拼成可切换四季的落地页。边界：需要 OpenAI API key；文中的示例图和截图保留自 GPT Image 2 版本，不是 2.5 的实测跑分；生图模型画出的图表文字和数值必须人工核对，正式财务报表还是用 Matplotlib / ECharts（两种用代码画图表的工具）这类确定性代码渲染。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7718228467153813519" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7718228467153813519</a></p>
     <div class="who">雷达简报 2026-12-13 · 条目 2026-12-13-02</div>
   </div>
 </div>
