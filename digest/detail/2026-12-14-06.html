@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open Factory Spec + CodeAF：把几十个智能体组织成软件工厂 · 雷达详情</title>
+<title>JetBrains 复盘：IDE 退居二线，编码智能体与软件工厂怎么接 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>Open Factory Spec + CodeAF：把几十个智能体组织成软件工厂</h1>
+      <h1>JetBrains 复盘：IDE 退居二线，编码智能体与软件工厂怎么接</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-14-06" data-date="2026-12-14" data-t="Open Factory Spec + CodeAF：把几十个智能体组织成软件工厂"
-        data-o="把几十个编码智能体组织成一条软件生产线。" data-hd="1">☆</button>
+        data-id="2026-12-14-06" data-date="2026-12-14" data-t="JetBrains 复盘：IDE 退居二线，编码智能体与软件工厂怎么接"
+        data-o="JetBrains 复盘 IDE 与智能体的分工。" data-hd="1">☆</button>
     </div>
-    <div class="lead">把几十个编码智能体组织成一条软件生产线。</div>
+    <div class="lead">JetBrains 复盘 IDE 与智能体的分工。</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost slow">半天（读规范加对照现有流程；要落地还需读两个仓库）</span>
-      <span class="src">cn:juejin</span>
+      <span class="cost slow">1 小时（读完，拿一条改动跑交叉审查）</span>
+      <span class="src">cn:infoq</span>
     </div>
-    <img src="https://tonybai.com/images/wp-content/uploads/2026/ai-software-factory-open-factory-spec-codeaf-4.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>这篇 12-13 的掘金长文拆了两个东西：Warp 12-10 开源的 Open Factory Spec（OFS，一套用 YAML（一种缩进式的结构化配置格式）描述软件工厂的开放规范），和 Agent-Field 开源的 CodeAF（一座用 Go（一种编译型编程语言）写的软件工厂，单二进制、Apache 2.0（一种开源许可证）、仍标注早期预览）。OFS 的核心思想是「软件工厂本身也像软件一样被定义、版本控制、审查和复现」：Factory 是总配置，Workers 是岗位，Blueprints 把交付流程写成 Stage（阶段）+ Transition（流转条件）+ Gate（人工审批关口），Automations 管事件触发，Runners 管执行环境，Governance 管权限，Evaluation 用 Scorer（评分器）和 benchmark（固定任务集评测）回答「工厂有没有变好」。</p><p>CodeAF 是把这些理念落到工程的一个实现，但作者明确说它不是 OFS 的官方实现，也不保证配置格式兼容。它用 Go 单二进制交付，把一个请求拆成多个任务，每个任务用自己的仓库副本和分支，避免并行智能体抢同一个工作目录；执行单元拆成 senior-dev（编码）、sec（安全审计）、review（合并请求审查），其中 sec 和 review 主要只读，不擅自改代码。它还按 Worker、Planner、Checker 三个席位配不同模型，支持无界面执行，方便进 CI（持续集成，每次提交自动跑测试的流水线）、脚本和定时任务。</p><p>评测数字要带着边界看：CodeAF 的 senior-dev 在 DeepSWE（一个编码智能体评测集）上跑 113 个 Issue（工单）、解决 62 个，解决率 54.9%，每个解决任务成本 39.9 美分；这是项目方自报、单一模型（DeepSeek V4 Flash）、特定版本的结果，不代表所有任务。对在 Gitea 上跑 wayfinder 的人来说，最值得抄的是三件事：把人工审批做成流程里的 Gate，而不是靠提示词提醒；给不同岗位不同的读写权限；用固定 Git SHA（一次提交的编号）的任务集来比较配置，而不是凭感觉。我没有 clone 两个仓库，只读了文章和文中链接。</p>
-    <h2>要点</h2><ul><li>OFS 12-10 开源，MIT 许可证（一种宽松的开源许可）；Factory、Workers、Blueprints、Automations、Runners、Governance、Evaluation 七块。</li><li>Blueprint = Stage + Transition + Gate；人工 Gate 之外还要靠 Git 分支保护做底层权限。</li><li>CodeAF 用 Go 单二进制、Apache 2.0、早期预览；独立仓库副本 + 分支做任务隔离。</li><li>执行单元拆成 senior-dev / sec / review；sec 与 review 以只读为主；按 Worker、Planner、Checker 分席位选模型。</li><li>DeepSWE 113 个 Issue 解决 62 个（54.9%），每个解决任务 39.9 美分；项目方自报、单一模型；OFS 是规范不是运行时，CodeAF 不是 OFS 官方实现。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你在 Gitea 上跑 wayfinder，迟早要从「一个人盯一个智能体」变成「几十个任务并行」；这篇把瓶颈说清楚了：不是模型不够聪明，是任务调度、工作区隔离、权限和结果评测没有工程化。今天花半天读 OFS 的目录结构和 CodeAF 的 subharness（子执行单元）设计，拿你现有的一条 wayfinder 流程对照，重点看三件事：哪些阶段该设人工 Gate（审批关口）；哪些 Worker 应该只读；你的评测能不能固定到一个 Git SHA（一次提交的编号）上。边界：CodeAF 还是早期预览，54.9% 的 DeepSWE（一个编码智能体评测集）解决率是项目方自报、单一模型（DeepSeek V4 Flash）、113 个任务；OFS 是规范不是运行时；我没有 clone 两个仓库，只读了文章与链接。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7718234148388782080" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7718234148388782080</a></p>
+    
+    <h2>摘要 · 译自原文</h2><p>JetBrains CEO Kirill Skrygan 在访谈里复盘：IDE 会退居辅助工具，不再是主要工具，但开发者仍要对交付的代码负责，调试、性能分析、代码审查仍需要 IDE。Junie 在 2025 年 1 月就开了早期访问，比 Claude Code 更早，但 Claude Code 用 CLI 形态和大规模补贴改变了竞争格局——用户付 100 美元订阅能拿到约 13,000 美元的用量，JetBrains 打不起补贴战。于是他们转向成本效率和可扩展性：把 IDE 的查找引用、代码分析能力做成 IDE CLI 喂给 Claude Code 和 Codex；Netflix 的案例里，组织 token 消耗最多降 30%。</p><p>产品层面，Junie Eco 用前沿模型做推理和规划，把子任务交给更便宜的模型，成本降到原来的 1/2 到 1/3；Junie 也移植成 Pi 的插件，复用插件生态。软件工厂方面，Kirill 认为界面本身两分钟就能 Vibe Coding（用自然语言让 AI 直接写代码）出来，真正的壁垒是身份认证、权限、计费、成本优化、记忆机制，所以未来软件应该 API 优先、UI 其次；JetBrains 想做的是这些组织级底座，而不是又一个固定工作流的软件工厂。</p><p>最可直接抄的是多 Harness 交叉审查：同一个任务先让 Claude Code 写代码、修问题，再让 Codex Astra 审一遍，再让 Junie Grok 或 Junie Neon 审一遍；他说 P1、P2 级问题明显更多，代码更整洁，潜在影响范围更小。他还判断 Harness 不会被模型吞并——只要相关知识不进训练数据，私有上下文、知识体系和编排就仍然需要 Harness；未来两三年会出现大量不同的 Harness，云端 ADE（智能体开发环境）和自进化软件工厂是接下来 1–3 个月的热点。</p>
+    <h2>要点</h2><ul><li>IDE 退居辅助工具；Junie 2025-01 起步早于 Claude Code，输在 CLI 形态与补贴。</li><li>IDE CLI 增强 Claude Code/Codex，Netflix 组织 token 消耗最多降 30%。</li><li>Junie Eco 用前沿模型规划、便宜模型执行，成本降到 1/2–1/3。</li><li>软件工厂的护城河是身份、权限、计费、成本、记忆，不是界面。</li><li>多 Harness 交叉审查能发现更多 P1/P2；云端 ADE 与自进化工厂是下一波。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你在 Gitea 上跑 wayfinder，迟早要回答「IDE、编码智能体、软件工厂各占什么位置」；这篇给了一个可抄的实践：同一个任务先让 Claude Code 写，再让 Codex Astra 和 Junie 交叉审查，受访者说 P1/P2（缺陷严重级别）问题明显更多、代码更整洁。今天 1 小时读完，挑一条你最近的生产改动，按「写—交叉审—人审」跑一遍，重点看三件事：交叉审能不能抓到单模型漏掉的问题；多花的 token 值不值；哪些环节必须留人工 Gate（审批关口）。边界：这是厂商 CEO 的访谈，Netflix 的 30% 和 P1/P2 收益都是自述，没有独立数据；软件工厂产品与 JetBrains 商业利益相关。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://www.infoq.cn/article/RJ7irfhhxdy5PpNDCpQh" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/RJ7irfhhxdy5PpNDCpQh</a></p>
     <div class="who">雷达简报 2026-12-14 · 条目 2026-12-14-06</div>
   </div>
 </div>
