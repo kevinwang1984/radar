@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ACE Music v1 Flash：8GB 显存能跑的开源音乐生成模型 · 雷达详情</title>
+<title>Remotion 渲染超时：0.566 秒空洞与 8.3 秒 GOP 的排查 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>ACE Music v1 Flash：8GB 显存能跑的开源音乐生成模型</h1>
+      <h1>Remotion 渲染超时：0.566 秒空洞与 8.3 秒 GOP 的排查</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-14-03" data-date="2026-12-14" data-t="ACE Music v1 Flash：8GB 显存能跑的开源音乐生成模型"
-        data-o="在 8GB 显存笔记本上生成整首歌。" data-hd="1">☆</button>
+        data-id="2026-12-14-03" data-date="2026-12-14" data-t="Remotion 渲染超时：0.566 秒空洞与 8.3 秒 GOP 的排查"
+        data-o="逐帧渲染超时时，用 ffprobe 定位坏素材。" data-hd="1">☆</button>
     </div>
-    <div class="lead">在 8GB 显存笔记本上生成整首歌。</div>
+    <div class="lead">逐帧渲染超时时，用 ffprobe 定位坏素材。</div>
     <div class="metaline">
-      <span class="chip tool">小而美</span>
-      <span class="cost slow">1 小时（8GB 显存；下权重跑一首 30 秒）</span>
-      <span class="src">hf:spaces-trending</span>
+      <span class="chip cn">中文</span>
+      <span class="cost slow">1 小时（照抄素材体检和转码参数，拿 3 条素材试）</span>
+      <span class="src">cn:juejin</span>
     </div>
-    
-    <h2>摘要 · 译自原文</h2><p>（未能抓取 Hugging Face 模型卡与 GitHub 仓库原文，以下据 IT之家与网易转载）。ACE Music 12-12 宣布开源 ACE Music v1 Flash，这是 v1 专为本地推理训练的版本。它的做法是以 Qwen3.5 2B（20 亿参数的语言模型）为基础，把它改成循环 Transformer（把同一组注意力层反复执行多次的网络结构），再配 DiT（Diffusion Transformer，扩散模型的一种主干结构）和音频解码器；官方称能在本地以快于播放的速度流式生成整首歌。输入是文字描述和可选歌词，输出最长 10 分钟的 48 kHz（每秒 4.8 万个采样点）立体声歌曲，支持 30 种语言演唱，也能生成纯音乐。</p><p>速度是它最突出的指标：RTX 5090 上 4.4 秒就能听到首段音频，一首 3 分 40 秒的歌 55 秒生成完；M5 Max 首段 10.7 秒；最低可在 8GB 显存的笔记本显卡上跑，支持 Apple 芯片、NVIDIA、AMD、Vulkan（一种跨平台图形接口）和 CPU（处理器）。它还能先用 ABC 记谱法（用字母记录旋律与和弦的文本记谱法）写出主旋律和和弦，再按用户的修改生成音乐，或翻唱用户提供的歌曲——这比纯文字提示更容易控制段落和和声走向。</p><p>对内容平台的含义很直接：批量给短视频配 BGM（背景音乐）、做变体、做翻唱时，本地生成不用按分钟付费，也不会因为素材库下架而断供。但边界要写清楚：报道说它开源，我没有读到仓库里的许可证原文，商用前必须自己确认；4.4 秒、55 秒都是官方口径，没有独立复现；48 kHz 只是采样率，不代表音质；中文演唱的咬字、长段落的结构一致性，都要拿你自己的歌词跑一遍才知道。我读了 IT之家与网易转载，没有下权重、没有生成音频。</p>
-    <h2>要点</h2><ul><li>以 Qwen3.5 2B 为基础改成循环 Transformer，配 DiT 与音频解码器；本地流式生成。</li><li>最长 10 分钟、48 kHz 立体声、30 种语言演唱，也可生成纯音乐。</li><li>8GB 显存起步；RTX 5090 首段 4.4 秒、3 分 40 秒歌 55 秒；M5 Max 首段 10.7 秒。</li><li>支持 ABC 记谱法写旋律与和弦后再改，也能翻唱用户提供的歌。</li><li>支持 Apple 芯片、NVIDIA、AMD、Vulkan、CPU；许可证与商用条款未核实，官方数字未独立复现。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你做「一句话成片」，BGM（背景音乐）和音效是画面之外的另一半成本；本地生成意味着批量给几十条片子配乐时不用按分钟付费，也不怕版权素材下架。它还能先用 ABC 记谱法（用字母记录旋律与和弦的文本记谱法）写主旋律和和弦，再让模型按你的修改生成，或翻唱你给的歌——这比「抽卡式」整段生成更可控。今天 1 小时挑一台 8GB 显存以上的机器，下权重跑一首 30 秒 BGM，重点看三件事：中文歌词的咬字和断句；改两个和弦后整首是不是只动对应段落；生成 3 分钟片的耗时和显存峰值。边界：开源许可证与商用条款我没读到原文（GitHub/Hugging Face 直连被拦），商用前要自己确认；官方数字是自家测试，没有独立复现；48 kHz 只说明采样率，不等于音质。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://huggingface.co/ACE-Music/ACE-Music-V1-Flash（报道：https://www.ithome.com/1/040/982.htm）" target="_blank" rel="noopener noreferrer">https://huggingface.co/ACE-Music/ACE-Music-V1-Flash（报道：https://www.ithome.com/1/040/982.htm）</a></p>
+    <img src="https://d4w-public-dev.oss-cn-beijing.aliyuncs.com/client/735795305928560640/mcp/blog-images/1797215974699_bugoyi.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>复现：同一个工程两次渲染，第一次卡在第 336 帧、重试卡在第 6 帧，报 `waiting for the page to render at frame 336 (123s)`；renderMedia 一次产出整片，前面截好的帧全作废。监控先被 CPU 打满带偏，后来发现是容器 CPU 配额被并发吃满——Node（JavaScript 的运行环境）的 `os.cpus().length` 在容器里读到宿主机核数，不认配额；内存和 H.265（一种视频编码）都不是原因。</p><p>根因：ffprobe 的包级扫描显示第一个视频包 pts（显示时间戳）是 0.566 秒（容器声称从 0 开始，但 0 到 0.566 秒没有画面），全片只有 2 个关键帧、间隔 8.3 秒。素材是用 `ffmpeg -ss 起点 -c copy` 流拷贝切过的：不重新编码，切点落在两个关键帧之间就会留下「有时间、没画面」的空洞；录屏本身关键帧稀，切完只剩两个。逐帧截图每到并行分块的入口帧就要从零 seek（跳到指定时间点），踩中空洞或长 GOP 就要连续解两百多帧，等到超时。</p><p>修复分四步：入库体检（编码不是 h264、像素格式不是 yuv420p（一种常见视频编码和像素格式）、首包时间大于 50ms、最大关键帧间隔大于 2 秒、分辨率超过成片 2 倍，命中任一条就重编码）；风险素材用 tpad 的 clone 模式拿第一帧补洞（不裁掉，避免后续时间点错位）、GOP 设为 15–120 帧（约 1 秒）、crf 18（画质参数）、`-an`、faststart（把索引放到文件头，便于边下边播）；解析错误里的帧号，按和时间轴相同的口径映射回分段和原始素材；把体检前移到用户导入时，并在渲染前额外采样各分块入口帧，并发改为显式配置。</p>
+    <h2>要点</h2><ul><li>两次失败分别在第 336 帧和第 6 帧，都是并行分块的入口帧。</li><li>ffprobe 发现首包 0.566 秒、只有 2 个关键帧、间隔 8.3 秒。</li><li>五条风险规则：编码、像素格式、首包时间、关键帧间隔、分辨率。</li><li>转码：tpad clone 补洞、GOP 15–120 帧、crf 18、`-an`、faststart。</li><li>把帧号自动归因到分段/素材，并把体检前移到用户导入时。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你做视频合成，用户上传的素材来源杂，播放器能顺着播不代表浏览器能跳到任意一帧；这篇把「超时」拆成可自动检查的素材体检（编码、像素格式、首包时间、最大关键帧间隔、分辨率），并给了 tpad（ffmpeg 的补帧滤镜）补洞、GOP 压到约 1 秒、按帧号归因到分段、渲染前预检入口帧的完整做法。今天 1 小时把它的 ffprobe 检查抄进你的素材入库流程，拿 3 条真实用户素材跑一遍，重点看三件事：命中风险规则的比例；转码后渲染超时是否消失；tpad 补洞带来的定格能不能接受。边界：转码有成本、crf 18（画质参数，越小越清晰）有轻微画质损失；tpad 只补第一帧，空洞处会短暂定格；尾部空洞和有音轨的空洞没处理；帧归因只能定位到分段和主素材。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7718748968012611620" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7718748968012611620</a></p>
     <div class="who">雷达简报 2026-12-14 · 条目 2026-12-14-03</div>
   </div>
 </div>
