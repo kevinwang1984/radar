@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GPT-6.3 Astra 的视频与 3D：不靠视频模型，靠写代码渲染 · 雷达详情</title>
+<title>ACE Music v1 Flash：8GB 显存能跑的开源整首歌生成模型 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>GPT-6.3 Astra 的视频与 3D：不靠视频模型，靠写代码渲染</h1>
+      <h1>ACE Music v1 Flash：8GB 显存能跑的开源整首歌生成模型</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-14-04" data-date="2026-12-14" data-t="GPT-6.3 Astra 的视频与 3D：不靠视频模型，靠写代码渲染"
-        data-o="用代码生成 2D 动画和 3D 场景的模型。" data-hd="1">☆</button>
+        data-id="2026-12-14-04" data-date="2026-12-14" data-t="ACE Music v1 Flash：8GB 显存能跑的开源整首歌生成模型"
+        data-o="在 8GB 显存笔记本上生成整首歌。" data-hd="1">☆</button>
     </div>
-    <div class="lead">用代码生成 2D 动画和 3D 场景的模型。</div>
+    <div class="lead">在 8GB 显存笔记本上生成整首歌。</div>
     <div class="metaline">
-      <span class="chip people">跟人</span>
-      <span class="cost slow">1 小时（有 ChatGPT 订阅；视频/3D 走 Codex 或工作模式）</span>
-      <span class="src">people:simonwillison</span>
+      <span class="chip tool">小而美</span>
+      <span class="cost slow">1 小时（8GB 显存；下权重或开 Space 跑一首 30 秒）</span>
+      <span class="src">hf:spaces-trending</span>
     </div>
-    <img src="https://static.simonwillison.net/static/2026/triptych.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>Simon Willison 在 Astra 开放 48 小时后做了一组实测，结论是它在 2D/3D 动画和建模上很强，但实现路径和「文生视频」不同。OpenAI 今年已经停掉 Sora（OpenAI 原来的视频生成模型），Astra 改用 image_gen（内置生图工具）先生成 6 张三联参考图，再自己写一个 C++（一种编译型编程语言）动画引擎：1,635 行 C++、660 行 Python（一种编程语言）、158 行 JavaScript（网页脚本语言）。其中 `tears.h` 是眼泪的流体模拟，`money.h` 用代码生成旋转硬币和飘动钞票，`cycling.h` 把鹈鹕图片的腿部分离出来再变形，做出蹬车动作。</p><p>声音和字幕也是拼出来的：旁白用 CMU Flite（轻量语音合成引擎），由 Python 的 ctypes（Python 调用 C 函数的库）调用；配乐用 Python 驱动 FluidSynth（一个软件合成器）加 TimGM6mb 音色库；字幕用 type.js 和两款字体逐帧渲染。3D 侧，他让 Astra 在 Blender（开源 3D 建模软件）里做一只鸮鹦鹉，首帧羽毛很惊艳，但播放时脸和身体对不上——打开 130MB 的 .blend 文件才发现，它只建了镜头里看得见的部分，鸟没有腿和脚。其他人用 Astra 做出的 Three.js（浏览器里的 3D 库）场景包括 38,219 棵树的 184 英亩园林、旧金山 Sutro Baths 和一座可漫游的废弃泳池。</p><p>值得学的是方法：让模型写确定性代码加静态图，再逐帧渲染，产物可改、可复现、能进版本库；代价是它只解决「镜头里看得见」的部分，复杂物理、长镜头和真实材质仍会露馅。作者用的是每月 200 美元的套餐、开 Ultra（高算力档），并称 6.3 相对 6.2 有 3 倍额度，所以默认用 Ultra 仍在预算内。边界：Astra 模型本体 12-12 已评，这篇补的是视频/3D 实测；没有独立跑分，成品质量高度依赖提示词；我读了原文，没有复跑这些实验。</p>
-    <h2>要点</h2><ul><li>Sora 已停；Astra 用 image_gen 生成 6 张三联图，再写 C++ 动画引擎逐帧渲染。</li><li>1,635 行 C++、660 行 Python、158 行 JavaScript；`tears.h` 做流体、`money.h` 做硬币、`cycling.h` 做腿部形变。</li><li>旁白用 Flite，配乐用 FluidSynth，字幕用 type.js；都是可检查的代码与素材。</li><li>3D 侧能在 Blender 建 130MB 场景，但只建可见部分（鸟没有腿脚）；Three.js 场景有 38,219 棵树。</li><li>作者用每月 200 美元套餐的 Ultra 档；6.3 相对 6.2 有 3 倍额度；无独立跑分。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你做视频生成和画布，这条给出的是和「文生视频模型」不同的路线：模型写确定性代码加静态图，再逐帧渲染。好处是可改、可复现、可进版本库；缺点是它只建镜头里看得见的部分（Blender 那只鸟没有腿和脚），复杂物理和长镜头仍会露馅。今天 1 小时用 Codex 或 ChatGPT 的工作模式，开 Ultra（高算力档）拿一个 10 秒分镜试一遍，重点看三件事：产出是「代码加素材」还是不可改的视频；改一句分镜后是不是只重跑对应镜头；3D 场景的相机运动和材质能不能导出到你现有引擎。边界：Astra 模型本体 12-12 已评，今天补的是 48 小时内的视频/3D 实测；作者用的是每月 200 美元套餐，3 倍额度是相对 6.2 的说法；没有独立跑分，成品质量依赖具体提示词。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/" target="_blank" rel="noopener noreferrer">https://simonwillison.net/2026/Dec/13/astra-is-a-beast/</a></p>
+    
+    <h2>摘要 · 译自原文</h2><p>ACE Music 在 12-12 开源 V1 Flash，专为本地推理训练：把 Qwen3.5-2B 改成循环 Transformer，24 层物理权重展开成 32 层有效深度（8 层 prelude、8 层 recurrent block 跑两遍、8 层 coda），配 DiT 与音频解码器；按描述和可选歌词生成最长 10 分钟的 48 kHz 立体声歌曲，支持 30 种语言演唱和纯音乐。它先用 ABC 记谱法写出旋律和和弦，再按修改生成；也能翻唱用户给的歌，保留原曲旋律和和弦，翻唱最长 240 秒。</p><p>速度与硬件：RTX 5090 首段 4.4 秒、3 分 40 秒的歌 55 秒生成完；M5 Max 首段 10.7 秒；INT4、FP8、MXFP8（三种低精度数值格式）变体可在 8GB 消费级显存跑，支持 Apple 芯片、NVIDIA、AMD、Vulkan（一种跨平台图形接口）和 CPU。Hugging Face Space 用 ZeroGPU（Hugging Face 的按需共享 GPU），语言模型 4 bit，DiT 和解码器跑 PyTorch（一个深度学习框架）；也能本地装，支持 vLLM（一种高吞吐的模型推理服务）。它是流式的：先听到开头，后面继续生成，最后导出 MP3 或 FLAC；Space 还提供 compose API（程序调用接口）和 workflow 画布。</p><p>能力与边界：WildSongBench 192 条 prompt 上 SongBench 均分 6.582，高于 YuE2 的 6.494；AA 人声榜 Elo（对局评分）1158 第一（截至 12-03）；整体指数 83.28，落后闭源 Mureka 9 的 83.94。权重是 ACE Music 社区许可，Qwen 底座和推理代码是 Apache 2.0；翻唱用的 SheetSage2 是 CC BY-NC 4.0，只能非商用。官方跑分是自测，没有独立复现；48 kHz 是采样率，不等于音质。</p>
+    <h2>要点</h2><ul><li>最长 10 分钟、48 kHz 立体声、30 种语言，可纯音乐。</li><li>24 层物理权重循环成 32 层有效深度；8GB 显存可跑 INT4/FP8/MXFP8。</li><li>RTX 5090 首段 4.4 秒、3:40 歌 55 秒；M5 Max 首段 10.7 秒。</li><li>流式生成，边听边生成，最后导出 MP3/FLAC；支持 ABC 谱与翻唱。</li><li>许可：社区许可 + Apache 2.0 底座；翻唱 SheetSage2 为 CC BY-NC 4.0。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你做「一句话成片」，BGM（背景音乐）和音效是画面之外的另一半成本；本地生成意味着批量配乐不按分钟付费，也不怕素材下架。它还是流式的：先听到开头，后面继续生成，最后下载 MP3/FLAC（两种音频格式）。今天 1 小时挑一台 8GB 显存以上的机器（或直接开 Hugging Face Space（一个在线 demo 托管服务）），跑一首 30 秒 BGM，重点看三件事：中文歌词的咬字和断句；改两个和弦后是不是只动对应段落；3 分钟片的耗时和显存峰值。边界：权重是 ACE Music 社区许可（Qwen 底座与推理代码 Apache 2.0，一种宽松开源许可），商用前要自己读条款；翻唱用的 SheetSage2 是 CC BY-NC 4.0（禁止商用的知识共享许可）；官方跑分是自测，没有独立复现；48 kHz 只是采样率，不等于音质。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://huggingface.co/spaces/ACE-Music/ACE-Music-V1-Flash" target="_blank" rel="noopener noreferrer">https://huggingface.co/spaces/ACE-Music/ACE-Music-V1-Flash</a></p>
     <div class="who">雷达简报 2026-12-14 · 条目 2026-12-14-04</div>
   </div>
 </div>
