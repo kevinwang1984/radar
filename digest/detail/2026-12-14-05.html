@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>create-canvas：让智能体给现有项目加一块自由画布 · 雷达详情</title>
+<title>GPT-6.3 Astra：比 Fable 5.2 低约 4 倍成本，差 1 分 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>create-canvas：让智能体给现有项目加一块自由画布</h1>
+      <h1>GPT-6.3 Astra：比 Fable 5.2 低约 4 倍成本，差 1 分</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-14-05" data-date="2026-12-14" data-t="create-canvas：让智能体给现有项目加一块自由画布"
-        data-o="让智能体给现有项目加一块可自由摆放的画布。" data-hd="1">☆</button>
+        data-id="2026-12-14-05" data-date="2026-12-14" data-t="GPT-6.3 Astra：比 Fable 5.2 低约 4 倍成本，差 1 分"
+        data-o="用统一榜单看清 Astra 的能力与成本。" data-hd="1">☆</button>
     </div>
-    <div class="lead">让智能体给现有项目加一块可自由摆放的画布。</div>
+    <div class="lead">用统一榜单看清 Astra 的能力与成本。</div>
     <div class="metaline">
-      <span class="chip other">其他</span>
-      <span class="cost fast">15 分钟（npx（Node.js 自带的包执行器，Node.js 是 JavaScript 的运行环境）安装，拿一个现有 React 项目试）</span>
-      <span class="src">weekly:skills-sitemap-diff</span>
+      <span class="chip method">方法</span>
+      <span class="cost fast">15 分钟（读榜单，对照一条现有流程）</span>
+      <span class="src">hn:stories</span>
     </div>
-    
-    <h2>摘要 · 译自原文</h2><p>create-canvas 是 ibelick 发布的一个技能（skill，给智能体读的一份操作说明），目标不是「再做一个设计工具」，而是在现有项目里加一块自由画布：内容仍然留在源码里，模型改源码，画布把内容变成活的、有名字、可拖动、可引用的卡片。它要求智能体先读仓库规则、路由、组件公开接口、主题、设计令牌（颜色、间距等统一变量）和测试，再找项目里是不是已经有画布，避免重复造。</p><p>落地顺序写得很具体：先做一个安全的实时预览、一个可读标签和一个独立的拖动手柄，确认能挂载；再加内容注册表；最后才加复制、相机控制、现有主题和布局保存。代码组织上，相机与摆放逻辑要和预览、测试数据分开，不另造框架；不能为了画布去改组件源码、导出、样式或行为，组件也不能反过来依赖画布代码。涉及新增依赖、改共享代码、把画布公开时，必须先问人。</p><p>页面显示 1.5K 安装、仓库 3.1K star（收藏数）、14 天前首次出现，两项安全审计通过，Snyk（一个依赖安全扫描服务）为 Warn（警告级）。它面向 React（一个前端界面库）/ Next（一个 React 全栈框架）项目，页面只展示 SKILL.md，没有配套运行时；如果你的项目不是前端，收益有限。对做画布产品的人来说，它更像一份「增量加画布」的施工顺序，而不是现成组件库；我读了 SKILL.md 的公开部分，没有实际安装。</p>
-    <h2>要点</h2><ul><li>安装：用 npx（Node.js 自带的包执行器，Node.js 是 JavaScript 的运行环境）执行 `npx skills add https://github.com/ibelick/skills --skill create-canvas`。</li><li>内容留在源码，画布只做活的、可命名、可拖动、可引用的视图；不改组件源码与行为。</li><li>先一个实时预览 + 标签 + 独立拖动手柄，再加注册表、复制、相机、主题和布局保存。</li><li>相机与摆放逻辑要和预览、测试数据分开；新增依赖、改共享代码、公开画布前必须问人。</li><li>1.5K 安装、3.1K star、14 天前首现；面向 React/Next，页面只展示 SKILL.md；两项审计通过，Snyk 为 Warn。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你做画布工作流，最怕「为了演示再写一套壳」；这个技能把增量路径写死了：先一屏能跑，再逐步加能力，而且不允许改组件源码、样式或导出。今天 15 分钟在一个 React（前端界面库）项目里装它，让它给现有 3 个组件搭一块画布，重点看三件事：它是否复用了你的设计令牌（颜色、间距等统一变量）和权限；预览是否真的挂载，而不是截图；拖动、命名、复制和保存布局够不够用。边界：1.5K 安装、14 天前首次出现，只有 SKILL.md 没有配套库；它面向 React / Next（一个 React 全栈框架）项目，页面只展示 SKILL.md，没有配套运行时；非前端项目收益有限；两项安全审计通过，Snyk 为 Warn（警告级）。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://www.skills.sh/ibelick/skills/create-canvas" target="_blank" rel="noopener noreferrer">https://www.skills.sh/ibelick/skills/create-canvas</a></p>
+    <img src="https://cdn.sanity.io/images/6vfeftx9/articles/ca901d24b285ac9a68a3210cf61e85e252254d40-905x1000.png?w=1200&amp;auto=format" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>Artificial Analysis 12-11 的评测：GPT-6.3 Astra 在 Intelligence Index 拿到 64 分，排第 2，只比 Claude Fable 5.2 的 65 分低 1 分，高于 Gemini 4 Neon 的 62 分；比 GPT-6.2 Astra 提升 2 分。成本上，每个 Intelligence Index 任务 6.13 美元，Fable 5.2 是 26.54 美元，Gemini 4 Neon 是 6.44 美元；它的输出 token 约为 Fable 5.2 的 1/6，4 个档位落在成本-任务帕累托前沿。定价是 272K 输入 token 以下每百万输入 8 美元、输出 40 美元；以上输入 16 美元、输出 60 美元，按整次请求算。</p><p>强项：Terminal-Bench-Science（科学任务终端评测）83% 第一；AA-Briefcase 的知识工作 Elo 涨 113 到 1755，是非 Anthropic 模型里最高；FrontierCode-AA 2.0（编码评测）48%，差 Fable 5.2 1 分；Codex 配 Astra 在 Coding Agent Index 拿到 55，排第 5；人格榜 Warmth 从 63 到 81 百分位、Imagination 从 59 到 83 百分位。弱项：AA-Omniscience（知识诚实度评测）幻觉率升 5 点到 64%，AutomationBench-AA（自动化任务评测）降 1 点到 76%。</p><p>新的持续推理模式（persistent reasoning）给的是截止时间而不是 effort（算力档位），最长 24 小时；指数 63，介于 xhigh 和 max 之间，成本是 max 的 3 倍；编码 48（比 max 高 3），但 Terminal-Bench-Science 79%（比 max 低 4）。结论：它适合长上下文、成本敏感的智能体流程；不适合要求最低幻觉率或最高科学推理的场景。</p>
+    <h2>要点</h2><ul><li>指数 64，第 2，仅比 Fable 5.2 低 1 分，高于 Gemini 4 Neon 2 分。</li><li>每任务 6.13 美元 vs 26.54 美元，输出 token 约为 1/6。</li><li>4 个档位在成本-任务帕累托前沿；缓存读写占 4.28 美元。</li><li>持续推理最长 24 小时，指数 63，成本是 max 的 3 倍。</li><li>弱项：幻觉率 64%（+5 点）、AutomationBench 76%（-1 点）。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你给 wayfinder 和画布选模型，不能只看榜单第一：Astra 用 1 分换约 4 倍成本，还把「持续推理」（persistent reasoning，给一个截止时间而不是算力档位，最长 24 小时）做成新模式。今天 15 分钟读完这张表，拿你手上最贵的一条智能体流程对照，重点看三件事：你的任务是不是长上下文（缓存读写占 4.28 美元，是成本大头）；输出 token 只有约 1/6 会不会影响长文和代码质量；64% 的幻觉率（AA-Omniscience，不知道时敢不敢说不知道）你能不能接受。边界：这是单一机构的合成指数，不是你的业务评测；272K 输入 token 以上价格变成输入 2 倍、输出 1.5 倍，按整次请求算；持续推理在 Terminal-Bench-Science（科学任务终端评测）反而比最高档低 4 分。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence" target="_blank" rel="noopener noreferrer">https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence</a></p>
     <div class="who">雷达简报 2026-12-14 · 条目 2026-12-14-05</div>
   </div>
 </div>
