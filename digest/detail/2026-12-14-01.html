@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>mshare：给本地网页加口令和过期时间，再发给别人 · 雷达详情</title>
+<title>shot-scraper video：让智能体把网页操作录成演示视频 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>mshare：给本地网页加口令和过期时间，再发给别人</h1>
+      <h1>shot-scraper video：让智能体把网页操作录成演示视频</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-14-01" data-date="2026-12-14" data-t="mshare：给本地网页加口令和过期时间，再发给别人"
-        data-o="把本地网页变成带口令、会过期的分享链接。" data-hd="1">☆</button>
+        data-id="2026-12-14-01" data-date="2026-12-14" data-t="shot-scraper video：让智能体把网页操作录成演示视频"
+        data-o="用 YAML 剧本把网页操作录成视频。" data-hd="1">☆</button>
     </div>
-    <div class="lead">把本地网页变成带口令、会过期的分享链接。</div>
+    <div class="lead">用 YAML 剧本把网页操作录成视频。</div>
     <div class="metaline">
-      <span class="chip cn">中文</span>
-      <span class="cost fast">15 分钟（Cloudflare 免费账号；已登录 wrangler（Cloudflare 的命令行工具），有现成 Agent Skill）</span>
-      <span class="src">cn:juejin</span>
+      <span class="chip people">跟人</span>
+      <span class="cost fast">15 分钟（装工具，写一份 3 场景剧本）</span>
+      <span class="src">people:simonwillison</span>
     </div>
-    <img src="https://p3-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/03c57691374449c6a040f16da88d2229~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAgbWlub3JjZWxs:q75.awebp?rk3s=f64ab15b&amp;x-expires=1797787677&amp;x-signature=CSWj%2Byt10IvMYTcIS30U1k%2BOgeA%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>mshare 是作者 minorcell 用 MIT 许可证（一种宽松的开源许可）开源的分享工具，专门解决「把本地 HTML（网页标记语言）报告、交互原型、前端预览发给别人，点开就能看」这件事。它不经过项目作者的服务器，而是完整跑在你自己账号的 Cloudflare（一家提供边缘计算和存储的云服务商）里，用 Worker（边缘计算函数）、R2（对象存储）和 KV（键值存储）托管。部署后一条命令就能发布：`mshare deploy ./q4-report.html --slug q4-report`，得到一条带随机口令的链接；默认 7 天后自动失效并返回 410（已失效），页面还带 noindex（告诉搜索引擎不要收录）。</p><p>它把「默认公开且永久」反过来，给了三种模式：token 模式（链接自带随机口令），验证后写 HttpOnly（脚本读不到的 Cookie 标记）Cookie 并 302 跳转（临时重定向）抹掉地址栏里的口令；password 模式强制走口令门页，支持 Worker 原生限流和可选的人机校验；public 模式免认证，但默认仍不收录，只有显式加参数才放开搜索引擎。安全边界做得比较细：未授权、已过期或已撤回的分享，连 JS（网页脚本）、CSS（网页样式）、JSON（结构化数据）这些子资源都一起返回 401（未授权）/410；Cookie 作用域锁在单个 slug（链接里的短名）下，拿到 A 分享的链接碰不到 B 分享的文件；如果配了独立的管理域名，管理后台和分享域名在浏览器同源层面就隔开。</p><p>工程上，作者称单测覆盖率达到 100%，CI（持续集成，每次提交自动跑测试的流水线）还会跑真实 Wrangler/Miniflare（Cloudflare 的本地模拟运行时）端到端测试，把鉴权、Cookie 隔离、跨站请求伪造（CSRF）和双域名隔离都锁进自动化门禁；另外用每日定时任务清理过期分享、旧版本和超过 24 小时的孤儿上传。部署这一步也做成了 Agent Skill（给智能体读的操作说明）：把一段话交给 Claude Code、Codex 这类编码智能体，它会探测环境、幂等创建 KV 与 R2、本地生成密钥并通过管道写入 Cloudflare Secrets（密钥）、部署 Worker，最后验收 `mshare login`。我没有实际部署，微信内的打开效果和手机端兼容性需要你本地验证。</p>
-    <h2>要点</h2><ul><li>MIT 开源；Cloudflare Workers + R2 + KV，数据放在你自己的 Cloudflare 账号里。</li><li>三种模式：token（链接口令）、password（口令门页）、public（公开但仍 noindex）；默认 7 天后 410。</li><li>子资源统一拦截 401/410；Cookie 的 Path 锁到单个分享；可选独立管理域名做同源隔离。</li><li>每日 03:00 定时清理过期分享、旧版本和 24 小时以上孤儿文件；作者称 100% 单测覆盖 + Miniflare 端到端测试。</li><li>有现成 Agent Skill 帮部署；需要 Cloudflare 账号并开通 R2，本机要登录 wrangler（Cloudflare 的命令行工具）。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你常把 AI 生成的 HTML 报告和原型发给同事或客户：微信里直接发文件常打不开，丢公网又怕泄露；mshare 把「临时给人看几天」变成默认私有、默认过期的链接，数据放在你自己的 Cloudflare 账号里。今天 15 分钟在自己的 Cloudflare 账号跑一遍（有现成的 Agent Skill（给智能体读的一份操作说明）帮你建 KV/R2、写密钥、部署），拿一份真实报告发出去，重点看三件事：口令链接在手机微信里能不能直接打开；7 天过期和手动撤回是否符合预期；JS（网页脚本）、CSS（网页样式）和 JSON（结构化数据）这些子资源是不是也被 401/410 拦住。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7718358221707722779" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7718358221707722779</a></p>
+    
+    <h2>摘要 · 译自原文</h2><p>shot-scraper video 是 Simon Willison 的 shot-scraper 命令行工具里的录屏子命令：给一份 YAML storyboard（剧本），它打开起始网址，按场景执行点击、输入、按键、滚动、等待、截图等动作，把整个浏览器画面录成 WebM。剧本可以声明 output、url、viewport（默认 1280×720）、cursor、wait、wait_for、server、scenes；每个 scene 还能在执行前后跑 shell（命令行脚本）或 Python（一种编程语言），动作里也能插入 JS（网页脚本）直接改页面。`--mp4` 会调用 ffmpeg 再导一份 MP4（一种常见视频格式）；`cursor: true` 会注入光标点和点击圈，因为 Playwright 自带的录屏不显示系统光标。</p><p>作者的链接帖把它定位成「帮智能体录下自己工作过程」的工具：格式是给智能体读 `--help` 后自己写的，不是给人手写复杂脚本。这个思路比「让智能体操作鼠标」更稳：剧本可版本化、可重跑，界面改了就重新录一遍；`server:` 还能在录制期间起本地服务，结束后自动关掉。</p><p>边界与成本：只录浏览器页面，不录桌面应用；录屏帧率受机器负载影响；`server:` 启动最多等 30 秒；WebM 在部分聊天软件里兼容性不如 MP4，要装 ffmpeg；认证站点可以用 `--auth` 的 JSON（结构化数据格式）上下文。安装是 `pip install shot-scraper`，再跑一次 `shot-scraper install` 装 Playwright 的 Chromium（Chrome 的开源内核浏览器）。</p>
+    <h2>要点</h2><ul><li>命令：`shot-scraper video storyboard.yml`，`--mp4` 同时出 MP4。</li><li>剧本字段：output、url、viewport、cursor、wait_for、server、scenes。</li><li>动作：click / type / fill / press / scroll / pause / wait_for / open / screenshot / sh / python / js。</li><li>`cursor: true` 注入光标点和点击圈；Playwright 原生录屏不显示光标。</li><li>安装：`pip install shot-scraper` + `shot-scraper install`。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你做视频生成和画布，最缺「把产品实际跑一遍」的素材：手动录屏不可重复，界面一改就得重来。shot-scraper 把演示变成可版本化的 YAML，智能体可以自己写剧本、自己重录。今天 15 分钟装好（`pip install shot-scraper`，再跑一次 `shot-scraper install` 装 Playwright（浏览器自动化库）的 Chromium（Chrome 的开源内核浏览器）），拿你本地一个画布页面写 3 个场景（打开、拖一个节点、导出），重点看三件事：录出的 WebM 在微信里能不能直接播；光标点和点击圈位置准不准；`--mp4` 在你机器上是否一次成功。边界：它只录浏览器页面，不录桌面应用；录屏帧率受机器负载影响；本地服务要在 30 秒内起来。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://simonwillison.net/2026/Dec/13/shot-scraper-video/" target="_blank" rel="noopener noreferrer">https://simonwillison.net/2026/Dec/13/shot-scraper-video/</a></p>
     <div class="who">雷达简报 2026-12-14 · 条目 2026-12-14-01</div>
   </div>
 </div>
