@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Codex 上下文压缩：排查结束、动手修复前该不该压 · 雷达详情</title>
+<title>智能体工具减法：删掉 80% 专用工具，成功率反而到 100% · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>Codex 上下文压缩：排查结束、动手修复前该不该压</h1>
+      <h1>智能体工具减法：删掉 80% 专用工具，成功率反而到 100%</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-15-05" data-date="2026-12-15" data-t="Codex 上下文压缩：排查结束、动手修复前该不该压"
-        data-o="判断何时该压缩上下文、何时该开新会话。" data-hd="1">☆</button>
+        data-id="2026-12-15-05" data-date="2026-12-15" data-t="智能体工具减法：删掉 80% 专用工具，成功率反而到 100%"
+        data-o="删掉大部分工具，让智能体靠文件系统干活。" data-hd="1">☆</button>
     </div>
-    <div class="lead">判断何时该压缩上下文、何时该开新会话。</div>
+    <div class="lead">删掉大部分工具，让智能体靠文件系统干活。</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost fast">15 分钟（读文章，把交接指令模板用在下一次排查）</span>
+      <span class="cost fast">15 分钟（读文章，拿一条智能体流程对照删工具）</span>
       <span class="src">cn:juejin</span>
     </div>
-    <img src="https://p3-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/1c6ebebe9614499f8c9e3aaf9d63e07b~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg546L6Iul6aOO:q75.awebp?rk3s=f64ab15b&amp;x-expires=1797868751&amp;x-signature=NxMwEt2boqv53oAt%2BPpBI25FKZk%3D | https://p3-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/7bd476c864f04bfea59d06df0ffe24b2~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg546L6Iul6aOO:q75.awebp?rk3s=f64ab15b&amp;x-expires=1797868751&amp;x-signature=rSloHDVgj3ABXoQcEe5M%2FB%2B1P4A%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>文章先反驳「窗口用到多少百分比就该压缩」：上下文刚到 50% 也可能该压，到了 94% 也可能不该压，关键看下一步还要不要逐行对照原文。作者给的决策表是：还要逐行对照两段源码或日志就继续当前会话；只剩一处小改动、改完就交付就收尾；不用再逐行看日志、但要沿用本轮结论做一批改动就 `/compact`；凭任务说明和项目文件就能开工、旧讨论用不上就 `/new` 开新会话。排查结束后先写一条「不翻聊天记录也能执行的下一步指令」：写清从哪开始、哪些行为不能变、怎样算通过，列出已验证结论并附日志位置/报错行号/复现命令，没验证的猜测单独标明，缺的信息写「待确认」。</p><p>文章用 Flutter（一种跨平台界面框架）的 Jenkins（持续集成服务）构建失败做例子：把完整日志按构建编号保存、用 `rg`（ripgrep，文本搜索工具）命令 `rg -n -i -C 5 'error:|build failed' ios-build-128.log | head -n 100` 只看报错附近；先确认 VendorSDK 2.3.1 失败、2.3.2 通过、切回 2.3.1 可复现，再决定要不要压缩。要提 Issue 就把报错原文、调用代码和两版接口声明放一起；只是恢复构建则可以记下对照结果和日志位置后压缩。跨天重构时，长期规则写进 AGENTS.md，迁移进度与为什么保留旧别名写进 PROGRESS.md，并把兼容性测试补上，因为 `/compact` 不会替你更新文档或补测试。</p><p>最后算了一笔缓冲账：压缩会改写部分历史，从变化位置起下一次请求可能用不上提示词缓存。以 OpenAI API（程序调用接口）文档费率举例（普通输入 1、读缓存 0.1、写 30 分钟缓存 1.25），把 100K token（约 10 万词元）压到 15K token，两次请求合计保留历史 20、压缩后 20.25；后面反复命中缓存时短摘要才逐渐占优。边界：这是个人经验与举例，不是实验；费率不能外推到 Codex 套餐额度；提示词缓存与压缩行为随工具版本变化。</p>
-    <h2>要点</h2><ul><li>判断标准是「下一步还要不要逐行看原文」，不是窗口百分比。</li><li>四选一：继续聊 / 收尾 / `/compact` 留会话 / `/new` 开新会话。</li><li>压缩前先写可独立执行的交接指令：起点、约束、验收、日志位置、待确认项。</li><li>长期规则写进 AGENTS.md，进度写进 PROGRESS.md，并补兼容性测试。</li><li>压缩会打断提示词缓存；文中费率例：100K→15K，两次请求 20 vs 20.25。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你每天用 Codex 跑 wayfinder，压缩时机错了要么丢掉刚查到的证据，要么每次重新解释；这篇文章把「继续聊、压缩、开新会话」做成可照抄的判断表和交接指令模板，还指出压缩会打断提示词缓存，长期重构应把规则写进 AGENTS.md（项目给智能体读的说明文件）、进度写进 PROGRESS.md（进度文件），而不是靠摘要记。今天 15 分钟把文章里的交接指令模板贴到下一次排查末尾，下次要压缩前先写一条「遮住聊天记录也能开工」的下一步指令，重点看三件事：交接指令是否写清版本号和日志行号；`/compact` 与 `/new` 的选择有没有省下重复搜索；压缩后的第一次请求账单有没有变贵。边界：这是个人经验，不是实验；文中费率是举例，不适用于 Codex 套餐额度；提示词缓存和压缩行为随工具版本变化。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7719030909081600026" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7719030909081600026</a></p>
+    <img src="https://p6-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/ba7b7c6d378c480f95e77b58a9e5206f~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAgb2ls5qyn5ZOf:q75.awebp?rk3s=f64ab15b&amp;x-expires=1797905098&amp;x-signature=HgGvZOwR0XdAQSaYvQtNT%2BymhS4%3D | https://p6-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/4d764db3b77c4b228732037947f47cf8~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAgb2ls5qyn5ZOf:q75.awebp?rk3s=f64ab15b&amp;x-expires=1797905098&amp;x-signature=DFnQKdl%2Fx2ysf4kDcHW8D0Dvpo%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>这篇文章是 Andrew Qu（Vercel 团队）复盘的内部 Text-to-SQL（把自然语言问题转成数据库查询语句）智能体 `d0`，由欧呦做中文精译与工程补充。`d0` 让同事在 Slack（团队聊天工具）里用自然语言提问、直接拿数据答案，不用写代码或等数据团队排期；早期他们为它开发了 17 个专用工具（查表结构、校验查询语句、错误恢复、寻找关联路径等），外加厚重提示词工程、精细上下文控制和手写检索逻辑，每遇到一个边缘情况就打补丁，系统脆弱、响应慢。</p><p>后来他们把这些几乎全部删掉，只留一项核心能力：让 Claude Opus 4.5 直接访问文件目录，自己用 `grep`（文本搜索）、`cat`（查看文件）、`find`/`ls`（查找与列出文件）去翻；文件系统本身就是智能体。新版技术栈是模型 + Vercel Sandbox（隔离的云端沙盒）+ Vercel Gateway + Slack Bolt（Slack 机器人开发框架）/Next.js（一个网页开发框架），数据层把 Cube 语义层（用 YAML（一种配置文件格式）、Markdown（轻量标记文本格式）、JSON（结构化数据格式）写成的维度、指标与表关联定义）放进沙盒，只保留执行任意 Bash 命令（Bash 是命令行解释器）与执行 SQL（数据库查询语言）两个工具。文中用 5 条真实业务查询对比：平均执行耗时从 274.8 秒降到 77.4 秒（快 3.5 倍），成功率从 4/5（80%）升到 5/5（100%），平均 token（模型读写/计费的文本单位）消耗从约 102K 降到约 61K（少 37%），平均执行步数从约 12 步降到约 7 步（少 42%）；最棘手的极端查询在旧版跑了 724 秒、100 步、145,463 个 token 仍失败，新版只用 141 秒、19 步、67,483 个 token 就一次正确。</p><p>作者总结的前提是：这套方案能成，因为语义层文件本身就是清晰的好文档（结构规整、命名一致、指标定义明确）；如果底层数据层命名混乱、表关联无文档，把原始文件直接塞给模型也救不了，只会更快得到错误查询。开发建议是从最精简的「模型 + 文件系统 + 明确目标」开始，只有用事实证明某项复杂度必不可少时再加回来。边界：这是一个团队 5 条查询的基准，不是通用结论；文中没有给出 `d0` 的完整开源仓库，只给了基于 `eve` 的数据分析师模板；方案依赖云端沙盒与付费 API（程序调用接口）；文章是精译加补充，不是独立复现。我读了这篇中文文章，没有运行 `d0` 或复现基准。</p>
+    <h2>要点</h2><ul><li>Vercel 的 Slack 数据分析智能体 `d0` 从 17 个专用工具删到只剩 Bash + SQL，文件系统即 Agent。</li><li>5 条真实查询：耗时 274.8s→77.4s（3.5×），成功率 80%→100%，token 102K→61K（-37%），步数 12→7（-42%）。</li><li>最棘手查询：724s/100 步/145,463 token 失败 → 141s/19 步/67,483 token 一次正确。</li><li>前提是语义层/文档本身清晰规范；建议从「模型 + 文件系统 + 明确目标」起步。</li><li>文中用云端沙盒与付费 API 调 Claude Opus 4.5；未给出 `d0` 完整开源仓库，只提供 `eve` 数据分析师模板入口。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你在 Gitea 上跑 wayfinder、也在搭画布与内容工作流，很容易越加越多自定义工具和检索封装；这篇用可复现的数字说明「模型 + 文件系统 + 明确目标」往往比一堆专用工具更稳、更快、更省 token。今天 15 分钟读完，挑一条你手头工具最多的智能体流程，列出哪些步骤其实用 `grep`/`ls`/`cat` 就能完成，先删掉一个检索或包装工具，用 5 条真实请求对比步数、token 与成功率，重点看三件事：你的底层文档/数据命名够不够清楚；删工具后少了哪些错误恢复能力、要不要用权限与沙盒兜底；命令执行带来的安全面（只读目录、禁止写操作）怎么限制。边界：这是一个团队 5 条查询的基准，不是通用结论；方法成立的前提是语义层/文档本身规范清晰；文中用的是云端沙盒与付费 API（程序调用接口）调用 Claude，原文没有给出 `d0` 完整仓库链接，只提供了 eve 数据分析师模板入口。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7719012921184157736" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7719012921184157736</a></p>
     <div class="who">雷达简报 2026-12-15 · 条目 2026-12-15-05</div>
   </div>
 </div>
