@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GPT-6.3 Astra 视频与 3D 实测：用代码做动画，用 Blender 建湖景 · 雷达详情</title>
+<title>DeepSeek-V4.1-Flash-1214：能操作电脑、长程任务提速的开源模型 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>GPT-6.3 Astra 视频与 3D 实测：用代码做动画，用 Blender 建湖景</h1>
+      <h1>DeepSeek-V4.1-Flash-1214：能操作电脑、长程任务提速的开源模型</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-15-04" data-date="2026-12-15" data-t="GPT-6.3 Astra 视频与 3D 实测：用代码做动画，用 Blender 建湖景"
-        data-o="让模型写代码做动画、驱动三维软件建模。" data-hd="1">☆</button>
+        data-id="2026-12-15-04" data-date="2026-12-15" data-t="DeepSeek-V4.1-Flash-1214：能操作电脑、长程任务提速的开源模型"
+        data-o="能操作电脑、长程任务提速的开源模型更新。" data-hd="1">☆</button>
     </div>
-    <div class="lead">让模型写代码做动画、驱动三维软件建模。</div>
+    <div class="lead">能操作电脑、长程任务提速的开源模型更新。</div>
     <div class="metaline">
-      <span class="chip people">跟人</span>
-      <span class="cost slow">1 小时（用 Astra 跑一个 5–10 秒的图生动画或 Blender 镜头）</span>
-      <span class="src">people:simonwillison</span>
+      <span class="chip model">模型</span>
+      <span class="cost fast">15 分钟（在现有 Codex 或 DSH 里切到 `deepseek-flash`，试一条任务）</span>
+      <span class="src">hf-org:deepseek-ai</span>
     </div>
-    <img src="https://static.simonwillison.net/static/2026/triptych.jpg | https://static.simonwillison.net/static/2026/kakapo-blender.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>Simon Willison 12-13 的实验：他让 GPT-6.3 Astra 按「做一个最烂 AI 味视频」的提示词做 30 秒动画，Astra 先用 `image_gen` 工具生成 6 张参考图（每张是三联画），再写了一个专门动画引擎：1,635 行 C++、660 行 Python、158 行 JavaScript，包含眼泪流体模拟（tears.h）、旋转金币/纸币（money.h）、把鹈鹕腿部图像提取并变形做骑车动作（cycling.h），配乐用 Python 加 FluidSynth（音频合成软件）和 TimGM6mb 音色库，旁白用 CMU Flite（语音合成引擎），字幕由 Node 脚本渲染；代码已推到 simonw/zero-likes。Astra 还用 C++ 给他做了游戏项目 Battle Drones 的图形升级，以及用 Blender 做了一段约 130MB 的鸮鹦鹉 3D 视频（只建了镜头可见的部分，腿脚没建，播放时脸和身体动作不连贯）。</p><p>掘金 12-14 的 Tibo 复现给了更直接的对比：只给 X 帖子链接并说「证明 Tibo 是对的」，Astra 用本地 Blender 从零建湖景，成果约 358 万个多边形、51 种材质、194 帧动画，木屋、松林、独木舟、山脉、栈桥都是真三维几何，水面反射由 Cycles（Blender 的渲染引擎）渲染，炊烟与晨光后期合成；全程 18 分钟（含渲染）、约 400 万 token（模型生成文本的计费单位），而 Opus 5.5 同任务 50 分钟、3,700 万 token 且效果差不少。Simon 还观察到 Astra 做游戏项目时有非常统一的审美：蓝橙高对比、斜体标题、黄色按钮，Twitter 上大量同类项目看起来几乎一样。</p><p>边界：这些是个人实测，不是官方基准，也不是可复现的横向评测；视频「AI 味」是提示词刻意要求的结果，不等于通用质量；Blender 模型只保证镜头可见区域，背面/腿脚不完整；token 消耗大，需要 ChatGPT/Codex 订阅额度；不同会话、不同模型档位结果会波动。我读了 Simon 的原文与掘金复现，没有运行 Astra 或 Blender。</p>
-    <h2>要点</h2><ul><li>Simon 的 30 秒视频由 6 张参考图 + 1,635 行 C++ + 660 行 Python + 158 行 JS 合成。</li><li>代码在 simonw/zero-likes；包含流体、金币、骑车形变、Flite 旁白、FluidSynth 配乐。</li><li>掘金复现：约 358 万多边形、51 种材质、194 帧，18 分钟 / 400 万 token。</li><li>对比 Opus 5.5：50 分钟 / 3,700 万 token，效果更差。</li><li>游戏项目审美同质化明显；Blender 模型只建了镜头可见部分。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你做一句话成片、自动分镜和画布，这条给的是「语言模型不靠视频模型也能出片」的具体路径：先用图像模型出关键帧，再让模型写代码做动效与合成，或直接驱动 Blender 出三维镜头；对自动分镜、3D 资产和引擎接入都有直接参考。今天 1 小时挑一个 5–10 秒的镜头，用 Codex 里的 Astra 按「参考图 → 动画代码 → 渲染」跑一遍，重点看三件事：生成的代码你能不能改；渲染耗时和 token 成本是否可控；镜头与字幕、口型有没有对齐。边界：这是个人实测，不是官方基准；视频审美偏「AI 味」，游戏项目风格同质化；Blender 模型只建了镜头可见部分，腿脚等没建；token 消耗大，需要订阅额度。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/" target="_blank" rel="noopener noreferrer">https://simonwillison.net/2026/Dec/13/astra-is-a-beast/</a></p>
+    <img src="https://api-docs.deepseek.com/img/v4.1_261214_benchmark_table_en.png | https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/resolve/main/assets/dsv41_pareto.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>DeepSeek 12-14 发布 DeepSeek-V4.1-Flash-1214，在 V4.1-Flash 与 10-17 版基础上系统修复关键限制；API（程序调用接口）调用方式不变，平台模型 ID 仍是 `deepseek-flash`，Hugging Face 以 MIT 许可开源权重，ModelScope 同步上线。Interconnects 的盘点说它是 MIT 许可的 550B 参数 MoE（混合专家模型，每次只激活部分参数）架构，在开放模型里大致排第二或第三，但体积明显更小；Hugging Face 模型卡给出 1M token（模型读写文本的基本单位）上下文，推荐采样参数 temperature 1.0、top_p 1.0、max_tokens ≥256K。官方称它用并行工具调用在相近输出长度下大幅减少工具调用往返与等待时间，显著缩短端到端任务时间。</p><p>模型卡对比 10-17 版的数字：Terminal-Bench 4.1 从 39.2 升到 61.1、Terminal-Bench Science 0.1 从 11.3 升到 46.5、SWE-sweep 从 4.9 升到 13.1、OSWorld V2.1 从 74.9 升到 83.3、THU-ResearchMath 从 42.7 升到 65.7；编码类基准用 Claude Code harness（智能体运行时）评测，OSWorld 带星号的成绩来自 82 项无联网的官方离线子集。仓库还提供自包含的提示词编码 Python 参考实现、Jinja 聊天模板，以及 `deepseek-recipe` Rust（一种编程语言）库（带 Python 绑定，负责把请求编码成 DeepSeek 提示词并解析输出）。官方发布说明还提到新增 Computer Use（让模型看屏幕并操作电脑的能力）：模型根据应用窗口可见内容决定点击、输入、滚动，客户端执行并回传结果；DSH（DeepSeek 的智能体运行时）内置该能力但默认关闭、每个应用要显式授权，Codex 与 Cua Driver 等内置电脑操作能力的应用可直接配置 `deepseek-flash` 使用，Claude Code、Cursor 等可通过 `dsh --profile cua-mcp` 的 MCP（模型上下文协议，让智能体调用外部工具的标准接口）接入。官方还演示了从视频重建动态三维场景，并公布内部 RSI（递归自我改进）与昇腾核函数基准。</p><p>边界：评测均为 DeepSeek 自测，没有独立复现（Interconnects 也指出编码进步快、科学任务仍落后前沿闭源模型）；550B 参数自托管很重；Computer Use 只支持 macOS 14+ 与 Windows 11 x64，不支持 WSL（Windows 的 Linux 子系统），Windows 锁屏或 UAC（用户账户控制）弹窗会挡住，部分系统应用不支持，文档建议用 PTC 模式（该指南推荐的一种调用方式）。我读了模型卡、12-14 发布说明、Computer Use 指南与 Interconnects 盘点，没有调用 API 或实测电脑操作。</p>
+    <h2>要点</h2><ul><li>MIT 权重、550B 参数 MoE、1M 上下文；API 调用方式不变，模型 ID 仍是 `deepseek-flash`。</li><li>对比 10-17 版：Terminal-Bench 4.1 39.2→61.1；OSWorld V2.1 74.9→83.3；THU-ResearchMath 42.7→65.7。</li><li>并行工具调用减少往返与等待；编码类基准用 Claude Code harness 评测，OSWorld 星号为离线子集。</li><li>Computer Use：DSH 内置默认关闭、逐应用授权；Codex/Cua Driver 可直接用，Claude Code/Cursor 走 `dsh --profile cua-mcp` 的 MCP。</li><li>限制：macOS 14+/Windows 11 x64，不支持 WSL，锁屏/UAC 会挡住；评测为官方自测，未独立复现。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你在选 Agent（智能体）底座和引擎接入，这是 12-14 当天最值得重测的开源模型：接口不变、MIT 权重、长程任务与 Computer Use 都补上了；官方还演示了从视频重建动态三维场景，对引擎接入与 3D 资产工作流有参考。今天 15 分钟在现有 Codex/DSH 里切到 `deepseek-flash` 或按模型卡调 API 跑一条你手头的长程任务，重点看三件事：终端/编码基准的提升在你的真实任务上成不成立；并行工具调用会不会增加错误；1M 上下文与 MIT 权重是否改变你的自托管与成本账。边界：评测是 DeepSeek 自测，没有独立复现；550B 参数自托管很重；Computer Use 只支持 macOS 14+ 与 Windows 11 x64，不支持 WSL（Windows 的 Linux 子系统），Windows 锁屏或 UAC（用户账户控制）弹窗会挡住，且每个应用都要显式授权。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener noreferrer">https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214</a></p>
     <div class="who">雷达简报 2026-12-15 · 条目 2026-12-15-04</div>
   </div>
 </div>
