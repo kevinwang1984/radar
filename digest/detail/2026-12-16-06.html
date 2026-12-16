@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>美团企业级智能体平台实践：手脑分离、短周期沙箱与持久化工作区 · 雷达详情</title>
+<title>GPT-6.3 实战：3D 游戏与 Blender 资产的省钱与手感护栏 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>美团企业级智能体平台实践：手脑分离、短周期沙箱与持久化工作区</h1>
+      <h1>GPT-6.3 实战：3D 游戏与 Blender 资产的省钱与手感护栏</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-16-06" data-date="2026-12-16" data-t="美团企业级智能体平台实践：手脑分离、短周期沙箱与持久化工作区"
-        data-o="把智能体拆成无状态调度与按需沙箱的平台实践。" data-hd="1">☆</button>
+        data-id="2026-12-16-06" data-date="2026-12-16" data-t="GPT-6.3 实战：3D 游戏与 Blender 资产的省钱与手感护栏"
+        data-o="给 3D 游戏与 Blender 资产生产的护栏。" data-hd="1">☆</button>
     </div>
-    <div class="lead">把智能体拆成无状态调度与按需沙箱的平台实践。</div>
+    <div class="lead">给 3D 游戏与 Blender 资产生产的护栏。</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost slow">1 小时（读完文章，对照自己平台列架构缺口）</span>
-      <span class="src">cn:infoq</span>
+      <span class="cost slow">1 小时（装技能或拉仓库，挑一个 3D 小场景跑白盒）</span>
+      <span class="src">cn:juejin</span>
     </div>
-    <img src="https://static001.geekbang.org/infoq/f1/f169a39b1b63dc74ff55850316ce09e2.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><img src="https://static001.geekbang.org/infoq/74/7470b89fc7d91f4bdd19db1fb7dc3cbb.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>InfoQ 12-15 发布美团研发总监、Agent（智能体）应用技术团队负责人李凯的实践文章：美团企业级 Agent 平台 Catpaw Studio 同时支撑内部数字员工与面向外部商家的应用。核心架构是「手脑分离」：Agent Loop（智能体循环：反复调用模型、获取工具调用、执行工具、把结果交回模型）放在集中化无状态 Java 微服务集群，沿用常规微服务的部署与扩容；命令执行放进按需分配的隔离沙箱（「手」），通过函数工具暴露，作者称为 Sandbox as a Function Tool。沙箱基于 E2B 适配，启动可做到几百毫秒；同一任务内复用，完成或空闲后暂停/释放；暂停恢复的难点在内存，他们用增量保存、缓存与 userfaultfd（Linux 的按需缺页处理机制）按需加载；面向外部商家采用基于虚拟化的隔离边界，而不是容器隔离。</p><p>长期状态交给独立持久化工作区：保存代码仓库、中间文件、生成的 PPT/Excel、历史对话与后续任务要用的记忆。实践后发现两个问题：一是 TypeScript 编写的 CLI（命令行工具）依赖大量小文件，挂载到外部目录会触发密集查找导致加载超时，需要优化元数据与小文件访问；二是 Agent 会误改已经确认的幻灯片/表格，工作区需要透明版本保存与回滚。多租户方面，一个逻辑 Agent 是可复用配置（系统提示词、Skill 与工具集合），员工、商家或群组使用时再结合租户配置、身份、会话与工作区形成上下文；他们曾只依赖工作目录约定和 Agent 遵守规则，出现过跨商家返回数据，结论是租户隔离必须由平台落实到数据访问、身份校验与执行边界。安全上：面向外部商家的沙箱集群放在隔离网络，不能主动访问企业内网；工具调用时校验当前商家与目标资源关系；在消息接收、沙箱使用、工具调用与工具返回等节点设置 Hook（钩子），高敏数据可触发后续改用私有部署模型。</p><p>治理与协作：Skill、MCP（模型上下文协议，让智能体调用外部工具的标准接口）与 CLI 作为内部能力市场，要做发布准入、基础测试、依赖检查、版本控制与灰度发布；评测不止看最终回复，而是用强模型生成评测用例、用成本可控的模型结合规则持续检查线上 Trace（执行轨迹），同时回答「结果是否满足要求、过程是否符合预期、是否选对 Skill 和工具」；人机协作基于开源项目 Multica（任务看板）组织人提交 Issue（任务单）、Agent 领取与更新进度，并通过 CLI（命令行工具）与 API（程序调用接口）接入内部 IM（即时通讯）大象创建任务小群；研发流程为项目经理、产品、架构、开发配置不同角色提示词，交付节点停在提交 PR（代码合并请求），评审与上线走既有流程。规模数据：面向外卖商家的应用灰度覆盖数万商家，当时日活用户数与峰值运行沙箱数约 20∶1。边界：单公司实践，没有统一明确的团队提效百分比与独立基准；Catpaw Studio 未开源（文中引用 E2B 与 Multica 开源项目）；架构选择与美团业务负载绑定，长期运行的开发环境仍用长周期执行环境；数据来自其业务口径。我只读了文章，没有复现。</p>
-    <h2>要点</h2><ul><li>Catpaw Studio「手脑分离」：无状态 Agent Loop 服务集群为「脑」，按需分配的 E2B 沙箱为「手」（Sandbox as a Function Tool）。</li><li>沙箱启动约几百毫秒；暂停恢复用增量内存快照、缓存与 userfaultfd；面向外部商家用虚拟化隔离。</li><li>持久化工作区承载代码、PPT/Excel、对话与记忆；小文件与元数据性能是关键，支持透明版本与回滚。</li><li>租户隔离靠代码校验身份与资源范围（曾有跨商家数据问题）；外部沙箱隔离内网；Hook 覆盖消息、沙箱、工具调用与返回。</li><li>Trace 评测三问（结果/过程/选对工具）；Multica 任务看板 + IM 小群；数万商家灰度，日活与峰值沙箱约 20∶1。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你在 Gitea 上跑 wayfinder，也在搭画布与内容工作流，多租户、沙箱、长任务状态和成本都会遇到；这篇给的是能直接对照的架构清单：逻辑 Agent 只是可复用配置，租户隔离必须落在数据访问、身份校验与执行边界（他们曾只靠目录约定与模型自觉，出过跨商家返回数据）；外部商家沙箱不能主动访问内网；在消息接收、沙箱使用、工具调用与工具返回处设 Hook（钩子），敏感数据切私有模型；评测看 Trace（执行轨迹）并同时问结果、过程、是否选对 Skill（给智能体读的操作说明）与工具。今天 1 小时读完并按这 6 项检查自己的平台：执行环境是否按需分配、状态是否独立于沙箱、小文件性能与回滚有没有覆盖、权限是否由代码而非提示词强制、网关/沙箱网络是否隔离、线上评测是否看全链路。边界：单公司实践，无独立基准与提效百分比；Catpaw Studio 未开源（文中引用 E2B 与 Multica 开源项目）；日活用户数与峰值沙箱数约 20∶1 来自其外卖商家业务负载；长周期开发环境仍用长周期执行环境。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://www.infoq.cn/article/sNQiicKGVyu7eYfzWcPX" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/sNQiicKGVyu7eYfzWcPX</a></p>
+    <img src="https://p3-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/0f9054c9ac72406b96d42ca4f073333b~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5bCP6YWS5pif5p2c:q75.awebp?rk3s=f64ab15b&amp;x-expires=1797997796&amp;x-signature=0klWIWwflpOOyVXEokZH4Igfomk%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>掘金 12-16 的实测复盘：作者半夜用 Codex 的 GPT-6.3 Astra 持续推理模式（Persistent Mode，能长时间连续干活的模式）挂机写 3D 动作游戏，第二天发现账单翻倍、游戏角色吞键、挥刀没有打击感、20 只怪同帧围殴。随后他扒了 12 个热门 GPT-6.3 Astra 游戏与 3D 案例，整理出 3 条护栏、3 套复现提示词和一份 SKILL.md（给智能体读的操作说明），开源在 github.com/gdfsdjj145/awesome-gpt-6.3-astra-games，并可用 `npx skills add gdfsdjj145/awesome-gpt-6.3-astra-games` 装进 Claude Code、Codex 或 Cursor。</p><p>三条护栏：① 防 272K（27.2 万）输入 token（模型读写文本的基本单位）计费悬崖——作者称单次请求输入低于 272K 时 GPT-6.3 Astra 为 8 美元/百万输入、40 美元/百万输出，超过 272K 后整单跳到 16/60 美元；做法是在项目根目录维护不超过 4KB 的 JSON（结构化数据格式）场景清单 SCENE_MANIFEST.json（只记资产编号、包围盒尺寸、三角面数、脚底锚点坐标与材质参数），让 Blender（开源三维建模软件）Python 脚本和前端引擎只对这份轻量清单，上下文压在 150K 内。② 持续模式三段式：先用方块/胶囊体白盒把固定物理步长 dt=1/60、切后台回来强制截断 dt≤0.05s、相机阻尼与打击感跑满 60fps（每秒帧数）；再用无头（不弹图形界面）Blender Python 批量产出 .glb 三维资产，脚底中心归零并应用变换，重复物体用 InstancedMesh（实例化合批）把 Draw Calls（每帧绘制调用次数）压在 120 以内；最后每轮渲 4 张不同机位截图喂回子智能体自审去塑料感。③ 毫秒级手感：110ms 土狼时间 + 100ms 跳跃预输入把边缘起跳通过率从 22% 提到 100%；命中瞬间 100ms 顿帧（Hit-Stop，冻结动作但保留镜头微震）+ 2 帧白闪 + 4 帧受击色 + 临界阻尼击退 + ±18px 飘字；双攻击令牌池（最多 2 个敌人同时攻击、冷却 350ms）防 20 只怪同帧围殴；WebAudio（浏览器音频接口）四总线压缩、重击侧链把环境与 BGM（背景音乐）压低 -8.5dB（15ms 下潜、220ms 恢复）、最大复音 4、±6% 随机音高。</p><p>边界：这是个人实测与案例盘点，不是官方基准；文中的 272K 计价、12 个案例数据与性能收益都是作者口径，没有独立核验；我只读了掘金文章，没有打开 GitHub 仓库、没有安装这个技能、没有跑 Blender 或渲染；实际使用时仍要核对模型价格与资产许可，别把技能里的护栏当成质量保证。</p>
+    <h2>要点</h2><ul><li>开源仓库 awesome-gpt-6.3-astra-games：12 个热门 GPT-6.3 Astra 游戏/3D 案例、3 套持续模式复现提示词与 60fps 手感/省钱护栏 SKILL.md。</li><li>防 272K 输入 token 计费悬崖：作者称跨线整单从 8/40 美元每百万 token 跳到 16/60 美元；用 ≤4KB 的 SCENE_MANIFEST.json 把上下文压在 150K 内。</li><li>Blender 无头批量产资产：dt=1/60、切后台 dt≤0.05s、脚底归零、应用变换、InstancedMesh 合批把 Draw Calls 压在 120 内，4 机位截图自审两轮。</li><li>手感参数：110ms 土狼时间 + 100ms 预输入（起跳通过率 22%→100%）、100ms 顿帧、双攻击令牌池（最多 2 个、350ms 冷却）、WebAudio 四总线侧链 -8.5dB。</li><li>安装：`npx skills add gdfsdjj145/awesome-gpt-6.3-astra-games`；适配 Claude Code、Codex、Cursor；边界是个人实测非基准。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你做 AIGC 内容平台、视频与 3D 内容生成，Blender 与 Three.js（网页三维图形库）产资产和 3D 镜头是同一条链路；这份给的是可直接抄的成本红线与手感清单，仓库里还有 12 个案例与 3 套复现提示词（文中示例从 198 万浏览的 10 人城市破坏联机到 50 分钟捏 80 个模型的 9.86MB 暴雨丧尸城）。今天 1 小时装这个技能或拉仓库，挑一个 5–10 秒 3D 小场景跑第一关白盒；重点看三件事：作者称的 272K 计费悬崖（单次输入跨线后整单从 8/40 美元每百万 token 跳到 16/60 美元）在你的接口与套餐下是否成立；无头 Blender 批量产资产脚本在你这台机器能不能跑通；多视角截图自审两轮后穿模、悬空与塑料感有没有下降。边界：这是个人实测与案例盘点，不是官方基准；价格、案例数据与收益都是作者口径，未独立核验；我没有打开 GitHub 仓库，也没有安装这个技能或渲染；别让它替代现有资产的许可与质量审查。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7719467001668091939" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7719467001668091939</a></p>
     <div class="who">雷达简报 2026-12-16 · 条目 2026-12-16-06</div>
   </div>
 </div>
