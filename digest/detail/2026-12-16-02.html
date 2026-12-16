@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 智能体画图工具实测横评：Archify、diagram-design、drawio-skill、Mermaid 怎么选 · 雷达详情</title>
+<title>remotion-markup：给编码智能体写 Remotion 视频画面的操作规范 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>AI 智能体画图工具实测横评：Archify、diagram-design、drawio-skill、Mermaid 怎么选</h1>
+      <h1>remotion-markup：给编码智能体写 Remotion 视频画面的操作规范</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-16-02" data-date="2026-12-16" data-t="AI 智能体画图工具实测横评：Archify、diagram-design、drawio-skill、Mermaid 怎么选"
-        data-o="给编程智能体画架构图的六种方案选型。" data-hd="1">☆</button>
+        data-id="2026-12-16-02" data-date="2026-12-16" data-t="remotion-markup：给编码智能体写 Remotion 视频画面的操作规范"
+        data-o="约束编码智能体写 Remotion 画面的规范。" data-hd="1">☆</button>
     </div>
-    <div class="lead">给编程智能体画架构图的六种方案选型。</div>
+    <div class="lead">约束编码智能体写 Remotion 画面的规范。</div>
     <div class="metaline">
-      <span class="chip cn">中文</span>
-      <span class="cost fast">15 分钟（读横评，按结论选一种装进现有 Agent）</span>
-      <span class="src">cn:juejin</span>
+      <span class="chip skill">技能</span>
+      <span class="cost fast">15 分钟（装进现有编码智能体，让它写一段 10 秒带字幕和配乐的视频）</span>
+      <span class="src">skills:trending</span>
     </div>
     
-    <h2>摘要 · 译自原文</h2><p>掘金 12-15 的实测横评（作者也无风雨也雾晴，约 6 分钟）：把 6 种给编程智能体用的画图方案放进同一个「订单支付与人工复核」场景——3 条泳道、12 个节点、15 条有向边、3 个判断分支、8 个条件标签、2 条跨阶段回退环（review → proof → review 与 result → wait → pay，且最终失败或风控拒绝必须走向 cancel）。结论是节点一超过 12 个并带多重回退后，Mermaid 默认 Dagre 布局的连线开始交叉遮挡；可先试 `layout: elk` 与 `LR`/`TD`，仍不行再换工具。</p><p>6 种方案：Archify（Agent Skill（给智能体读的操作说明），输出类型化 JSON（结构化数据格式）中间表示，由确定性布局/路由引擎编译并在真实浏览器里做防重叠检查，交付单文件离线交互 HTML（网页标记语言），可点节点高亮上下游；同伴技能 `archify-pr` 基于固定 `baseSha..headSha` 三点 diff，在图上标出新增/修改/移除组件并可附到 GitHub PR（代码合并请求）或 GitLab MR；内置本地确定性静态分析，支持 JS/TS、Python、Java、Go、Rust、C/C++，依赖扫描不消耗大模型 token（模型读写文本的基本单位））；diagram-design（独立 HTML + SVG（缩放矢量图），偏品牌与出版风格）；draw.io + drawio-skill（`.drawio` XML（结构化数据格式），可手拖但 XML 的 Git diff 较噪）；Mermaid（文本 DSL（领域专用语言），可原生嵌 Markdown）；D2 0.9.0+（声明式文本 DSL，内置已开源的 TALA 布局（MPL-2.0），纯文本 diff 清晰）；Excalidraw + MCP（模型上下文协议，让智能体调用外部工具的标准接口，手绘白板协作）。</p><p>安装与边界：文章给出的安装命令是 `npx -y skills@latest add https://archify.si --skill archify --skill archify-pr --agent claude-code --global --copy --yes`（去掉 `--global` 是项目级；`--agent` 可换 codex、cursor、opencode、github-copilot、devin）。不到 12 个节点且要嵌在 Markdown 里继续用 Mermaid，多人白板用 Excalidraw，要手拖 `.drawio` 用 draw.io，纯文本 CI（持续集成）用 D2。边界：这是作者实测横评，文中大量链接指向 Archify 官方对比页，倾向性要自己验证；没有测 Gitea 原生渲染适配；我只读了文章，没有安装或跑图。</p>
-    <h2>要点</h2><ul><li>测试场景：3 泳道、12 节点、15 条有向边、3 个判断分支、8 个条件标签、2 条回退环。</li><li>6 种方案：Archify、diagram-design、drawio-skill、Mermaid（含 ELK）、D2（内置 TALA）、Excalidraw（MCP）。</li><li>Archify：类型化 JSON 中间表示 + 确定性布局 + 真实浏览器防重叠检查 → 单文件离线交互 HTML；`archify-pr` 画 PR 变更图。</li><li>Archify 内置本地静态分析支持 JS/TS、Python、Java、Go、Rust、C/C++，依赖扫描不耗 token；10 种图型 + 4 套风格 Explainer，Apache-2.0。</li><li>选型边界：小图/嵌 Markdown 用 Mermaid，白板协作用 Excalidraw，手拖 `.drawio` 用 draw.io，文本 CI 用 D2；Archify 适合复杂代码库与 PR 变更。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你在 Gitea（自建代码托管）上跑 wayfinder、也要给别人讲清架构与流程，评审时一张能点节点看上下游、离线可打开的图比 Mermaid 文本更省沟通。今天 15 分钟读完横评并挑一种装上：如果主要是复杂代码库、PR 变更或 10 种以上图型，试 Archify（Apache-2.0 的 Agent Skill（给智能体读的操作说明），按文中 `npx skills@latest add https://archify.si --skill archify --skill archify-pr` 安装）；不到 12 个节点且要嵌在 Markdown 里就继续 Mermaid；团队要手拖 `.drawio` 或实时白板再另选。边界：这是作者实测横评，文中大量链接指向 Archify 官方对比页，倾向性要自己验；没有测 Gitea 原生渲染适配；我只读了文章，没有安装或出图。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7719378925462634532" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7719378925462634532</a></p>
+    <h2>摘要 · 译自原文</h2><p>remotion-markup 是 Remotion（用 React（网页界面组件库）写组件再渲染成视频的框架）官方仓库 remotion-dev/skills 里的一个 Agent Skill（给智能体读的操作说明），skills.sh 今日趋势榜第 19 名（条目标注 7.9K 安装；技能页显示累计 584.9K 次安装、仓库 9.5K 星，首次收录 2026-07-11）。它专门给编码智能体写 Remotion React Markup（用组件描述每一帧画面的写法）时做约束；如果任务不涉及 Remotion 画面写法，指南会提示改加载同仓库的 remotion-best-practices 技能。</p><p>公开的 SKILL.md（技能说明文件）重点在性能与可维护性：取当前帧号的 `useCurrentFrame()` 只放在最小需要它的组件里，把随帧变化的音量、标题、叠加层拆成独立组件，避免整段场景或合成每帧重渲染；跨时间边界抽组件时保留原帧坐标，可编辑的插值留在元素属性上；发现用户在对话外改过代码时不要覆盖，先确认再动。安装命令是 `npx skills add https://github.com/remotion-dev/skills --skill remotion-markup`。</p><p>边界：我只读到技能页展示的 SKILL.md 公开部分（页面被截断），没有安装或渲染；技能页列出三项安全审计：Gen Agent Trust Hub 通过、Socket 通过、Snyk 未通过（Fail），装进项目或全局前要先看它需要哪些权限、是否会改你的 Remotion 工程；趋势榜条目标注 7.9K 安装与技能页 584.9K 的统计口径不同，两者都照录不作换算。它与往期评过的 remotion-best-practices 同属 remotion-dev，今天只占一个正文席位。</p>
+    <h2>要点</h2><ul><li>官方 remotion-markup 技能：给编码智能体写 Remotion React Markup 的规则与性能约束。</li><li>核心规则：`useCurrentFrame()` 下沉到最小组件；音量、标题、叠加层拆成独立组件，避免整场景每帧重渲染。</li><li>跨时间边界保留原帧坐标；可编辑插值留在元素属性上；检测到用户手改代码不覆盖。</li><li>安装：`npx skills add https://github.com/remotion-dev/skills --skill remotion-markup`；仓库 remotion-dev/skills。</li><li>skills.sh 趋势榜今日第 19（7.9K 安装），技能页累计 584.9K 安装、9.5K 星；Snyk 审计 Fail，安装前先看权限。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你做 AIGC 内容平台、视频生成与自动分镜，Remotion 是用代码渲染成片和动态字幕的常见路线，而智能体代写 Remotion 最容易犯两类错：整段场景每帧重渲染导致预览卡顿，以及抽组件后帧坐标/时间轴错位。这个技能把这两类规则写成智能体可执行的约束，今天 15 分钟装进现有编码智能体（Claude Code、Codex、Cursor 等），让它写一段 10 秒带字幕和音量淡出的视频，重点看三件事：随帧变化的组件有没有被拆出去、预览是否顺畅；字幕与音频的时间点有没有对齐；与已装技能是否冲突。边界：我只读到技能页展示的 SKILL.md 公开部分（页面截断），没有安装或渲染；技能页的安全审计里 Snyk（第三方安全审计服务）一项未通过，另两项通过，装进项目或全局前先看权限；趋势榜条目标注 7.9K 安装、技能页显示累计 584.9K 安装，口径不同；它与往期评过的 remotion-best-practices 同属 remotion-dev，今天只占一个正文席位。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://www.skills.sh/remotion-dev/skills/remotion-markup" target="_blank" rel="noopener noreferrer">https://www.skills.sh/remotion-dev/skills/remotion-markup</a></p>
     <div class="who">雷达简报 2026-12-16 · 条目 2026-12-16-02</div>
   </div>
 </div>
