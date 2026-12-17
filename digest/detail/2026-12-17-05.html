@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kiro：把多智能体软件开发做成持续运行的工程系统 · 雷达详情</title>
+<title>Gemini Live 1 与 Gemini Live Duplex 1：能边看边说边打断的实时对话模型 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>Kiro：把多智能体软件开发做成持续运行的工程系统</h1>
+      <h1>Gemini Live 1 与 Gemini Live Duplex 1：能边看边说边打断的实时对话模型</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-17-05" data-date="2026-12-17" data-t="Kiro：把多智能体软件开发做成持续运行的工程系统"
-        data-o="把多智能体软件开发做成持续运行工程系统的方法。" data-hd="1">☆</button>
+        data-id="2026-12-17-05" data-date="2026-12-17" data-t="Gemini Live 1 与 Gemini Live Duplex 1：能边看边说边打断的实时对话模型"
+        data-o="能边看边说边打断的实时语音视频对话模型。" data-hd="1">☆</button>
     </div>
-    <div class="lead">把多智能体软件开发做成持续运行工程系统的方法。</div>
+    <div class="lead">能边看边说边打断的实时语音视频对话模型。</div>
     <div class="metaline">
-      <span class="chip cn">中文</span>
-      <span class="cost slow">1 小时（读报道要点，把角色划分、记忆与审查规则对照到 wayfinder）</span>
-      <span class="src">cn:infoq</span>
+      <span class="chip model">模型</span>
+      <span class="cost slow">需要申请 key（Google AI Studio 或 Gemini API）</span>
+      <span class="src">vendor:deepmind</span>
     </div>
-    <img src="https://static001.geekbang.org/infoq/bc/bc166df7fc89e748e44021e43feaf225.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>InfoQ 12-16 报道（基于 re:Invent 现场发布、技术演讲与对 Kiro Crew 三位发起者的交流）：Kiro 从一年前以 Spec-driven Development（先写规格再让智能体实现）为特色的 AI IDE，演化成支持长期任务执行、多 Agent（智能体）协作与团队知识共享的工程系统。11 月 Kiro 的 Agent 团队公开 Software Factory 实践：Agent 可从任务看板领取工作，参与需求分析、设计、编码、测试、发布与运行监控，团队称当时约 85% 的待处理事项已有对应 Pull Request（合并请求）。开源项目 Kiro Crew 基于 Kiro CLI（命令行工具），核心 Crew Gateway 管理 Session（会话）、Memory（记忆）、Skills（技能）、工具连接与任务状态，并通过 Agent Harness（包裹模型并负责工具调用与流程的运行时）驱动 Agent，可部署在远程服务器上。</p><p>具体机制：每个 Bot 有独立目标、记忆与工作空间；Bot 内 Conductor（指挥者）拆解任务并调度多个 Worker（执行者）在独立 Session 中并行，Conductor Mode 用 Work Ledger（工作账本）展示分配与进度；Schedules 与 Webhooks 支持定时任务或响应 CI（持续集成）失败等事件。10 月 Kiro 在 IDE 与 CLI 引入 Memory，这次支持 IDE/CLI/Web/Mobile 跨端同步与 Kiro Crew 接入；记忆保存在本地 SQLite 数据库，区分仓库级与全局，Session 开始只提供标题与描述索引、按需读取具体内容；后台 Reflective Learning（反思式学习）在消息数量与会话空闲时间等触发条件满足时分析会话，自动创建、更新或删除长期记忆，并避免重复保存已在 Steering（项目规则说明）或代码仓库里的知识。12-01 预览的 Kiro Reviewer 支持在 IDE 或 GitHub Actions 中审查，提供手动、提交 PR 前自动、持续修复到通过三种模式，团队可用 `REVIEW.md` 与 `REVIEW_RULES.yaml` 配规范。新发布的 Shared Kiro Crew 支持团队共享 Session、记忆、技能、定时任务、Webhook 与工具连接，记录发起人与审批人；KGL（Kiro Governance Language）用 YAML（配置文件格式）以 Policy-as-Code（策略即代码）管理 Agent 可用模型、MCP（模型上下文协议，让智能体调用外部工具的标准接口）服务器、Shell 命令、文件权限与沙箱，并支持独立身份、预算管理与 OpenTelemetry 接入 Grafana Cloud、Datadog 等可观测性平台。亚马逊同时宣布 Amazon Ergo 将接入 Kiro（100 万 token 上下文、输出超过 400 token/秒）。</p><p>边界：这是 InfoQ 对 re:Invent 现场与团队演示的报道，功能发布时间线来自团队，非独立评测；部分功能（如 Kiro Reviewer）仍是预览版；85% 有对应 PR、节省数小时等均为团队口径；我没有注册或试用 Kiro/Kiro Crew。</p>
-    <h2>要点</h2><ul><li>Kiro 从 AI IDE 演化为长期运行、多 Agent 协作与团队知识共享的工程系统；开源 Kiro Crew 基于 Kiro CLI，Gateway 管理 Session/Memory/Skills/工具/任务状态。</li><li>组织方式：Bot 独立目标与工作空间，Conductor 调度 Worker 并行；Schedules/Webhooks 定时或事件触发；支持 IDE、CLI、Web、Mobile 多端。</li><li>记忆与协作：本地 SQLite 仓库级/全局记忆；Reflective Learning 在后台自动增删改长期记忆；Shared Kiro Crew 共享会话、记忆、技能、定时/Webhook/工具并记录发起与审批。</li><li>质量与治理：Kiro Reviewer 预览版三模式 + `REVIEW.md`/`REVIEW_RULES.yaml`；KGL 用 YAML 声明模型、MCP 服务器、Shell、文件与沙箱策略，支持独立预算与 OpenTelemetry 可观测性。</li><li>边界：会议报道与团队口径（约 85% 待处理事项已有 PR）；部分功能为预览版；未试用；与 Amazon Ergo 同属 Amazon。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你在 Gitea（自建代码托管）上跑 wayfinder、也会开多个子智能体，Kiro 这套「Bot 长期占岗 + 共享记忆与技能 + 审查循环 + 策略治理」正好对应你现在的痛点：上下文交接、重复规范、并发改码与审查瓶颈。今天 1 小时读这篇要点并把它的角色划分、记忆触发条件、共享审批和 `REVIEW_RULES.yaml` 对照到 wayfinder，重点看三件事：哪些工程知识值得沉淀为仓库级记忆而不是塞进提示词；多 Agent 并行时谁审批、预算怎么隔离；它的治理语言与 OpenTelemetry 粒度能不能直接抄成你的规则。边界：这是会议现场报道与团队口径（如「任务看板上约 85% 待处理事项已有对应 PR」），不是独立评测；部分功能是预览版或刚发布；Kiro 与折叠行的 Amazon Ergo 同属 Amazon；我没有注册或试用 Kiro。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://www.infoq.cn/article/vOkNcFG8lbkdHfploH26" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/vOkNcFG8lbkdHfploH26</a></p>
+    <img src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-live-duplex-1-and-gemini-l.width-200.format-webp_fnSEhYZ.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>Google DeepMind 12-16 发布 Gemini Live 1 与 Gemini Live Duplex 1，两款模型共享基于 Gemini 4 Live 升级的低延迟音视频对话底座，语音更温暖自然、支持实时视频与屏幕理解。Gemini Live 1 是面向全球规模的生产级实时对话模型，覆盖 70 多种语言与 2000 多种声音，强化多语言任务完成与「边思考边执行多步工具调用」时的自然播报；Tau-Bench 3.0 Voice 语音任务完成率从上一代的 79.2% 提到 88.0%。Gemini Live Duplex 1 是谷歌首个全双工（通话双方能同时听和说）模型，能同时看、听、说：用户可以边想边说、中途停顿或插入简短附和而不打断它，模型会主动说「嗯嗯」「对」之类的回应，也能在你说话途中插话纠错、辩论反驳；视频开着时即使它正在说话也继续看画面。官方称 Duplex 1 在 Artificial Analysis Speech-to-Speech 榜排第一、Live 1 排第三，Duplex 1 在 Full-Duplex-Bench v1.5 四项平均 88.4%，并提出 LiveAV-Bench 评测实时音视频对话。</p><p>可用性与边界：两款模型今天起可在 Google AI Studio 试用，并通过 Live Interactions API（支持 WebRTC 与 WebSocket）构建，Live 1 同时进入 Gemini API 与 Gemini app 移动端（分批推送）；部署合作方包括 Agora、Fishjam、LiveKit、Pipecat、Stream Agents 与 Vercel。两款模型支持隐式上下文缓存，缓存输入 token 享 95% 折扣（按原价 5% 计费），降低长多轮语音会话成本；每条音频流均带 SynthID（谷歌的音频水印技术）。边界：这是官方博客，基准与排名来自官方及合作方，不是独立复现；Duplex 1 主要针对英语优化；API 价格、地区与并发限制以官方文档为准；我没有打开 AI Studio 或调用接口。</p>
+    <h2>要点</h2><ul><li>两款模型均基于 Gemini 4 Live 升级：Gemini Live 1 面向生产级全球语音智能体，70+ 语言、2000+ 声音；Live Duplex 1 为主攻英语的全双工模型。</li><li>全双工体验：边看边说、简短附和、主动插话纠错、双向打断；开视频时说话期间仍持续理解画面。</li><li>官方与第三方数据：Duplex 1 登顶 Artificial Analysis Speech-to-Speech 榜、Live 1 第三；Duplex 1 在 Full-Duplex-Bench v1.5 平均 88.4%；Live 1 的 Tau-Bench 3.0 Voice 从 79.2% 升到 88.0%。</li><li>接入：AI Studio 试用，Live Interactions API（WebRTC/WebSocket），Gemini API 与 Gemini app；合作方含 Agora、LiveKit、Pipecat、Vercel 等；隐式上下文缓存 95% 折扣；音频带 SynthID 水印。</li><li>边界：官方口径，Duplex 1 主要优化英语；产品与计费细节需查官方文档；本次未实测。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你在做画布交互节点与实时生成，「边看边说边改」是下一个交互形态，而 Gemini Live 这次把全双工与实时视频理解做成了可直接调用的 API（程序调用接口）。今天 15 分钟在 Google AI Studio 打开 Live Duplex 试用，或申请 key 接 Live Interactions API（支持 WebRTC 与 WebSocket），重点看三件事：你打断、附和、停顿的时候它会不会误停或抢话；开着视频时能否在说话期间持续识别画面变化；Duplex 的英语优先与 Live 1 的多语言能力分别够不够你的中文场景。边界：这是官方博客与官方/合作方基准，不是独立评测；Duplex 1 主要优化英语；消费端 Gemini app 是分批推送；API 价格、地区可用性与并发限制以官方文档为准；我只读了博客，没有打开控制台或调用接口。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/" target="_blank" rel="noopener noreferrer">https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/</a></p>
     <div class="who">雷达简报 2026-12-17 · 条目 2026-12-17-05</div>
   </div>
 </div>
