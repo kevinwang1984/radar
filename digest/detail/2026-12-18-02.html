@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AIX：把智能体的指令、页面和资源打成一个包的开源格式 · 雷达详情</title>
+<title>Basalt：在 8GB 显卡上把 Qwen4-35B 跑到 88 tok/s 的本地推理引擎 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>AIX：把智能体的指令、页面和资源打成一个包的开源格式</h1>
+      <h1>Basalt：在 8GB 显卡上把 Qwen4-35B 跑到 88 tok/s 的本地推理引擎</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-18-02" data-date="2026-12-18" data-t="AIX：把智能体的指令、页面和资源打成一个包的开源格式"
-        data-o="把智能体的指令、页面和资源打成一个包的开源格式。" data-hd="1">☆</button>
+        data-id="2026-12-18-02" data-date="2026-12-18" data-t="Basalt：在 8GB 显卡上把 Qwen4-35B 跑到 88 tok/s 的本地推理引擎"
+        data-o="让 8GB 显存本地跑 35B 模型的推理引擎。" data-hd="1">☆</button>
     </div>
-    <div class="lead">把智能体的指令、页面和资源打成一个包的开源格式。</div>
+    <div class="lead">让 8GB 显存本地跑 35B 模型的推理引擎。</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost fast">15 分钟（打开在线 Play 或拉仓库看一个 .aix 包结构）</span>
+      <span class="cost slow">1 小时（下载 Basalt 与 24.68 GiB 量化包，按文章清单启动或先读三个坑）</span>
       <span class="src">cn:juejin</span>
     </div>
-    <img src="https://p6-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/4361809440c646899c33047677c41888~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5YmN56uv5LmL6JmO6ZmI6ZqP5piT:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798132457&amp;x-signature=4tfe0PHT7aectnQaWKZ0wgr5nMc%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>AIX 是一个面向 AI Agent（智能体）的开源包格式，把一个智能体的指令、页面和资源打成一个 `.aix` 文件；同一个包，开发者能打开检查，兼容的运行时也能直接读取。作者 yorkiemakoto 把 AIX 的 Web SDK（供前端项目使用的开发包）和 CLI（命令行工具）工具链从 Rust 语言迁移到 MoonBit 语言，PR（合并请求）里附了 33 次采样的基准数据，Web SDK 与 CLI 共用同一个打包引擎。</p><p>体积变化最明显：浏览器里的 Web SDK 的 Wasm（浏览器中执行的字节码）模块从 6.30 MB 降到 593 KB，减少 90.6%；工具 Wasm 从 5,926,677 字节降到 132,942 字节，减少 97.8%。首次打开要请求的 JS 加 Wasm 从 6,002,009 字节降到 852,157 字节，gzip（网页压缩格式）估算从 2,253,871 字节降到 330,673 字节。耗时方面，加载并首包从 33.09 毫秒降到 17.52 毫秒，热打包从 1.174 毫秒降到 0.1785 毫秒，项目检查从 0.9675 毫秒降到 0.1595 毫秒，修改一处 JS 后重新优化从 0.241 毫秒到 0.204 毫秒，JPEG 优化从 0.5833 毫秒到 0.3667 毫秒；CLI 打包 500 个不同文件从 9.5763 毫秒到 8.8415 毫秒（快 7.7%），500 个相同 4 KiB 文件从 8.9240 毫秒降到 1.9433 毫秒（少 78.2%），浏览器里同样 500 个相同文件从 94.32 毫秒降到 5.49 毫秒。</p><p>结构上，这次迁移没有完全替换 Rust：格式读取器 `aiui-aix` 留在 Rust，继续给 Ink 页面（AIX 里描述界面的那一层）和嵌入式这类不带标准库的场景用；替换掉的是收集源码、检查项目、打包、优化图片和渐进资源这些工具部分，三块 MoonBit 模块放在 `modules/` 下，打包器编译成线性内存的 Wasm，引擎和适配层编成 JavaScript，浏览器、Web Worker 和 Node.js（服务端 JavaScript 运行时）里的 CLI 运行同一份代码。CI（持续集成，自动跑检查与测试的流程）对 MoonBit 的合并行覆盖率要求至少 99%。边界：这是工具链迁移的技术说明，不是内容生成模型；我读了掘金译文，但没有克隆仓库，也没有在 Play 或 CLI 实际打包运行。</p>
-    <h2>要点</h2><ul><li>AIX 是面向 AI Agent 的开源包格式，把一个智能体的指令、页面和资源打成单个 `.aix` 文件，开发者可打开检查，兼容运行时可直接读取。</li><li>迁移后 Web SDK 的 Wasm 6.30 MB→593 KB（-90.6%）；工具 Wasm 5,926,677→132,942 字节（-97.8%）；首包 JS+Wasm 6,002,009→852,157 字节。</li><li>耗时：加载并首包 33.09→17.52 毫秒，热打包 1.174→0.1785 毫秒，项目检查 0.9675→0.1595 毫秒；CLI 打包 500 个相同 4 KiB 文件 8.9240→1.9433 毫秒。</li><li>结构：`aiui-aix` 格式读取器仍用 Rust；收集源码、检查、打包、优化图片与渐进资源换为 MoonBit，打包器编成 Wasm，引擎与适配层编成 JavaScript，浏览器/Worker/CLI 共用。</li><li>仓库 github.com/yodaos-project/aix，在线 Play 为 yodaos-project.github.io/aix/play；以上为作者 PR 与仓库基准，未独立复测。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你给智能体做技能、工作流和画布节点，经常要把「给谁用、带什么页面和资源」打包分发；AIX 给了一个可检查、可在浏览器直接读取的单文件格式，并可把打包器与运行时共用同一份 MoonBit 实现，避免前后端维护两套逻辑。今天 15 分钟打开在线 Play 或拉仓库看一个 `.aix` 包的结构，重点看三件事：它能否装下你现有技能里的说明、页面与静态资源；浏览器里的 SDK 与 Node.js（服务端 JavaScript 运行时）里的 CLI 是否真的共用同一个打包引擎；它的许可证与运行时兼容性是否适合你的分发场景。边界：这是工具链迁移的技术说明，不是内容生成模型；格式读取器 `aiui-aix` 仍留在 Rust，替换的是收集源码、检查、打包、优化图片和渐进资源这些工具部分；我没有克隆仓库，也没有实际打包或运行示例。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7720135306116988943" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7720135306116988943</a></p>
+    
+    <h2>摘要 · 译自原文</h2><p>Basalt 是面向 NVIDIA Blackwell 架构（英伟达新一代显卡架构，文中示例为 RTX 5060 8GB、sm_120）的本地推理引擎（在自己电脑上运行大模型的程序），作者在 Windows 11 + 32GB DDR4-3200 内存上用它跑 Qwen4-35B-A3B。文章对比同一台机器、同一个模型只换引擎：Strata 0.2.29 只有 17.1 tok/s，Basalt 0.7.3 换用社区 STQ 2.500bpw 量化包（把模型权重压到平均 2.5 位、体积 24.68 GiB 的版本）后达到 58–88 tok/s，热起来能到 87.9 tok/s；长提示预填从 190 tok/s 提升到 3,666 tok/s，权重加载从 960 秒降到 17.5 秒，上下文从 32K 提到 256K，对话缓存（KV 缓存，生成时保存中间状态的内存）只占 2.1 GiB，引擎日志显示 pcie=0.0%，专家权重不需要走 PCIe（显卡与主板之间的高速总线）。</p><p>差异主要来自专家放置：Strata 的日志显示只有约 23% 的专家在显卡上、77% 在主机内存，每生成一个词元都要走 DDR4 带宽；Basalt 把 5.3 GiB 权重放显存、7.2 GiB 专家放内存，因此速度提升了约 4 倍。文章给出完整启动命令（`--kv nvfp4`、`--max-context 262144`、`--fit-max-tokens`、`--drafter mtp`、`--ple-io direct`、`--vision dynamic`）和三个安装坑：Windows 上缺 CUDA 13 的 cuBLAS（矩阵运算库）DLL、需要 Python 3.12+ 运行环境、官方提供的 NVFP4 包有 32 GiB，对 8GB 卡太大，需要改用社区 STQ 量化包。</p><p>作者把 Basalt 的 OpenAI 兼容接口 http://127.0.0.1:8080/v1 接进 DSH（DeepSeek 的智能体运行时）的 `llm-pi-ai` 适配器，并踩了两个坑：DSH 的 `apiKeyEnv` 不能为空（本地服务不校验 key，但必须给一个非空引用）；DSH 这一轮系统提示加工具定义加历史已有约 83,726 个 token，默认还申请 57,076 个输出 token，加起来超过 131,072，需要调小 `max_tokens` 或启动时加 `--fit-max-tokens`，并把配置里的 `contextWindow` 改成 262144。边界：速度是作者一台机器、特定驱动与社区量化包的实测，不是通用基准；社区量化包可能损失精度；我读了文章，没有下载 24.68 GiB 权重、没有启动 Basalt，也没有在 DSH 中验证。</p>
+    <h2>要点</h2><ul><li>同卡同模型：Strata 17.1 tok/s → Basalt 58–88 tok/s；长提示预填 190→3,666 tok/s；权重加载 960 秒→17.5 秒；上下文 32K→256K。</li><li>量化包：Qwen4-35B-A3B STQ-2.500bpw-8GB，24.68 GiB，专家 9.52 GiB；官方 NVFP4 包 32 GiB，不适合 8GB 卡。</li><li>环境：RTX 5060 8GB + 32GB DDR4-3200 + Windows 11；需要 CUDA 13 的 cublas64_13/cublasLt_13 DLL 与 Python 3.12+。</li><li>启动：`basalt.exe serve 模型 --kv nvfp4 --max-context 262144 --fit-max-tokens --drafter mtp --ple-io direct --vision dynamic`；提供 OpenAI 兼容端点 127.0.0.1:8080/v1。</li><li>接入 DSH：通过 `llm-pi-ai` 把 baseURL 指向本地端点；`apiKeyEnv` 不能为空；`max_tokens`/上下文要对齐 256K，否则 400 超窗。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你在 Windows 上用 DSH（DeepSeek 的智能体运行时）做编码与写作，又想试 Qwen4-35B 这类开放模型；这篇给的不是跑分，而是一台 8GB 消费卡的可复现清单：补 CUDA 13 的 cuBLAS（矩阵运算库）DLL、用 uv 建 Python 3.12 虚拟环境、下 24.68 GiB 量化包、加 `--fit-max-tokens` 防止输出上限把请求逼过上下文，并把 Basalt 接进 DSH 的 `llm-pi-ai` 适配器。今天 1 小时按清单复现或先读三个坑，重点看三件事：你的显卡是不是同理的 Blackwell 架构、24.68 GiB 下载与 32GB 内存是否够、DSH 的系统提示加工具定义已占约 8.37 万 token（模型读写文本的基本单位）时 256K 上下文能不能稳住。边界：速度是作者一台机器、特定驱动与社区量化包的实测，不是通用基准；社区量化包可能损失精度；我只读了文章，没有下载 24.68 GiB 权重、没有启动 Basalt，也没有在 DSH 中验证。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7720103820781436970" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7720103820781436970</a></p>
     <div class="who">雷达简报 2026-12-18 · 条目 2026-12-18-02</div>
   </div>
 </div>
