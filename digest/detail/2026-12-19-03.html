@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Qwen4-35B-A3B-pi-adapted：给编码智能体的单 LoRA 省输出适配器 · 雷达详情</title>
+<title>GPT-Live-1.2：能边听、边说、边看视频的全双工语音模型 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>Qwen4-35B-A3B-pi-adapted：给编码智能体的单 LoRA 省输出适配器</h1>
+      <h1>GPT-Live-1.2：能边听、边说、边看视频的全双工语音模型</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-19-03" data-date="2026-12-19" data-t="Qwen4-35B-A3B-pi-adapted：给编码智能体的单 LoRA 省输出适配器"
-        data-o="给 Qwen4 编码智能体用的省输出适配器。" data-hd="1">☆</button>
+        data-id="2026-12-19-03" data-date="2026-12-19" data-t="GPT-Live-1.2：能边听、边说、边看视频的全双工语音模型"
+        data-o="能同时听、说、看视频的实时语音模型。" data-hd="1">☆</button>
     </div>
-    <div class="lead">给 Qwen4 编码智能体用的省输出适配器。</div>
+    <div class="lead">能同时听、说、看视频的实时语音模型。</div>
     <div class="metaline">
-      <span class="chip people">跟人</span>
-      <span class="cost slow">1 小时（下载适配器或 GGUF，在 llama.cpp/Pi 里对照原模型）</span>
-      <span class="src">people:hf-blog</span>
+      <span class="chip model">模型</span>
+      <span class="cost slow">需要申请 key（OpenAI API 的实时视频接口；或在 ChatGPT 移动端先试）</span>
+      <span class="src">vendor:openai</span>
     </div>
-    <img src="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/qwen4-harness-adapters/pareto-anim.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>Hugging Face 12-18 发布 Qwen4-35B-A3B-pi-adapted：一个用强化学习训练出来的 LoRA（低秩适配器，轻量微调权重）适配器，基础模型 Qwen4-35B-A3B 保持冻结，目标是在 Pi 编码智能体（给模型提供提示词与工具的软件）里用同一个适配器覆盖 low、high、xhigh 三个推理档位。此前在 Qwen3.8-27B 与 Qwen4 预览版上的经验是，只在某一档训练的适配器，增益不能可靠迁移到其他档位，原因之一是聊天模板会改系统提示里的一句指令；这次训练时把 UltraTerminal 高难子集的 447 个任务在每个档位各跑一遍，每个档位单独算组相对策略优化（GRPO）损失再平均，并用 TRL 的 AsyncGRPOTrainer 训练。</p><p>训练中还试了去掉默认 GRPO 标准化（改为均值中心化的 Dr. GRPO，避免全通过组里长度差异被标准差放大）、按档位调整长度惩罚、过滤总是被解出的任务、给 high/xhigh 设置惩罚下限等变体；最终发现最简单的基线最好。发布的是第 140 步检查点：在 Terminal-Bench 2.1（89 题、每次尝试 4 小时）与 SWE-bench Pro Hard（51 题、每次尝试 2 小时）上，平均解决率只变化 -0.4 个百分点，但每个已解决尝试的输出 token（模型读写文本的基本单位）少 19%、工具调用更少，六个对比的准确率差 95% 区间都包含 0；在双方都解决的同一批任务上，Terminal-Bench 2.1 的输出 token 少 9–11%，SWE-bench Pro 少 19–33%。文章开头还给出一个醒目的对比：在 SWE-bench Pro Hard 上，适配器在 high 档与基础模型达到相同的 69.3% 解决率，但每个已解决尝试比基础模型 low 档少 21% 输出 token。</p><p>模型的权重可从 `harness-hub/Qwen4-35B-A3B-pi-adapted` 模型卡获取，另有合并好的 GGUF（本地推理模型文件格式），可用 llama.cpp（本地推理程序）跑；训练配方、模型卡与社区其他 harness 适配器（Hub 上的 `harness-adapter` 标签）也一并公开。注意文章也指出，准确率差包含 0 不代表每个档位都等价，Terminal-Bench 2.1 的 low 档最大下降 4.5 个百分点；训练信号曲线上看，输出变短与准确率之间存在取舍，所以作者建议先用简单基线，每条改动都跑端到端基准再选检查点。</p>
-    <h2>要点</h2><ul><li>一个 LoRA 适配器覆盖 Pi 编码智能体的 low / high / xhigh 三个推理档位，基础模型冻结。</li><li>第 140 步检查点：平均解决率 -0.4 个百分点，每个已解决尝试输出 token 少 19%，六个准确率差的 95% 区间都包含 0。</li><li>同样任务上 Terminal-Bench 2.1 输出 token 少 9–11%，SWE-bench Pro 少 19–33%。</li><li>SWE-bench Pro Hard 的 high 档双方解决率都是 69.3%，适配器比基础模型 low 档少 21% 输出 token。</li><li>提供 LoRA 权重与合并 GGUF，可本地用 llama.cpp 跑；训练用 UltraTerminal 447 个高难任务，多档位 GRPO 损失平均。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你跑 wayfinder、评估编码智能体成本时，最直接的选项不一定是换模型；这个适配器可以直接下载、合并后的 GGUF 能用 llama.cpp（本地推理程序）跑，训练配方也公开，能对照你自己的编码任务看「省 token 会不会掉准确率」。今天 1 小时打开模型卡与博客，重点看三件事：你的任务分布是否接近 SWE-bench Pro 这类软件工程题；你敢不敢接受平均 -0.4 个百分点换 19% 输出 token；如果要自己训，多档位 GRPO 与数据过滤配方能否复现。边界：作者建议先用简单基线、每条改动都跑端到端基准；准确率差包含 0 不代表每个档位都等价（Terminal-Bench low 档最大降 4.5 个百分点）；适配器只能配 Qwen4-35B-A3B，不能跨模型；我没有下载权重或运行 llama.cpp。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://huggingface.co/blog/qwen4-harness-adapters" target="_blank" rel="noopener noreferrer">https://huggingface.co/blog/qwen4-harness-adapters</a></p>
+    <img src="https://images.ctfassets.net/kftzwdyauwt9/61CA0V3ADvoQf4I4AAfsbs/ec73e2daac47d1b7a392acea548fca82/chatgpt-voice-screen-sharing.png?w=3840&amp;q=90&amp;fm=webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>OpenAI 12-18 发布 GPT-Live-1.2，在 GPT-Live-1 的全双工（能同时听和说）音频架构上扩展出原生全双工视频：模型可以同时听、说、看，一边处理摄像头或共享手机屏幕的画面，一边决定何时接话、何时把更复杂的推理交给前沿模型。它成为 ChatGPT 的 Plus / Pro / Business / Enterprise 用户默认语音模型，iOS 与 Android 上支持实时视频和屏幕共享，也驱动 Codex 的语音与 dot 的通话；Free / Go 用户使用 GPT-Live-1.2 Quip，官方称它比 1.1 更聪明，音频感知与指令跟随更好。ChatGPT 新增 15 个音色（英国、印度、澳大利亚、爱尔兰英语，埃及阿拉伯语、普通话、西班牙语、土耳其语），合计 41 个音色、11 种语言；API（程序调用接口）也新增 10 个音色，覆盖土耳其语、普通话、西班牙语、韩语、埃及阿拉伯语与印度英语，API 可选音色总数达到 40 个。</p><p>开发者可以在 OpenAI API 中使用 GPT-Live-1.2 的全双工视频能力，并用新的 `speech_eagerness` 参数调节模型接话快慢（调高更快来回，调低给用户更多思考时间）。OpenAI 称它在 5 项视频基准中的 4 项、5 项语音基准中的 4 项高于或持平所有对比模型；并加入了视频输入安全训练，用实拍与合成素材做新的评测，同时发布系统卡。官方场景包括逐步指导、主动反馈、翻译书面文字与共享屏幕；摄像头只在用户开启实时视频时工作。官方也提示模型可能漏掉快速动作、读错小字，或误以为用户已完成某一步。</p>
+    <h2>要点</h2><ul><li>原生全双工视频：同时听、说、看，处理摄像头或共享屏幕画面，并决定何时接话或把复杂推理交给前沿模型。</li><li>ChatGPT Plus / Pro / Business / Enterprise 默认语音模型；iOS / Android 支持实时视频与屏幕共享；Free / Go 用 Quip 版。</li><li>API 提供全双工视频与新的 `speech_eagerness` 接话快慢参数；API 音色增至 40 个，ChatGPT 41 个音色 / 11 种语言。</li><li>OpenAI 自评 4/5 视频基准与 4/5 语音基准高于或持平对比模型；新增视频输入安全训练与系统卡。</li><li>官方提示可能漏掉快速动作、读错小字或误判步骤；摄像头只在用户开启实时视频时工作，4/5 基准为厂商自评。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你做视频生成、自动分镜与画布节点，实时视频交互是另一条可能的产品线：让用户举着摄像头或共享屏幕，模型边看边给步骤、纠错、翻译，和 Gemini Live 1 / Duplex 1（12-17 正文 05）形成直接选型对比。今天 1 小时读官方博客与开发者文档，重点看三件事：它的全双工视频延迟、价格与地区限制（文章未给价格）；`speech_eagerness` 能不能撑住你的实时互动节奏；视频输入的安全与隐私边界（摄像头只在用户开启时工作）是否满足你的场景。边界：4/5 基准是 OpenAI 自评；官方自己提示模型可能漏掉快速动作、读错小字或误以为用户已完成步骤；我没有调用 API 或做真机测试。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://openai.com/index/introducing-gpt-live-1-2" target="_blank" rel="noopener noreferrer">https://openai.com/index/introducing-gpt-live-1-2</a></p>
     <div class="who">雷达简报 2026-12-19 · 条目 2026-12-19-03</div>
   </div>
 </div>
