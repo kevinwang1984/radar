@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>雷达简报 2026-12-18</title>
+<title>雷达简报 2026-12-19</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -192,48 +192,48 @@ details.rej[open] summary::before{content:"▾ "}
   <div class="drift">⚠️ 本地技能补丁漂移：implement、code-review（详情：radar\skill-drift.md）</div>
   <div class="head">
     <div class="kickerrow">
-      <span class="kicker">雷达简报 · 2026-12-18</span>
+      <span class="kicker">雷达简报 · 2026-12-19</span>
       <button class="themebtn" id="themebtn" type="button">◐ 自动</button>
     </div>
-    <h1>7 条 · 先扫，再展开</h1>
-    <div class="strap">候选 220 条 / 36 源（34 成功，其中 2 个 0 条 · 2 源失败）· 新增 196 条 · seen（往期已出现）24 条 · 正文 7 条 · 折叠 3 条 · 中概股 0（行情源失败，拒绝输出残缺快照）· 预判回看 0（没有预判账本）· 财富拾贝 0（源失败）· 砍掉 210 条。</div>
+    <h1>5 条 · 先扫，再展开</h1>
+    <div class="strap">候选 199 条 / 36 源（32 成功，其中 2 个 0 条 · 4 源失败）· 新增 177 条 · seen（往期已出现）22 条 · 正文 5 条 · 折叠 3 条 · 中概股 0（行情源失败，拒绝输出残缺快照）· 预判回看 0（没有预判账本）· 财富拾贝 0（源失败）· 砍掉 191 条。</div>
     <div class="segs">
-      <button class="seg" data-f="all" aria-pressed="true">全部 7</button>
+      <button class="seg" data-f="all" aria-pressed="true">全部 5</button>
       <button class="seg" data-f="fast" aria-pressed="false">15 分钟 1</button>
       <button class="seg" data-f="tool" aria-pressed="false">技能工具 0</button>
       <button class="seg" data-f="fav" aria-pressed="false">★ 收藏 <span id="favn">0</span></button>
     </div>
   </div>
-  <div class="count" id="cnt">显示 7 / 7 条</div>
+  <div class="count" id="cnt">显示 5 / 5 条</div>
   <details class="favbox" id="favbox" style="display:none">
     <summary>我的收藏 <span id="favcnt">0</span></summary>
     <div class="favlist" id="favlist"></div>
     <button class="favcopy" id="favcopy" type="button">复制清单</button>
   </details>
   
-    <details class="row" data-fast="0" data-tool="0">
+    <details class="row" data-fast="1" data-tool="0">
       <summary class="hit">
         <span class="n">01</span>
         <span class="tt">
-          <span class="t1">NVIDIA Switchyard 与 Nemotron 3.5 Decision：让编码智能体在合适时机换小模型接力</span>
-          <span class="t1b">决定编码智能体何时换小模型继续干的决策模型。</span>
+          <span class="t1">Cloudflare Search for Agents：给网站一个 AI 代理可直查的搜索端点</span>
+          <span class="t1b">让网站给 AI 代理开一个直接查询内容的搜索接口。</span>
           <span class="t2">
-            <span class="chip people">跟人</span>
-            <span class="cost slow">1 小时</span>
-            <span class="src">people:hf-blog</span>
+            <span class="chip cn">中文</span>
+            <span class="cost fast">15 分钟</span>
+            <span class="src">cn:infoq</span>
           </span>
         </span>
         <span class="car">›</span>
         <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-18-01" data-date="2026-12-18" data-t="NVIDIA Switchyard 与 Nemotron 3.5 Decision：让编码智能体在合适时机换小模型接力"
-          data-o="决定编码智能体何时换小模型继续干的决策模型。" data-hd="1">☆</button>
+          data-id="2026-12-19-01" data-date="2026-12-19" data-t="Cloudflare Search for Agents：给网站一个 AI 代理可直查的搜索端点"
+          data-o="让网站给 AI 代理开一个直接查询内容的搜索接口。" data-hd="1">☆</button>
       </summary>
       <div class="det">
-        <span class="k">是什么</span>NVIDIA 12-17 在 Hugging Face 官方博客公布：把 Nemotron 3.5 Decision 微调成「何时把编码任务从强模型交接给便宜模型」的决策器，放进开源路由项目 Switchyard。每轮工具调用后，Switchyard 把原始任务、迄今的工具调用与结果、之前的 NOT_READY（未就绪）判断一起送给决策模型，由它判断 READY（可交接）还是 NOT_READY；READY 概率超过可配置阈值后，后续请求连同完整对话历史转给高效模型，交接是单向的。训练数据来自 1,727 条编码轨迹、1,338 个 SWE-rebench 任务，由教师模型标出最早可交接的轮次，生成 98,000 多条标注决策，按任务切分并过滤后保留 52,260 条（READY 与 NOT_READY 各半），用 LoRA（低秩适配器，轻量微调权重）训练；验证集 13,367 条决策上准确率从 76.00% 提到 86.95%，宏平均 F1（综合精确率与召回率的指标）从 0.748 提到 0.859。
-        <span class="k">为什么值得你花时间</span>你在 wayfinder 和自建编码智能体上天天调模型，最直接的省钱办法不是全程换便宜模型，而是让强模型先定位问题、再把收尾交给便宜模型；这篇给了可复用的决策模型、微调配方与路由仓库，并量化了收益：Terminal-Bench 2.1 上微调后的 Switchyard 平均解决 70/89 个任务（强模型单独 69/89），调用强模型的 API 花费从 $51.58 降到 $28.79，省 44.2%；DeepSWE 1.1 在阈值 0.9 时解决率 66.08%（强模型单独 69.03%），API 花费从 $101.16 降到 $61.69，省 39.0%，高效模型处理 72.9% 的请求却只占 15.4% 的成本。今天 1 小时读博客要点并打开仓库，重点看三件事：你的任务里哪些交接点收益最大；阈值从 0.5 调到 0.9 时交接轮次从第 12 轮推到第 20 轮，你的验收率能不能接受；决策模型每轮重读历史带来的额外输入 token（模型读写文本的基本单位）会不会抵消省下的钱。边界：基准是 NVIDIA 自测，LoRA 适配器基于内部版 Nemotron 3.5 Decision 训练，与公开权重不同；基线是 NVIDIA 的，需要按你自己的负载重新调阈值；我只读了博客，没有下载模型或运行 Switchyard。
-        <span class="k">上手成本</span>1 小时（读博客与 Switchyard 仓库，选一个阈值对照自己的编码智能体成本）
-        <span class="k">入口</span><a href="https://github.com/NVIDIA-NeMo/Switchyard" target="_blank" rel="noopener noreferrer">https://github.com/NVIDIA-NeMo/Switchyard</a>
-        <a class="more" href="detail/2026-12-18-01.html">读详情（翻译 + 要点）→</a>
+        <span class="k">是什么</span>InfoQ 12-18 报道，Cloudflare 推出 Search for Agents：通过 AI 搜索服务对网站建索引，在网站自有域名的 `/.well-known/search` 路径下提供搜索端点，AI 代理（能自己调用工具完成任务的程序）可以直接查询内容，不必逐页爬取。站长在 Cloudflare 区域页 Quick Actions 打开开关或调用 API（程序调用接口）即可启用；端点刻意只返回带相关性评分的 Markdown（轻量标记文本）片段，不返回生成好的答案，因为调用它的代理自己已有模型和上下文。页面头部会注入 `agent:` 元数据（端点、方法、说明、文档链接），支持 GET（从地址取数据的请求方法）查询和 2026 年 6 月成为 RFC 10008 的 HTTP QUERY（把查询放进请求体里的方法）；默认排除子域名，索引每 24 小时同步一次，每次最多返回 10 个片段，片段约 1024 个 token（模型读写文本的基本单位）、重叠 10%，嵌入模型创建后固定。早期实测首次 GET 约 1.3 秒、重复约 800 毫秒；计费 12-01 开始，免费套餐每日爬取上限 500 页、每月 500 万摄入 token 和 1000 次语义或混合查询。
+        <span class="k">为什么值得你花时间</span>你在做 AIGC 内容平台与 wayfinder，迟早要让编码智能体或外部代理读你的文档与站点；与其让代理逐页抓 HTML（网页标记语言）、把上下文撑爆，不如给站点加一个只返回相关片段的搜索端点。若你的站点在 Cloudflare 上，今天 15 分钟就能打开开关、加一条路径过滤，再用 curl（命令行请求工具）或 HTTP QUERY 验证返回；即使不用 Cloudflare 托管，它给出的 `agent:` 元数据与 `/.well-known/search` 约定也可以照抄到自己的检索服务。边界：功能仍在测试期，免费套餐额度低，翻译后的重复内容会挤占结果；爬虫会去掉 URL 查询参数，依赖查询参数的站点可能 404；`/.well-known/` 前缀来自 RFC 8615，但该 search 路径并非 IANA（互联网号码分配局）注册标准；我没有在真实 Cloudflare 站点启用或验证。
+        <span class="k">上手成本</span>15 分钟（站点在 Cloudflare 上时打开开关、加路径过滤，并用 curl/HTTP QUERY 验证）
+        <span class="k">入口</span><a href="https://www.infoq.cn/article/VPXYELcGucNQp7TeU5EG" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/VPXYELcGucNQp7TeU5EG</a>
+        <a class="more" href="detail/2026-12-19-01.html">读详情（翻译 + 要点）→</a>
       </div>
     </details>
 
@@ -241,8 +241,8 @@ details.rej[open] summary::before{content:"▾ "}
       <summary class="hit">
         <span class="n">02</span>
         <span class="tt">
-          <span class="t1">Basalt：在 8GB 显卡上把 Qwen4-35B 跑到 88 tok/s 的本地推理引擎</span>
-          <span class="t1b">让 8GB 显存本地跑 35B 模型的推理引擎。</span>
+          <span class="t1">Beaker 实测：先优化运行框架，再决定要不要做强化学习</span>
+          <span class="t1b">自动改写提示、工具和代码来提升智能体表现的工具。</span>
           <span class="t2">
             <span class="chip cn">中文</span>
             <span class="cost slow">1 小时</span>
@@ -251,15 +251,15 @@ details.rej[open] summary::before{content:"▾ "}
         </span>
         <span class="car">›</span>
         <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-18-02" data-date="2026-12-18" data-t="Basalt：在 8GB 显卡上把 Qwen4-35B 跑到 88 tok/s 的本地推理引擎"
-          data-o="让 8GB 显存本地跑 35B 模型的推理引擎。" data-hd="1">☆</button>
+          data-id="2026-12-19-02" data-date="2026-12-19" data-t="Beaker 实测：先优化运行框架，再决定要不要做强化学习"
+          data-o="自动改写提示、工具和代码来提升智能体表现的工具。" data-hd="1">☆</button>
       </summary>
       <div class="det">
-        <span class="k">是什么</span>Basalt 是面向 NVIDIA Blackwell 显卡（英伟达新一代显卡架构，文中示例为 RTX 5060 8GB）的本地推理引擎（在自己电脑上运行大模型的程序）。作者 12-17 记录：同一台 Windows 11 机器（32GB DDR4-3200 内存）跑同一个 Qwen4-35B-A3B 模型，只换引擎，生成速度从 Strata 0.2.29 的 17.1 tok/s（每秒生成的词元数）提升到 Basalt 0.7.3 的 58–88 tok/s；带社区 STQ 2.500bpw 量化包（把模型权重压到平均 2.5 位、体积 24.68 GiB 的版本）后，长提示预填从 190 提升到 3,666 tok/s，权重加载从 960 秒降到 17.5 秒，上下文从 32K 提到 256K，对话缓存（KV 缓存，生成时保存中间状态的内存）只占 2.1 GiB，并提供 OpenAI 兼容的本地接口 http://127.0.0.1:8080/v1。
-        <span class="k">为什么值得你花时间</span>你在 Windows 上用 DSH（DeepSeek 的智能体运行时）做编码与写作，又想试 Qwen4-35B 这类开放模型；这篇给的不是跑分，而是一台 8GB 消费卡的可复现清单：补 CUDA 13 的 cuBLAS（矩阵运算库）DLL、用 uv 建 Python 3.12 虚拟环境、下 24.68 GiB 量化包、加 `--fit-max-tokens` 防止输出上限把请求逼过上下文，并把 Basalt 接进 DSH 的 `llm-pi-ai` 适配器。今天 1 小时按清单复现或先读三个坑，重点看三件事：你的显卡是不是同理的 Blackwell 架构、24.68 GiB 下载与 32GB 内存是否够、DSH 的系统提示加工具定义已占约 8.37 万 token（模型读写文本的基本单位）时 256K 上下文能不能稳住。边界：速度是作者一台机器、特定驱动与社区量化包的实测，不是通用基准；社区量化包可能损失精度；我只读了文章，没有下载 24.68 GiB 权重、没有启动 Basalt，也没有在 DSH 中验证。
-        <span class="k">上手成本</span>1 小时（下载 Basalt 与 24.68 GiB 量化包，按文章清单启动或先读三个坑）
-        <span class="k">入口</span><a href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener noreferrer">https://github.com/jesdga95/basalt</a>
-        <a class="more" href="detail/2026-12-18-02.html">读详情（翻译 + 要点）→</a>
+        <span class="k">是什么</span>掘金 12-18 翻译自 Beaker 12-10 的实验文章：在 Qwen3.5-9B 和 AutomationBench、AppWorld 两个智能体基准上，对比「优化运行框架（模型外面的提示词、工具和代码）」与「强化学习（RL，用奖励信号继续训练模型权重）」。运行框架优化在 AutomationBench 把通过率提高 7.1 个百分点、RL 提高 8.0；AppWorld 两个测试集平均分别提高 30.7 和 36.5。每提高 1 个百分点，AutomationBench 上运行框架约 11 美元、RL 约 63 美元；AppWorld 上约 1 美元和 3 美元——运行框架以约 15% / 27% 的成本拿到 RL 89% / 84% 的增益。两者修的是不同失败时（AutomationBench）可以叠加，在优化后的运行框架里再训练 RL 每个测试集约再高 7 个百分点；AppWorld 上大多修同一条「只执行动作时不要提交答案」规则，叠加后与单独 RL 差不多。用 Hugging Face 的 harness adapters 同款方法训练的 GRPO（组相对策略优化）适配器（LoRA，低秩适配器，轻量微调权重）只能用于训练它的基础模型；运行框架改动则有时能迁移到别的模型（GPT-6 Luna 在 AutomationBench 提高 8.0 个百分点，AppWorld 无效）。文章结论：先优化运行框架；只有自己托管开放权重、长期不换基础模型、同一任务多次尝试奖励有变化、且还有失败任务时，再训练 RL；不要指望两者总会叠加。
+        <span class="k">为什么值得你花时间</span>你在 wayfinder 和自建编码智能体上很容易想到「微调/RL 一下」，但先改提示、工具、代码往往更便宜、更快、还能跨模型迁移；这篇给了可以直接拿去说服自己或团队的账单与判断标准。今天 1 小时读结论与对照表，重点看三件事：你的失败里有多少是规则/工具结构问题（先改运行框架）；你有多少任务能自动判分且多次尝试奖励有差异（再考虑 RL）；你预计未来几个月会不会换基础模型（会换就别训适配器）。边界：这是 Beaker（产品）团队的实验，不是独立评测；只在 Qwen3.5-9B 与两个基准上验证；Beaker 是商业产品，可免费试用；我没有安装或运行 Beaker，也没有下载适配器。
+        <span class="k">上手成本</span>1 小时（读结论与对照表，或用 Beaker 免费试跑自己的智能体）
+        <span class="k">入口</span><a href="https://juejin.cn/post/7720517035234951168" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7720517035234951168</a>
+        <a class="more" href="detail/2026-12-19-02.html">读详情（翻译 + 要点）→</a>
       </div>
     </details>
 
@@ -267,112 +267,8 @@ details.rej[open] summary::before{content:"▾ "}
       <summary class="hit">
         <span class="n">03</span>
         <span class="tt">
-          <span class="t1">Meta Muse Video 2 与 Muse Image 2：把创意变成电影的视频与图像模型</span>
-          <span class="t1b">生成带对白音效视频、还能多图编辑的模型组合。</span>
-          <span class="t2">
-            <span class="chip cn">中文</span>
-            <span class="cost slow">需要申请 key</span>
-            <span class="src">cn:infoq</span>
-          </span>
-        </span>
-        <span class="car">›</span>
-        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-18-03" data-date="2026-12-18" data-t="Meta Muse Video 2 与 Muse Image 2：把创意变成电影的视频与图像模型"
-          data-o="生成带对白音效视频、还能多图编辑的模型组合。" data-hd="1">☆</button>
-      </summary>
-      <div class="det">
-        <span class="k">是什么</span>Meta 12-16 发布新一代视频与图像生成模型 Muse Video 2 和 Muse Image 2，InfoQ 12-17 转述官方博客与网友实测：Muse Video 2 单次可生成 4 至 30 秒视频，原生 720p、24 FPS（每秒帧数），支持 16∶9、9∶16、21∶9 等六种画幅，并同步生成人物对白、环境音效和背景音乐；单次最多接收 20 张参考图片、5 段参考视频和 5 段参考音频，可分别指定人物长相、服装、场景、声音与镜头运动轨迹。它支持对已有视频做精细编辑（替换人物、增删物体、改风格、调运镜、改动作与声音）、从最后一帧续写、一次需求拆成多个场景自动拼接，还能把粗糙的 3D（三维）预演动画或木偶动画转成写实电影镜头。Muse Image 2 支持最多 10 张参考图、单次生成最多 10 张图、最高约 460 万像素，并可用自然语言连续修改。
-        <span class="k">为什么值得你花时间</span>你做视频生成、自动分镜与画布节点，Muse 的两个能力直接落在你的产线上：一是「先用图生分镜、再交给视频模型生成带声音的镜头」，二是「用 3D 预演或木偶动画控制走位，让生成模型只负责写实画面」，这比纯文字提示更好控制镜头；价格也很低——Muse Image 2 每张 0.01 美元，Muse Video 2 每秒 0.08 美元，音轨和参考图片不额外收费，30 秒带同步音效与对白的视频约 2.4 美元（约 17 元）。今天 1 小时看官方博客与 InfoQ 的基准汇总，重点看三件事：Arena 文生视频/图生视频/视频编辑三项第一、Artificial Analysis 有声图生视频以 1185 分排第三（落后 HappyWan 与 PixVerse V7 各 1 分）这些分数在你的题材上成不成立；30 秒到 9 分钟的长片叙事是否必须多次续写；面向创作智能体开放的 API（程序调用接口）价格、并发和地区限制。边界：现有榜单主要测 10 秒短视频，无法验证长视频、多轮编辑与跨镜头叙事；9 分 23 秒的展示片用了创作者自己的其他工具，Meta 没有披露其中多少镜头出自 Muse；我只看文章，没有打开 Muse 或调用 API。
-        <span class="k">上手成本</span>需要申请 key（Meta Muse 创作智能体 API；或先在 Muse 网页端排队体验）
-        <span class="k">入口</span><a href="https://research.meta.ai/blog/muse-video2-and-image2" target="_blank" rel="noopener noreferrer">https://research.meta.ai/blog/muse-video2-and-image2</a>
-        <a class="more" href="detail/2026-12-18-03.html">读详情（翻译 + 要点）→</a>
-      </div>
-    </details>
-
-    <details class="row" data-fast="1" data-tool="0">
-      <summary class="hit">
-        <span class="n">04</span>
-        <span class="tt">
-          <span class="t1">腾讯混元 Hy Image3.5：能出透明底、组图和多语种文字的专业生图模型</span>
-          <span class="t1b">支持透明底、组图与视觉指代的专业生图模型。</span>
-          <span class="t2">
-            <span class="chip cn">中文</span>
-            <span class="cost fast">15 分钟</span>
-            <span class="src">cn:qbitai</span>
-          </span>
-        </span>
-        <span class="car">›</span>
-        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-18-04" data-date="2026-12-18" data-t="腾讯混元 Hy Image3.5：能出透明底、组图和多语种文字的专业生图模型"
-          data-o="支持透明底、组图与视觉指代的专业生图模型。" data-hd="1">☆</button>
-      </summary>
-      <div class="det">
-        <span class="k">是什么</span>腾讯混元 12-17 发布混元图像 3.5（Hy Image3.5）正式版，定位为可精准编辑的专业级生图模型：支持文生图和图生图，单次最多上传 5 张参考图，多种尺寸比例，最高 2K（约 2000 像素宽）分辨率，并支持基于历史上下文的连续创作与编辑。新增三项能力：透明生成可直出带 Alpha 通道（透明度通道）的透明背景素材，也能做高精度抠图与图层分割；组图生成可一次输出一组风格统一、主体一致的画面，用于连环画、系列海报或一套文创周边；视觉指代允许用户用框选、涂抹、箭头直接在画面上圈定要改的区域。它还支持英语及日语、韩语、法语等 10 余种创作指令，并在画面中渲染对应文字。
-        <span class="k">为什么值得你花时间</span>你做图像生成与画布工作流，透明底素材、系列海报和「指着画面改这里」正好对应你每天要接的三个环节；Hy Image3.5 把这些能力放到腾讯云 API（程序调用接口）上，2K 图像每张 0.20 元且只对输出图收费，适合接进电商物料、剧集分镜与品牌视觉的批量流程。今天 15 分钟在元宝或腾讯云控制台试一张透明底或一组风格统一的图，重点看三件事：抠图边缘与透明材质（玻璃、发丝、烟雾）是否干净；多轮编辑后非编辑区域是否保持、前序修改会不会被下一轮冲掉；中文与多语种促销字是否真能直接交付。边界：腾讯内部数百名设计师的 GSB（好/相同/差）盲测与「综合提升超过 30%」都是厂商口径，对比里「大幅领先 Kling Image 4.0、与 Seedream 5.5 整体持平、与 GPT-Image-2.6 仍有差距」也未独立复评；文章没有给具体 API 文档链接；我没有调用接口或打开元宝。
-        <span class="k">上手成本</span>15 分钟（元宝里试一张透明底或组图；接 API 需腾讯云 key）
-        <span class="k">入口</span><a href="https://www.qbitai.com/2026/12/517675.html" target="_blank" rel="noopener noreferrer">https://www.qbitai.com/2026/12/517675.html</a>
-        <a class="more" href="detail/2026-12-18-04.html">读详情（翻译 + 要点）→</a>
-      </div>
-    </details>
-
-    <details class="row" data-fast="0" data-tool="0">
-      <summary class="hit">
-        <span class="n">05</span>
-        <span class="tt">
-          <span class="t1">Mistral 5 Nano 与 Flash：单卡能跑的小尺寸开放权重模型预览版</span>
-          <span class="t1b">单卡能跑的小尺寸开放权重模型预览版。</span>
-          <span class="t2">
-            <span class="chip model">模型</span>
-            <span class="cost slow">需要申请 key</span>
-            <span class="src">vendor:mistral</span>
-          </span>
-        </span>
-        <span class="car">›</span>
-        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-18-05" data-date="2026-12-18" data-t="Mistral 5 Nano 与 Flash：单卡能跑的小尺寸开放权重模型预览版"
-          data-o="单卡能跑的小尺寸开放权重模型预览版。" data-hd="1">☆</button>
-      </summary>
-      <div class="det">
-        <span class="k">是什么</span>Mistral 12-17 公布 Mistral 5 系列预览版（代号 NemoChonks），与 NVIDIA 及 Nemotron Coalition 合作，预训练由双方团队合作、后训练由 Mistral 完成，在 NVIDIA DSX AI Factory 平台上训练。Mistral 5 Nano 为 95B（950 亿）总参数、7B（70 亿）激活参数，可在单张 NVIDIA Hopper GPU（图形处理器）上运行，也可走 Mistral API；Mistral 5 Flash 为 422B 总参数、24B 激活参数，在 Artificial Analysis 智能指数（第三方模型能力综合评分）上得 40.4 分，Mistral 称开放权重模型前五名中占两席。Mistral 还公布自有的 200 个已合并 PR（合并请求）转成可验证编码任务：过去 12 个月解决率从 6%（Devstral 2）升到 60%（Mistral Large 4，10 月）再到 77%（Mistral 5 Flash）；Nano 超过 Large 4 且速度是它的 15 倍以上。
-        <span class="k">为什么值得你花时间</span>你在做模型选型与自建智能体，Mistral 5 给出的是一个「开放权重、体积小、可自己部署」的选项：Nano 单卡可跑，Flash 在编码、前端设计、知识工作与科研工程评测里对标 DeepSeek、Kimi 与 Claude 的中档模型，API 价格也明确（Flash 输入 $0.21/百万 token、输出 $0.60/百万 token；Nano 输入 $0.105、输出 $0.30）。今天 1 小时按需试一条 API 请求或看权重页面，重点看三件事：它在你的中文内容与代码任务上是否真的接近 DeepSeek-V4.1 Flash / Kimi K3.1；Nano 在单卡上的速度能否撑住你的在线节点；修改版 MIT 许可（Mistral Ecosystem Open-Weight 5）对大公司或模型托管者的限制会不会卡住你的商业模式。边界：文章明确是预览版，多数基准为 Mistral 自测或合作方评测；Flash 与 DeepSeek V4.1 Flash 的对比口径来自 Mistral；我没有下载权重或调用 API。
-        <span class="k">上手成本</span>需要申请 key（Mistral 平台或 OpenRouter；也可下载开放权重本地跑）
-        <span class="k">入口</span><a href="https://mistral.ai/news/mistral-5/" target="_blank" rel="noopener noreferrer">https://mistral.ai/news/mistral-5/</a>
-        <a class="more" href="detail/2026-12-18-05.html">读详情（翻译 + 要点）→</a>
-      </div>
-    </details>
-
-    <details class="row" data-fast="0" data-tool="0">
-      <summary class="hit">
-        <span class="n">06</span>
-        <span class="tt">
-          <span class="t1">从 Harness 到 Loop：阿福 Agent 小队如何处理持续涌入的线上 Badcase</span>
-          <span class="t1b">把线上错误案例修复交给多智能体小队的工程方法。</span>
-          <span class="t2">
-            <span class="chip cn">中文</span>
-            <span class="cost slow">1 小时</span>
-            <span class="src">cn:infoq</span>
-          </span>
-        </span>
-        <span class="car">›</span>
-        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-18-06" data-date="2026-12-18" data-t="从 Harness 到 Loop：阿福 Agent 小队如何处理持续涌入的线上 Badcase"
-          data-o="把线上错误案例修复交给多智能体小队的工程方法。" data-hd="1">☆</button>
-      </summary>
-      <div class="det">
-        <span class="k">是什么</span>InfoQ 12-17 整理蚂蚁集团阿福 Harness（智能体运行时/外壳）架构组负责人肖汉松在 QCon 2026 上海站的分享：年初线上 badcase（线上错误案例）平均处理耗时 12.6 天，他们把分析、改提示词、部署、验证交给智能体，人只负责派任务和复核。第一阶段用单个智能体做自主迭代：把研发工具改造成 CLI（命令行工具）或 MCP（模型上下文协议，让智能体调用外部工具的标准接口）供调用，在提示词里写清授权范围、完成条件、失败重试和「一次只做一件事」，再用父子智能体分担上下文，稳定运行十几个小时；评测时把训练集与验证集分开，验证集只看分数不看明细，防止智能体为单题写定制规则作弊，并用「擂主/挑战者」机制只在当前最佳版本上迭代。第二阶段是 Loop（循环）：外循环每周定时拉取上周 badcase 并路由分发，内循环做诊断、方案设计、审查、实施、验证；平台选择 Multica，两个智能体小队共享钉钉通知器，人工确认超过 2 小时就按方案自行推进。
-        <span class="k">为什么值得你花时间</span>你在 Gitea（自建代码托管）上跑 wayfinder，也会开多个子智能体，这篇给的是可直接对照的流程与红线：先做自动化评测再做 Harness、直接复用 Claude Code / Codex 而不是重写运行时、审查与验证必须由不同角色做、诊断与方案设计合并以减少上下文损耗、评测集的上限就是整体优化的上限。效果上，团队称上线后 badcase 处理时间从 12.6 天缩到 1 至 3 天，覆盖线上 20% 的 badcase；一个「重复追问」案例在 100 个样本里 97 个通过、3 个失败，全量基线评测通过。今天 1 小时读实录，重点看三件事：你的 wayfinder 里哪些步骤可以拆成外循环与内循环；哪些提示词约束能直接抄成验收条件；你的评测集是否足够好到能发现智能体作弊。边界：这是 QCon 演讲的编辑整理与团队口径，不是独立评测；没有公开仓库或 API，我也没有试用 Multica 或阿福系统。
-        <span class="k">上手成本</span>1 小时（读演讲实录，把外循环/内循环和评审拆分对照到 wayfinder）
-        <span class="k">入口</span><a href="https://www.infoq.cn/article/x0Vl4gjL1QQvfMmsVVD3" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/x0Vl4gjL1QQvfMmsVVD3</a>
-        <a class="more" href="detail/2026-12-18-06.html">读详情（翻译 + 要点）→</a>
-      </div>
-    </details>
-
-    <details class="row" data-fast="0" data-tool="0">
-      <summary class="hit">
-        <span class="n">07</span>
-        <span class="tt">
-          <span class="t1">SmolSwarm：用自蒸馏把四个小智能体训成会协作的团队</span>
-          <span class="t1b">教小模型在共享留言板上协作解题的训练配方。</span>
+          <span class="t1">Qwen4-35B-A3B-pi-adapted：给编码智能体的单 LoRA 省输出适配器</span>
+          <span class="t1b">给 Qwen4 编码智能体用的省输出适配器。</span>
           <span class="t2">
             <span class="chip people">跟人</span>
             <span class="cost slow">1 小时</span>
@@ -381,26 +277,78 @@ details.rej[open] summary::before{content:"▾ "}
         </span>
         <span class="car">›</span>
         <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-18-07" data-date="2026-12-18" data-t="SmolSwarm：用自蒸馏把四个小智能体训成会协作的团队"
-          data-o="教小模型在共享留言板上协作解题的训练配方。" data-hd="1">☆</button>
+          data-id="2026-12-19-03" data-date="2026-12-19" data-t="Qwen4-35B-A3B-pi-adapted：给编码智能体的单 LoRA 省输出适配器"
+          data-o="给 Qwen4 编码智能体用的省输出适配器。" data-hd="1">☆</button>
       </summary>
       <div class="det">
-        <span class="k">是什么</span>Hugging Face 12-17 发布 SmolSwarm：用自蒸馏（让模型从自己成功的协作轨迹里学习）把 Qwen3.5-9B 微调成更强的团队成员。多个智能体在共享留言板上并行解同一道题，没有层级、没有预设分工，各自决定怎么解、分享什么、是否根据队友的信息改答案；流程是先用团队提示词生成协作轨迹，再按正确性、轨迹质量与协作行为过滤，最后做全参数 SFT（监督微调，用标注轨迹继续训练模型）。训练集 FineSwarms-Math 有 4,119 条轨迹、1,953 道题、1.024 亿 token（模型读写文本的基本单位），用一张 NVIDIA B300 约 13 小时训完。结果：4 个 SmolSwarm-9B 在 AoPS Bench 上用平均 75,600 个输出 token 达到 76.0% 准确率，优于 16 个基座模型智能体的 74.6%（约 36 万个输出 token），输出 token 约为原来的 1/4.8；SmallMath 的 Team@4 从 80.5% 提到 85.2%。
-        <span class="k">为什么值得你花时间</span>你在做多智能体与子智能体编排，最怕「人多了更贵但没更准」；SmolSwarm 给了一套可复现的验证方法：同样 token 预算下，4 个协作智能体 76% 对比单智能体串行 65%；只训个体解题的 Solo-SFT 虽然单兵准确率从 50.5% 升到 54.2%，团队成绩却从 69.8% 降到 60.6%，说明「更会解题」不等于「更好的队友」。今天 1 小时读博客并看仓库，重点看三件事：你的多智能体任务有没有可自动判分的答案；能否用成功协作轨迹做自蒸馏而不是人工写提示词；团队规模从 4 扩到 16 时收益是否还在。边界：作者只在竞赛数学上验证，称方法不局限于数学；这是 Hugging Face 的研究结果，未独立复评；我只读了博客，没有下载模型或运行代码。
-        <span class="k">上手成本</span>1 小时（读博客，按配方在自己的多智能体任务上试一组对照）
-        <span class="k">入口</span><a href="https://github.com/huggingface/smol-swarm" target="_blank" rel="noopener noreferrer">https://github.com/huggingface/smol-swarm</a>
-        <a class="more" href="detail/2026-12-18-07.html">读详情（翻译 + 要点）→</a>
+        <span class="k">是什么</span>Hugging Face 12-18 发布 Qwen4-35B-A3B-pi-adapted（模型卡与合并好的 GGUF 文件）：用强化学习在 Pi 编码智能体（给模型提供提示词与工具的软件）里训练一个 LoRA（低秩适配器，轻量微调权重）适配器，让它在 low / high / xhigh 三个推理档位都少输出、少调用工具。训练用 TRL（Hugging Face 的训练库）的 AsyncGRPOTrainer，任务来自 UltraTerminal 的 447 个高难子任务并在三个档位各复制一份，每个档位单独算组相对策略优化（GRPO）损失再平均；长度惩罚从第一个 token（模型读写文本的基本单位）线性增长，上限分别为 8k / 16k / 32k。最终选第 140 步检查点：在两个基准上平均解决率变化 -0.4 个百分点、每个已解决尝试的输出 token 少 19%，六个对比的准确率差 95% 区间都包含 0；在双方都解决的同一批任务上，Terminal-Bench 2.1 的输出 token 少 9–11%，SWE-bench Pro 少 19–33%。在 SWE-bench Pro Hard 的 high 档，两个模型解决率都是 69.3%，适配器的每个已解决尝试比基础模型 low 档少 21% 输出 token。
+        <span class="k">为什么值得你花时间</span>你跑 wayfinder、评估编码智能体成本时，最直接的选项不一定是换模型；这个适配器可以直接下载、合并后的 GGUF 能用 llama.cpp（本地推理程序）跑，训练配方也公开，能对照你自己的编码任务看「省 token 会不会掉准确率」。今天 1 小时打开模型卡与博客，重点看三件事：你的任务分布是否接近 SWE-bench Pro 这类软件工程题；你敢不敢接受平均 -0.4 个百分点换 19% 输出 token；如果要自己训，多档位 GRPO 与数据过滤配方能否复现。边界：作者建议先用简单基线、每条改动都跑端到端基准；准确率差包含 0 不代表每个档位都等价（Terminal-Bench low 档最大降 4.5 个百分点）；适配器只能配 Qwen4-35B-A3B，不能跨模型；我没有下载权重或运行 llama.cpp。
+        <span class="k">上手成本</span>1 小时（下载适配器或 GGUF，在 llama.cpp/Pi 里对照原模型）
+        <span class="k">入口</span><a href="https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted" target="_blank" rel="noopener noreferrer">https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted</a>
+        <a class="more" href="detail/2026-12-19-03.html">读详情（翻译 + 要点）→</a>
+      </div>
+    </details>
+
+    <details class="row" data-fast="0" data-tool="0">
+      <summary class="hit">
+        <span class="n">04</span>
+        <span class="tt">
+          <span class="t1">GPT-Live-1.2：能边听、边说、边看视频的全双工语音模型</span>
+          <span class="t1b">能同时听、说、看视频的实时语音模型。</span>
+          <span class="t2">
+            <span class="chip model">模型</span>
+            <span class="cost slow">需要申请 key</span>
+            <span class="src">vendor:openai</span>
+          </span>
+        </span>
+        <span class="car">›</span>
+        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
+          data-id="2026-12-19-04" data-date="2026-12-19" data-t="GPT-Live-1.2：能边听、边说、边看视频的全双工语音模型"
+          data-o="能同时听、说、看视频的实时语音模型。" data-hd="1">☆</button>
+      </summary>
+      <div class="det">
+        <span class="k">是什么</span>OpenAI 12-18 发布 GPT-Live-1.2，在 GPT-Live-1 的全双工（能同时听和说）音频架构上扩展出原生全双工视频：模型可以同时听、说、看，一边处理摄像头或共享手机屏幕的画面，一边决定何时接话、何时把复杂推理交给前沿模型。它成为 ChatGPT 的 Plus / Pro / Business / Enterprise 默认语音模型，iOS 与 Android 上支持实时视频和屏幕共享；也驱动 Codex 与 dot 的语音通话。Free / Go 用户用 GPT-Live-1.2 Quip，官方称比 1.1 更聪明、音频感知与指令跟随更好。ChatGPT 新增 15 个音色（英国、印度、澳大利亚、爱尔兰英语，埃及阿拉伯语、普通话、西班牙语、土耳其语），共 41 个音色、11 种语言；API（程序调用接口）也新增 10 个音色，共 40 个可选音色。开发者可在 API 中使用 GPT-Live-1.2 的全双工视频能力，并用新的 `speech_eagerness` 参数调节模型接话快慢。OpenAI 称它在 5 项视频基准中的 4 项、5 项语音基准中的 4 项高于或持平所有对比模型；并加入了视频输入安全训练与系统卡。
+        <span class="k">为什么值得你花时间</span>你做视频生成、自动分镜与画布节点，实时视频交互是另一条可能的产品线：让用户举着摄像头或共享屏幕，模型边看边给步骤、纠错、翻译，和 Gemini Live 1 / Duplex 1（12-17 正文 05）形成直接选型对比。今天 1 小时读官方博客与开发者文档，重点看三件事：它的全双工视频延迟、价格与地区限制（文章未给价格）；`speech_eagerness` 能不能撑住你的实时互动节奏；视频输入的安全与隐私边界（摄像头只在用户开启时工作）是否满足你的场景。边界：4/5 基准是 OpenAI 自评；官方自己提示模型可能漏掉快速动作、读错小字或误以为用户已完成步骤；我没有调用 API 或做真机测试。
+        <span class="k">上手成本</span>需要申请 key（OpenAI API 的实时视频接口；或在 ChatGPT 移动端先试）
+        <span class="k">入口</span><a href="https://openai.com/index/introducing-gpt-live-1-2" target="_blank" rel="noopener noreferrer">https://openai.com/index/introducing-gpt-live-1-2</a>
+        <a class="more" href="detail/2026-12-19-04.html">读详情（翻译 + 要点）→</a>
+      </div>
+    </details>
+
+    <details class="row" data-fast="0" data-tool="0">
+      <summary class="hit">
+        <span class="n">05</span>
+        <span class="tt">
+          <span class="t1">Databricks Unity Ontology：给企业智能体用的开源上下文层</span>
+          <span class="t1b">把企业数据与业务知识连成一张可查上下文层的开源项目。</span>
+          <span class="t2">
+            <span class="chip people">跟人</span>
+            <span class="cost slow">1 小时</span>
+            <span class="src">people:latent-space</span>
+          </span>
+        </span>
+        <span class="car">›</span>
+        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
+          data-id="2026-12-19-05" data-date="2026-12-19" data-t="Databricks Unity Ontology：给企业智能体用的开源上下文层"
+          data-o="把企业数据与业务知识连成一张可查上下文层的开源项目。" data-hd="1">☆</button>
+      </summary>
+      <div class="det">
+        <span class="k">是什么</span>Latent Space 12-18 报道，Databricks 把原来的 Genie Ontology 开源为 Unity Ontology：一个开放、可治理的上下文层，让 Genie 和任何厂商的智能体都能通过 MCP（模型上下文协议，让智能体调用外部工具的标准接口）读取企业数据与业务上下文。初始实现放在 Unity Catalog OSS（开源版数据目录）的 `ontology` 分支，配套 Ontology Manager 控制面、Unity Ontology MCP 与多种 API（程序调用接口），计划支持 RDF、OWL、OKF、Apache Ossie 等本体（描述概念与关系的结构化模型）格式导入导出。它像一个会自我更新的知识库：OntoRank 按信息被引用和使用的程度排序，还会把组织层级纳入权重，团队也可以手动维护领域与页面。Databricks 同周宣布 40 亿美元战略融资、估值 2360 亿美元，并称资金将用于推进 Genie 与 Unity Ontology；Latent Space 把 Snowflake、Palantir、Microsoft、NVIDIA 列为最接近的上下文层竞品，其中只有 NVIDIA 也开源了产品。
+        <span class="k">为什么值得你花时间</span>你做画布节点、工作流与智能体，迟早要给模型一份「你的资产、节点、模板、业务规则之间是什么关系」的上下文，而不是每次把所有文本塞进提示词；Unity Ontology 给了一套开源的治理、版本、排名与 MCP 接入参考实现，可以直接看它的数据模型与 Ontology Manager，再决定自建还是接入。今天 1 小时打开 GitHub 的 ontology 分支与报道，重点看三件事：它的本体结构与你的节点/素材元数据能否对应；MCP 接入是否能让你现有的编码智能体直接查询；OntoRank 的权威性排序在你的场景会不会把旧内容排太高。边界：这是企业数据治理方向，不是 AIGC 内容生产工具；初始实现只是一个分支，API 与格式支持还在推进；我没有克隆仓库或启动服务。
+        <span class="k">上手成本</span>1 小时（读 GitHub ontology 分支与报道，评估数据模型和 MCP 接入）
+        <span class="k">入口</span><a href="https://github.com/unitycatalog/unitycatalog/tree/ontology" target="_blank" rel="noopener noreferrer">https://github.com/unitycatalog/unitycatalog/tree/ontology</a>
+        <a class="more" href="detail/2026-12-19-05.html">读详情（翻译 + 要点）→</a>
       </div>
     </details>
   <div class="empty" id="empty" style="display:none">这个筛选下没有条目。</div>
   
   
   
-  <div class="fold">还有 3 条：① Hugging Face 容器仓库（工具溢出）：在 Hub 上新增可托管 Docker 与 OCI（开放容器镜像标准）镜像的仓库，镜像与模型/数据集共用成员、权限和访问令牌，基于 Xet 做块级增量上传，官方示例 2 GB 镜像层改 100 MB 依赖时只需传约 100 MB；实测拉取 SGLang 镜像 66.5 秒，对比 Docker Hub 121.2 秒（https://www.infoq.cn/article/ofixbeYa8lkBqSaSxvZB）。② Harness 工程：给大模型套上马具（方法溢出）：用「并行生成 3 份候选 → 模型当评委打分 → 取最高分」的 76 行 Node.js（服务端 JavaScript 运行时）脚本，把单次调用的随机性压成较稳定的交付；适合代码、SQL、JSON 等有客观判分标准的任务，成本是调用次数变成 2N（https://juejin.cn/post/7720087762707611683）。③ Agent 自主性不够，先别急着换模型（方法溢出）：把弱模型的自主性拆成完成条件、计划先行、条件式工具策略、收工自检四段提示词，并附不依赖 API key（接口密钥）的 Python 对照脚本；提示词补不了工具语义不清、跨会话记忆与领域知识缺失（https://juejin.cn/post/7720174738862456858）。</div>
+  <div class="fold">还有 3 条：① OpenAI Intelligent UI（方法与同组织撞席溢出）：让 ChatGPT 用 MDX 风格的 Markdown、JSX（在 JavaScript 里写界面结构的语法）与 JavaScript 生成可交互界面，配套服务端编译器、沙箱客户端运行时、原生渲染器与流式状态保持；OpenAI 用 Codex 智能体把新增服务端 CPU（中央处理器）开销从超过 2 倍压到个位数百分比，但没有公开仓库、SDK（软件开发工具包）或 API（https://openai.com/index/how-we-built-intelligent-ui）。② openJiuwen DataSwarm（工具/主业距离）：把企业已确认的知识、指标和规则绑定到数据查询的开放数据智能体，以 49.43 分登顶 BIRD-Interact（查询 40.37、管理 69.00 均第一），600 项任务中 335 项首题成功（55.83%）、207 项连追问全对（34.50%）；已开源，但方向是企业数据分析、与 AIGC 内容平台距离远（https://github.com/openJiuwen-ai/DataSwarm）。③ JEPA 全景（方法/方向溢出）：从 2022 年 LeCun 立场论文讲到 2026 年 H-JEPA 分层世界模型、SADL 防坍塌与 360°-JEPA（12-18 开源代码与三个 ViT-L/16 权重），并给出判断「彻底解决」的三条标准：第三方复现、公开基准、失败案例公开；对 LLM（大语言模型）应用短期无需重写技术栈，但值得跟踪（https://juejin.cn/post/7720444547286056975）。</div>
   <div class="foot">
-    <b>每源今日条数</b><br>✅ hf-org:deepseek-ai 3（2 条 seen） · ✅ hf-org:Qwen 3（1 条 seen） · ✅ hf-org:zai-org 3 · ✅ hf-org:MiniMaxAI 3（2 条 seen） · ✅ hf-org:moonshotai 3（2 条 seen） · ✅ vendor:openai 15 · ✅ vendor:deepmind 10（1 条 seen） · ✅ vendor:mistral 10（2 条 seen） · ✅ skills:trending 12（5 条 seen） · ✅ repo:anthropics/claude-code 3 · ✅ repo:openai/codex 3 · ✅ repo:google-gemini/gemini-cli 3 · ✅ repo:github/spec-kit 3 · ✅ repo:sst/opencode 3 · ✅ repo:modelcontextprotocol/servers 3（1 条 seen） · ✅ repo:mattpocock/skills 3 · ✅ repo:deepseek-ai/deepseek-harness 3 · ✅ commit:deepseek-ai/deepseek-harness 6 · ✅ docs:deepseek-api 0（今天没变化，非死源） · ✅ hn:show 12（2 条 seen） · ✅ hf:spaces-trending 20（4 条 seen） · ✅ people:simonwillison 12 · ✅ hn:stories 9（1 条 seen） · ✅ cn:juejin 10 · ✅ cn:sspai 10 · ✅ cn:qbitai 10 · ✅ cn:infoq 10 · ❌ market:hxc 0（失败：行情缺 6/15 只（251.HXC、100.NDX、100.HSI、124.HSTECH、105.SOXX、105.JD），拒绝输出残缺快照） · ✅ market:verify 0（没有预判账本） · ✅ people:latent-space 6 · ✅ people:interconnects 6 · ✅ people:hf-blog 8 · ✅ people:import-ai 5 · ✅ people:baoyu 5（1 条 seen） · ✅ people:one-useful-thing 5 · ❌ people:xhs-财富拾贝 0（失败：页面里没有 `__INITIAL_STATE__`（可能被风控拦了））
+    <b>每源今日条数</b><br>✅ hf-org:deepseek-ai 3（2 条 seen） · ✅ hf-org:Qwen 3（1 条 seen） · ✅ hf-org:zai-org 3 · ✅ hf-org:MiniMaxAI 3（2 条 seen） · ✅ hf-org:moonshotai 3（2 条 seen） · ✅ vendor:openai 15 · ✅ vendor:deepmind 10（1 条 seen） · ✅ vendor:mistral 10（3 条 seen） · ✅ skills:trending 12（5 条 seen） · ✅ repo:anthropics/claude-code 3 · ✅ repo:openai/codex 3 · ✅ repo:google-gemini/gemini-cli 3 · ✅ repo:github/spec-kit 3 · ✅ repo:sst/opencode 3 · ✅ repo:modelcontextprotocol/servers 3 · ✅ repo:mattpocock/skills 3 · ✅ repo:deepseek-ai/deepseek-harness 3 · ✅ commit:deepseek-ai/deepseek-harness 6 · ✅ docs:deepseek-api 0（今天没变化，非死源） · ❌ hn:show 0（失败：This operation was aborted（抓取请求被中止）） · ✅ hf:spaces-trending 20（5 条 seen） · ✅ people:simonwillison 12 · ❌ hn:stories 0（失败：This operation was aborted（抓取请求被中止）） · ✅ cn:juejin 10 · ✅ cn:sspai 10 · ✅ cn:qbitai 10 · ✅ cn:infoq 10 · ❌ market:hxc 0（失败：行情缺 15/15 只（251.HXC、100.NDX、100.HSI、124.HSTECH、105.SOXX、105.JD、106.BABA、105.PDD、105.NTES、105.BIDU、105.BILI、116.09618、116.09988、116.03690、116.00700），拒绝输出残缺快照） · ✅ market:verify 0（没有预判账本） · ✅ people:latent-space 6 · ✅ people:interconnects 6 · ✅ people:hf-blog 8 · ✅ people:import-ai 5 · ✅ people:baoyu 5（1 条 seen） · ✅ people:one-useful-thing 5 · ❌ people:xhs-财富拾贝 0（失败：页面里没有 `__INITIAL_STATE__`（可能被风控拦了））
     <details class="rej"><summary>被过滤器砍掉的 29 条（信任雷达的依据）</summary>
-        <div class="rejrow"><span class="t">3 条（2 条 seen）</span><span class="r">2 条 seen（DeepSeek-V4.1-Flash-1214、V4.1-Flash）；1017 是 10-17 旧版</span></div><div class="rejrow"><span class="t">3 条（1 条 seen）</span><span class="r">1 条 seen（Qwen4-35B-A3B）；Qwen4-35B-A3B-FP8 是已评模型的 FP8（8 位浮点）精度变体；Qwen-Image-2.1-Turbo 是 10-09 旧版</span></div><div class="rejrow"><span class="t">3 条</span><span class="r">GLM-5.3 系列是 08-25 旧版或 BF16（16 位浮点）精度变体</span></div><div class="rejrow"><span class="t">3 条（2 条 seen）</span><span class="r">2 条 seen（MiniMax-H3-Image-PE、H3-Image）；MiniMax-M3.1-Flash 是 10-17 旧版</span></div><div class="rejrow"><span class="t">3 条（2 条 seen）</span><span class="r">2 条 seen（Kimi-K3.1-Pro、Kimi-K3）；Kimi-K2.7-Code 是 06-11 旧版</span></div><div class="rejrow"><span class="t">15 条</span><span class="r">选举报告、Skydive（已在 12-16/17 处理）、PerfectTed/Deutsche Telekom/Brex/Meesho/MIXI/CodeRabbit/Ollive 客户或安全案例、观察/保险/NORAD 文章，无本业可执行入口</span></div><div class="rejrow"><span class="t">10 条（1 条 seen）</span><span class="r">1 条 seen（Nano Banana 3）；Gemini Live 1/Duplex 1 已在 12-17 正文 05、Lyria 4 已在 12-16 正文 05；Gemini Decision 2 是 11-12 已评 Decision 1 的下一代；Gemini Titanium 是网络安全；Gemini 4 科研、电网、转写、AlphaFold Kinome、CellGemma 为科研或垂直方向</span></div><div class="rejrow"><span class="t">9 条（2 条 seen）</span><span class="r">Mistral 5 进正文 05；2 条 seen（Mistral Multimodal Embed、Le Chonk）；Crash Dynamics 与 Keyrings/TextOrca 是垂直或论文研究；内容溯源、GLM-5.4 上 Mistral Cloud、Voxtral Transcribe 3、Le Chonk/Studio、NVIDIA 合作为旧闻或分发消息</span></div><div class="rejrow"><span class="t">12 条（5 条 seen）</span><span class="r">5 条 seen（ui-taste、hyperframes、remotion-best-practices、uizze-ui、remotion-captions）；ai-video-generation、agent-browser、find-skills、grilling/grill-me 已评或本地已装；design-mobile-apps、microsoft-foundry、cloud-sandbox 往期已评或与主业距离远</span></div><div class="rejrow"><span class="t">24 条（8 个仓库各 3 条）</span><span class="r">claude-code、codex、gemini-cli、spec-kit、opencode、MCP（模型上下文协议，让智能体调用外部工具的标准接口）servers、mattpocock/skills、DSH（DeepSeek 的智能体运行时）全是版本号、nightly（每夜构建）、alpha（内部测试版）、RC（候选发布版）或 preview（预览版），按规则 7 不进正文</span></div><div class="rejrow"><span class="t">6 条</span><span class="r">发布同步、桌面修复、文档与测试重构，均为提交流水</span></div><div class="rejrow"><span class="t">0 条</span><span class="r">今天 0 条（没有新文档变化，非死源）</span></div><div class="rejrow"><span class="t">12 条（2 条 seen）</span><span class="r">2 条 seen（Grad、No Slop UI）；80 岁 wisdom playground、P2P（点对点）网络、AMDA、激光解谜、宜家空气监测、Dedalus 机器、Undertone 近超声离线加密聊天、旧 iPad 仪表盘、Arch Linux、Gmail 扩展，与 AIGC 内容入口距离远</span></div><div class="rejrow"><span class="t">20 条（4 条 seen）</span><span class="r">4 条 seen（harness-leaderboard、ACE-Music-V1-Flash、cohere-transcribe-2.0、baidu/Unlimited-SVG）；换脸与 NSFW（不适宜工作场合）内容、无码 LoRA（低秩适配器，轻量微调权重）、旧 demo、Ideogram 4.6 12-13 已评、MiniMax H3-Image 旧模型、Kandinsky 超分 11-29 已评；其余为社区复刻、科研 demo 或计数演示</span></div><div class="rejrow"><span class="t">12 条</span><span class="r">Datasette Paper、Datasette Enrichments、datasette 1.0a49、re2-pyodide 等 Datasette（数据发布工具）生态内容，以及 xkcd、观鸟照片、UK mountains，与 AIGC 入口距离远或已评</span></div><div class="rejrow"><span class="t">9 条（1 条 seen）</span><span class="r">1 条 seen（GPT-6.3 Astra 性价比）；「I don't want your Claude output」、Claude 自创语言/DRM（数字版权管理）关机、Claude Conjectures 与 Lean 证明、Ask HN，无本业可执行入口</span></div><div class="rejrow"><span class="t">7 条</span><span class="r">Basalt 进正文 02，Harness 工程与 Agent 自主性进折叠行；其余为显示器广告、Python 入门、信创 DNS、Redis 锁、事件循环排查、Rokid AR 面板与 LangChain4j 家教部署，与 AIGC 内容入口或方法席位不匹配</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">隐私技巧、淘宝店主 AI 经营、盲盒周边、日记 App、派早报 ×2、后量子加密、汤面、数据安全科普、社区速递，无 AIGC 开发入口</span></div><div class="rejrow"><span class="t">9 条</span><span class="r">Hy Image3.5 进正文 04；36B 具身模型是机器人垂直方向；24 小时自主科研系统是科研工具；DeepSeek 昇腾推理代码是国产算力生态；威云、AIROB、OmAI 无人机是硬件/厂商稿；Skydive 逆向已在 12-16/17 处理；云安全是安全行业稿；AnySearch 代码搜索升级是搜索产品消息，非今日内容生产入口</span></div><div class="rejrow"><span class="t">7 条</span><span class="r">Hugging Face 容器仓库进折叠行，Meta Muse 进正文 03、从 Harness 到 Loop 进正文 06；Laravel for Rust 与 AIGC 无关；Gemini 两款语音模型是 12-17 正文 05 同题；豆包工作、豆包座舱、工行三层架构、火山引擎 Agent 方案为案例/活动/行业稿</span></div><div class="rejrow"><span class="t">0 条</span><span class="r">失败：行情缺 6/15 只（251.HXC、100.NDX、100.HSI、124.HSTECH、105.SOXX、105.JD），拒绝输出残缺快照；中概股整节不出现</span></div><div class="rejrow"><span class="t">0 条</span><span class="r">没有预判账本；预判回看整节不出现</span></div><div class="rejrow"><span class="t">6 条</span><span class="r">State of Agent Engineering 访谈无独立可执行入口；Top 5 trends 是观点；AINews Gemini Titanium 是安全新闻；GPU for Biology 是生物科研；AINews Claude Conjectures 与 GPT-6.3 已在 12-16/17 处理</span></div><div class="rejrow"><span class="t">6 条</span><span class="r">Latest open artifacts #26 的 DeepSeek、Qwen、Kimi、Amazon Ergo 已由其他源覆盖；HF 下载量观点、ML（机器学习）新人建议、RSI 人文因素、播客与演讲无直接入口</span></div><div class="rejrow"><span class="t">6 条</span><span class="r">Switchyard/Nemotron 进正文 01、SmolSwarm 进正文 07；Granite Switch 4.1.2 是 10-17 正文 05 同系列版本迭代；Molmo 3 的 vLLM 分割/指向是视觉基础设施；AI 评测生态图谱是报告；Memo Series 是安全政策备忘录；tokenizers v1 已在 09-24 正文 03 评过；Ash 机器人臂是机器人方向</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">11–12 月通讯与观点，无新可执行入口</span></div><div class="rejrow"><span class="t">5 条（1 条 seen）</span><span class="r">1 条 seen（NotebookLM 视频）；其余是 08–09 月旧文，无新入口</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">09–11 月观点文，无新入口</span></div><div class="rejrow"><span class="t">0 条</span><span class="r">失败：页面里没有 `__INITIAL_STATE__`（可能被风控拦了）；财富拾贝整节不出现</span></div>
+        <div class="rejrow"><span class="t">3 条（2 条 seen）</span><span class="r">2 条 seen（DeepSeek-V4.1-Flash-1214、V4.1-Flash）；1017 是 10-17 旧版</span></div><div class="rejrow"><span class="t">3 条（1 条 seen）</span><span class="r">1 条 seen（Qwen4-35B-A3B）；FP8 是已评模型的 8 位浮点精度变体；Qwen-Image-2.1-Turbo 是 10-09 旧版</span></div><div class="rejrow"><span class="t">3 条</span><span class="r">GLM-5.3 系列是 08-25 旧版或 BF16（16 位浮点）精度变体</span></div><div class="rejrow"><span class="t">3 条（2 条 seen）</span><span class="r">2 条 seen（MiniMax-H3-Image-PE、H3-Image）；MiniMax-M3.1-Flash 是 10-17 旧版</span></div><div class="rejrow"><span class="t">3 条（2 条 seen）</span><span class="r">2 条 seen（Kimi-K3.1-Pro、Kimi-K3）；Kimi-K2.7-Code 是 06-11 旧版</span></div><div class="rejrow"><span class="t">13 条</span><span class="r">GPT-Live-1.2 进正文 04、Intelligent UI 进折叠行；其余为新出的研究/客户案例/营销与硬件文章，或 12-14 至 12-17 旧闻，无可执行入口或与本业距离远</span></div><div class="rejrow"><span class="t">10 条（1 条 seen）</span><span class="r">1 条 seen（Nano Banana 3）；Gemini Live 1/Duplex 1 已在 12-17 正文、Lyria 4 已在 12-16 正文、Gemini Decision 2 已评或旧、Gemini Titanium 是网络安全、Gemini 4 科研、电网/转写/AlphaFold Kinome 等为科研或垂直方向</span></div><div class="rejrow"><span class="t">10 条（3 条 seen）</span><span class="r">3 条 seen（Mistral 5、Multimodal Embed、Le Chonk）；Crash Dynamics 与 Keyrings/TextOrca 是垂直或论文研究；内容溯源、GLM-5.4 上 Mistral Cloud、Voxtral Transcribe 3、Le Chonk/Studio、NVIDIA 合作为旧闻或分发消息</span></div><div class="rejrow"><span class="t">12 条（5 条 seen）</span><span class="r">5 条 seen（ui-taste、uizze-ui、hyperframes、remotion-best-practices、frontend-design）；ai-video-generation、agent-browser、find-skills、grilling/grill-me 已评或本地已装（grilling/grill-me 同 owner 重复）；design-mobile-apps、cloud-sandbox 往期已评或与主业距离远</span></div><div class="rejrow"><span class="t">24 条（8 个仓库各 3 条）</span><span class="r">claude-code、codex、gemini-cli、spec-kit、opencode、MCP（模型上下文协议，让智能体调用外部工具的标准接口）servers、mattpocock/skills、DSH（DeepSeek 的智能体运行时）全是版本号、nightly（每夜构建）、alpha（内部测试版）、RC（候选发布版）或 preview（预览版），按规则 7 不进正文</span></div><div class="rejrow"><span class="t">6 条</span><span class="r">发布同步、文档扫描、团队协作按钮、测试等提交流水</span></div><div class="rejrow"><span class="t">0 条</span><span class="r">今天 0 条（没有新文档变化，非死源）</span></div><div class="rejrow"><span class="t">0 条</span><span class="r">失败：This operation was aborted（抓取请求被中止）</span></div><div class="rejrow"><span class="t">20 条（5 条 seen）</span><span class="r">5 条 seen（harness-leaderboard、ACE-Music-V1-Flash、cohere-transcribe-2.0、Unlimited-SVG、diffusers.js）；换脸与 NSFW（不适宜工作场合）内容、无码 LoRA、旧 demo、Ideogram 4.6 12-13 已评、MiniMax H3-Image 11-09 旧模型、Kandinsky 超分 11-29 已评、smol-training-playbook/grog3d/Chotu-TTS 等旧 Space 或社区复刻/科研 demo</span></div><div class="rejrow"><span class="t">12 条</span><span class="r">Datasette（数据发布工具）Advent 系列、datasette-import-from-url/open-data-search/unsafe-root-for-all、llm-openai-via-codex 等发布、ijson-pyodide、re2-pyodide、引语与 UK mountains，与 AIGC 入口距离远</span></div><div class="rejrow"><span class="t">0 条</span><span class="r">失败：This operation was aborted（抓取请求被中止）</span></div><div class="rejrow"><span class="t">8 条</span><span class="r">Beaker 读写进正文 02、JEPA 全景读写折叠行；其余为 GPT 6.3 Astra 3D 太阳系教程、Skydive 实时语音原理（12-16/17 已评）、javap/Python/Flutter 入门与职业观点，无今日 AIGC 入口</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">影视/音乐推荐、硬件外设、iOS 输入法 Lokey、派早报、iPhone 隐私、淘宝 AI 经营、盲盒、日记 App，无 AIGC 开发入口</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">腾势/智己汽车、MiniMax 金融基准、Meta 华人机器人创业、仿生 Agent 访谈、Jeff Dean 离职、36B 具身模型、24 小时自主科研、DeepSeek 昇腾推理、威云创达空间智能，与 AIGC 内容入口距离远或为硬件/行业稿</span></div><div class="rejrow"><span class="t">8 条</span><span class="r">Cloudflare Search for Agents 进正文 01、DataSwarm 进折叠行；其余为年度榜单、Quarkus 4.0、软件开发基础、Laravel for Rust、Hugging Face 容器仓库（12-18 折叠行已评）、Meta Muse（12-18 正文）、Gemini 语音（12-17 正文）、豆包工作案例，无可执行新入口或已评</span></div><div class="rejrow"><span class="t">0 条</span><span class="r">失败：行情缺 15/15 只（251.HXC、100.NDX、100.HSI、124.HSTECH、105.SOXX、105.JD、106.BABA、105.PDD、105.NTES、105.BIDU、105.BILI、116.09618、116.09988、116.03690、116.00700），拒绝输出残缺快照；中概股整节不出现</span></div><div class="rejrow"><span class="t">0 条</span><span class="r">没有预判账本；预判回看整节不出现</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">Unity Ontology 进正文 05；Atlassian CEO 访谈、AINews Claude Conjectures、Top 5 trends、State of Agent Engineering、AINews Gemini Titanium 为观点/旧闻或 12-16/17 已处理</span></div><div class="rejrow"><span class="t">6 条</span><span class="r">Latest open artifacts #26 的 DeepSeek、Qwen、Kimi、Amazon Ergo 已由其他源覆盖；HF 下载量观点、ML（机器学习）新人建议、RSI 人文因素、播客与演讲无直接入口</span></div><div class="rejrow"><span class="t">7 条</span><span class="r">Qwen4 harness adapters 进正文 03；Arabic ASR 提示语言是现有模型的提示实验、与内容生产主线距离远；Molmo 3 vLLM、Granite Switch 4.1.2、tokenizers v1、SmolSwarm、Mapping AI Evaluation、Memo Series 已在 12-16 至 12-18 处理或为报告/安全备忘录</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">11–12 月通讯与观点，无新可执行入口</span></div><div class="rejrow"><span class="t">5 条（1 条 seen）</span><span class="r">1 条 seen（NotebookLM 视频）；其余是 08–09 月旧文，无新入口</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">09–11 月观点文，无新入口</span></div><div class="rejrow"><span class="t">0 条</span><span class="r">失败：页面里没有 `__INITIAL_STATE__`（可能被风控拦了）；财富拾贝整节不出现</span></div>
       </details>
   </div>
 </div>
