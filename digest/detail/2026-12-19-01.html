@@ -222,18 +222,18 @@ details.rej[open] summary::before{content:"▾ "}
       <h1>Cloudflare Search for Agents：给网站一个 AI 代理可直查的搜索端点</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
         data-id="2026-12-19-01" data-date="2026-12-19" data-t="Cloudflare Search for Agents：给网站一个 AI 代理可直查的搜索端点"
-        data-o="让网站给 AI 代理开一个直接查询内容的搜索接口。" data-hd="1">☆</button>
+        data-o="让网站给 AI 代理开一个直接查内容的搜索接口。" data-hd="1">☆</button>
     </div>
-    <div class="lead">让网站给 AI 代理开一个直接查询内容的搜索接口。</div>
+    <div class="lead">让网站给 AI 代理开一个直接查内容的搜索接口。</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
       <span class="cost fast">15 分钟（站点在 Cloudflare 上时打开开关、加路径过滤，并用 curl/HTTP QUERY 验证）</span>
       <span class="src">cn:infoq</span>
     </div>
     <img src="https://static001.geekbang.org/infoq/8e/8eb0f3765bee3d85cff7e84e3f9f9a65.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>Cloudflare 推出 Search for Agents：它用 AI 搜索服务为网站建索引，并在网站自有域名的 `/.well-known/search` 路径下提供一个对 AI 代理（能自己调用工具完成任务的程序）开放的搜索端点，让代理直接查询内容，而不必逐页爬取 HTML（网页标记语言）。站长可以在 Cloudflare 区域页的 Quick Actions 打开开关，或通过 API（程序调用接口）启用；端点返回的是检索到的 Markdown（轻量标记文本）片段和相关性评分，而不是生成好的答案，因为调用它的代理自己带着模型与上下文，只需要原材料。页面头部会注入 `agent:` 元数据，告诉代理端点地址、HTTP 方法、使用说明与文档链接；它支持 GET（从地址取数据的请求方法）与 2026 年 6 月成为 RFC 10008 的 HTTP QUERY（把查询放在请求体里的方法）。</p><p>在权限与默认参数上，端点仍受区域的机器人管理、AI 爬取控制和 WAF（网站应用防火墙）设置约束，只搜索这些规则允许的内容。默认不包含子域名，索引每 24 小时同步一次，每次查询在匹配阈值高于 0.4 时最多返回 10 个片段；内容切成约 1024 个 token（模型读写文本的基本单位）的片段，重叠 10%，嵌入模型在创建实例时固定，想换模型要重建索引。早期实测首次 GET 约 1.3 秒、重复请求约 800 毫秒；计费从 12 月 1 日开始，Workers 免费套餐每日最多爬 500 页，月度配额含 500 万摄入 token 与 1000 次语义或混合查询。</p><p>限制也很具体：有测试者发现爬虫会去掉 URL 中的查询参数，依赖查询参数的网站可能收到 404；翻译后的重复内容会挤占搜索结果，建议先把路径过滤作为第一步。`/.well-known/` 前缀来自 RFC 8615，但该 search 路径并非 IANA（互联网号码分配局）注册标准，属于 Cloudflare 的习惯做法；其他网站也可以用自己的搜索索引提供相同端点与 `agent:` 标签。</p>
-    <h2>要点</h2><ul><li>站点在 `/.well-known/search` 暴露搜索端点，返回带相关性评分的 Markdown 片段，不返回生成答案。</li><li>通过区域页 Quick Actions 开关或 API 启用；默认排除子域名、每 24 小时同步、每次最多 10 条、阈值 0.4。</li><li>支持 GET 与 RFC 10008 的 HTTP QUERY；向页面注入 `agent:` 元数据方便代理发现。</li><li>计费 12-01 开始；免费套餐每日爬取上限 500 页、每月 500 万摄入 token 与 1000 次查询；首次 GET 约 1.3 秒。</li><li>受机器人管理、AI 爬取控制与 WAF 约束；会丢失查询参数、翻译重复内容会占位。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你在做 AIGC 内容平台与 wayfinder，迟早要让编码智能体或外部代理读你的文档与站点；与其让代理逐页抓 HTML（网页标记语言）、把上下文撑爆，不如给站点加一个只返回相关片段的搜索端点。若你的站点在 Cloudflare 上，今天 15 分钟就能打开开关、加一条路径过滤，再用 curl（命令行请求工具）或 HTTP QUERY 验证返回；即使不用 Cloudflare 托管，它给出的 `agent:` 元数据与 `/.well-known/search` 约定也可以照抄到自己的检索服务。边界：功能仍在测试期，免费套餐额度低，翻译后的重复内容会挤占结果；爬虫会去掉 URL 查询参数，依赖查询参数的站点可能 404；`/.well-known/` 前缀来自 RFC 8615，但该 search 路径并非 IANA（互联网号码分配局）注册标准；我没有在真实 Cloudflare 站点启用或验证。</p>
+    <h2>摘要 · 译自原文</h2><p>Cloudflare 推出 Search for Agents：通过其 AI 搜索服务对网站建索引，并在网站自有域名的 `/.well-known/search` 路径下提供一个搜索端点，让 AI 代理（能自己调用工具完成任务的程序）直接查询内容，而不必逐页爬取网页。站长可在 Cloudflare 区域页的 Quick Actions 开关或调用 API（程序调用接口）启用，Cloudflare 会创建 AI 搜索实例、爬取并索引网站，然后在该域名上响应查询。端点刻意只返回检索到的 Markdown（轻量标记文本）片段并附相关性评分，不返回生成好的答案，因为调用它的智能体自己已有模型和上下文，只需要原材料。</p><p>为了让端点可被发现，Cloudflare 在每个页面头部注入 `agent:` 元数据，列出端点、HTTP 方法、说明与文档链接；支持 GET（从地址取数据的请求方法）查询，也支持 2026 年 6 月成为 RFC（互联网标准草案编号）10008 的 HTTP QUERY（把查询放进请求体里的方法）。代理搜索受区域机器人管理、AI 爬取控制和 WAF（网站应用防火墙）设置约束；默认排除子域名，索引每 24 小时同步一次，单次查询最多返回 10 个片段，内容切成约 1024 个 token（模型读写文本的基本单位）的片段并重叠 10%，嵌入模型在实例创建后固定。早期实测首次 GET 约 1.3 秒、重复约 800 毫秒；计费 12-01 开始，免费套餐每日爬取上限 500 页、每月 500 万摄入 token 与 1000 次语义或混合查询。实际限制包括翻译后的重复内容会挤占结果、爬虫会去掉 URL 查询参数导致依赖参数的站点 404，`/.well-known/` 前缀来自 RFC 8615 但该 search 路径并非 IANA（互联网号码分配局）注册标准。</p>
+    <h2>要点</h2><ul><li>在站点自有域名 `/.well-known/search` 暴露 AI 搜索端点，返回带相关性评分的 Markdown 片段而非生成答案。</li><li>页面注入 `agent:` 元数据（端点、方法、说明、文档链接），支持 GET 与 RFC 10008 的 HTTP QUERY。</li><li>默认排除子域名；索引每 24 小时同步；单次最多 10 个片段，每段约 1024 token、重叠 10%，嵌入模型创建后固定。</li><li>计费 12-01 开始；免费套餐每日爬取 500 页、每月 500 万摄入 token 与 1000 次语义或混合查询；实测首次 GET 约 1.3 秒、重复约 800 毫秒。</li><li>边界：爬虫会去掉 URL 查询参数、翻译重复内容挤占结果；该搜索路径不是 IANA 注册标准，且需要在 Cloudflare 上代理根域名。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你做 AIGC 内容平台与 wayfinder，迟早要让编码智能体或外部代理读你的文档与站点；与其让代理逐页抓 HTML（网页标记语言）、把上下文撑爆，不如给站点加一个只返回相关片段的搜索端点。若站点在 Cloudflare 上，今天 15 分钟就能打开开关、加一条路径过滤，再用 curl（命令行请求工具）或 HTTP QUERY 验证返回；即使不用 Cloudflare 托管，它给出的 `agent:` 元数据与 `/.well-known/search` 约定也可以照抄到自己的检索服务。边界：功能仍在测试期，免费套餐额度低，翻译后的重复内容会挤占结果；爬虫会去掉 URL 查询参数，依赖查询参数的站点可能 404；`/.well-known/` 前缀来自 RFC 8615，但该 search 路径并非 IANA（互联网号码分配局）注册标准；我没有在真实 Cloudflare 站点启用或验证。</p>
     <h2>原文</h2><p><a class="src-link" href="https://www.infoq.cn/article/VPXYELcGucNQp7TeU5EG" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/VPXYELcGucNQp7TeU5EG</a></p>
     <div class="who">雷达简报 2026-12-19 · 条目 2026-12-19-01</div>
   </div>
