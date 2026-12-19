@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Beaker 实测：先优化运行框架，再决定要不要做强化学习 · 雷达详情</title>
+<title>chonk.cpp：在单张 RTX 3090 上把 Mistral 5 Nano 跑到 107.9 tok/s · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>Beaker 实测：先优化运行框架，再决定要不要做强化学习</h1>
+      <h1>chonk.cpp：在单张 RTX 3090 上把 Mistral 5 Nano 跑到 107.9 tok/s</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-19-02" data-date="2026-12-19" data-t="Beaker 实测：先优化运行框架，再决定要不要做强化学习"
-        data-o="自动改写提示、工具和代码来提升智能体表现的工具。" data-hd="1">☆</button>
+        data-id="2026-12-19-02" data-date="2026-12-19" data-t="chonk.cpp：在单张 RTX 3090 上把 Mistral 5 Nano 跑到 107.9 tok/s"
+        data-o="单张 24GB 显卡本地跑 95B 模型的补丁。" data-hd="1">☆</button>
     </div>
-    <div class="lead">自动改写提示、工具和代码来提升智能体表现的工具。</div>
+    <div class="lead">单张 24GB 显卡本地跑 95B 模型的补丁。</div>
     <div class="metaline">
-      <span class="chip cn">中文</span>
-      <span class="cost slow">1 小时（读结论与对照表，或用 Beaker 免费试跑自己的智能体）</span>
-      <span class="src">cn:juejin</span>
+      <span class="chip tool">小而美</span>
+      <span class="cost slow">1 小时（按补丁重编 llama.cpp 并下载 49.72 GiB 权重）</span>
+      <span class="src">hn:show</span>
     </div>
-    <img src="https://p3-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/4483b68cdd6341679d5c4247be78bb0a~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5o6Y6YeR5a6J5Lic5bC8:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798238375&amp;x-signature=664O5%2BykwpV7gy0O4EijUYGglN0%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>这篇掘金 12-18 的译文来自 Beaker 12-10 的实验文章《Does your agent really need RL?》，在 Qwen3.5-9B 与 AutomationBench、AppWorld 两个智能体基准上比较两条改进路径：一条是优化运行框架（模型外面的提示词、工具与代码），另一条是用强化学习（RL，用奖励信号继续训练模型权重）。在 AutomationBench 上，运行框架把通过率提高 7.1 个百分点，RL 提高 8.0；在 AppWorld 上按两个测试集平均，运行框架提高 30.7 个百分点，RL 提高 36.5 个百分点。换算成每提高 1 个百分点的成本，AutomationBench 上运行框架约 11 美元、RL 约 63 美元；AppWorld 上约 1 美元与 3 美元。</p><p>两种方法能否叠加取决于基准。AutomationBench 上两者修的是不同失败，在优化后的运行框架里再做 RL 比单独做 RL 高约 6.0 个百分点，总成本 374 美元对 502 美元；AppWorld 上两者大多修的是同一条「任务只要求执行动作时不要提交答案」的规则，叠加后的 117 美元对 240 美元，分数却差不多，而且在训练中未见过的应用上，先做运行框架反而让 RL 少了学习信号。运行框架的改动有时能迁移到别的模型——为 Qwen 调好的运行框架让 GPT-6 Luna 在 AutomationBench 提高 8.0 个百分点、AppWorld 无效；RL 适配器（LoRA，低秩适配器，轻量微调权重）只能加载到训练它的基础模型上。</p><p>文章给出的决策顺序是：先优化运行框架；只有还需要更多提升时再在优化后的运行框架里训练；不要指望两者总会叠加。RL 值得做的条件是自己托管开放权重、预计长期继续使用同一基础模型、同一任务多次尝试之间的奖励有变化，并且还有智能体做失败的任务；如果通过 API（程序调用接口）调用模型或预计会换模型，运行框架的改动可以跟着走，适配器必须重训。实验里 RL 用 GRPO（组相对策略优化）训练 LoRA，智能体对每个任务尝试 8 次；AppWorld 上把什么都不做的部分得分改成 0，否则空转也能拿到约四分之一分数。</p>
-    <h2>要点</h2><ul><li>运行框架优化以约 15% / 27% 的成本拿到 RL 89% / 84% 的增益：AutomationBench +7.1 对 +8.0，AppWorld +30.7 对 +36.5 个百分点。</li><li>每提高 1 个百分点成本：AutomationBench 约 11 美元对 63 美元，AppWorld 约 1 美元对 3 美元。</li><li>两者只在修不同失败时叠加；AutomationBench 叠加后比单独 RL 高 6.0 个百分点，AppWorld 上基本打平。</li><li>运行框架改动可部分迁移到 GPT-6 Luna（AutomationBench +8.0 个百分点），RL 的 LoRA 适配器只能配原基础模型。</li><li>先优化运行框架，再按「自己托管权重、长期不换模型、奖励有差异、仍有失败任务」判断是否做 RL。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你在 wayfinder 和自建编码智能体上很容易想到「微调/RL 一下」，但先改提示、工具、代码往往更便宜、更快、还能跨模型迁移；这篇给了可以直接拿去说服自己或团队的账单与判断标准。今天 1 小时读结论与对照表，重点看三件事：你的失败里有多少是规则/工具结构问题（先改运行框架）；你有多少任务能自动判分且多次尝试奖励有差异（再考虑 RL）；你预计未来几个月会不会换基础模型（会换就别训适配器）。边界：这是 Beaker（产品）团队的实验，不是独立评测；只在 Qwen3.5-9B 与两个基准上验证；Beaker 是商业产品，可免费试用；我没有安装或运行 Beaker，也没有下载适配器。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7720517035234951168" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7720517035234951168</a></p>
+    <img src="https://github.com/V3sr/chonk.cpp/raw/main/release_bundle/viral_kit/card1_hero_speed.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>chonk.cpp 是 V3sr 在 GitHub 发布的 llama.cpp（本地推理程序）补丁与启动脚本，目标是在单张 RTX 3090 24GB 显卡上跑 Mistral 5 Nano（95B 总参数、7B 激活参数）。Windows 快速开始要求先按仓库补丁重建 llama.cpp，再把 Q8_0-MXFP4 目标模型与 MTP-2 草稿模型放到权重目录，运行 `run_nemochonk_3090_108tps.ps1` 启动脚本；脚本默认以 Q8_0-MXFP4、16K 上下文在 `127.0.0.1:8080` 提供服务，也可把 Q6_K-MXFP4 放进对应目录并加 `-Q6K` 切换速度档。仓库还提供面向 96GB RTX PRO 6000 Blackwell 的 Colab 笔记本。</p><p>核心优化包括 MoE（混合专家模型，每次只激活部分参数）热专家缓存、CUDA（英伟达显卡计算平台）流异步透过 PCIe（显卡与内存之间的高速总线）预取权重、紧凑 GDP3 状态和 MTP-2 回滚。作者在单台 RTX 3090、Ryzen 9 9950X3D2、64GB DDR5、Windows 11 上实测：Q8_0-MXFP4 加 MTP-2 的 v1.1，在 4K/16K/32K 的预填比 v1 快 3.6–4.2 倍，32K 解码从 67.63 提到 79.33 tok/s（每秒生成词元数）；Q6_K 在 4K 混合散文上冷启动预填 1,605 tok/s（约 2.55 秒）；v1 短提示解码 107.92 tok/s，8 路并发合计 209.08 tok/s。Q8_0 模型约 49.72 GiB，其中 44.6 GiB 的 MXFP4 专家放在锁页系统内存，启动脚本按剩余显存分配 GPU 专家缓存；输出质量用 WikiText-2 的 KLD（衡量分布差异的指标）0.00211（Q8_0）与 0.00475（Q6_K），并做了 12/12 的 50% 深度 needle 子串检查。边界：数字是作者一台机器上的自测，12 个配置的矩阵缺 11/12 的输出哈希；补丁只能打到指定 llama.cpp 提交 `80ca635` 后重编。</p>
+    <h2>要点</h2><ul><li>GitHub 仓库 V3sr/chonk.cpp：给 llama.cpp 打补丁 + Windows 启动脚本，在单张 RTX 3090 24GB 上跑 Mistral 5 Nano（95B 总参、7B 激活）。</li><li>v1.1 在 Q8_0-MXFP4 + MTP-2 下，4K/16K/32K 预填比 v1 快 3.6–4.2 倍；32K 解码 67.63 → 79.33 tok/s。</li><li>4K 短提示解码 107.92 tok/s；8 路并发合计 209.08 tok/s；Q6_K 4K 预填 1,605 tok/s（约 2.55 秒）。</li><li>Q8_0 权重约 49.72 GiB，44.6 GiB MXFP4 专家放锁页内存；输出质量 WikiText-2 KLD 0.00211（Q8_0）/ 0.00475（Q6_K）。</li><li>需按指定 llama.cpp 提交 `80ca635` 打补丁重编；作者只在一台 Windows 11 + RTX 3090 上自测。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你在 Windows 上评估本地模型与编码智能体成本，昨天刚看到 Mistral 5 Nano 单卡能跑；chonk.cpp 把「单张 3090 跑到约 100 tok/s」做成了可复现的补丁、权重与启动脚本，适合拿自己的长上下文任务验证值不值得为它留一张卡。今天 1 小时读 README 与补丁清单，重点看三件事：你的显卡与驱动能否复现这组数字；49.72 GiB 权重与 16K/32K 上下文下的内存占用是否够；它只测了一台 RTX 3090、Windows 11、Ryzen 9 9950X3D2、64GB DDR5 的机器，换硬件未必同速。边界：仓库是作者自测，benchmark 矩阵缺 11/12 配置的输出哈希；你需要先按指定 llama.cpp 提交 `80ca635` 打补丁重编；我没有下载权重、没有重建或运行。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://github.com/V3sr/chonk.cpp" target="_blank" rel="noopener noreferrer">https://github.com/V3sr/chonk.cpp</a></p>
     <div class="who">雷达简报 2026-12-19 · 条目 2026-12-19-02</div>
   </div>
 </div>
