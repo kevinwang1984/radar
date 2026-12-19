@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Databricks Unity Ontology：给企业智能体用的开源上下文层 · 雷达详情</title>
+<title>Agent 超时重试建了两张工单：用 Langfuse 给发布流程加回归测试 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>Databricks Unity Ontology：给企业智能体用的开源上下文层</h1>
+      <h1>Agent 超时重试建了两张工单：用 Langfuse 给发布流程加回归测试</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-19-05" data-date="2026-12-19" data-t="Databricks Unity Ontology：给企业智能体用的开源上下文层"
-        data-o="把企业数据与业务知识连成一张可查上下文层的开源项目。" data-hd="1">☆</button>
+        data-id="2026-12-19-05" data-date="2026-12-19" data-t="Agent 超时重试建了两张工单：用 Langfuse 给发布流程加回归测试"
+        data-o="用故障注入和回归用例防止智能体重复写入。" data-hd="1">☆</button>
     </div>
-    <div class="lead">把企业数据与业务知识连成一张可查上下文层的开源项目。</div>
+    <div class="lead">用故障注入和回归用例防止智能体重复写入。</div>
     <div class="metaline">
-      <span class="chip people">跟人</span>
-      <span class="cost slow">1 小时（读 GitHub ontology 分支与报道，评估数据模型和 MCP 接入）</span>
-      <span class="src">people:latent-space</span>
+      <span class="chip cn">中文</span>
+      <span class="cost slow">1 小时（读文章并跑随文 3 个 Python 脚本，或按清单检查自己的智能体写路径）</span>
+      <span class="src">cn:juejin</span>
     </div>
-    <img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/4d7aaf9a-f071-4f80-ac60-c5f930ffaecf/context-layers-feature2.png?t=1797615652" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>Latent Space 12-18 报道，Databricks 把此前名为 Genie Ontology 的上下文层开源为 Unity Ontology：它被描述为一个开放、可治理的上下文层，让企业自己拥有数据与业务上下文，供 Genie 智能体以及任何厂商的智能体使用。初始实现放在 Unity Catalog OSS（开源版数据目录）的 `ontology` 分支，配套 Ontology Manager 控制面、Unity Ontology MCP（模型上下文协议，让智能体调用外部工具的标准接口）与多种 API（程序调用接口）；计划支持 RDF、OWL、OKF、Apache Ossie 等本体（描述概念与关系的结构化模型）格式的导入与导出。任何智能体都可以通过 MCP 连接，而不局限于 Genie。</p><p>Unity Ontology 更像一个会自我更新的知识库，而不是 Palantir 那种业务数字孪生。它用 OntoRank 按信息被引用和使用的程度排序，并把组织层级纳入权威性判断：来自组织层级中更权威位置的知识会被认为更可信；团队也可以手动维护某些类型的知识，例如「领域」和「页面」。Databricks 同周宣布 40 亿美元战略融资、估值 2360 亿美元，并表示资金将用于推进 Genie 与 Unity Ontology；Latent Space 把 Snowflake、Palantir、Microsoft、NVIDIA 列为最接近的上下文层竞品，其中只有 NVIDIA 也开源了产品。</p><p>对开发者来说，可以把 Unity Ontology 看成企业上下文层的一种开源参考实现：数据、业务知识、权限与治理放在同一套模型里，并通过 MCP 暴露给智能体。它的短板与适用范围也很明确：这是企业数据治理方向，不是 AIGC 内容生产工具；初始实现只是 Unity Catalog OSS 里的一个分支，格式支持与 API 仍在推进；Databricks 仍更希望用户使用 Genie，并认为其他智能体在企业数据推理上还不够好。</p>
-    <h2>要点</h2><ul><li>原 Genie Ontology 开源为 Unity Ontology，初始实现位于 Unity Catalog OSS 的 `ontology` 分支。</li><li>配套 Ontology Manager、Unity Ontology MCP 与多种 API，计划支持 RDF、OWL、OKF、Apache Ossie。</li><li>任何厂商的智能体可通过 MCP 接入；用 OntoRank 按引用与组织层级排序，可手动维护领域与页面。</li><li>Databricks 同周宣布 40 亿美元战略融资、估值 2360 亿美元，称将推进 Genie 与 Unity Ontology。</li><li>方向偏企业数据治理，不是 AIGC 内容生产工具；初始实现为分支，格式与 API 仍在演进。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你做画布节点、工作流与智能体，迟早要给模型一份「你的资产、节点、模板、业务规则之间是什么关系」的上下文，而不是每次把所有文本塞进提示词；Unity Ontology 给了一套开源的治理、版本、排名与 MCP 接入参考实现，可以直接看它的数据模型与 Ontology Manager，再决定自建还是接入。今天 1 小时打开 GitHub 的 ontology 分支与报道，重点看三件事：它的本体结构与你的节点/素材元数据能否对应；MCP 接入是否能让你现有的编码智能体直接查询；OntoRank 的权威性排序在你的场景会不会把旧内容排太高。边界：这是企业数据治理方向，不是 AIGC 内容生产工具；初始实现只是一个分支，API 与格式支持还在推进；我没有克隆仓库或启动服务。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://latent.space/p/databricks-unity-ontology/" target="_blank" rel="noopener noreferrer">https://latent.space/p/databricks-unity-ontology/</a></p>
+    <img src="https://p6-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/b210586a501d4296b62372aba19d5fc5~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAgQ29saW5MaW4=:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798247235&amp;x-signature=iEArbFOpO1YJDs0BJEKV5GSxzjY%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>这篇掘金 12-18 的文章给了一个本地可复现的智能体故障实验：同一组 6 条报修任务，旧版 A 通过 3 条，新版 B 通过 5 条；但 B 在「工单服务先提交事务再丢掉响应」的用例上会盲目重试，导致同一笔授权建出两张工单，因此只差一条红色用例也应该拒绝发布。文章把一笔写操作拆成「发出去几次 / 收到几张成功回执 / 业务系统最终多了几条记录」三个数，并主张三条约定：第一次提交前由业务侧签发操作 ID（同一次获准操作的网络重试复用它）、写入端按操作 ID 做唯一约束去重、超时后按操作 ID 核对结果。作者把 Langfuse 的 Session / Trace / Observation / Score / Dataset Item / Experiment 对象对应到授权、工具步骤、业务结果和评分，强调工具超时与任务成功可以同时成立，而第二次调用成功也消不掉第一次造成的重复。</p><p>评测方法部分给出一套反作弊清单：防止关键词、结果检查、对象快照被绕过；把 N+1 回放（固定前 N 步只重跑下一步）与完整任务回放分开；用例分 passed / failed / blocked / unjudged / error / cancelled 六种状态，缺证据不能当零分；区分 pass@3 与 pass^3（单次成功率 75% 时约 98.4% 对 42.2%）；30 次独立无失败试验的单侧 95% 失败概率上界仍约 9.5%；以及跨午夜重投评分时用稳定 score_id 加原时间戳，避免多写一条。随文 3 个 Python 脚本（ticket_eval.py、experiment.py、lf_probe.py）用 Langfuse Python SDK（软件开发工具包）5.3.0 离线跑出 `B REJECT: timeout` 与 `C REVIEW`，项目侧 73 项单测通过。边界：实验全部是合成数据、显式分支模拟，不调用真实模型、不写真实工单，也未连接生产 Langfuse；SDK 与自托管服务端版本需按目标部署核对。</p>
+    <h2>要点</h2><ul><li>6 条合成报修用例：A 通过 3/6，B 通过 5/6 但「提交后丢响应」会重复建单，因此仍被发布门禁拦截；C 保留 B 的理解能力并恢复查单，6/6。</li><li>写操作要拆成发送次数、成功回执数、业务记录数；用业务侧操作 ID 幂等、写入端唯一约束、超时后按操作 ID 核对。</li><li>Langfuse 对象映射：Session 关联多轮授权，Trace 记录一次执行，Observation 记录工具步骤，Score 附规则版本与理由，Dataset Item/Experiment 固定考题。</li><li>六种用例状态 passed / failed / blocked / unjudged / error / cancelled；缺证据不能算零分；pass@3 与 pass^3 必须分开统计。</li><li>随文 3 个 Python 脚本用 Langfuse Python SDK 5.3.0 离线跑出 `B REJECT: timeout` 与 `C REVIEW`；项目侧 73 项单测通过。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你在 Gitea（自建代码托管）上跑 wayfinder、还会让多个子智能体执行写操作；这篇最值钱的不是 Langfuse 的用法，而是「只看通过率会放过重复写入」的证据链：哪怕通过数从 3/6 升到 5/6，一条「提交后丢响应」的用例就足以把版本拦在发布门外。今天 1 小时读文章并下载 3 个脚本跑一遍，重点看三件事：你的智能体写操作有没有操作 ID 与幂等边界；你的评测集是否记录了业务侧独立证据，而不是只看模型回复；分数投递失败、缺证据、违规尝试是否分开统计。边界：实验全部是合成数据、显式分支模拟，不调用真实模型，也不写真实工单；Langfuse SDK 版本与自托管服务端需按目标部署核对；我没有下载脚本或连接 Langfuse。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7720468462959869993" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7720468462959869993</a></p>
     <div class="who">雷达简报 2026-12-19 · 条目 2026-12-19-05</div>
   </div>
 </div>
