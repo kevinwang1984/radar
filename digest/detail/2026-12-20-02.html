@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>本地搭建文生图环境：用 stable-diffusion.cpp 一套引擎跑三个模型 · 雷达详情</title>
+<title>e2e 0.23：用现成的 Claude Code 或 Codex 登录，经 ACP 跑代理测试步骤 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>本地搭建文生图环境：用 stable-diffusion.cpp 一套引擎跑三个模型</h1>
+      <h1>e2e 0.23：用现成的 Claude Code 或 Codex 登录，经 ACP 跑代理测试步骤</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-20-02" data-date="2026-12-20" data-t="本地搭建文生图环境：用 stable-diffusion.cpp 一套引擎跑三个模型"
-        data-o="不装 Python 和 ComfyUI 本机出图。" data-hd="1">☆</button>
+        data-id="2026-12-20-02" data-date="2026-12-20" data-t="e2e 0.23：用现成的 Claude Code 或 Codex 登录，经 ACP 跑代理测试步骤"
+        data-o="用现成编码智能体订阅跑端到端测试。" data-hd="1">☆</button>
     </div>
-    <div class="lead">不装 Python 和 ComfyUI 本机出图。</div>
+    <div class="lead">用现成编码智能体订阅跑端到端测试。</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost slow">1 小时（下载引擎与权重，按 PowerShell 命令跑通一套）</span>
-      <span class="src">cn:juejin</span>
+      <span class="cost slow">1 小时（`npx e2e init` 建示例，接一个 Claude Code 或 Codex 登录跑通一条测试）</span>
+      <span class="src">cn:infoq</span>
     </div>
     
-    <h2>摘要 · 译自原文</h2><p>这篇文章给出在 Windows 上用 stable-diffusion.cpp（C/C++ 写的本地推理引擎）跑文生图的完整流程，不需要安装 Python，也不需要配 ComfyUI（节点式图像生成界面）。具体做法是下载 Vulkan（跨厂商图形计算接口）版的 sd-cli.exe 与 sd-server.exe，解压后与模型文件放在同一层目录：每套模型需要图像主干、文本编码器、VAE（图像解码器）三个必需文件。文章先带读者用 FLUX.2-klein-4B 的 base 版跑通命令行出图，再演示用 sd-server 启动 Web 界面（默认 `http://127.0.0.1:1234/`）、LoRA（轻量风格权重）固定风格、RealESRGAN 放大，以及 Python 通过 `/sdapi/v1/txt2img` 调用；同一套引擎与流程可以换文件切到 Z-Image-Turbo 与 Anima-Turbo-V1.2b。</p><p>三套模型的差异被整理成对照表：FLUX.2-klein-4B 综合画质首选，支持传图锁人物与调动作；Z-Image-Turbo 纯中文提示词和画面汉字排版更强；Anima-Turbo-V1.2b 主干约 1.5 GB，主打轻量二次元。文章反复强调三处容易混用：三款 VAE 不能互换、三个文本编码器（Qwen3-4B、Qwen3-4B-Instruct-2507、Qwen3-0.6B-Base）不能交叉使用、蒸馏版（`--cfg-scale 1.0 --steps 4`）与 base 版（`4.0/20`）参数不能套错。显存不够时可以加 `--offload-to-cpu --vae-tiling`；当前 c6293da 版 sd-cli 不支持生成时直接自动放大，生成和放大要分两步，Web 服务则可用 hires fix。</p><p>作者也给出一些实测边界：FLUX.2 蒸馏版约 13 GB 显存、主打亚秒级出图，base 版步数更多但多样性更高；放大模型只补纹理与边缘细节，不会凭空生成新构图；`sd-server` 加载的 Qwen3-4B 只作文本编码器，不暴露聊天接口。文中的下载链接指向 ModelScope 上的 unsloth 等仓库，作者称已验证可用，但所有速度和显存结论均来自作者本机自测，未在本文环境复现。</p>
-    <h2>要点</h2><ul><li>用 stable-diffusion.cpp 的 Vulkan 版 sd-cli.exe / sd-server.exe，不装 Python、不配 ComfyUI 即可在 Windows 本地出图。</li><li>一套引擎可跑 FLUX.2-klein-4B、Z-Image-Turbo、Anima-Turbo-V1.2b，换模型只换主干、文本编码器、VAE 三个文件与采样参数。</li><li>三款 VAE 与三个 Qwen3 文本编码器不能混用；蒸馏版参数 1.0/4，base 版 4.0/20。</li><li>支持命令行、默认 1234 端口的 Web 界面、LoRA 固定风格、RealESRGAN 放大与 `/sdapi/v1/txt2img` 的 Python 调用。</li><li>边界：约 13 GB 显存跑 FLUX.2；当前 sd-cli 不能生成时直接自动放大；所有数字为作者单机自测。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你做 AIGC（生成式 AI 内容）图像生成与画布工作流，这个教程把「不装 Python、不配 ComfyUI（节点式图像生成界面）在 Windows 本机跑三套模型」的下载链接、目录结构、PowerShell（Windows 命令行）命令和常见坑一次给全，适合当本地出图与离线评测的最小环境。今天 1 小时先按第五步跑通 FLUX.2 蒸馏版（约 2.4 GB 主干 + 2.5 GB 编码器 + 320 MB VAE），再换 Z-Image-Turbo 看中文提示词和海报文字效果；如果你已经有 ComfyUI 或 Python 栈，也可以把它当对照基线，评估纯 C++ 引擎的部署成本。边界：文章是作者自测，模型权重总量数 GB，约 13 GB 显存跑 FLUX.2；我没有下载权重或实际运行。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7720577043796951094" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7720577043796951094</a></p>
+    <h2>摘要 · 译自原文</h2><p>（InfoQ 中文页正文未能抓取；以下据 InfoQ 英文报道、TechBytes 摘要与 e2e 官网整理。）开源测试框架 e2e（原 TesterArmy，Apache-2.0 许可，一种宽松开源许可证，Node.js（JavaScript 运行环境）项目）在 0.23 版新增 `@e2e-dev/acp` 适配器，把 e2e 接到任何实现 ACP（Agent Client Protocol，编辑器与智能体通信的开放协议）的编码智能体。`codex()` 目标是 OpenAI Codex（OpenAI 的编码智能体），`acp({ command, args })` 打开其他 ACP 客户端支持，让团队用已有的 Claude Code（Anthropic 的编码智能体）或 Codex 订阅登录执行 AI 测试步骤，不必另买模型 API（程序调用接口）密钥。适配器会把连接的编码智能体严格限制在 e2e 自己的步骤工具内；一条工作流路径规划好后，后续运行用缓存步骤确定性回放，不再调用语言模型。</p><p>InfoQ 引用 Slack 的早期研究说明成本差异：直接让编码智能体驱动浏览器做端到端测试，每次约 15–30 美元、超过 10 分钟；e2e 0.23 把首次测试路径规划记在现有 Claude Code 或 Codex 订阅上，缓存步骤在之后回放。0.23 还新增 `@e2e-dev/browserstack` 真机云测试包（iOS/Android）、`e2e mcp`（MCP，模型上下文协议，让智能体调用外部工具的标准接口）的 `run_tests`、`run_code`、`resize_viewport` 三个工具、`e2e doctor` 预检命令，以及基于 JSON-RPC（一种用 JSON（结构化文本格式）传消息的远程调用协议）的独立引擎协议；升级命令是 `npx e2e@latest upgrade` 与 `e2e doctor`。</p><p>项目在 11 月 3 日改名，之前拿了 800 万美元种子轮；报道里提到 150 万次 npm（Node 包管理器）下载与 1.2 万 GitHub 星标，官网当前显示 1.52 万星标与 v0.26.1。破坏性变更包括 `inputValue()` 与 `isChecked()` 在缺少对应值的节点上抛出 `ACTION_FAILED`、`app.baseUrl` 不再带尾部斜杠、`easSimulators()` 改名为 `expoSimulators()`，以及填入敏感值时不再自动关闭截图。边界：InfoQ 中文原文正文未能抓取；报道里的 0.23 是 11 月发布，当前官网已更新；我没有安装或运行。</p>
+    <h2>要点</h2><ul><li>e2e 0.23（原 TesterArmy）Apache-2.0、Node.js 项目，新增 `@e2e-dev/acp`，用现成 Claude Code 或 Codex 订阅登录跑 AI 测试步骤。</li><li>ACP 适配器把连接的编码智能体限制在 e2e 自己的步骤工具内；工作流路径规划好后，缓存步骤后续确定性回放、不再调用模型。</li><li>InfoQ 引用 Slack 研究：直接用编码智能体控浏览器每次 15–30 美元、超过 10 分钟；e2e 把首次规划记在现有订阅上。</li><li>同版新增 BrowserStack 真机（iOS/Android）、`e2e mcp` 三工具、`e2e doctor` 预检与 JSON-RPC 独立引擎协议。</li><li>破坏性变更：Node 值与选中状态校验更严、`baseUrl` 去尾斜杠、`easSimulators` 改名 `expoSimulators`；本次未安装实测。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你做 AIGC（生成式 AI 内容）内容平台的网页画布与前端流程，e2e 是仓库里就能落地的开源验证层：`npx e2e init` 起项目，用你现有的 Claude Code 或 Codex 登录规划步骤，再让缓存步骤在 CI（持续集成，自动跑构建与测试的流程）里回放；InfoQ 引用 Slack 研究说直接让编码智能体操作浏览器每次要 15–30 美元、超过 10 分钟，而 e2e 0.23 把首次规划记在现有订阅上、后续回放不调模型，适合评估「代理测试成本怎么压」和「哪里必须留确定性断言」。今天 1 小时读发布说明并在一个前端仓库跑 `npx e2e init`，重点看三件事：你们要测的网页流程是否适合缓存回放；ACP 登录在 CI 的令牌过期怎么处理；移动端 BrowserStack 真机要不要接入。边界：InfoQ 中文页正文未抓取，以下据 InfoQ 英文报道、TechBytes 摘要与 e2e 官网整理；项目 11-03 改名并拿了 800 万美元种子轮，报道里的 0.23 是 11 月发布，官网当前已显示 v0.26.1；我没有安装或运行。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://www.infoq.cn/article/l3IWvhwXkPbu5GHya80r" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/l3IWvhwXkPbu5GHya80r</a></p>
     <div class="who">雷达简报 2026-12-20 · 条目 2026-12-20-02</div>
   </div>
 </div>
