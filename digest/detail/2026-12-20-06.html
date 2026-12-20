@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>当 Agent 学会自己搜索，RAG 和知识图谱还有多大价值？ · 雷达详情</title>
+<title>拆解桌面 Agent（三）：Codex 如何组装模型每次看到的上下文 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>当 Agent 学会自己搜索，RAG 和知识图谱还有多大价值？</h1>
+      <h1>拆解桌面 Agent（三）：Codex 如何组装模型每次看到的上下文</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-20-06" data-date="2026-12-20" data-t="当 Agent 学会自己搜索，RAG 和知识图谱还有多大价值？"
-        data-o="用对照实验看智能体是否还需要向量检索。" data-hd="1">☆</button>
+        data-id="2026-12-20-06" data-date="2026-12-20" data-t="拆解桌面 Agent（三）：Codex 如何组装模型每次看到的上下文"
+        data-o="拆解 Codex 每次请求前如何组装上下文。" data-hd="1">☆</button>
     </div>
-    <div class="lead">用对照实验看智能体是否还需要向量检索。</div>
+    <div class="lead">拆解 Codex 每次请求前如何组装上下文。</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost slow">1 小时（读实验，用自己项目跑一个只用 ripgrep 的对照）</span>
+      <span class="cost slow">1 小时（读全文，对照自己的上下文组装与压缩流程）</span>
       <span class="src">cn:juejin</span>
     </div>
-    <img src="https://p9-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/0410c4d8f7804cadbb3523a9b0affea3~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg55So5oi3MDQ1NjMxODAwMzAy:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798218622&amp;x-signature=56XCyK6EBszMVXtEPmer%2F6gw1Vg%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>作者为自己的软件开发项目搭过一套本地代码检索：BM25（关键词检索算法）、基于 Embedding（把文本转成数值向量）与 HNSW（近似最近邻向量索引）的向量检索、记录函数调用与依赖关系的 Code Graph，并通过 MCP（模型上下文协议，让智能体调用外部工具的标准接口）提供给编码智能体。但实际开发中他发现，即使提供了这些工具，智能体仍经常选择最基础的 ripgrep（命令行文本搜索工具，简称 rg），而且不少复杂代码调查也能做对。于是他做了一系列对照实验，问题变成：当模型自己能改写查询、理解结果并调整方向时，传统检索系统的额外价值还有多大。</p><p>实验分几组：在自己项目里，只给 rg 与额外给向量检索，15 道代码定位都是 13/15、12 道复杂调查都是 12/12；在 10 万个 Python 函数的语料上，单次检索 Top 20 的向量检索整体命中 86.25%，BM25 只有 47.5%（日常语言描述 77.5% 对 7.5%），但加入 Agentic Search（让模型多轮改写查询、阅读结果、继续搜索）后，18 道题两组最终都是 17/18，向量组未缓存输入 token（词元）约 3.8 万对 6.7 万、累计耗时 866 秒对 1170 秒；Code Graph 在 19 条间接调用关系上两组都还原 19/19，轮次 17 对 18；3.7 万篇论文的知识图谱实验也没有显示明确的质量优势。</p><p>作者最后的结论不是「不要 RAG（检索增强生成）」，而是重新划分模型与检索系统的职责：检索系统的价值在三处——提供模型无法自行从原始资料获得的信息、把在线调查成本转移到离线索引、以及在大规模枚举或跨多跳查询时提供稳定完整的查询能力。评估检索工具应该看最终任务准确率、Agent Loop 轮次、token 消耗、端到端时间与维护成本，而不是只看召回率或查询延迟。</p>
-    <h2>要点</h2><ul><li>实验任务：15 道代码定位与 12 道复杂调查，只给 rg 与额外给向量检索最终都是 13/15、12/12。</li><li>10 万 Python 函数：单次检索 Top 20 向量 86.25% 对 BM25 47.5%；引入 Agentic Search 后 18 道题两组都 17/18。</li><li>Agentic Search 下向量组未缓存输入约 3.8 万 token、耗时 866 秒；BM25 组约 6.7 万 token、1170 秒。</li><li>Code Graph 间接调用 19/19 两组相同；37,368 篇论文知识图谱实验未显示明确质量优势。</li><li>结论：检索系统价值在不可从原文获得的信息、离线降本、稳定完整查询；评估看最终准确率与总成本。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你在考虑给 wayfinder 或内容平台加 RAG（检索增强生成）、向量索引或知识图谱时，这篇给了「先测只给基础搜索工具能做多少」的对照方法和几个反直觉数字：单次召回差距很大，但模型多轮调查后最终准确率可能追平，额外索引更多是省探索路径和 token。今天 1 小时读实验并复刻一个小基准，重点看三件事：你的任务是否属于「模型可自行从原文推导」的关系；你的数据规模是否大到需要提前建索引；评估是否同时看最终准确率、轮次、token、端到端时间和维护成本。边界：实验基于特定模型（GPT-6.3 Astra High）、数据和实现，样本规模有限；文中也有基准与机器负载干扰；我没有复现。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7720539940791255078" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7720539940791255078</a></p>
+    <img src="https://p3-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/933915e819fc491fa5595b387e8f2073~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5LiJ6ZuS:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798312928&amp;x-signature=zz9clj7tFmNddJWyMwODxCWOEn8%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>掘金 12-19 系列文章（作者 三雒）拆解 Codex（OpenAI 的编码智能体）每次请求模型前给模型准备了什么。一次请求由三部分组成：instructions（基础指令）在会话开始时定下、整个会话不改写，按模型各一份，默认 GPT-5.6 Sol 的一份约 1.8 万字符英文，主要讲身份语气、沟通方式、干活规矩、做到哪一步与 Skill（给智能体读的操作说明）怎么用；tools（工具定义）不进历史，每次 Sampling（一次模型调用）前按当前执行环境、模型支持的 Shell/Patch（终端与补丁）格式、已开功能与所连 MCP（模型上下文协议，让智能体调用外部工具的标准接口）Server 重建；input（输入历史）是一份只往后追加的日志，包含初始上下文、对话、工具调用与结果、设置变化和压缩摘要。</p><p>第一轮时 Codex 把权限说明、Skill 列表放进 developer（开发者，这里指调用模型的应用自己）角色消息，把 AGENTS.md（写给智能体看的项目规则文件）与 `&lt;environment_context&gt;`（工作目录、Shell、日期、时区等环境信息）放进 user（用户）角色消息，同时记下权限、环境与 AGENTS.md 基线；之后任何一项变化都只在历史末尾追加新消息，例如新权限说明、新的 AGENTS.md 全文并声明替换旧规则、环境变化字段、换模型的 `&lt;model_switch&gt;`，不回头改写开头，这样模型能看出规则何时变化，请求前缀也保持稳定以命中提示缓存（prompt caching，服务端复用上次算过的输入前缀）。AGENTS.md 会从全局 `~/.codex/AGENTS.md` 与项目根（向上找到 `.git` 的目录）一路读到当前工作目录，有 `AGENTS.override.md` 优先用它；项目文件共用 `project_doc_max_bytes` 默认 32 KiB（约 3.2 万字节）上限，按工作目录缓存，会话中途改文件但没切目录不会重新加载。Skill 只先放名称、描述与 `SKILL.md` 路径，整份列表不超过上下文窗口的 2%，正文由模型自己用工具读，或用户用 `$skill-name` 点名后由 Codex 注入一条普通消息。</p><p>历史在写入与发送前处理：工具输出按单条上限截断（gpt-5.x 默认 1 万 token，留头留尾并在开头标注原 token 数与行数）；`for_prompt` 会给只有调用没有结果的工具调用补一条 `aborted`（已中止），去掉没有对应调用的结果，并在模型不支持图片时把图片换成说明。上下文快满时压缩：阈值取配置值与窗口 90% 中较小者，文章举例 GPT-5.4 的 27.2 万窗口在约 24.48 万 token 触发；OpenAI 或 Azure 模型走远端加密压缩，其他模型走本地压缩——追加压缩提示词让模型写交接摘要，再保留最近用户原话（最多 2 万 token）加摘要替换旧历史，并把最新规则与环境重新放回初始上下文。提示缓存要求开头完全一致，Codex 用会话 id 作为 `prompt_cache_key`；命中缓存的部分按正常输入价的 1/10 计费，GPT-5.6 之前的模型写入缓存不额外收费、GPT-5.6 起按 1.25 倍计费。文章还比较了 100 万窗口晚压缩与默认窗口早压缩的代价：总输入可差约 3 倍，长上下文还会让中间信息容易被忽略，建议日常保持默认窗口，真要开大同时设 `model_auto_compact_token_limit`。</p>
+    <h2>要点</h2><ul><li>每次请求三部分：会话不变的基础 instructions、每次 Sampling 前重建的 tools、只往后追加的 input（初始上下文、对话、工具调用与结果、压缩摘要）。</li><li>规则与环境第一轮写入历史一次；权限、AGENTS.md、环境、换模型的变化只在末尾追加新消息，保持前缀稳定以命中提示缓存。</li><li>AGENTS.md 从全局与项目根到当前工作目录读取，项目文件共用 32 KiB 上限；Skill 只放列表（不超上下文 2%），正文用到再读。</li><li>工具输出按单条上限截断（gpt-5.x 默认 1 万 token，留头留尾）；到窗口 90% 触发压缩，本地压缩保留最近用户原话（最多 2 万 token）加交接摘要并重放初始上下文。</li><li>提示缓存命中输入按 1/10 计费、GPT-5.6 起写入按 1.25 倍；1M（100 万）窗口更慢更贵、中间信息易丢，文章建议日常保持默认并按需设 `model_auto_compact_token_limit`；文中数字随版本变化，本次未实测。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你在 Gitea 上跑 wayfinder、也在 DSH 附近搭自己的智能体外壳，这篇把 Codex 处理上下文增长、规则变更、按需 Skill、工具输出截断、压缩与提示缓存的边界全摊开，能直接拿来对照自己的实现：规则变更能不能只追加不改写、工具列表每次重建会不会破坏缓存、压缩后哪些信息必须重放、主工作目录之外的 AGENTS.md 会不会漏读。今天 1 小时读完，重点对照三件事：你的系统是否把「默认生效的规则」和「按需加载的手册」分开；上下文快满时是否保留用户原话和最新环境；开大窗口是否同时设了 `model_auto_compact_token_limit`（文章举例 GPT-5.4 默认窗口 27.2 万、到约 24.5 万就压缩，开到 100 万会拖到约 90 万才压缩）。边界：文章是代码拆解，不是 OpenAI 官方文档，数字随版本变化；我没有在本地跑 Codex 验证。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7720810996856766491" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7720810996856766491</a></p>
     <div class="who">雷达简报 2026-12-20 · 条目 2026-12-20-06</div>
   </div>
 </div>
