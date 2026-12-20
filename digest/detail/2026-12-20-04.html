@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SDD之后：AI协同开发的质量下限，谁来保证？ · 雷达详情</title>
+<title>AMDA：用 10 MB 纯 Rust 运行时在 AMD 显卡上跑 CUDA 程序 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>SDD之后：AI协同开发的质量下限，谁来保证？</h1>
+      <h1>AMDA：用 10 MB 纯 Rust 运行时在 AMD 显卡上跑 CUDA 程序</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-20-04" data-date="2026-12-20" data-t="SDD之后：AI协同开发的质量下限，谁来保证？"
-        data-o="把 AI 写代码的底线做成提交前自动检查。" data-hd="1">☆</button>
+        data-id="2026-12-20-04" data-date="2026-12-20" data-t="AMDA：用 10 MB 纯 Rust 运行时在 AMD 显卡上跑 CUDA 程序"
+        data-o="在 AMD 显卡上直接跑 CUDA 程序。" data-hd="1">☆</button>
     </div>
-    <div class="lead">把 AI 写代码的底线做成提交前自动检查。</div>
+    <div class="lead">在 AMD 显卡上直接跑 CUDA 程序。</div>
     <div class="metaline">
-      <span class="chip cn">中文</span>
-      <span class="cost slow">1 小时（读文章，把一条真实事故改成规则并挂到提交前）</span>
-      <span class="src">cn:juejin</span>
+      <span class="chip tool">小而美</span>
+      <span class="cost slow">1 小时（无 AMD 显卡时用 MockBackend 跑测试；真机性能需 AMD 显卡与 `/dev/kfd`）</span>
+      <span class="src">hn:show</span>
     </div>
     
-    <h2>摘要 · 译自原文</h2><p>这篇文章从一次差点进主分支的越权 bug 讲起：AI 改查询接口时手写了角色判断，绕开统一权限入口，单测却全绿。作者认为原因不是模型不会写，而是它把文档里的规范当成同样重要的建议、会为了让人满意打最小补丁，并且它对自己「有没有问题」的答案不可信。于是作者把 SDD（先写清规范再让 AI 实现的做法）之后的质量下限拆成两段：第一段成本最低，在代码实现后、提交前，把本次改动交给 AI 按改动内容挑几项相关问题审一遍，只输出「拦下 / 提醒 / 放行」；第二段把反复出现的规则固化成提交口自动检查，例如禁止业务代码直连模型、向量库、缓存、搜索等底层 SDK（软件开发工具包），禁止手写角色判断。</p><p>自动检查不是一次全量跑完，而是按这次改动挑相关的几项：文章把检查归成契约对齐、静态安全、健壮性、韧性与兜底、数据迁移、性能与观测、影响面回归、跨服务 8 类，并配合全量回归、ruff 静态检查、pip-audit 依赖漏洞审计和真实库迁移验证。门禁位置也分开：提交前问「有没有把系统写坏」，发布前问「这批改动能不能上」，验收时问「需求有没有被满足」。作者强调门禁抬的是下限不是上限：它能拦已知规则被违反，拦不住一开始就把需求理解错；规则本身也需要负责人、复审周期和「为什么存在」的注释，误报率要当质量指标，每条规则都应该能说出上次拦住过什么。</p><p>文章还给出了从踩坑到规则的循环：每次误拦、漏拦或线上问题，都追问「哪条规则没拦住」，再补规则、改规则或挂到检查上；同时提醒门禁会失灵，业务变化后旧规则可能保护错误，误报多了大家会习惯性跳过，所以规则要能下线、要定期人工复核关键判断。</p>
-    <h2>要点</h2><ul><li>起点：AI 手写权限判断绕过统一入口、单测全绿差点上主分支；文档是上下文，不是机制。</li><li>两段式：提交前让 AI 按本次改动审一遍（拦下/提醒/放行），再把稳定规则固化成提交口自动检查。</li><li>检查分 8 类（契约对齐、静态安全、健壮性、韧性与兜底、数据迁移、性能与观测、影响面回归、跨服务），按改动挑相关项。</li><li>示例规则：禁止直连底层 SDK、禁止手写角色判断；配合回归、ruff、pip-audit 与真实库迁移验证。</li><li>边界：门禁抬下限不抬上限；规则要有负责人、复审周期与误报率指标；文章是个人实践，无公开仓库。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你在 wayfinder 和 DSH 上让多个智能体写代码、提 PR（合并请求），最缺的不是更聪明的模型而是「底线不靠它自觉」的机制；这篇文章给的是最小起步清单：先拿一条踩过的真实事故写成规则，再让 AI 每次提交前按改动审，稳定后挂自动检查。今天 1 小时读文章，对照自己的仓库挑 2–3 条最常被 AI 绕过的约束落成检查；尤其适合权限、资金、不可逆操作这类不能只靠 review（评审）的路径。边界：文章是个人实践，没有公开仓库或脚本；示例规则与你自己的技术栈需要改写；我没有在真实仓库落地。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7720810996855848987" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7720810996855848987</a></p>
+    <h2>摘要 · 译自原文</h2><p>（GitHub 原仓库在抓取环境不可达；以下据作者在 HN Show 12-15 的完整说明与讨论整理。）AMDA 是作者 cleett 用标准库 Rust（一种系统编程语言）从零写的 CUDA（英伟达显卡计算平台）兼容 GPU（图形处理器）栈，约 10 MB、零外部 crate（Rust 依赖包）、不依赖 `/opt/rocm` 用户态库与 nvcc（英伟达 CUDA 编译器），采用 Apache-2.0 许可（一种宽松开源许可证）。它的目标是不走 10–25 GB 的 HIP → CLR → ROCr → Thunk 栈，直接对 Linux `/dev/kfd` 与 64 字节 HSA AQL（AMD 显卡的用户态队列接口）讲话，同时自己拥有编译器、图规划器与 CUDA/cuBLAS/cuBLASLt/NCCL/NVML 兼容层。</p><p>作者称它靠子 warp（GPU 线程束）模拟与 2×32→64 warp 打包处理 CUDA 线程模型，能跨 PTX（CUDA 中间指令格式）与 cuBLAS/GGML 边界把 RMSNorm、RoPE、FFN（Transformer 里常见的归一化、位置编码与前馈层）以及 GEMM（通用矩阵乘法）等融合成整层 transformer 解码调度；提供分档 JIT（运行时编译）加 AOT（提前编译）与 CDNA3（AMD 数据中心 GPU 架构）微内核，以及零 nvcc 的 `.cu` 前端，经上游 Clang 18–22 直接生成 AMDGPU ELF64。实测对比同卡 ROCm（AMD 的开源 GPU 计算栈；HIP（AMD 的类 CUDA 运行时）7.17/hipBLASLt/ggml-hip），用未改动的 llama.cpp（本地大模型推理程序）CUDA 二进制：MI300X 上 Qwen2.5-0.5B Q4_0（4 位量化格式）生成 1,007.3 tok/s（每秒生成词元数，1.28 倍）、预填充 20,214.5 tok/s（1.25 倍），Qwen2.5-7B 生成 337.3 tok/s（1.12 倍）、预填充 14,970.5 tok/s（1.19 倍）；MI325X 上 4096³ FP8（8 位浮点）GEMM 1,488.5 TF/s（每秒万亿次浮点运算）、GQA FlashAttention-2（分组查询注意力算法）264.9 TF/s。</p><p>作者也列出未完成项：暂不支持 cuDNN、cuFFT、cuSPARSE 与 NVIDIA SASS（英伟达底层指令）二进制翻译；物理真机数字只覆盖 gfx942（MI300X/MI325X），RDNA3/3.5/4（AMD 消费级 GPU 架构；gfx1100、gfx1151、gfx1200/1201）的 Wave32 WMMA（矩阵乘累加指令）与 ELF/ISA（可执行文件格式/指令集）编码只经 LLVM（编译器工具链）与自研 MockBackend（模拟显卡后端）验证；8 卡 xGMI4 集合通信与融合 TP 解码图已打包但还在等 8 张 MI300X 的云资源实测。没有 AMD 显卡时可在 macOS 或 Linux 用 MockBackend 跑 `cargo test --workspace`（cargo 是 Rust 构建工具）；有 RX 7900/9070、Radeon 780M 或 Strix Halo 的用户可跑 `hardware_report.sh` 提交报告。HN 讨论里有人报告 7900 XT 跑自带 demo 时 GPU 崩溃（作者怀疑与旧内核有关），也有人担心 CUDA 32 宽与 AMD 64 宽架构差异影响通用内核；作者称项目约花了 3.5 周业余时间。</p>
+    <h2>要点</h2><ul><li>纯 Rust 标准库的 CUDA 兼容 GPU 栈，约 10 MB、零外部 crate、不装 ROCm 用户态库与 nvcc，Apache-2.0。</li><li>直接走 Linux `/dev/kfd` 与 64 字节 HSA AQL 用户态队列，统一编译器、图规划器与 CUDA/cuBLAS/cuBLASLt/NCCL/NVML 兼容层。</li><li>作者实测 MI300X 上未改 llama.cpp CUDA 二进制：Qwen2.5-0.5B 1,007.3 tok/s（1.28 倍 ROCm）、7B 337.3 tok/s（1.12 倍）；MI325X FP8 GEMM 1,488.5 TF/s。</li><li>有 MockBackend 可在无 AMD 显卡的 macOS/Linux 跑 `cargo test --workspace`；RDNA3/3.5/4 真机数据仍缺。</li><li>边界：暂不支持 cuDNN/cuFFT/cuSPARSE 与 NVIDIA SASS 二进制翻译；真机数字仅 MI300X/MI325X；HN 有人报告 7900 XT 跑 demo 崩溃；本次未构建实测。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你做视频与图像模型以及本地推理，显卡成本与供应是选型大头；如果 AMD 的 MI300X/MI325X 这类卡能更便宜拿到，AMDA 给的是「同一份 CUDA 二进制不改代码、不部署 ROCm 大栈，就能跑出略高于 ROCm 的 llama.cpp 吞吐」的早期路径，适合拿来评估推理栈锁定风险。今天 1 小时读作者在 HN 的长文与硬件报告目录，先用无 AMD 显卡也能跑的 MockBackend（模拟显卡后端）执行 `cargo test --workspace`（cargo 是 Rust 构建工具）看工程完整度，再决定要不要找一张 RX 7900/9070 或 Strix Halo 跑 `hardware_report.sh`。边界：作者明确尚未支持 cuDNN、cuFFT、cuSPARSE 与 NVIDIA SASS（英伟达底层指令）二进制翻译；真机数字只覆盖 MI300X/MI325X，RDNA3/3.5/4（AMD 消费级 GPU 架构）的 WMMA（矩阵乘累加指令）与 ISA（指令集）编码只用 LLVM（编译器工具链）加 MockBackend 验证；HN 上有 7900 XT 用户报告跑自带 demo 时 GPU 崩溃；作者称项目约花了 3.5 周业余时间、有 AI 辅助；GitHub 原仓库在抓取环境不可达，以上据作者在 HN 的说明与讨论整理，我没有构建或实测。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://github.com/cleett/amda" target="_blank" rel="noopener noreferrer">https://github.com/cleett/amda</a></p>
     <div class="who">雷达简报 2026-12-20 · 条目 2026-12-20-04</div>
   </div>
 </div>
