@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>从 0 到 1 搭建自己的 Coding Agent（四）：模型与 Provider，流式、前缀缓存与无状态请求 · 雷达详情</title>
+<title>Agent 调完工具就撑爆上下文？用按优先级裁剪的 token 预算器 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>从 0 到 1 搭建自己的 Coding Agent（四）：模型与 Provider，流式、前缀缓存与无状态请求</h1>
+      <h1>Agent 调完工具就撑爆上下文？用按优先级裁剪的 token 预算器</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-20-05" data-date="2026-12-20" data-t="从 0 到 1 搭建自己的 Coding Agent（四）：模型与 Provider，流式、前缀缓存与无状态请求"
-        data-o="把流式模型响应安全接进编码智能体的方法。" data-hd="1">☆</button>
+        data-id="2026-12-20-05" data-date="2026-12-20" data-t="Agent 调完工具就撑爆上下文？用按优先级裁剪的 token 预算器"
+        data-o="按预算裁剪工具返回的 JSON 且保持合法。" data-hd="1">☆</button>
     </div>
-    <div class="lead">把流式模型响应安全接进编码智能体的方法。</div>
+    <div class="lead">按预算裁剪工具返回的 JSON 且保持合法。</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost slow">1 小时（下载并运行 2 个 Python 脚本，对照自己的 Provider 边界）</span>
+      <span class="cost fast">15 分钟（复制文中自包含版，跑 8 项测试，套一个自己的工具返回）</span>
       <span class="src">cn:juejin</span>
     </div>
-    <img src="https://p6-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/dfff27da58d249a28fd6689c12dabe8d~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAgZWNob1ZpYw==:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798275318&amp;x-signature=bCrNrWhItQsWOVMDA2Gpkl4J6GU%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>这是「从 0 到 1 搭建自己的 Coding Agent」系列的第四篇，聚焦 Provider（负责适配模型服务 API 的那层代码）。作者先约定内部契约 ModelRequest 与 ModelReply，把展示文本、完整工具调用候选、归一后的终止原因、已知用量、失败原因和下一轮需要保留的输出项分开：界面可以展示部分文字，但执行管线只认完整候选；失败结果也能带已知用量，不能靠「对象里还有点内容」推断本次成功。流式响应被拆成三层：网络字节块、SSE（服务器推送事件，服务器持续向客户端推送文本事件的协议）事件、模型语义事件；工具参数增量按内部调用 ID 独立组装，等整次响应正常结束并做完能力校验后才交付候选。</p><p>文章给出一个可以直接运行的 Python（脚本语言）实验 `stream_demo.py` 和 `test_stream_demo.py`：不调用真实 API（程序调用接口），用合成事件模拟两个 `read_file` 参数交错到达、正常结束、流尾错误、取消、坏 JSON、缺终止标记、用量快照倒退等情况，作者称 30 项测试全部通过。它还沿着 Risso v0.6.3 的 DeepSeek 适配路径核对真实项目里的流式解析：先保存 usage（用量）再返回上游错误，失败或取消时保留已知消耗；参数无效时不同实现可以选择整批拒绝或返回未解析调用交给后续工具失败反馈，但无效参数都不能进入实际执行。</p><p>后半部分讲前缀缓存：固定系统提示和工具定义放在前面，保留既有历史，把当前日期这类动态内容放到历史末尾，避免它提前截断可复用前缀；但缓存只让服务端少算输入，不替智能体保存任务记忆，权限变化时也不能为了缓存继续带旧权限。最后讲工具结果关联：OpenAI Responses 的 function_call 与 function_call_output 靠 call_id（调用标识）对应，不能按「第二个结果属于第二个调用」猜；客户端自管历史与服务端 `previous_response_id` 续接是两种不同实现，但都等于需要足够的请求上下文，不等于智能体没有任务状态。</p>
-    <h2>要点</h2><ul><li>Provider 内部契约把展示文本、完整工具调用候选、终止原因、已知用量、失败原因和回放项分开；失败也能带用量。</li><li>流式分三层（字节块、SSE 事件、语义事件），工具参数按调用 ID 组装，整次正常结束并校验后才交付。</li><li>随文 `stream_demo.py` 与 `test_stream_demo.py` 只用 Python 3.9+ 标准库，作者称 30 项测试通过，不调用真实 API。</li><li>前缀缓存要点：固定指令与工具定义在前、历史保留、动态日期放历史末尾；缓存不替代任务记忆与权限校验。</li><li>工具结果按 call_id 关联；教学实验用合成数据，Risso 代码路径需按你的 SDK 核对。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你自己在搭或改编码智能体（wayfinder、DSH 周边）时，最容易踩的坑是把「参数拼完」当成「可以执行」、在流尾报错时丢掉已消耗用量、或者为了缓存把权限变化也缓存住；这篇把交付边界、失败语义、前缀缓存和下一轮工具结果关联写成能测的代码，适合拿来对照自己的 Provider 或直接跑那 30 项测试。今天 1 小时下载两个 Python（脚本语言）文件跑通，再检查你的实现有没有三个问题：失败时是否还交出了半成品调用；用量是否在失败或取消时丢失；工具结果是否按 ID 而不是顺序匹配。边界：教学实验用合成数据、不调用真实 API（程序调用接口）；Risso 的项目路径与真实协议需按你的 SDK 核对；我没有下载脚本或连接真实服务。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7720599369592225843" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7720599369592225843</a></p>
+    <img src="https://p3-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/24e7b476df864803b01217ee91b5f6c7~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5rW36J66X0FJSEND:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798335635&amp;x-signature=FQ4Aeoobx4C2UHv34V9y2lwQYHg%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>掘金 12-20 文章（作者 海螺_AIHCC）从一个具体痛点出发：Agent（智能体）调完工具后返回一大段 JSON（一种结构化文本格式），作者的工具一次返回 120 条记录、每条带长描述，序列化下来约 2 万 token（模型读写文本的计费与限额单位），原样塞回 `messages`（发给模型的消息历史）就直接上下文长度超限；第一反应 `result[:8000]` 按字符切片又把 JSON 切坏，还会把 `total`、每条记录的 `id` 这类关键字段砍掉。作者认为按字符截断没有看结构，JSON 的信息密度极不均匀：短标量是承重墙，长描述可以折叠。</p><p>于是作者写了按结构优先级裁剪的预算器 `toolbudget.py`：给定 token 预算，先估算是否超预算（CJK（中日韩文字）约 1 token/字、ASCII（英文字符编码）约 4 字符/token），不超预算就零改动原样返回；超了按从宽到紧的档位逐级裁剪——长字符串留头留尾并在中间标出省略字数，列表只保留前 N 条加「还有 N 项」标记，嵌套超过 6 层折叠，实在塞不下就整体换成结构摘要（保留类型、键名、长度或首项）。输出始终是合法 JSON，并附一份裁剪报告，列出列表从多少条减到多少条、字符串从多少字符减到多少字符。示例把 20,832 token 的工具返回压到 246 token（预算 300），列表从 120 条减到 3 条，描述从 160 字折到 70 字，而 `total` 与各条 `id` 原样保留。文章完整版称有 12 个测试，文末自包含版带 8 个测试，Python（一种脚本语言）3.12 标准库零依赖。</p><p>接入位置放在「工具返回」到「塞回 `messages`」之间，一处兜住，不要每个工具各自截断；放得下的返回一个字都不改；裁剪要保留报告，方便模型说「看不到全部数据」时对上号；预算按给工具结果的份额分配，而不是拿整个上下文窗口做上限。作者也说明这套聚焦单个工具结果控预算，不是压缩的全部，极限省 token 还要配合工具结果摘要化、让模型先只读关键字段等；token 是近似估算，用于控预算而非精确计费。本次没有复制运行文中代码。</p>
+    <h2>要点</h2><ul><li>痛点：一次工具返回 120 条、约 2 万 token 撑爆上下文；按字符切片会产生非法 JSON 并砍掉 `id`、`total` 等关键字段。</li><li>做法：按结构优先级裁剪——短字段与数字原样、长字符串留头尾、列表留前 N 条加省略计数、嵌套过深折叠、超小预算整体摘要。</li><li>先估算 token（CJK≈1 字/token、ASCII≈4 字符/token），不超预算零改动；返回裁剪结果与「砍了什么」报告。</li><li>示例：20,832 token 工具返回压到 246 token（预算 300），列表 120→3 条、描述 160→70 字符，`total` 与 `id` 保留。</li><li>接入点在工具返回与塞回 `messages` 之间；按工具结果份额分配预算并记录裁剪日志；文中完整版 12 测试、自包含版 8 测试，本次未复制运行。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你做 AIGC 内容平台与 wayfinder 这类智能体流程，工具一调就返回长列表、把上下文撑爆是很快会撞上的坑；这篇给的不是零散技巧，而是能直接复制进项目的 `fit(obj, budget_tokens)` 与测试，今天 15 分钟把文章里的自包含版存成文件跑一遍，再拿一个真实工具返回对照接入位置和预算份额（给工具结果 1500 token、对话历史 2000 token 这样分开配），重点看三件事：你的长字符串关键信息是否在两端；列表保留前 N 条会不会丢掉后面的关键项；裁剪报告能否让你在模型说「看不到全部数据」时对上号。边界：token 是近似估算（不用于精确计费）；文章没有公开仓库或包，只有文内代码；完整版 12 测试与自包含版 8 测试是作者说法；我没有复制运行。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7720822665619341354" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7720822665619341354</a></p>
     <div class="who">雷达简报 2026-12-20 · 条目 2026-12-20-05</div>
   </div>
 </div>
