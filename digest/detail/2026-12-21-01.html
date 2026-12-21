@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>dsh-Go：在手机上运行或遥控 DeepSeek Harness · 雷达详情</title>
+<title>Orca：把多个编码智能体放进同一张工作台 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>dsh-Go：在手机上运行或遥控 DeepSeek Harness</h1>
+      <h1>Orca：把多个编码智能体放进同一张工作台</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-21-01" data-date="2026-12-21" data-t="dsh-Go：在手机上运行或遥控 DeepSeek Harness"
-        data-o="把 DeepSeek Harness 装进手机。" data-hd="1">☆</button>
+        data-id="2026-12-21-01" data-date="2026-12-21" data-t="Orca：把多个编码智能体放进同一张工作台"
+        data-o="把多个编码智能体放进同一张并行工作台。" data-hd="1">☆</button>
     </div>
-    <div class="lead">把 DeepSeek Harness 装进手机。</div>
+    <div class="lead">把多个编码智能体放进同一张并行工作台。</div>
     <div class="metaline">
-      <span class="chip other">其他</span>
-      <span class="cost fast">15 分钟（下载 ARM64 安装包，连上开发机或本机引擎并发一条只读任务）</span>
-      <span class="src">weekly:github-seed</span>
+      <span class="chip cn">中文</span>
+      <span class="cost fast">15 分钟（下载桌面端，接入已有命令行智能体，在一个仓库开两个工作树试跑）</span>
+      <span class="src">cn:infoq</span>
     </div>
-    
-    <h2>摘要 · 译自原文</h2><p>（GitHub 原仓库在抓取环境不可达；以下据华为云开发者社区 11-12 的 dsh-Go 接入指南、候选里的仓库摘要与搜索结果里的 v2.0.0 发布页标题整理，未安装实测。）dsh-Go 是社区开发者 ccch1mneyyy 维护的第三方开源 Android（安卓）客户端，用来把 DeepSeek Harness（DSH，DeepSeek 的智能体运行时）的交互入口搬到手机上；README 明确声明它与 DeepSeek 官方无直接关联。指南发布时（2026-11-12）仓库约 19,742 星、最新发行版 v1.0.15，10 月 30 日发布首个公开版；候选池显示到 12-20 已涨到 67,245 星，12-20 仍在更新，搜索可见 v2.0.0 发布页标题，但该版本的更新内容本次没有抓到。</p><p>它区分两种工作模式：本机模式在 App 内置的 Ubuntu（一种 Linux 发行版）加 Node.js（JavaScript 运行环境）容器里运行 DSH 引擎，无需 Root（安卓最高权限）权限，也不需要单独装 Termux（Android 终端模拟器）；远程模式通过 SSH（安全外壳，远程登录协议）连接电脑或云服务器上的 DSH，或安装 DSHarness Remote 插件后在同一账号下看到在线主机，默认启动命令保持 `dsh web`。两条路线都不把大模型权重下载到手机，推理请求仍发往你在「设置 › 模型 › 添加渠道」里配置的 API（程序调用接口）服务商。配置与主机隔离：模型渠道、工作区路径和已安装插件都绑定在当前连接的 DSH 实例上，切换本机或不同远程主机后要重新核对当前激活的模型与工作目录。</p><p>边界也写得很清楚：安装包只提供 64 位 ARM（ARM64）构建，系统要求 Android 8.0（API 26）及以上，iOS（苹果手机操作系统）与鸿蒙版还在规划；远程模式不能反向操控手机界面，插件管理只限基础开关，不支持直接打开网页端界面，也不支持机器人接入与对话日志导出；维护者在 v1.0.15 说明里标注「保留既有环境的更新流程」与「扫码配对」只过了自动化测试和编译检查，尚未全面真机验证。指南还提醒：设置页的「测试连接」只验 `/v1/models` 列表接口，配置后要再发一个带工具调用的真实小任务，才能确认流式响应与工具返回正常。</p>
-    <h2>要点</h2><ul><li>第三方开源 Android 客户端，非 DeepSeek 官方；候选显示 67,245 星、12-20 更新，指南发布时约为 19,742 星、v1.0.15。</li><li>两种模式：本机模式用 App 内置 Ubuntu 与 Node.js 容器跑 DSH 引擎；远程模式经 SSH 或 DSHarness Remote 接管电脑/服务器上的 DSH。</li><li>本机模式不等于本地推理，模型请求仍发往配置的 API 渠道；模型渠道、工作区与插件绑定当前 DSH 实例，切主机要重新核对。</li><li>边界：仅 64 位 ARM 安装包，要求 Android 8.0（API 26）及以上，未提供 iOS/鸿蒙版；远程模式不支持打开网页端界面、DS Bot 接入与日志导出。</li><li>「测试连接」只验 `/v1/models` 列表接口，还需用带工具调用的真实小任务验证；指南带中转服务推广内容，本次未安装实测。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你在 Gitea（代码托管平台）上跑 wayfinder、日常用 DSH；dsh-Go 把「离开电脑后还能续接会话、审批高权限工具调用、用手机遥控电脑上的代码仓库」变成可装即用的安卓客户端。今天 15 分钟下载 ARM64（64 位 ARM 处理器架构）安装包（指南说 Android 8.0 及以上；未提供 32 位版本，iOS（苹果手机操作系统）与鸿蒙版尚无安装包），先在本机模式跑一条只读文件整理任务，或在「设置 › 远程主机」填你开发机的 SSH 信息接管现有 DSH 会话，重点验证三件事：模型渠道与工作目录是否跟当前主机一致；远程模式不能反向操控手机界面、插件管理只有基础开关、不支持直接打开网页端界面，也不支持机器人接入与对话日志导出；博客里的「测试连接」只验 `/v1/models` 列表，要再发一个带工具调用的真实小任务才算通。边界：社区项目不是 DeepSeek 官方插件；GitHub 原仓库在抓取环境不可达，v2.0.0 的具体更新内容未见原文，以上据华为云指南、候选摘要与搜索结果整理；我没有下载安装或实测。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://github.com/ccch1mneyyy/dsh-Go" target="_blank" rel="noopener noreferrer">https://github.com/ccch1mneyyy/dsh-Go</a></p>
+    <img src="https://static001.geekbang.org/wechat/images/ae/ae14cd9e96cc3881bc274b544d513d25.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>InfoQ 12-21 报道，Orca 是旧金山创业公司 Stably AI 开源的智能体开发环境（Agent Development Environment，建立在各个编码智能体运行外壳之上的管理台），MIT 许可（一种宽松开源许可证）。它不自己训练模型，也不新造编码智能体，而是把 Claude Code、Codex、Grok、Gemini、Cursor、GitHub Copilot、OpenCode、Kimi、Qwen、DeepSeek Harness（DSH，DeepSeek 的智能体运行时）等命令行智能体放进同一个工作台；每启动一个任务就自动创建独立 Git 工作树（同一仓库的多个独立工作目录）、Git 分支和智能体终端，让多个智能体同时改不同任务而不互相覆盖代码，完成后开发者统一看 diff（代码差异）、逐行批注，再让智能体修改、提交或开 PR（合并请求）。桌面端支持 macOS、Windows、Linux，另有 iOS/Android 手机端、远程 SSH 与云 VM，并提供 Slack/Linear/GitHub 机器人、命令行工具、浏览器设计模式（点页面元素取 HTML/样式/选择器）等能力。</p><p>创始团队最早做婚礼直播 Lovecast，后转做 AI 软件测试公司 Stably，再把 Agent 会话管理、任务调度与工作状态管理能力抽出来做 Orca；CEO 梁津晶曾在谷歌 Chrome 团队工作约 5 年，联合创始人 Neil Parker 曾任 Uber 技术负责人。团队只有 4 人，梁津晶自己的 Orca 环境里有 400 多个 Git 工作树、其中 200 多个已变成可重复运行的自动化流程；Orca 支持继续使用你已有的 Claude Code、Codex 等订阅，额度用完时可一键把任务交接给另一个智能体，厂商不再绑定单一模型服务。</p><p>边界与吐槽也写得很清楚：Orca 把终端、编辑器、浏览器、任务管理、Bot 和远程环境都塞进一个应用，有人嫌界面臃肿、页面切换有延迟，多工作区占磁盘、多模型跑起来 token（模型调用额度）成本上升；更关键的是，真正的瓶颈可能是审查结果而不是启动任务——5 个 PR 单独看都没问题，合在一起却可能对同一接口作出互相矛盾的假设，工作树也不等于安全沙箱，部分智能体默认启动配置还会使用权限绕过参数。报道里 18.6 万星（9 个月、GitHub 总榜第 47）、近 7 天新增约 1.9 万星等数字来自 InfoQ 与第三方趋势追踪；原生任务集成写的是 GitHub 与 Linear，没有看到 Gitea 集成；本次没有安装或实测。</p>
+    <h2>要点</h2><ul><li>开源 MIT 项目 stablyai/orca，定位为智能体开发环境（ADE），不训练模型、不绑定厂商，支持继续用已有 Claude Code、Codex、Grok、Gemini、Cursor、DSH、OpenCode、Kimi、Qwen 等命令行智能体。</li><li>每个任务独立 Git 工作树、分支与智能体终端，支持并行工作树、聊天/原始终端切换、diff 逐行批注、GitHub/Linear 任务、CLI（命令行接口）、Slack/Linear/GitHub 机器人、远程 SSH（安全外壳，远程登录协议）/云 VM（云端虚拟机）与 iOS/Android。</li><li>报道数字：GitHub 9 个月约 18.6 万星、总榜第 47；团队 4 人；创始人环境 400 多个工作树、200 多个自动化流程；用户最多同时跑约 15 个会话。</li><li>边界：界面复杂、资源与 token 成本上升、审查瓶颈不在启动任务、工作树不是安全沙箱、部分智能体默认权限绕过；原生集成 GitHub 与 Linear，未见 Gitea 集成；本次未安装或实测。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你在 Gitea 上跑 wayfinder、日常用 DSH 与编码智能体，Orca 把「几个智能体同时改一个仓库、互相读到旧版本、最后还要人工逐个盘 diff」变成每个任务一个工作树、一个地方收口；它还明确支持 DSH，可以继续用你已有的订阅，不必为换管理工具重新买一套模型服务。今天 15 分钟下载桌面端，接一个你已有的编码智能体（Claude Code、Codex 或 DSH），在一个仓库里开两个工作树跑一个小任务，重点核对三件事：你的 Git/Gitea 仓库在本地工作树下能否正常提交与开 PR（合并请求）；审查区能否只看你关心的 diff 并逐行批注；多开会话时磁盘与 token（模型调用额度）消耗是否可接受。边界：若你依赖 Gitea 的 issue/PR 自动化，Orca 原生只写了 GitHub 与 Linear，需要先确认工作流是否绕路。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://www.infoq.cn/article/gEssMDuvMIQ48YmtMrPk" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/gEssMDuvMIQ48YmtMrPk</a></p>
     <div class="who">雷达简报 2026-12-21 · 条目 2026-12-21-01</div>
   </div>
 </div>
