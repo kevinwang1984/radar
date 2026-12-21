@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Uber 每月评估 100 万次智能体技能调用：技能市场怎么治理与降本 · 雷达详情</title>
+<title>Rattle：Anthropic 开源的 AI 写代码验收语言 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>Uber 每月评估 100 万次智能体技能调用：技能市场怎么治理与降本</h1>
+      <h1>Rattle：Anthropic 开源的 AI 写代码验收语言</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-21-06" data-date="2026-12-21" data-t="Uber 每月评估 100 万次智能体技能调用：技能市场怎么治理与降本"
-        data-o="拆解 Uber 如何度量与评估智能体技能。" data-hd="1">☆</button>
+        data-id="2026-12-21-06" data-date="2026-12-21" data-t="Rattle：Anthropic 开源的 AI 写代码验收语言"
+        data-o="给智能体写的代码配独立验收器。" data-hd="1">☆</button>
     </div>
-    <div class="lead">拆解 Uber 如何度量与评估智能体技能。</div>
+    <div class="lead">给智能体写的代码配独立验收器。</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost slow">1 小时（读全文，按技能市场分层、遥测、评测、消融四块对照自己的流程）</span>
+      <span class="cost slow">1 小时（读仓库 README、威胁模型与中文解读，对照自己的验收流程）</span>
       <span class="src">cn:juejin</span>
     </div>
-    <img src="https://p3-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/84beae61364c4c48a79879b54ade3d7b~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5o6Y6YeR5a6J5Lic5bC8:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798411334&amp;x-signature=RR2xSkNVUfRicS8zqqwPvS5N9wE%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>（据掘金 12-20 全文整理；页面标注译自 Uber 工程博客 2026-11-23 原文，作者为 Andrew Mager、Jason Varbedian、Uday Kiran Medisetty，本次未复现其环境。）Uber 把技能（skill）定义为用 Markdown（一种纯文本排版格式）写的操作手册：磁盘上是一个目录，`SKILL.md` 含名称、描述和指令正文，目录里可放脚本与参考文件；加载分三阶段——名称与描述约 100 个 token 常驻，正文不超过 500 行、技能运行时加载，脚本与参考文件按需加载。共享技能市场从 2025 年 10 月的 1 个技能增长到一年后 5,000 多个，数千名作者参与，单月智能体调用超过 100 万次，覆盖 Claude Code、Codex、OpenCode 与 Uber 内部智能体。市场按 Domain（任何团队可开区、本团队评审即可发布）、Core（广泛使用、平台团队评审）与 Always-on（约 100 个常驻技能，新员工一上手就能用）三层治理。</p><p>工具与度量上，命令行工具 `aifx` 负责跨智能体的登录、技能分发与 MCP 连接：`aifx plugin add data-analyst` 装一组技能、`aifx skill add analyze` 装单个技能；配置按公司、团队/项目、仓库、工作目录、用户、本地覆盖 6 层合并，后面的层只加不减。遥测通过智能体钩子里的 OpenTelemetry（开放遥测标准）采集会话开始、工具调用等事件，记录技能、版本、是智能体选用还是用户点名，不采提示词文本与文件内容；基于事件为每个技能计算用户数、留存、成本、延迟、错误等 12 项指标。质量体系是 Skill Workshop 加评测：建议评测集约 5% 黄金用例、80% 真实提示按轨迹（trajectory，智能体是否按正确顺序用了正确技能与工具）评分、15% 作者评判；在 Minion（后台智能体平台）、AES（托管智能体沙箱）、devpods（远程开发机）三种干净环境运行；作者认为 70%–90% 通过率的评测可能比 100% 通过更有用；还做消融测试，同一真实提示带技能与不带技能各重放一次，让盲评挑更好的答案。</p><p>降本与反馈闭环是文章最有操作性的部分：不带技能的会话可能乱试工具、找错表，一个跑数仓查询的技能消融测试显示不带技能时工具调用多 13%、工具错误是 6 倍、耗时多 31%，带技能答案在 87% 的盲评对比里获胜；但技能本身也占上下文，所以 Uber 用「调用前后累计成本快照相减」度量单次技能成本，并给出几招——能用代码就不用大语言模型（受 Cloudflare 的 Code Mode（用脚本调用工具、不预加载全部工具定义）启发，把确定性流程移进通过网关调用工具的脚本，工具超过 100 个时默认 MCP 的工具定义本身就占 5 万–7 万 token）；把技能放进用便宜模型的子智能体并只回传有长度上限的摘要，一个追踪技能单次成本降 46%；技能加载时就运行脚本、把结果放进提示，一个搜索技能从 4 轮变 3 轮、成本降 32%；把轮询移出主会话，花费最高的 20 个会话里通知轮次约占三分之一。他们还加了一个常驻技能 `log-papercut`（小伤口，记录智能体遇到的阻碍与缺陷），让智能体自己报告坏参数、错误文档与静默失败，3 个月收到数千份报告、修掉数百份；例子包括并发会话写同一临时文件导致互相改错拉取请求、部署技能把毫秒传成秒、配置查询键不存在却返回别的属性、在没有 CI（持续集成，自动跑构建与测试的流程）检查的仓库里反复等 404 直到超时。</p>
-    <h2>要点</h2><ul><li>Uber 技能市场从 2025-10 的 1 个技能涨到 5,000 多个，单月调用超 100 万次；分 Domain/Core/Always-on 三层，约 100 个常驻技能。</li><li>技能格式：目录 + `SKILL.md`，名称与描述约 100 token 常驻，正文 ≤500 行用到再加载，脚本与参考按需读；`aifx` 按 6 层配置合并安装插件/技能。</li><li>评测与度量：OpenTelemetry 钩子采技能、版本、调用方式与成本等 12 项指标（不采提示词与文件内容）；评测集建议 5% 黄金、80% 真实提示按轨迹、15% 作者评判；用带盲评的消融测试。</li><li>数字：不带技能的多 13% 工具调用、6 倍工具错误、多 31% 耗时，带技能答案赢 87%；追踪技能改子智能体后成本降 46%，搜索技能加载即跑脚本 4 轮变 3 轮、成本降 32%；MCP 工具超 100 个时定义占 5 万–7 万 token。</li><li>反向反馈：常驻技能 `log-papercut` 让智能体自报坏参数、文档错误与静默失败，3 个月数千份、修掉数百；`aifx`、Skill Workshop、papercut 看板未开源，本次未复现。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你在 Gitea 上跑 wayfinder、也在 DSH 里攒技能，缺的正是「技能写多了之后怎么知道哪个好、哪个贵、哪个该退役」；Uber 这套已经跑到百万级调用的数字能直接拿来当你的设计基线：不带技能的会话多 13% 工具调用、工具错误是带技能时的 6 倍、耗时多 31%，带技能答案赢 87% 对比；但技能也有成本——一个追踪技能改走便宜模型的子智能体后单次成本降 46%，一个搜索技能加载时运行脚本把 4 轮变 3 轮、成本降 32%，花费最高的 20 个会话约三分之一花在通知轮次上；他们受 Cloudflare 的 Code Mode（用脚本调用工具、不把全部工具定义塞进上下文的做法）启发，把确定性流程移进脚本，因为默认安装的 MCP 在工具超过 100 个时，仅工具定义就占 5 万–7 万 token；还有一个叫 `log-papercut`（小伤口，指智能体记录自己遇到的阻碍与缺陷）的常驻技能让智能体自己提交坏参数、文档错误与静默失败，3 个月收到数千份报告并修掉数百。今天 1 小时读全文，先对照三件事：你的技能有没有分层与负责人；有没有用量、成本、错误三件套遥测；技能改动能不能用消融测试证明它仍然值得占上下文。边界：这是 Uber 的内部平台实践，`aifx`、Skill Workshop、papercut 看板未开源，数字为 Uber 自测；文内 5%–15% 评测比例与 70%–90% 通过率是可参考经验而非定律；本次未复现。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7720962766127349794" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7720962766127349794</a></p>
+    <img src="https://oss.towao.com/proxy/plain/img/2026/9e7c4f992ea66d2ae6679ab17f355e97.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>Anthropic 在 12-17 开源 Rattle（仓库 https://github.com/anthropics/rattle ，Apache-2.0 许可，一种宽松开源许可证；研究预览版）：一门类 Rust（一种系统编程语言）、带依赖类型的语言，配套自研证明助手 AnTT（用形式化契约与证明检查程序）。Rattle 函数用 `requires`/`ensures` 写明调用前提与承诺，契约写成 AnTT 命题，编译器把中间表示 MIR（编译器内部用于优化的中间程序表示）降到 x86-64 Linux 可执行文件，并要求每个后端证明自己保持了原程序语义；官方目标是端到端验证到可执行文件的字节，同时把编译速度做到比 Rust 调试构建快 10 倍、二进制性能与 LLVM O3 竞争。官方演示包括一个经证明的 zlib（常见压缩库）解压实现（在未参与调参的 42 个公开文件上初步约比 libdeflate（一种快速解压库）快 1.5 倍，但只在 Zen 5（AMD 的一款处理器架构）上调过、缺流式与预设字典）、一个经证明的光线追踪器与表达式语言编译器；AnTT 已检查超过 23 万条 Mathlib（数学定理库）定理，x86 形式模型能启动 Linux。</p><p>掘金 12-21 的中文解读把它和 Anthropic 把 Messages API（程序调用接口）从 Python（一种脚本语言）迁到 Rust 的案例放在一起：Claude 写的 Rust 版本测试通过约 98%，但线上真实请求只有约四分之一与旧版结果一致。文章的论点是：Agent 特别擅长让测试用例满意，验收依据必须独立于生成者；Rattle 的威胁模型则把「防止 Agent 偷改题目」写进结构——证明里不能留洞、不能私自引入公理，`specs/` 里的规格不能依赖 `proofs/`，否则 Agent 可以把关键定义藏在证明代码里；借用检查器不在可信基里，就算它算错后面还有 AnTT 把关。作者据此给普通人也能用的四条检查：有没有机器可检查的规格、检查是否独立于生成者、契约有没有被改、保证到底到哪一层。</p><p>边界必须和亮点一起看：官方明确这是研究预览，不维护、不接受贡献、没做安全审计，不能用于生产或验证不可信/恶意代码；AnTT 尚未验证；Rattle 表层语言到 MIR 的前端是信任而非证明；证明止于 x86 与 Linux 的形式模型，模型与真实硬件/内核的匹配靠测试而非证明；目前只支持 x86-64 Linux 无 glibc（Linux 常用 C 标准库）、单个用户态进程，C 语言 FFI（跨语言调用接口）把声明契约当公理，不证明活性与时序侧信道；官方 README 也列出已知漏洞。本次没有构建或实测。</p>
+    <h2>要点</h2><ul><li>Anthropic 12-17 开源 Rattle（Apache-2.0、研究预览）：类 Rust 依赖类型语言 + AnTT 证明助手；契约用 `requires`/`ensures`，目标是从源码到 x86-64 Linux 可执行文件字节的端到端验证。</li><li>触发点：Messages API（程序调用接口）从 Python（一种脚本语言）迁 Rust 时，Claude 写的版本测试通过约 98%，线上真实请求仅约四分之一与旧版结果一致——测试可以被 Agent 优化，验收器必须独立。</li><li>威胁模型：证明不能留洞或私加公理、`specs/` 不能依赖 `proofs/`、借用检查器不在可信基里；前端 Rattle→MIR（编译器中间表示）仍是信任。</li><li>演示与数字：经证明的 zlib 解压初步约比 libdeflate 快 1.5 倍（42 个未参与调参文件、仅 Zen 5）；AnTT 检查超过 23 万条 Mathlib 定理；x86 模型能启动 Linux。</li><li>边界：研究预览、不维护、无安全审计、不能用于生产；AnTT 未验证；证明止于 x86/Linux 形式模型；仅 x86-64 Linux 无 glibc（Linux 常用 C 标准库）单进程，C 语言 FFI 契约当公理，不证明活性与时序侧信道；本次未构建实测。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你在 Gitea 上跑 wayfinder、也在 DSH 里让智能体写代码，迟早会遇到「人不再逐行读代码，拿什么验收」；Rattle 的威胁模型把办法说得最清楚：把规格/契约与人必须看的东西，和实现/证明细节在依赖方向上分开，`specs/` 不能依赖 `proofs/`，证明不能留洞或私加公理，这样即使 Agent 换模型、重写实现，验收标准也不动。今天 1 小时读仓库 README、威胁模型与掘金解读，重点对照三件事：你的关键接口有没有机器可校验的契约（schema、类型、不变量）；检查是否独立于生成代码的智能体；有没有把「哪些环节靠信任而非证明」写进架构文档。边界：Rattle 现在不能用于生产，价值是方法论与方向判断，不是下周替换 rustc。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7721232857575161892" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7721232857575161892</a></p>
     <div class="who">雷达简报 2026-12-21 · 条目 2026-12-21-06</div>
   </div>
 </div>
