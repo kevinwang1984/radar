@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent-Reach：一条命令给智能体装上读全网的能力 · 雷达详情</title>
+<title>dsh-notify-im：DSH 跑完任务、出错或等审批时推送到钉钉 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>Agent-Reach：一条命令给智能体装上读全网的能力</h1>
+      <h1>dsh-notify-im：DSH 跑完任务、出错或等审批时推送到钉钉</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-21-02" data-date="2026-12-21" data-t="Agent-Reach：一条命令给智能体装上读全网的能力"
-        data-o="让智能体免费读写多个内容平台。" data-hd="1">☆</button>
+        data-id="2026-12-21-02" data-date="2026-12-21" data-t="dsh-notify-im：DSH 跑完任务、出错或等审批时推送到钉钉"
+        data-o="让 DSH 干完活、出错或等审批时喊你。" data-hd="1">☆</button>
     </div>
-    <div class="lead">让智能体免费读写多个内容平台。</div>
+    <div class="lead">让 DSH 干完活、出错或等审批时喊你。</div>
     <div class="metaline">
-      <span class="chip other">其他</span>
-      <span class="cost fast">15 分钟（复制安装提示，或先跑 `--dry-run` 看清要装什么；需要登录的平台另算）</span>
-      <span class="src">weekly:github-seed</span>
+      <span class="chip cn">中文</span>
+      <span class="cost fast">15 分钟（`dsh plugin add dsh-notify-im`，填 webhook 并试三条通知）</span>
+      <span class="src">cn:juejin</span>
     </div>
     
-    <h2>摘要 · 译自原文</h2><p>（GitHub 原仓库在抓取环境不可达；以下据 MCP 目录页转载的完整 README 与候选摘要整理，未安装实测。）Agent-Reach 是一个 MIT 许可（一种宽松开源许可证）的 Python（一种脚本语言）项目，定位是「能力层（capability layer）」而不是又一个读取工具：它替用户选好、装好、体检好各平台的读取后端，并负责路由。安装方式很轻：把 `https://raw.githubusercontent.com/Panniantong/Agent-Reach/main/docs/install.md` 这句话发给 Claude Code、Cursor、OpenClaw 等能执行命令行的智能体；或者运行 `agent-reach install --env=auto`，支持 `--safe`（不自动改系统，只列需要什么）与 `--dry-run`（只预览操作）。卸载用 `agent-reach uninstall`，默认清掉 `~/.agent-reach/`、各智能体的技能文件与 MCP（模型上下文协议，让智能体调用外部工具的标准接口）配置。</p><p>它默认免配置启用 6 个零配置渠道：网页（Jina Reader）、YouTube 字幕与搜索（yt-dlp）、RSS（一种订阅源格式，feedparser）、GitHub 公开仓库（gh CLI）、B站搜索与视频详情（bili-cli）、V2EX；配置后可解锁 Twitter/X（twitter-cli 或 OpenCLI）、Reddit（OpenCLI 或 rdt-cli）、小红书（OpenCLI 或 xiaohongshu-mcp）、LinkedIn、雪球、小宇宙播客等。每个渠道维护「首选 + 备选」的有序后端列表，例如 yt-dlp 在 2026-06 被 B站风控以 412 封死后切到 bili-cli、xhs-cli 停更后转投 OpenCLI；`agent-reach doctor` 会真实探测并告诉你每个平台当前走哪个后端、哪条坏了以及怎么修。</p><p>安全与边界：凭据只存在本机 `~/.agent-reach/config.yaml`（文件权限 600），不上传；安装注册 `SKILL.md` 后，智能体遇到「全网调研」「搜推特」会自动知道该调哪个上游工具。但用 Cookie（网站登录凭据）的平台存在被平台检测封号的风险，作者建议用专用小号，不要用主账号；它只负责「读到和搜到」，不替代登录后的网页操作、表单提交、多账号隔离与并行浏览器会话；遇到验证码或风控提示仍需人工接手或真实浏览器会话。作者也说明项目是 vibe coding（凭直觉对话式写代码）产物，可能有不完美之处。</p>
-    <h2>要点</h2><ul><li>MIT 许可的 Python 项目，定位为「能力层」：替你选好、装好、体检并路由各平台读取后端；目录页显示 122,486 星、2,383 fork（派生副本）。</li><li>安装可把 install.md 链接发给智能体，或运行 `agent-reach install --env=auto`（支持 `--safe`、`--dry-run`）；`agent-reach doctor` 打印每个渠道状态与当前后端。</li><li>零配置渠道：网页、YouTube 字幕与搜索、RSS、GitHub、B站（bili-cli）、V2EX；配置后解锁 Twitter/X、Reddit、小红书、LinkedIn、雪球、小宇宙播客等。</li><li>每个平台维护首选 + 备选后端（如 yt-dlp 被 B站 412 封死后切 bili-cli、xhs-cli 停更后转 OpenCLI）；凭据只存本地 `~/.agent-reach/config.yaml`（权限 600）。</li><li>边界：只负责读到与搜到，不替代登录后操作；Cookie 平台有封号风险，建议专用小号；作者自述 vibe coding 产物；本次未安装。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你每天维护 AI 雷达、也要调研竞品与社区反馈；Agent-Reach 把「让智能体看 YouTube 教程字幕、搜 Reddit 讨论、读 B站和小红书帖子、搜推特评价」从逐个踩坑变成一句话安装，而且每个平台有首选加备选后端（例如 yt-dlp 被 B站 412 风控封死后已切到 bili-cli），平台接口换代时你能靠 `agent-reach doctor` 知道哪条坏了。今天 15 分钟先读 README 并跑 `agent-reach install --env=auto --dry-run` 看它会装什么，再决定是否用 `--safe` 只列出依赖、由你决定装不装；重点核对三件事：它要装的系统依赖（Node.js、gh CLI（GitHub 命令行工具）等）是否与你现有环境冲突；需要 Cookie 的 Twitter/小红书是否接受用专用小号；你用雷达抓取时的频率与合规边界。边界：不解决登录、验证码与风控页面，遇到高摩擦环节仍需人工或真实浏览器会话；本次未安装。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener noreferrer">https://github.com/Panniantong/Agent-Reach</a></p>
+    <h2>摘要 · 译自原文</h2><p>掘金 12-21 作者 XZK 给 DeepSeek Harness（DSH，DeepSeek 的智能体运行时）写了一个社区插件 dsh-notify-im：MIT 许可（一种宽松开源许可证），npm 包，作者称不到 200 行、15 个单测全绿；DSH 任务完成、执行出错、等你审批三件事会自动推到钉钉群机器人，也支持企业微信与飞书。安装命令是 `dsh plugin add dsh-notify-im`，webhook（接收消息的网址）与加签密钥填在 `~/.dsh/profiles/web/cordis.patch.yml` 的用户层；插件包通过 `dsh.bundle.patch` 自带注册信息，装完即挂载，包里不放任何密钥。钉钉加签用 HMAC-SHA256（一种消息签名算法）把时间戳与密钥算出签名拼进 webhook。</p><p>文章最有价值的部分是事件分发模式。DSH 底层基于 Cordis 插件框架，事件有五种分发模式：emit（广播完就走，不等待）、parallel（等全部监听器并发跑完）、serial（按序等待每个监听器）、waterfall（链式传递，可短路）、bail（首个有效返回即停）。作者第一版把「任务完成」挂在 emit 模式的 `agent/status` 上，headless（无界面一次性运行）模式跑完立即退进程，异步推送还没发完进程就没了，于是出现「出错通知次次到、成功通知经常丢」；根因是错误路径有 2 秒优雅退出宽限，成功路径死得太快。修法是改用 `agent/turn-stopping` 的 serial 模式并返回推送 promise，让框架等推送落地，再加 `AbortSignal.timeout(8000)` 超时兜底。</p><p>另外两个坑：一是「待审批」监听 `approval/request` 属于 waterfall 模式，只观察也必须调用 `next()`，否则会把审批链吞掉；二是「出错」用 emit 模式即可，发不出去也不影响主流程。边界：这是社区开源插件，不是 DeepSeek 官方插件；作者说 15 个单测全绿，但本次没有安装实测；webhook 与密钥应只留在用户配置层，不要写进仓库。</p>
+    <h2>要点</h2><ul><li>MIT 许可的社区 DSH 插件 `dsh-notify-im`，npm 包不到 200 行、作者称 15 个单测全绿；`dsh plugin add dsh-notify-im` 安装，支持钉钉、企业微信、飞书群机器人。</li><li>三类通知：任务完成、执行出错、等待审批；钉钉加签用 HMAC-SHA256 把时间戳与密钥拼进 webhook。</li><li>Cordis 五种事件模式：emit、parallel、serial、waterfall、bail；重要教训是 emit 里做「必须落地」的副作用不可靠，headless 成功路径会立即退进程。</li><li>修法：完成事件改挂 `agent/turn-stopping` 的 serial 模式并返回 promise（异步任务完成后再收尾的对象），加 8 秒超时；审批事件走 waterfall 必须调用 `next()` 否则吞链。</li><li>边界：社区非官方插件，本次未安装实测；webhook 与密钥只放用户配置层。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你日常把 DSH 挂后台跑长任务、还要在 Gitea 上跑 wayfinder，最烦的是离开电脑后不知道它是跑完、报错还是卡在审批；这个插件把三种状态直接推到手机，而且文章给出的事件分发模式对照能直接拿去做自己的 DSH 插件，避免同样的「成功通知会丢」坑。今天 15 分钟按命令装插件、在测试群填一个 webhook，分别跑一条只读小任务、故意制造一次错误、触发一次审批，重点看三件事：你的 headless 模式收尾时通知是否稳定到达；审批事件有没有因为监听器没调用 `next()` 被吞掉；webhook 密钥是否只放在用户配置层。边界：它只做通知，不替你审批或续跑任务。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7720989971072565291" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7720989971072565291</a></p>
     <div class="who">雷达简报 2026-12-21 · 条目 2026-12-21-02</div>
   </div>
 </div>
