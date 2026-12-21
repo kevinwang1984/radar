@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Supergif：同样画质下 GIF 体积小约三成的 Rust 编码器 · 雷达详情</title>
+<title>Supergif：同画质下 GIF 体积小约三成的 Rust 编码器 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,9 +219,9 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>Supergif：同样画质下 GIF 体积小约三成的 Rust 编码器</h1>
+      <h1>Supergif：同画质下 GIF 体积小约三成的 Rust 编码器</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-21-03" data-date="2026-12-21" data-t="Supergif：同样画质下 GIF 体积小约三成的 Rust 编码器"
+        data-id="2026-12-21-03" data-date="2026-12-21" data-t="Supergif：同画质下 GIF 体积小约三成的 Rust 编码器"
         data-o="把动图 GIF 压小约三成的编码器。" data-hd="1">☆</button>
     </div>
     <div class="lead">把动图 GIF 压小约三成的编码器。</div>
@@ -231,9 +231,9 @@ details.rej[open] summary::before{content:"▾ "}
       <span class="src">hn:show</span>
     </div>
     <img src="https://fulghum.io/supergif-media/after.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>（GitHub 原仓库在抓取环境不可达；以下据作者在 fulghum.io 发布的方法与基准文、HN（Hacker News，技术社区）Show 讨论与搜索结果里的仓库摘要整理，未编译或实测。）Supergif 是作者 Jordan Fulghum 用一个周末从零写成的 GIF89a 编码器，用 Rust（一种系统编程语言）实现；HN Show 12-18 获 163 分，发布 v0.1.0 时提供 macOS 与 Linux 预编译包（含 ARM64），可用 `brew install jordanful/tap/supergif` 安装，命令行示例为 `supergif --fps 20 --width 640 --rate 2 input.mp4 output.gif`。作者称在 11 段 5 秒片段上按 DSSIM（一种感知图像差异评分，越低越好）对齐画质后，总体比 gifski 小 25.8%、比 FFmpeg 小 30.7%、比 FFmpeg 加 gifsicle `--lossy=80` 小 32.2%；一个日落示例（512×288、20 帧每秒、5 秒）从 gifski Q100 的 4.54 MB 降到 Supergif rate 2 的 3.42 MB，小 24.5%。</p><p>方法核心是让调色板选择感知 LZW（GIF 用的无损压缩算法）的字典收益，而不是先定调色板再压缩：编码器按 Oklab 色彩空间估算「故意选一个略有色差的近邻颜色」的可见误差，与它能省掉的比特数权衡；利用透明像素复用上一帧未改区域，并向前看一帧决定是否值得重画；检测到场景切换时给每段单独建调色板，并要求新调色板自己省回它占的字节。唯一公开的旋钮是 `--rate`（默认 1），调高会让额外比特更贵、文件更小。作者还强调这是「算力过剩」下的实验：借助 AI 编码工具快速提出并淘汰想法（例如给常见颜色更多保护反而让维基百科录屏指标变差，因此丢弃）。</p><p>边界：作者自己列出一个维基百科屏幕录制片段比 gifsicle 大约 3%，并承认逐帧 DSSIM 分数可能漏掉恼人的闪烁；HN 讨论里有人指出 Supergif 的示例天空出现可见抖动与色带，有人用 gifsicle 降调色板后对比得到 gifsicle 缩减 18.6%、Supergif 缩减 19.0%，认为 Supergif 调色板选择更好但体积优势没有宣传的那么大；还有人问 Windows 构建，讨论中未看到作者回复。项目自称只支持最多 256 色，超出的素材会重建调色板并抖动。</p>
-    <h2>要点</h2><ul><li>Rust 从零重写的 GIF89a 编码器，v0.1.0 提供 macOS/Linux 预编译包（含 ARM64），Homebrew 可装，HN Show 163 分。</li><li>作者基准：11 段 5 秒片段按 DSSIM 对齐画质后，比 gifski 小 25.8%、比 FFmpeg 小 30.7%、比 FFmpeg+gifsicle `--lossy=80` 小 32.2%；单个日落示例 4.54 MB → 3.42 MB（−24.5%）。</li><li>核心做法：按 Oklab 估算调色板近邻颜色的可见误差，换取 LZW 字典更长的重复序列；用透明像素复用上一帧，并向前看一帧决策；场景切换时每段单独建调色板。</li><li>命令行 `supergif --fps 20 --width 640 --rate 2 input.mp4 output.gif`，`--rate` 默认 1；`brew install jordanful/tap/supergif`。</li><li>边界：作者自曝某个屏幕录制比 gifsicle 大 3%；HN 有人指出天空抖动与调色板对比差异；未看到 Windows 预编译包答复；本次未编译或跑基准。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你做 AIGC 内容平台与网页画布，动图与预览图仍经常是 GIF，体积直接影响首屏与分享页加载；Supergif 给的是一个可替换的编码器选型，而不是又要学一种新格式。今天 15 分钟在 macOS 或 Linux 上 `brew install jordanful/tap/supergif`（或从源码用 cargo（Rust 构建工具）编译），拿你项目里最大的一个 GIF 对比 gifski 与 FFmpeg 加 gifsicle，重点看三件事：在约二十分之一秒的播放节奏下肉眼能否看出色带或闪烁（评论区提到天空区域）；同样画质下你的素材能省多少；如果目标是浏览器加载，是否该直接换 WebM 或 APNG（两种更现代的动图/视频格式）而不是继续用 GIF。边界：Windows 侧没有看到预编译包，可能要走源码编译或 WSL（Windows 下的 Linux 子系统）；它是新项目 v0.1.0，只有作者单机基准与 HN 讨论复核；本次未编译或实测。</p>
+    <h2>摘要 · 译自原文</h2><p>Supergif 是作者 Jordan Fulghum 用一个周末从零写成的 GIF89a 编码器，用 Rust（一种系统编程语言）实现，GitHub 仓库 jordanful/supergif 在 12-20 发布 v0.1.0（137 星；提供 macOS 与 Linux 预编译包，含 ARM64，可用 `brew install jordanful/tap/supergif` 安装；Homebrew 会一起装 Python 与 FFmpeg（常用音视频处理工具））。作者称在 11 段 5 秒片段上按 DSSIM（一种感知图像差异评分，越低越好）对齐画质后，总体比 gifski（另一种 GIF 编码器）小 25.8%、比 FFmpeg 小 30.7%、比 FFmpeg 加 gifsicle（GIF 处理工具）`--lossy=80` 小 32.2%；一个 512×288、20 帧每秒、5 秒的日落示例从 gifski Q100 的 4.54 MB 降到 Supergif rate 2 的 3.42 MB，小 24.5%。HN（Hacker News，技术社区）Show 12-18 获 169 分。</p><p>方法核心是让调色板选择去配合 LZW（GIF 用的无损压缩算法）的字典收益，而不是先定调色板再压缩：每个场景建自己的颜色表，用 Oklab（一种感知均匀的色彩空间）估算「故意选一个略有色差的近邻颜色」的可见误差，并权衡它能省掉的比特；用透明像素复用上一帧未改区域，还会看下一帧决定是否值得重画；检测到场景切换时给每段单独建调色板，并要求新调色板自己省回它占的字节。命令行旋钮是 `--rate`（默认 1，调高更省体积），示例 `supergif --fps 20 --width 640 --rate 2 input.mp4 output.gif`；README 提醒编码时会把整段视频留在内存里，先从短片段试。</p><p>边界：作者自己列出一个维基百科屏幕录制片段比 gifsicle 大约 3%，并承认逐帧 DSSIM 分数可能漏掉恼人的闪烁；HN 讨论里有人指出示例天空有可见抖动与色带，有人用 gifsicle 降调色板后对比得到 gifsicle 缩减 18.6%、Supergif 缩减 19.0%，认为 Supergif 调色板选择更好但体积优势没有宣传的那么大；还有人问 Windows 构建，讨论中未看到作者回复。项目只支持最多 256 色，超出的素材会重建调色板并抖动；本次未编译或实测。</p>
+    <h2>要点</h2><ul><li>Rust 从零重写的 GIF89a 编码器，v0.1.0 于 12-20 发布，137 星，macOS/Linux 预编译包（含 ARM64），Homebrew 可装，HN Show 169 分。</li><li>作者基准：11 段 5 秒片段按 DSSIM 对齐画质后，比 gifski 小 25.8%、比 FFmpeg 小 30.7%、比 FFmpeg+gifsicle `--lossy=80` 小 32.2%；日落示例 4.54 MB → 3.42 MB（−24.5%）。</li><li>核心做法：按 Oklab 估算调色板近邻颜色的可见误差，换取 LZW 字典更长的重复序列；用透明像素复用上一帧，并向前看一帧决策；场景切换时每段单独建调色板。</li><li>命令行 `supergif --fps 20 --width 640 --rate 2 input.mp4 output.gif`，`--rate` 默认 1；编码时整段视频留在内存。</li><li>边界：作者自曝某个屏幕录制比 gifsicle 大 3%；HN 有人指出天空抖动与调色板对比差异；未看到 Windows 预编译包答复；本次未编译或跑基准。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你做 AIGC 内容平台与网页画布，预览图、分享页和演示动图仍经常是 GIF，体积直接影响首屏加载；Supergif 给的是一个可以直接替换的编码器选型，而不是又换一种格式。今天 15 分钟在 macOS 或 Linux 上 `brew install jordanful/tap/supergif`（或从源码用 cargo（Rust 构建工具）编译），拿项目里最大的一个 GIF 对比 gifski 与 FFmpeg 加 gifsicle，重点看三件事：在约二十分之一秒播放节奏下肉眼能否看出天空色带或抖动；同样画质下你的素材能省多少；如果目标是浏览器加载，是否该直接换 WebM 或 APNG（两种更现代的动图/视频格式）。边界：Windows 侧需源码编译或 WSL（Windows 下的 Linux 子系统）；新项目 v0.1.0 只有作者单机基准与 HN 讨论复核。</p>
     <h2>原文</h2><p><a class="src-link" href="https://github.com/jordanful/supergif" target="_blank" rel="noopener noreferrer">https://github.com/jordanful/supergif</a></p>
     <div class="who">雷达简报 2026-12-21 · 条目 2026-12-21-03</div>
   </div>
