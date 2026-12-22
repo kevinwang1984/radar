@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>annotai：在页面上圈出元素，把文件行号和源码交给 AI · 雷达详情</title>
+<title>LibTV 代码成片（Beta，测试版）：一句话让智能体写代码驱动三维软件出片 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>annotai：在页面上圈出元素，把文件行号和源码交给 AI</h1>
+      <h1>LibTV 代码成片（Beta，测试版）：一句话让智能体写代码驱动三维软件出片</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-22-01" data-date="2026-12-22" data-t="annotai：在页面上圈出元素，把文件行号和源码交给 AI"
-        data-o="在网页上点选元素，把源码位置和修改备注交给 AI。" data-hd="1">☆</button>
+        data-id="2026-12-22-01" data-date="2026-12-22" data-t="LibTV 代码成片（Beta，测试版）：一句话让智能体写代码驱动三维软件出片"
+        data-o="在网页里让 AI 写代码调三维软件出片。" data-hd="1">☆</button>
     </div>
-    <div class="lead">在网页上点选元素，把源码位置和修改备注交给 AI。</div>
+    <div class="lead">在网页里让 AI 写代码调三维软件出片。</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost fast">15 分钟（装 Vite 插件，点选两个元素并检查导出的 Markdown）</span>
-      <span class="src">cn:juejin</span>
+      <span class="cost fast">15 分钟（注册 LibTV 网页端，选「代码成片」用示例或自己的提示词跑一条短测试，按积分计费）</span>
+      <span class="src">cn:qbitai</span>
     </div>
-    <img src="https://p6-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/371ebacee4374d44ba085474ec6d16dd~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5a-F5pe256CB:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798473904&amp;x-signature=VOSW5QCNGRuk%2FeXwPb38deljaCw%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>掘金 12-21 作者寅时码开源了 annotai（GitHub 仓库 beixiyo/annotai），解决「让 AI 改界面（UI，用户界面）时，得先替它找半天代码」：在开发页面打开面板，点选按钮或卡片，写下「圆角改成 8px，只改当前页面」这类备注，再点复制，得到的是一份 Markdown（纯文本标记格式），包含相对项目根的文件路径、行列号、源码片段、类名与文本；可以一次拖框选中多个元素、连续攒多条问题，也可以悬停元素先看源码预览、语法高亮与目标行高亮，面板与启动按钮都能拖走并记住位置。它不启动模型、不绑定某个 AI（人工智能）产品，导出的 Markdown 可以直接粘给终端里的智能体（Agent，能读写代码并执行任务的 AI 程序）或留在工单里。</p><p>实现上，annotai 是一个 Vite（前端构建工具）插件，在框架编译前用 Babel（一个 JavaScript 编译器）解析原始 JSX（在 JavaScript 里写界面结构的语法），在标签末尾、展开属性（spread）之后注入 `data-annotai-path` 等定位属性，同时把 `{ id, file, tag, start, end }` 登记到内存索引；浏览器只拿 ID 回查，源码服务核对索引记录与当前文件快照一致才返回片段或跳编辑器，避免前端伪造路径读取任意文件。ID 里带路径与内容的 SHA-256（一种哈希算法）版本，文件一改旧引用就失效，批量解析有一个过期就整批返回 409（冲突状态码），面板保留问题让人重选而不写入剪贴板。它内置 React（一个前端界面库）、Vue 与 Solid 转换器，不要求业务应用挂载 React 组件；还支持 Alt+Shift 点击跳到正在运行的 Neovim（一个终端编辑器）实例，并按该行内容把 UTF-16（一种字符编码方式）列号换算成 Neovim 用的 UTF-8 字节列号。作者还说明参考了 code-inspector 与 agentation，并列出对 agentation 的改进：跨框架、编译期登记位置、`formatCopy` 自定义导出、面板可拖拽。</p><p>边界：目前只适配 Vite，Webpack（另一个前端打包工具）等需要补适配层；插件声明 `apply: 'serve'`，生产构建不注入；作者提醒它的令牌（token，这里指会话校验口令）与来源检查只挡跨站请求，不是面向不可信网络的登录鉴权，不要用 `--host` 把开发服务暴露到不可信网络；预构建组件库、多根组件、portal（把节点渲染到父组件之外的机制）等写法可能拿不到定义处或使用处位置。本次没有安装试用。</p>
-    <h2>要点</h2><ul><li>开源 Vite 插件 annotai：在开发页面点选元素写备注，导出含文件路径、行列号、源码片段与类名的 Markdown，交给任意编码智能体。</li><li>编译期在 JSX 标签末尾注入 `data-annotai-path` 与 `data-annotai-use-path`，分别记录原生元素定义处与组件使用处，并用内存索引+文件快照校验防伪造读取。</li><li>内容哈希版本控制：改文件后旧引用整批返回 409，面板保留问题但拒绝导出过期坐标；支持 React、Vue、Solid，当前只适配 Vite。</li><li>额外交互：悬停源码预览、语法高亮、目标行高亮、可拖拽面板、`formatCopy` 自定义导出、Alt+Shift 跳转 Neovim 实例并做列号换算。</li><li>边界：仅开发服务生效，生产构建不注入；不可信网络下不要开 `--host`；本次未安装实测。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你日常用 DSH（DeepSeek Harness，DeepSeek 的智能体运行时）与编码智能体改前端和画布界面，最费口舌的是「AI 不知道你指的是哪个按钮」；annotai 把「指哪改哪」变成一份带源码位置的 Markdown，省掉截图、文字描述、自己找组件三步，且不绑某个 AI 产品。今天 15 分钟在任意 React/Vue/Solid（Solid 是另一个前端框架）+ Vite 项目执行 `pnpm add -D annotai`，在 Vite 配置里把 `annotate({ locale: 'zh' })` 放到框架插件之前，点两个元素写两条备注，看导出的路径与片段能否直接让 DSH 或 Claude Code（Anthropic 的编码智能体）定位修改。边界：只适配 Vite；本次未安装实测；预构建组件库、多根组件、portal（把节点渲染到父组件之外的机制）等场景可能拿不到源码位置。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7721604146080006187" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7721604146080006187</a></p>
+    <img src="https://i.qbitai.com/wp-content/uploads/2026/12/f33ccf6a0f1ac6370489cc91790578d7.webp · https://i.qbitai.com/wp-content/uploads/2026/12/3f27c434948649c269d1b7a92ebcd613.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>量子位 12-21 实测报道，LibTV 上线「代码成片（Beta，测试版）」。它的做法不是直接用视频模型生成画面，而是让智能体（Agent，能自主执行任务的 AI 程序）通过大语言模型自主编写、执行代码，调用 Blender（开源三维创作软件）等专业工具，把计算机图形学的技术引入视频创作；从自主联网搜集素材、构思脚本、写代码、三维建模，到音画同步与高清渲染由智能体一条龙完成。网页端入口分广告制作、3D 动画、知识科普、智能混剪等，参数只有模型、画面比、视频长度三项，模型可选 Lib Motion Pro 与 Lib Motion High Speed，思考强度分低、中、高三档，生成过程与思考进展实时可见。</p><p>计费按任务复杂度与算力消耗动态扣积分，而不是按生成时长：常规 30 秒视频约消耗 100–300 积分，25 秒品牌混剪约 105 积分，32 秒产品广告约 165 积分。文章给出的实测样本：50 秒 AI 设计网站广告耗时约 7 分 18 秒、耗 215 积分；50 秒透明耳机广告开高档思考耗 2364 积分；60 秒罗马斗兽场复原约 6 分钟、耗 443 积分；55 秒训练数据报告科普耗 217 积分、12 分钟；60 秒法国女性时尚变迁耗 262 积分、13 分钟；50 秒 Y2K 少女混剪耗 276 积分、10 分钟。文中还附了透明耳机广告与 Y2K 混剪的完整提示词和分镜。</p><p>文章最后的判断是两条路线各有所长：传统视频模型更擅长人物表演、自然动作、微表情与电影质感；代码成片更擅长精密三维结构、空间关系、动态排版、数据可视化与整片统筹，两种路线可以在 LibTV 上组合使用。边界：这是厂商产品实测与推广口径，积分、耗时与成片质量是作者单次体验；本次没有注册实测，也没有独立评估其成本、版权与商用条款；官网为 www.libtv.com。</p>
+    <h2>要点</h2><ul><li>LibTV 上线「代码成片（Beta，测试版）」：智能体自主写代码、调 Blender（开源三维创作软件）建模渲染并做音画同步，网页端直接出片。</li><li>支持广告制作、3D 动画、知识科普、智能混剪；模型为 Lib Motion Pro／Lib Motion High Speed，低/中/高三档思考强度，生成过程实时可见。</li><li>按积分动态计费：常规 30 秒视频约 100–300 积分；文中 50 秒广告 7 分 18 秒耗 215 积分，50 秒耳机广告耗 2364 积分，60 秒斗兽场 443 积分。</li><li>文章附透明耳机广告与 Y2K 混剪完整提示词；对比传统视频模型擅长人物表演/电影质感，代码成片擅长精密三维、数据可视化与整片统筹。</li><li>边界：厂商实测与推广口径，本次未注册实测；积分、耗时与效果为单次体验，版权与商用条款需另看。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你做 AIGC（用 AI 生成内容）内容平台与画布工作流，代码成片这条路线正在抢占传统视频模型做不好的精密三维结构、数据可视化与整片统筹；这篇实测给了可直接复制的完整提示词与成本样本（50–60 秒成片 100–2300 积分、6–13 分钟），可当竞品与能力边界对比，判断你的画布要不要接「代码成片」节点。今天 15 分钟在 LibTV 网页端进入「代码成片」→「广告制作」，拿自己的一个产品图加 50 秒要求跑一条短测试（按积分计费），重点看三件事：智能体生成过程与思考进展是否可见；积分明细是否透明；成片与你现有视频模型版本差在哪。边界：这是厂商产品实测/推广口径，积分、耗时与效果为作者单次体验；本次未注册实测，未独立评估成本与版权条款；官网 www.libtv.com。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://www.qbitai.com/2026/12/518369.html" target="_blank" rel="noopener noreferrer">https://www.qbitai.com/2026/12/518369.html</a></p>
     <div class="who">雷达简报 2026-12-22 · 条目 2026-12-22-01</div>
   </div>
 </div>
