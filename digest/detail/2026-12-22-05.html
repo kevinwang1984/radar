@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MDBench v2：1000 个域名考「智能体真正看得见网页吗」 · 雷达详情</title>
+<title>Anthropic 劝开发者拆掉智能体框架里的过时脚手架 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>MDBench v2：1000 个域名考「智能体真正看得见网页吗」</h1>
+      <h1>Anthropic 劝开发者拆掉智能体框架里的过时脚手架</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-22-05" data-date="2026-12-22" data-t="MDBench v2：1000 个域名考「智能体真正看得见网页吗」"
-        data-o="测智能体读完网页后能否答对的 1000 域名基准。" data-hd="1">☆</button>
+        data-id="2026-12-22-05" data-date="2026-12-22" data-t="Anthropic 劝开发者拆掉智能体框架里的过时脚手架"
+        data-o="教开发者审计并删掉智能体框架里过时规则的指南。" data-hd="1">☆</button>
     </div>
-    <div class="lead">测智能体读完网页后能否答对的 1000 域名基准。</div>
+    <div class="lead">教开发者审计并删掉智能体框架里过时规则的指南。</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost slow">1 小时（读 Public Dev 清单并挑 5 个真实页面复跑评估器）</span>
-      <span class="src">cn:juejin</span>
+      <span class="cost slow">1 小时（读官方指南，在一个项目里跑 prompt-audit / harness-audit 并对比改动前后评测得分与成本）</span>
+      <span class="src">cn:infoq</span>
     </div>
-    <img src="https://p3-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/e8368532cac6498f86b464f0a034ec90~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5o6Y6YeR5a6J5Lic5bC8:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798497358&amp;x-signature=kN5yxxI6Xtl5IIcmJUtnAXp6OC4%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>掘金 12-21 译自 Expand 12-11 博客的发布：MDBench v2 是一个包含 1,000 个互不重复域名的开源网页基准，专门测智能体（Agent，能自主执行任务的 AI 程序）在已经拿到正确网址之后，能否答出网页上的可核验问题，覆盖 8 类失败模式、4 条网页赛道。200 页 Public Dev 划分、清单与评估器以明文发布；800 页 Held-Out 与全部 1,000 份逐页记录用 canary（金丝雀标记，一种防预训练爬虫的加密发布方式）加密发布并附公开解密密钥，既挡预训练爬虫又允许研究者核验分数。典型失败：TradingView 定价页把不带「Chart data export」的 Essential 套餐列成普通列表项，把 HTML（网页标记语言）压平成 Markdown（纯文本标记格式）后叉号消失，14 个系统里有 9 个（ChatGPT、Codex、Firecrawl v2、context.dev、Parallel、Perplexity、Exa、Jina、Playwright）把答案说成 Essential；按年付买 20 个席位约多花 3,100 美元。</p><p>测试用 Gemini 4 Hydrogen 读每个系统的抓取输出、用 GPT-6.1 Terra 评判，覆盖 13 个系统跑 1,000 个域名再加 Codex CLI（命令行接口）跑 161 页 Dev 样本。整页截图 Vision 方案有依据正确 72.8%、弃答 26.3%、自信答错 0.9%，在 1,000 域名上领先；在纯抓取 API 里 Expand Full（Iris + 隐藏状态 JSON）59.9% 领先，高于 ChatGPT Native Web 45.3%、Firecrawl v2 40.8%、context.dev 37.8%、Playwright+MD 33.6%、Parallel 32.2%、Claude Code WebFetch 31.8%、Perplexity 31.5%、Jina Reader 29.6%、Exa 27.0%、curl+Trafilatura 13.2%；Codex CLI 在 Dev 样本为 49.7%。在 846 个非图片页上，Expand Full 69.7% 与截图 Vision 69.3% 基本持平，但两者强项互补：隐藏 JSON（结构化数据文本格式）148 个域名上 Expand Full 73.0%、Vision 2.0%；无标签图标上 Vision 91.6%、Expand 60.3%；高难二维空间表格 Vision 94.3%、Expand 45.7%；纯像素图片 154 个域名上 Vision 92.2%、文本抓取器低于 6%。把 Firecrawl 或 context.dev 的残缺 Markdown 交给 Claude Fable 5.2、GPT-6.2 Astra、Gemini 4 Neon 的最高推理档，最高只从 41.0% 提到 42.0%，远低于用轻量模型读 Expand Full 的 68.0%，说明输入里被删掉的叉号与结构化数据，换更强模型也补不回。</p><p>成本侧，Expand Full 在非图片页上中位延迟 4.72 秒、尾部（p90）9.03 秒、中位 5,223 个词元；按「每 1,000 个有依据答案」计有效成本 12.67 美元，略优于 Firecrawl v2 的 13.21 美元，比 ChatGPT Native Web 的 42.45 美元便宜约 3.3 倍。边界：基准由 Expand 自己发布，自家方法在榜上领先；团队用盲态流程、每域名只取一页、闭卷检查与 SHA-256（一种哈希算法）承诺防自偏，但仍是厂商自测；本次没有跑评估器或核对加密划分。</p>
-    <h2>要点</h2><ul><li>MDBench v2：1,000 个互不重复域名的开源网页阅读基准，测智能体拿到正确网址后能否答出可核验问题；200 页 Public Dev 明文，800 页 Held-Out canary 加密并附公开解密密钥。</li><li>核心发现：HTML 压平成 Markdown 会丢掉无标签图标的叉号/对勾、隐藏 JSON、JS（JavaScript，浏览器脚本语言）状态与像素图表；TradingView 定价页让 14 个系统里 9 个把 Essential 答成含「Chart data export」，20 席位约多花 3,100 美元。</li><li>成绩：整页截图 Vision 72.8% 最高；抓取 API 里 Expand Full 59.9%，高于 ChatGPT Native Web 45.3%、Firecrawl v2 40.8%、Playwright+MD 33.6%、Claude Code WebFetch 31.8%、Jina 29.6%、Exa 27.0%；Codex CLI Dev 样本 49.7%。</li><li>文本与像素互补：隐藏 JSON 上 Expand Full 73.0% 对 Vision 2.0%；纯像素图片上 Vision 92.2% 对文本抓取器低于 6%；把残缺 Markdown 交给最强推理模型只从 41.0% 提到 42.0%。</li><li>成本与边界：Expand Full 有效成本 12.67 美元/1,000 个有依据答案、中位 4.72 秒；基准由 Expand 自发布且自家领先，本次未跑评估器。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你给 DSH 与画布接网页读取或浏览器工具，MDBench v2 直接回答「HTML 转 Markdown 到底丢了多少」：无标签图标、隐藏状态 JSON、图表像素都会让智能体自信答错；它还给出 14 个现成抓取系统的分项成绩与可复跑的开源评估器。今天 1 小时读摘要与公开 Dev 200 页清单，挑 5 个你实际会抓的电商、定价或文档页跑一遍，重点看三件事：你的抓取输出有没有保留对勾/叉号与隐藏 JSON；失败时模型是弃答还是自信编造；需不需要「文本 + 状态 JSON + 按需截图」的组合。边界：Expand 自家产品在榜上领先，分数需用同一评估器复核。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7721607552153518080" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7721607552153518080</a></p>
+    
+    <h2>摘要 · 译自原文</h2><p>（未能抓取原文，以下据标题与摘要；实际依据 InfoQ 英文版标题与摘要、IT News 摘要，以及沙丘社区对 Anthropic 官方 playbook 的中文梳理）Anthropic 发布 Lance Martin 撰写的「Unhobbling Agent Harnesses」指南，核心观点是：围绕大模型的运行框架（harness，指系统提示、工具、子代理编排、验证与审批等脚手架）应该拆掉当年为旧模型加的结构，因为前沿模型已能自己检查工作、处理更长任务；这段「结构刚刚好」的区间会随模型能力变化。Claude Code 已经删掉系统提示中 80% 以上的内容，编码评测没有可测量的损失；例如旧版要求「默认不写注释」的固定规则，被替换为让 Claude 对齐周边代码注释密度、命名与惯用法。</p><p>文章在玩具级客服工单基准上逐一植入反模式并测量成本：要求每次退款或升级后再查一次订单的「验证仪式」让每单成本上升约 23%、准确率无提升；让评审模型检查每一次工具调用让成本上升约 89%、准确率无提升；强制把事实查找交给指定专家子代理让成本上升约 55%；要求每个工单都格外仔细的加强措辞让成本上升约 11%；给 12 个工单只展示 6,000 词元预算时，尾班最后五个工单只解决 41%，而 40,000 词元预算下是 100%。指南建议：给目标、目标背后的理由与完成标准，少规定具体步骤；给接口简单的通用工具（如 shell 或 SQL）；按需委派子代理而不是强制委派；把真实时间与词元限制展示给模型；用 effort 参数而不是 IMPORTANT/MUST/CRITICAL 这类语气词控制投入。</p><p>官方把指引沉淀在 anthropics/skills 仓库的 claude-api skill 里，提供审计命令：在 Claude Code 中先 `claude update`，再在会话里运行 `/doctor prompt-audit` 审计 CLAUDE.md 与各类 skill；对基于 Claude Platform 的自定义 Harness 运行 `/claude-api prompt-audit`，也可直接运行 `/claude-api harness-audit` 检查 Harness 代码本身是否含反模式。官方建议在应用建议前后各跑一次评测，比较得分与成本；在他们自己植入反模式的玩具基准上，审计命令平均让每单成本下降约 23%、准确率提升约 0.8 分，但这是作者植入反模式后的示意数字。边界：InfoQ 中文页只返回标题、英文页正文未展开，本次未运行审计命令，也未在真实项目复测。</p>
+    <h2>要点</h2><ul><li>Anthropic 发布 Lance Martin 的「Unhobbling Agent Harnesses」指南：拆掉为旧模型加的过时结构，Claude Code 已删掉 80% 以上系统提示且编码评测无可测损失。</li><li>玩具客服工单基准成本：重复验证仪式 +23%（无准确率提升）、每步工具调用评审 +89%（无提升）、强制专家子代理 +55%、加强语气词 +11%。</li><li>资源信号：12 个工单只给 6,000 词元预算时尾班五单只解决 41%，40,000 词元预算下 100%；应展示真实时间与词元限制，用 effort 而非语气词。</li><li>审计入口在 anthropics/skills 的 claude-api skill：`claude update` 后 `/doctor prompt-audit`、`/claude-api prompt-audit`、`/claude-api harness-audit`，改动前后各跑一次评测比较得分与成本。</li><li>边界：InfoQ 中文/英文正文未完整抓取，细节来自第三方摘要与中文梳理；作者自测审计命令平均降本约 23%、准确率 +0.8 分，属示意数字；本次未运行审计命令。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你日常用 DSH（DeepSeek Harness，DeepSeek 的智能体运行时）和编码智能体，也在 Gitea（代码托管平台）上跑 wayfinder，最容易越堆越厚的就是规则、验证步骤与专家子代理；这份清单把「加脚手架」的手感换成可测量的成本账单，还给了现成审计命令。今天 1 小时读官方 playbook 或中文梳理，挑一个你最常用的智能体项目，运行一次 prompt-audit / harness-audit（先备份或开新分支），把审计建议前后的评测得分与成本各记一次，重点看三件事：哪些规则已经过时、删掉后分数有没有掉；验证步骤是否重复；子代理是否被强制委派而不是按需使用。边界：反模式是 Anthropic 自己植入的玩具基准，审计命令平均降本约 23%、准确率升约 0.8 分，只能当示意；不同模型与业务要自己跑前后对照。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://www.infoq.cn/article/7KuQjT5O5XjlqWUC0cK8" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/7KuQjT5O5XjlqWUC0cK8</a></p>
     <div class="who">雷达简报 2026-12-22 · 条目 2026-12-22-05</div>
   </div>
 </div>
