@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>同一个 GLM-5.4，五款编码智能体做电路板换芯最高只过 50.1% · 雷达详情</title>
+<title>告别单点提效：小团队怎样跑通 AI-Native 端到端交付 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>同一个 GLM-5.4，五款编码智能体做电路板换芯最高只过 50.1%</h1>
+      <h1>告别单点提效：小团队怎样跑通 AI-Native 端到端交付</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-22-06" data-date="2026-12-22" data-t="同一个 GLM-5.4，五款编码智能体做电路板换芯最高只过 50.1%"
-        data-o="在电路板换芯任务上对比五款编码智能体的开源基准。" data-hd="1">☆</button>
+        data-id="2026-12-22-06" data-date="2026-12-22" data-t="告别单点提效：小团队怎样跑通 AI-Native 端到端交付"
+        data-o="把 AI 从单点提效推进到端到端交付的模板。" data-hd="1">☆</button>
     </div>
-    <div class="lead">在电路板换芯任务上对比五款编码智能体的开源基准。</div>
+    <div class="lead">把 AI 从单点提效推进到端到端交付的模板。</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost slow">1 小时（读原文与开源仓库/数据集，对照自己的智能体验收闭环）</span>
-      <span class="src">cn:qbitai</span>
+      <span class="cost slow">1 小时（读八条核心认知，打开开源模板对照自己的流程挑一两个模块试点）</span>
+      <span class="src">cn:juejin</span>
     </div>
-    <img src="https://i.qbitai.com/wp-content/uploads/2026/12/64acbf22cd97039f71b5c94a64aaea0e.webp · https://i.qbitai.com/wp-content/uploads/2026/12/827726070e1f6145431de99098119216.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>量子位 12-21 报道，国内 AI 硬件研发公司指数科技用公开基准 EmbedBench 做了一次 Arduino 到 ESP32 的跨平台迁移测试（Arduino 是开源电子原型平台，ESP32 是乐鑫的 Wi-Fi/蓝牙芯片）。EmbedBench 来自论文 EmbedAgent，包含 126 个案例、9 类电子元件，覆盖 Arduino、ESP32、Raspberry Pi Pico（树莓派微控制器板）三个平台；指数科技选择其中的跨平台迁移任务，目标统一设为 ESP32，要求把原本能运行的系统迁移到另一款芯片，功能一个都不能少，但不给需求文档、也没有工程师指导，智能体只能从现有代码与电路图反推产品原来怎么工作。OpenAI Codex、Claude Code 等五款 AI 编码智能体统一接入智谱 GLM-5.4（一个大模型），以尽量减小底层模型差异；126 道题拆成 373 个判分项，代码经 ESP-IDF（乐鑫 ESP32 的开发框架）编译后在 Wokwi（在线电路仿真器）按灯是否亮、按键是否有响应、数码管显示是否正确等逐项仿真判分。</p><p>结果：四款智能体的通过率集中在 35% 左右，只有指数科技自研的 CodePulse 超过 50%，达到 50.1%，比 Claude Code 高 15 个百分点、比 Codex 高 15.5 个百分点（以 Codex 为基数相对提升约 45%）；CodePulse 无人值守 193 分钟跑完 126 题，平均每题约 1.53 分钟。文章把差距归因于 Harness（围绕大模型的执行框架）不同：CodePulse 先结合程序与元器件连接关系读懂电路与代码的对应关系，再把元件接线、芯片引脚功能与开发框架接口要求一并交给模型，并引入电路仿真反馈，形成「读懂电路→生成方案→写代码→编译运行→仿真验证→反馈纠错」的闭环；所以同一个大模型下，第二名工程师有完整工作台，第一名只有代码和编译器，差距会被放大。</p><p>文章也给出局限：这是指数科技基于 EmbedBench 的自测，指数科技是 CodePulse 厂商；测试只覆盖指定 GLM-5.4 配置与嵌入式跨平台迁移，不能推导各智能体使用原生模型时的综合编程能力排名；缺少其他四款智能体的耗时、并发配置与成本数据，无法判断执行效率；即使仿真环境中 50.1% 也只有一半，到了真实硬件还会遇到按键抖动、信号干扰、电源波动等物理问题。本次没有复测。</p>
-    <h2>要点</h2><ul><li>指数科技用 EmbedBench（论文 EmbedAgent，126 题、9 类元件、三个硬件平台）做 Arduino 到 ESP32 跨平台迁移测试，五款编码智能体统一接智谱 GLM-5.4，126 题拆 373 个判分项，经 ESP-IDF 编译后在 Wokwi 仿真判分。</li><li>结果：四款通过率约 35%，自研 CodePulse 50.1%，比 Claude Code 高 15 个百分点、比 Codex 高 15.5 个百分点；CodePulse 无人值守 193 分钟跑完，平均每题约 1.53 分钟。</li><li>差距来自 Harness（执行框架）：CodePulse 把电路连接、芯片引脚功能、框架接口要求一起给模型，并用电路仿真反馈闭环纠错。</li><li>局限：指数科技是 CodePulse 厂商，测试仅覆盖该配置与嵌入式迁移，不能推导原生模型综合排名，也缺少其他代理耗时与成本数据。</li><li>本次未复测；对非硬件团队可迁移的是「给足领域约束 + 自动仿真/截图验收」的闭环方法。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你日常用 DSH 在 Gitea（代码托管平台）上跑 wayfinder，也做视频与图像生成的工程链路；这份测试最可迁移的是方法论：同一个模型下，智能体的差距来自「能看到哪些信息 + 能不能自动验证结果」；你可以照它的闭环给智能体补上领域资料（例如画布 API、引擎接口文档）与可执行的仿真或截图验收。今天 1 小时读量子位原文与 EmbedAgent 仓库/数据集，重点对照三件事：你的关键任务有没有可自动编译、仿真或截图的判分项；智能体是否拿得到动手前必须看的约束（引脚表对应你的接口与类型定义）；失败后有没有仿真反馈而不是只靠编译器报错。边界：硬件与嵌入式场景，结论不能直接当成你业务的智能体排名；指数科技是 CodePulse 厂商。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://www.qbitai.com/2026/12/518294.html" target="_blank" rel="noopener noreferrer">https://www.qbitai.com/2026/12/518294.html</a></p>
+    <img src="https://p6-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/15abe50a486d4fea9c0f1e4b38f3076b~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5aSn6buEX0FJ:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798460339&amp;x-signature=k05a%2F6v5fvdVbkWjTTbj8m3Y8uM%3D · https://p6-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/5956f065808a452f99be6eb8b204ce48~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5aSn6buEX0FJ:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798460339&amp;x-signature=6axk%2BGAD2PmtLkiMvXkAs0aCYJo%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>掘金 12-21 作者大黄_AI 的 51 分钟长文，源自中小型研发团队的 AI-Native 落地经验，配置与模板开源在 GitHub 仓库 huangjiaxing/multica-playbook。文章先区分 AI 辅助与 AI 原生（AI-Native）：前者是把 AI 加到原有流程上让单个任务变快，后者是让 AI 作为受管控的参与者进入每个阶段、人只负责编排、验证与关键决策，衡量标准是 AI 能独立承担、自主闭环的任务占比；并给出决策层（人）、运行层（Agent（智能体）驱动）、进化层（数据驱动）三层体系与八个可复用模块。</p><p>具体做法包括：交付平台把 Agent 先搬上云，对照 Multica、Orca、T3Code、Herdr 说明个人单 Agent、个人多 Agent、团队多 Agent 三种形态；目标明确的任务交给多智能体闭环交付，目标模糊的任务用单智能体快速试错；产品与研发各有一套 Harness（运行框架）工程，用工作流与门禁管质量；把内部系统做成 CLI（命令行接口）让 Agent 够得着；代码架构按 AI 阅读方式设计成高内聚强边界；知识工程选 LangChain 的 OpenWiki（18.2K Star，不引入向量数据库），按 WikiBench 方法评测 22 个主题区域、66 道题、378 条期望事实，「Wiki + 原始资料」准确率 86.2%、比只用原始资料高 3.7 个百分点；度量以 MSBI（每次干预前的平均步数 = 专职智能体步数 ÷ 干预次数）为北极星，配上游计划稳定率、交付产出与 14 天存活率等四层指标，干预判定用规则而不是模型；Harness 自进化走 trace（运行轨迹）离线复盘 + 快慢双循环，快循环用 claude-mem（121K Star），慢循环用 google-research 的 harness2（26.1K Star），每次 /harvest 最多产出 3 条建议，写入必须经过人工勾选与 MR（合并请求）审批。</p><p>文章最后总结八条核心认知：只做业务最后一公里、跳出单点提效走向端到端 Human-on-the-Loop、把内部系统 CLI 化、硬约束比软约束可靠、代码架构为 AI 的阅读方式设计、知识是最大短板也是最便宜的改进点、自动化度量不给人增加填报负担、按 ROI 选择 trace 复盘还是评测集。边界：这是作者团队的实践口径，86.2% 与各项 Star 数是文中数字、未独立核验；文中配置与模板指向开源仓库，本次未安装或复跑。</p>
+    <h2>要点</h2><ul><li>掘金 12-21 长文（51 分钟阅读），开源模板仓库 huangjiaxing/multica-playbook；AI-Native 衡量标准是 AI 能独立承担、自主闭环的任务占比。</li><li>三层体系与八模块：云端交付平台（Multica 对 Orca/T3Code/Herdr）、多智能体闭环 vs 单智能体试错、产品与研发两套 Harness 与门禁、内部系统 CLI 化、AI 友好架构。</li><li>知识工程选 LangChain OpenWiki（18.2K Star，不引入向量数据库）；WikiBench 式评测 22 个主题区域、66 题、378 条期望事实，「Wiki + 原始资料」86.2%、高 3.7 个百分点。</li><li>度量以 MSBI（专职智能体步数 ÷ 干预次数）为北极星配四层指标；自进化用 trace 离线复盘 + 快慢双循环（claude-mem 121K Star、harness2 26.1K Star），/harvest 每次最多 3 条建议且写入走 MR 审批。</li><li>边界：作者团队实践口径，86.2%、Star 数未独立核验；本次未安装或复跑其开源模板。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你在 Gitea 上跑 wayfinder、日常用 DSH 与编码智能体，单点提效之后真正卡住的是交接、评审、知识和门禁；这篇文章把「人每插手一次智能体能往前走几步」变成可计算指标，还把 Harness 自进化、LLM Wiki、门禁与子代理选型都拆成可复用的开源资产，能直接照抄结构而不是从零搭。今天 1 小时先读第四节的八条认知，再打开 multica-playbook 仓库对照你们的流程，重点看三件事：你现在统计的是工具使用率还是 AI 自主闭环任务占比；哪些规则该放进按需检索的 Wiki、哪些才放进每次必读的规则；能否先用 OpenWiki + 一份小评测集在下周做一次知识回流。边界：文章很长，先挑与当前瓶颈相关的一两个模块落地；不要把它当成必须全套上齐的重型基建。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7721580598590718015" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7721580598590718015</a></p>
     <div class="who">雷达简报 2026-12-22 · 条目 2026-12-22-06</div>
   </div>
 </div>
