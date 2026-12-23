@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GPT-Ada 与 jillclimb：70 个智能体两天写出的开源脚本运行时 · 雷达详情</title>
+<title>GPT-Ada 与 jillclimb：70 个智能体两天写出的开源 JavaScript 引擎 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>GPT-Ada 与 jillclimb：70 个智能体两天写出的开源脚本运行时</h1>
+      <h1>GPT-Ada 与 jillclimb：70 个智能体两天写出的开源 JavaScript 引擎</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-23-05" data-date="2026-12-23" data-t="GPT-Ada 与 jillclimb：70 个智能体两天写出的开源脚本运行时"
-        data-o="OpenAI 科研工程模型与配套开源脚本运行时" data-hd="1">☆</button>
+        data-id="2026-12-23-05" data-date="2026-12-23" data-t="GPT-Ada 与 jillclimb：70 个智能体两天写出的开源 JavaScript 引擎"
+        data-o="OpenAI 科研工程模型与配套开源脚本引擎" data-hd="1">☆</button>
     </div>
-    <div class="lead">OpenAI 科研工程模型与配套开源脚本运行时</div>
+    <div class="lead">OpenAI 科研工程模型与配套开源脚本引擎</div>
     <div class="metaline">
-      <span class="chip cn">中文</span>
-      <span class="cost slow">1 小时（读 jillclimb 仓库 README 与测试目录，评估能否用于你的脚本隔离）</span>
-      <span class="src">cn:juejin</span>
+      <span class="chip model">模型</span>
+      <span class="cost slow">1 小时（读 jillclimb 仓库 README 与 Voyager 页面，评估能否用于你的脚本隔离）</span>
+      <span class="src">vendor:openai</span>
     </div>
-    <img src="https://opengraph.githubassets.com/b17fe77371a9e283c1baa3907c89ad98312d588fac083815952ebf0cf83ef736/openai/jillclimb" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>掘金 12-22 文章整理：OpenAI 在 12 月 21 日公布 GPT-Ada，一款面向工程开发与科学研究的 AI 模型，名字取自 19 世纪数学家 Ada Lovelace。它除了写代码、做游戏，还能优化 GPU（图形处理器）内核、控制机械臂、设计 CPU（中央处理器）核心；在一次测试中，OpenAI 给它一份规格说明书，让它从零设计一个 64 位 RISC-V（一种开源指令集架构）CPU 核心，并在仿真环境中跑起 Linux（开源操作系统）、通过内存测试。GPT-Ada 不是给普通人用的，它是 OpenAI 通过 Voyager 计划开放的首个模型，目前只有少数入选的企业和科研机构可用，首批合作伙伴包括 AMD、Shopify、Epic Games、Higgsfield 等。</p><p>OpenAI 同时开源了使用 GPT-Ada 开发的项目 jillclimb（GitHub openai/jillclimb，786 星，Apache-2.0 许可，12-16 创建）：一个用 Rust（一种系统编程语言）写的实验性运行时（runtime，程序跑起来所需的环境），设计目标是在应用进程内运行不可信的 JavaScript（浏览器脚本语言）与 WebAssembly（Wasm，浏览器里运行的高效字节码格式）代码。仓库 README 列出的特性包括：构建强制 `#![forbid(unsafe_code)]`、使用 `#![no_std]` 且只依赖 core 与第一方 crate、宿主负责存储并控制 I/O（输入输出）、时钟与随机性、可为执行燃料（fuel，可消耗的执行步数配额）与内存设独立预算、可暂停等待 I/O 并在不重放已完成调用的情况下恢复、支持 JavaScript 域与 WebAssembly 存储的版本化快照并保留运行状态与已耗燃料。</p><p>文章还称，约 70 个 GPT-Ada 智能体（Agent，能自主拆步骤并调用工具的 AI 程序）并行工作两天，用 Rust 写了 37.5 万多行代码（含测试）、99,162 项测试；Hacker News 有人质疑若拉取 npm 排名前 50 万的包跑单元测试是否仍有该通过率，项目工程师回应称也做过兼容 Node.js 的命令行工具但最终未合入。Higgsfield 团队则从 6 张参考图和一段创意说明出发，用了 45 小时、56 条消息，以 GPT-Ada 写代码和测试（动作与配音分别用混元与 ElevenLabs），在虚幻引擎 5.9 上做出可玩的第三人称动作游戏《RIPTIDE》。Epoch AI 综合能力榜上 GPT-Ada 以 177 分排第一，GPT-6.3 Astra 为 175 分。边界：GPT-Ada 不对外开放，无法申请或实测；37.5 万行、99,162 项测试、通过率与 Epoch AI 分数来自 OpenAI 与掘金转述，本次未独立核验；jillclimb 明确是实验项目、按「原样」提供，虽然测试过安全漏洞但仍可能有问题，漏洞不在 OpenAI 漏洞赏金范围；本次未编译、未运行仓库代码。</p>
-    <h2>要点</h2><ul><li>OpenAI 12-21 公布 GPT-Ada：面向工程开发与科研，能写代码、优化 GPU（图形处理器）内核、控制机械臂、设计 CPU（中央处理器）；曾按规格设计 64 位 RISC-V（开源指令集架构）CPU 核心并在仿真中跑起 Linux。</li><li>GPT-Ada 仅通过 Voyager 计划向少数企业和科研机构开放（首批 AMD、Shopify、Epic Games、Higgsfield）；普通开发者无法申请，掘金作者结论是「还是先睡吧」。</li><li>OpenAI 开源 jillclimb（openai/jillclimb，786 星，Apache-2.0）：Rust 写的实验性运行时，可在进程内隔离执行 JavaScript（浏览器脚本语言）与 WebAssembly（Wasm，浏览器高效字节码格式），支持执行燃料/内存预算与版本化状态快照。</li><li>文章称约 70 个 GPT-Ada 智能体两天写出 37.5 万多行 Rust（含测试）、99,162 项测试；Higgsfield 45 小时、56 条消息做出虚幻引擎 5.9 游戏《RIPTIDE》；Epoch AI 综合能力榜 GPT-Ada 177 分、GPT-6.3 Astra 175 分。</li><li>边界：GPT-Ada 不对外；数字来自 OpenAI 与掘金转述，未独立核验；jillclimb 是实验项目、按「原样」提供，安全漏洞不在漏洞赏金范围；本次未编译或运行。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你做 AIGC 内容平台，智能体写代码、调用工具与跑脚本已经进入生产链路；jillclimb 展示了两件对你有用的事：一是如何把不可信脚本关进无外部依赖的安全运行时、用预算和快照控制长任务，这和你评估智能体沙箱、画布节点执行器直接相关；二是 70 个智能体两天交付 37.5 万行 Rust、近 10 万项测试，是判断「多智能体并行工程」上限的一个样本。今天 1 小时读 jillclimb 仓库 README 与测试目录，重点看三件事：版本化快照能否用于你的任务断点续跑；宿主如何控制 I/O、时钟与随机性；浏览器演示与你的前端沙箱需求差在哪。边界：GPT-Ada 不对外，无法申请也无法实测；37.5 万行、99,162 项测试与通过率来自 OpenAI 与掘金转述，未独立核验；jillclimb 明确是实验项目、按「原样」提供，安全漏洞不在 OpenAI 漏洞赏金范围，不要直接上生产。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7722023331121135656" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7722023331121135656</a></p>
+    <img src="https://openai.com/_next/image?url=https%3A%2F%2Fcdn.openai.com%2Fmdx-assets%2F9d62293a-2c41-4545-882c-e572feccec50%2Faf821d44-6aef-4931-8fc6-29b68c70f978.0422c152.png&amp;w=3840&amp;q=90" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>OpenAI 12-21 公布 Voyager 计划与首个通过该计划开放的模型 GPT-Ada（名字取自 19 世纪数学家 Ada Lovelace）。官方称 GPT-Ada 面向工程开发与科学研究：按规格从零设计 64 位 RISC-V（一种开源指令集架构）CPU（中央处理器）核心，最大推理力度下 90% 的设计满足全部三项标准，通过设计的平均估算吞吐量是参考核心的 5.0 倍（GPT-6.3 Astra 为 2.1 倍）；在 GDPx（SemiAnalysis 的芯片设计基准）持久模式下得 37.1 分，超过 Claude Fable 5.2 的 15.6 分；优化 Kimi K3.1-Pro 的 GPU（图形处理器）内核，官方称在相应硬件上可把 1 亿美元硬件账单降到最低 2800 万美元；用两周做出 CRITTERZ Island 与 Bite Size Town 两款游戏，其中给木鸭做可分裂成 16 个大块和 37 个小碎片的 3D 资产只用了 4 小时，随后把这套细节扩展到约 600 个物体；还展示了机器人、物理工程与预测能力。GPT-Ada 不对普通用户开放，首批通过 Voyager 计划向少数企业和科研机构开放，可经 Codex、OpenAI 接口（API，程序调用接口）或合作平台使用。</p><p>OpenAI 同时开源了 GPT-Ada 参与开发的 jillclimb（GitHub openai/jillclimb，页面显示 802 星、2,053 次提交、Apache-2.0 许可（一种宽松的开源许可证））：一个用 Rust（一种系统编程语言）写的实验性运行时（runtime，程序跑起来所需的环境），设计目标是在应用进程内运行不可信的 JavaScript（浏览器脚本语言）与 WebAssembly（Wasm，浏览器里运行的高效字节码格式）代码，支持 JavaScript 引擎 jillclimb 与 WebAssembly 引擎 willclimb 单独嵌入或互调。仓库 README 列出的特性包括：构建强制 `#![forbid(unsafe_code)]`、使用 `#![no_std]` 且只依赖 core 与第一方 crate、构建期检查不带 Rust panic 处理器、宿主负责存储并控制 I/O（输入输出）、时钟与随机性、可为执行燃料（fuel，可消耗的执行步数配额）与内存设独立预算、可暂停等待 I/O 并在不重放已完成调用的情况下恢复、支持 JavaScript 域与 WebAssembly 存储的版本化快照并保留运行状态与已耗燃料；页面另有浏览器演示。</p><p>OpenAI 称，约 70 个 GPT-Ada 智能体（Agent，能自主拆步骤并调用工具的 AI 程序）同时协作、两天累计约 3000 智能体小时，平均同时使用约 270 个 CPU（中央处理器）与超过 1 TiB（太字节，约 1.1 TB）内存，累计消耗超过 12,000 vCPU 小时（虚拟处理器使用时长）与近 50,000 RAM-GiB 小时（内存使用时长），写出 37.5 万多行非空代码与测试（约每词输入 90 行）、99,162 项测试；工程师只用 88 条消息、2,130 词给出初始设计、测试与约束，45.5 小时通过率到 98%，最终通过全部工程师选定的 JavaScript 测试。边界：GPT-Ada 不对外开放，无法申请或实测；上述数字与分数来自 OpenAI 官方页面，本次未独立核验；jillclimb 明确是实验项目、按「原样」提供，虽然测试过安全漏洞但仍可能有问题，其安全漏洞不在 OpenAI 漏洞赏金范围；本次未编译或运行仓库代码。</p>
+    <h2>要点</h2><ul><li>OpenAI 12-21 公布 Voyager 计划与 GPT-Ada：面向工程开发与科研，能按规格设计 64 位 RISC-V（开源指令集架构）CPU 核心、优化 GPU 内核、控制机器人、做 3D 游戏场景；不对普通用户开放，仅通过 Voyager 向少数企业和科研机构开放。</li><li>OpenAI 开源 jillclimb（openai/jillclimb，802 星，Apache-2.0）：Rust 写的实验性运行时，可在进程内隔离执行 JavaScript 与 WebAssembly（Wasm，浏览器高效字节码格式），支持执行燃料/内存预算与版本化状态快照。</li><li>官方称约 70 个 GPT-Ada 智能体两天累计约 3000 智能体小时，写出 37.5 万多行代码与测试、99,162 项测试；工程师只用 88 条消息、2,130 词，45.5 小时通过率到 98%。</li><li>GPT-Ada 其他官方数字：64 位 RISC-V 核心平均吞吐 5.0 倍参考核心；GDPx 37.1 分 vs Claude Fable 5.2 的 15.6；1 亿美元硬件账单可降到最低 2800 万美元；两款游戏两周、木鸭资产 4 小时。</li><li>边界：GPT-Ada 不对外；数字来自 OpenAI 官方页面，未独立核验；jillclimb 是实验项目、按「原样」提供，安全漏洞不在漏洞赏金范围；本次未编译或运行。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你做 AIGC 内容平台，智能体写代码、调用工具与跑脚本已经进入生产链路；jillclimb 展示了两件对你有用的事：一是如何把不可信脚本关进无外部依赖的安全运行时、用预算和快照控制长任务，这和你评估智能体沙箱、画布节点执行器直接相关；二是 70 个智能体两天交付 37.5 万行 Rust、近 10 万项测试，是判断「多智能体并行工程」上限的一个样本；另外 Voyager 页面里 GPT-Ada 两周做两款游戏、4 小时做完一个可分裂的木鸭资产，也可作为评估 3D/游戏生成边界的参照。今天 1 小时读 jillclimb 仓库 README 与 Voyager 页面，重点看三件事：版本化快照能否用于你的任务断点续跑；宿主如何控制 I/O、时钟与随机性；浏览器演示与你的前端沙箱需求差在哪。边界：GPT-Ada 不对外，普通开发者无法申请或实测；37.5 万行、99,162 项测试、88 条消息与 98% 通过率来自 OpenAI 官方口径，未独立核验；jillclimb 明确是实验项目、按「原样」提供，安全漏洞不在 OpenAI 漏洞赏金范围，不要直接上生产。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://openai.com/index/voyager" target="_blank" rel="noopener noreferrer">https://openai.com/index/voyager</a></p>
     <div class="who">雷达简报 2026-12-23 · 条目 2026-12-23-05</div>
   </div>
 </div>
