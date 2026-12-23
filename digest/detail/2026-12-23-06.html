@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>当代码和执行不再昂贵：智能体时代的软件工程十原则 · 雷达详情</title>
+<title>见字工作台：把热点、选题、写稿与排版收进一条可回看流程 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>当代码和执行不再昂贵：智能体时代的软件工程十原则</h1>
+      <h1>见字工作台：把热点、选题、写稿与排版收进一条可回看流程</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-23-06" data-date="2026-12-23" data-t="当代码和执行不再昂贵：智能体时代的软件工程十原则"
-        data-o="亚马逊云科技总结的智能体软件工程十原则" data-hd="1">☆</button>
+        data-id="2026-12-23-06" data-date="2026-12-23" data-t="见字工作台：把热点、选题、写稿与排版收进一条可回看流程"
+        data-o="把热点、选题、写稿与排版收进一条可回看流程" data-hd="1">☆</button>
     </div>
-    <div class="lead">亚马逊云科技总结的智能体软件工程十原则</div>
+    <div class="lead">把热点、选题、写稿与排版收进一条可回看流程</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost slow">1 小时（读 InfoQ 全文与 Strands Factory 仓库，用十原则对照自己的流程）</span>
-      <span class="src">cn:infoq</span>
+      <span class="cost slow">1 小时（读掘金原文与 GitHub README，对照自己的内容管线评估）</span>
+      <span class="src">cn:juejin</span>
     </div>
-    <img src="https://static001.infoq.cn/resource/image/a1/17/a172344dd3277ac115e68b7c40944317.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>InfoQ 12-22 报道亚马逊云科技在 re:Invent 提出的前沿软件工程（Frontier Engineering）十项原则，以及 Kiro、Strands、Amazon Stores 等内部团队的软件工厂（Software Factory，用智能体系统持续构建、交付、维护软件的生产体系）实践。文章从 Douglas McIlroy 1968 年「程序员自动化了一切却不自动化自身工作是不道德的」讲起，指出智能体提交 PR（合并请求，Pull Request）越来越快、越来越大后，新的瓶颈是人类的审查注意力。代表原则包括「执行成本很低，方向至关重要」「把代码视为可替换品」「你是架构师，不是打字员」；亚马逊指出，一些团队花一两个月把工程师脑中的知识写进文档、改善报错信息、重组代码库，虽然短期开发速度下降，但调整后效率提升倍数的中位数达到 4 倍，内部已有数十个团队代码发布速度达到 2025 年的至少 10 倍。</p><p>案例部分：Kiro 团队把软件生产拆成需求发现、任务研判、方案设计、开发实现、发布、监控六个环节，各环节有专门的 Worker Agent（执行具体环节的智能体）定时从任务看板领任务并交接；团队按「决策可逆性」划边界，容易撤销的交给智能体，涉及持久化数据、公共接口或安全行为的留给人；另设 Learn 环节读取工程师在任务看板和 PR 中的纠正并更新 Skills（给智能体的技能说明）。截至 11 月，Kiro 团队任务看板约 85% 未关闭任务已有对应 PR。Strands 团队开源 Strands Factory 参考架构（仓库 strands-agents/harness-sdk，约 9559 星、Apache-2.0），用近两万词技术规范和 14 个阶段让多个智能体并行开发，三个 Review Agent（评审智能体）分别检查实现正确性、接口设计合理性与规范一致性；项目中智能体自主做了 291 项规范未明确的工程决策，工程师事后修订 24 项；软件工厂还有每日自查任务，回顾过去 24 小时被否方案、失败 CI（持续集成，自动跑测试与构建的流程）和停滞任务。</p><p>文章还提到 AWS Greenlight 把企业政策转成机器可执行规则、AWS Continuum 自动验证漏洞并生成补丁 PR、Deriv 用 Ops Agent 对每个 PR 做风险分析等；核心结论是代码生产成本下降后，企业的业务规则、专业知识和工程经验转化为系统能力的速度，才决定能把智能体执行能力转化为多少生产力。边界：这是亚马逊云科技大会与技术稿口径，4 倍、10 倍、85%、291/24 等均为团队自述，本次未独立核验；本次只读了 InfoQ 全文并确认了 strands-agents/harness-sdk 仓库存在与基本信息，没有逐行查看源码或在项目里复跑；文中其他产品能力与数字需结合自身流程验证。</p>
-    <h2>要点</h2><ul><li>InfoQ 12-22 报道亚马逊云科技前沿软件工程（Frontier Engineering）十项原则，核心是「执行成本很低，方向至关重要」「把代码视为可替换品」「你是架构师，不是打字员」。</li><li>Amazon Stores 团队把知识写进文档、改善报错信息、重组代码库后，效率提升中位数达 4 倍；数十个团队发布速度达到 2025 年的至少 10 倍。</li><li>Kiro 团队拆出六个软件生产环节 + 独立 Learn 环节，按「决策可逆性」决定智能体自主边界；截至 11 月约 85% 未关闭任务已有对应 PR（合并请求，Pull Request）。</li><li>Strands 团队开源 Strands Factory 参考架构（strands-agents/harness-sdk，约 9559 星，Apache-2.0）：近两万词规范、14 个阶段、多智能体并行与三个 Review Agent；智能体自主做 291 项规范外决策，工程师修订 24 项。</li><li>边界：数字均为团队自述、未独立核验；本次未逐行读仓库源码或复跑；AWS Greenlight、Continuum、Deriv Ops Agent 为文中案例，需自行评估适用性。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你在 Gitea 上跑 wayfinder、日常用 DSH（DeepSeek 的智能体运行时），单点提效之后真正卡住的是人的审查注意力与交接；这篇把「智能体能自主到哪一步」落到可逆性判断，把「哪里值得投人」落到改善代码库、文档与报错信息，还给了开源参考架构作对照。今天 1 小时读 InfoQ 全文与 Strands Factory 仓库，重点看三件事：你团队的瓶颈是生成代码还是审查、验证；哪些决策按「可逆性」可以交给智能体；能否先做一个只读的每日自查（回顾被否方案、失败 CI（持续集成，自动跑测试与构建的流程）与停滞任务）。边界：文章是亚马逊云科技大会与技术稿口径，4 倍、10 倍、85%、291/24 等均为团队自述，未独立核验；本次没有打开仓库代码逐行检查，也没有在你的项目复跑。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://www.infoq.cn/article/xmu6R3jiRhVuE8bb2wtB" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/xmu6R3jiRhVuE8bb2wtB</a></p>
+    <img src="https://p3-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/41f3c7c79fe84d51a57e8432057dc37f~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5qmZ5bqP5ZGY5bCP56uZ:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798597905&amp;x-signature=487kGZ6LUkpqU4eYS%2BhfZ0HvLs0%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>掘金 12-23 文章，作者 shiker1996 用 6 天把自己做的内容工作台「见字」拆了重做：旧流程按批次运行，等一次采集后统一打标、做事件卡、从热榜挑排名靠前的事件深研、评分、出候选；一次复盘显示整批跑了约 37 分钟（讨论研判约 28 分钟），31 次模型调用、约 44.6 万 Token（模型处理文本的计量单位），最终 311 个事件只换来 4 个选题、2 个有效候选。新流程把「批次」从采集层拿出去，让热点雷达持续值班：按来源增量采集、归并事件、更新时间线和事实卡；批次只负责一次具体的研究和生产。用户在雷达上选好事件后创建「创作记录」，自动推荐可按账号契合度筛选，但主动选的事件不会因为没冲上热榜前几名就被淘汰。</p><p>研判拆成五步：把事实核清楚、提炼主线、推演角度、选择表达形式、统一决定推荐；形式由角度决定，不由事件或平台决定——短帖和事件图文可以走快评，文章必须核验事实、对照反例、说清边界。文章复盘了两类事故：一次重跑中，一条选题被判成「事件图文」却不在图文池里，查记录发现四个评分项为空但状态写着「完成」，直到算加权分才发现无分可算而静默落选；修复后必需评分项缺一不可、缺项明确反馈并给模型一次补救，重跑补齐四项 78、62、80、85，加权得分 75.6 入池。另一次抽查发现 90 条推荐里有 82 条是旧版结果，新旧混排；标签只覆盖最近 100 个事件，与事件卡覆盖的推荐、热榜、关注范围不一致；页面还缺少「重新研判」按钮、进度和日志收在折叠区。最后那条真实重跑从 8 条素材开始，归并成 4 个稳定事件，形成 25 条研判素材和 9 条有证据关系，收敛成 2 条主线、2 个角度、2 种表达形式，产出 1 篇文章和 1 组事件图文。</p><p>项目开源在 GitHub shiker1996/jianzi-editroom（GitHub 接口显示 18 星、6 个复刻，MIT 许可，一种宽松的开源许可证，JavaScript 编写，7 月 31 日创建、12-23 仍在更新）：README 称其为本地优先的中文内容编辑与图文生产工作台，覆盖找热点 → 研判事实 → 做编辑决策 → 写稿 → 审稿 → 排版 → 交付文章、封面与图文；Windows 桌面版可从 GitHub 发布页下载，源码开发需要 Node.js 24+（让 JavaScript 脱离浏览器运行的环境），并提供 MCP（模型上下文协议，让智能体调用外部工具的标准接口）与项目 Skills（给智能体的技能说明）接入 Codex、WorkBuddy、DSH（DeepSeek 的智能体运行时）、Kimi 等客户端；工作区、文章、图片与日志默认保存在本机，但热点雷达后台打标、事件卡、每日早报等依赖工作台模型配置，不是完全离线。边界：本次读了掘金原文、GitHub README 与仓库接口信息，未安装 Windows 桌面版、未跑通采集与研判；37 分钟、44.6 万 Token、311→4→2、90 条里 82 条旧版等数字为作者自测口径，未独立核验；桌面版当前优先支持 Windows 10/11 x64（64 位处理器架构），macOS（苹果桌面操作系统）/Linux（开源操作系统）仅源码实验性支持；AI 生成内容仍需人工确认事实、来源、版权与发布风险。作者还给出四个自问：工作流在等什么才开始；是否所有任务都走同一种深度；AI 说「完成」时结果是否真的完整（有没有校验、失败提示和重试入口）；最后「写什么」由谁决定。</p>
+    <h2>要点</h2><ul><li>掘金 12-23 文章：作者用 6 天重做内容工作台「见字」，把热点感知从批次式改成持续值班的雷达，批次只负责一次具体研究与生产。</li><li>旧流程复盘：约 37 分钟、31 次模型调用、约 44.6 万 Token，311 个事件只换来 4 个选题、2 个有效候选；研判拆成核事实、提主线、推角度、选形式、统一推荐五步。</li><li>静默失败案例：四个评分项为空但状态写「完成」，选题无分可算而落选；修复后缺项必报错并可重试，补齐 78/62/80/85 后加权 75.6 入池；90 条推荐里 82 条旧版混排。</li><li>真实重跑：8 条素材 → 4 个稳定事件 → 25 条研判素材、9 条证据关系 → 2 条主线/2 个角度/2 种形式 → 1 篇文章 + 1 组事件图文。</li><li>开源仓库 shiker1996/jianzi-editroom（18 星、MIT、Windows 桌面版，MCP 与项目 Skills 可接入 Codex/WorkBuddy/DSH/Kimi）；本次未安装实测，数字为作者自测，AI 内容仍需人工核事实与版权。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你正在做 AIGC 内容平台，也在维护自己的每日雷达；这篇文章把「热点感知从触发式改成实时」「哪一步该快、哪一步该深」「AI 说完成时如何确认结果完整」「写什么由谁决定」讲成了可照抄的工程清单，并给出可运行的开源桌面工作台与 MCP/Skills 接入方式。今天 1 小时读掘金原文与 GitHub README，重点看三件事：你的采集/研判管线是否也在等固定批次；评分缺失、旧版混排、失败无提示这些静默失败在你这有没有校验；它的热点雷达与你的雷达/画布哪些环节可以复用。边界：本次读了掘金原文与 GitHub README，未安装 Windows 桌面版、未跑通采集与研判；37 分钟、44.6 万 Token、311→4→2 等数字为作者自测口径，未独立核验；桌面版当前优先支持 Windows 10/11 x64，macOS（苹果桌面操作系统）/Linux（开源操作系统）仅源码实验性支持，热点雷达后台依赖工作台模型配置，AI 内容仍需人工核事实与版权。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7722041049229344819" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7722041049229344819</a></p>
     <div class="who">雷达简报 2026-12-23 · 条目 2026-12-23-06</div>
   </div>
 </div>
