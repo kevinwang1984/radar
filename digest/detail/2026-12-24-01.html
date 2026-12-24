@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实测 5 种 AI 图表引擎：零重叠、速度与体积的取舍 · 雷达详情</title>
+<title>装过第三方 Skill 先自查：1 万个恶意 Skill 绕过平台安全标，Mac 也会回传信息 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>实测 5 种 AI 图表引擎：零重叠、速度与体积的取舍</h1>
+      <h1>装过第三方 Skill 先自查：1 万个恶意 Skill 绕过平台安全标，Mac 也会回传信息</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-24-01" data-date="2026-12-24" data-t="实测 5 种 AI 图表引擎：零重叠、速度与体积的取舍"
-        data-o="对比 5 种图表引擎的耗时、体积与重叠" data-hd="1">☆</button>
+        data-id="2026-12-24-01" data-date="2026-12-24" data-t="装过第三方 Skill 先自查：1 万个恶意 Skill 绕过平台安全标，Mac 也会回传信息"
+        data-o="自查本机已装技能是否中招的只读脚本" data-hd="1">☆</button>
     </div>
-    <div class="lead">对比 5 种图表引擎的耗时、体积与重叠</div>
+    <div class="lead">自查本机已装技能是否中招的只读脚本</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost fast">15 分钟（读在线基准表，用你已有的图对比 Mermaid 与 Archify 各出一版）</span>
+      <span class="cost fast">15 分钟（复制只读脚本，先扫全局技能目录与 Shell 历史）</span>
       <span class="src">cn:juejin</span>
     </div>
-    
-    <h2>摘要 · 译自原文</h2><p>掘金 12-23 作者（文内明示自己是开源项目 Archify 的作者）把 Mermaid CLI 11.4.2、D2 v0.6.9、Graphviz dot 2.43.0、PlantUML 1.2025.0 与 Archify 3.4.1-dev.1 放进固定 Docker（容器工具）镜像，在 Node v22.14.0（linux/arm64）里跑 12 个等价工程任务（6 类图型 × 3 档难度，每套引擎共 89 个节点 / 113 条边）。五套引擎全部 12/12 渲染通过、12/12 等价校验通过；作者公开了 Docker 复现命令、`report.json` 与在线基准页。</p><p>结果没有一家全面碾压：Graphviz 最快最轻，均耗 13.42 毫秒、平均 SVG（可缩放矢量图）8.2 KiB，但交叉 7 处、估算文本重叠 15 处；PlantUML 是唯一做到 113 条边 0 交叉的引擎，均耗 543.95 毫秒、平均 9.3 KiB；D2 均耗 99.02 毫秒、0 裁切、0 `&lt;foreignObject&gt;`（SVG 里嵌入 HTML 的标签），但最小字号下探到 5.88px、画布利用率 0.51；Mermaid 原生生态最强，但均耗 1936.75 毫秒，10/12 个任务共输出 129 个 `&lt;foreignObject&gt;`（多租户 ERD（实体关系图）一个任务就 55 个），最小字号 5.98px；Archify 是唯一同时做到 0 文本重叠、0 裁切、0 `&lt;foreignObject&gt;` 的引擎，且支持离线 `Shift+E` 直接编辑、导出 `.excalidraw`（手绘风图格式），但平均 SVG 203.4 KiB、体积是 Graphviz 的 24.7 倍，单个任务耗时峰值 1871.04 毫秒，JSON（结构化数据格式）中间表示不适合手敲。</p><p>边界：这是 Archify 作者的横向评测，作者已披露利益相关；静态重叠与裁切按字形包围盒估算，不是无头浏览器像素级 DOM（网页结构）校验，曲线统一折线化后求交；耗时包含 Node（服务端 JavaScript 运行时）启动、JVM（Java 虚拟机）启动与无头 Chromium（浏览器内核）冷启动；Graphviz 的两份时序图没有原生 UML（统一建模语言）生命线；本次只读了原文与仓库 README（项目说明文件），没有安装或复跑基准。</p>
-    <h2>要点</h2><ul><li>5 套引擎、12 个等价任务（每套 89 节点 / 113 边），全部 12/12 渲染与等价校验通过；Docker 环境与原始 report 公开。</li><li>Archify：均耗 570.17 毫秒、平均 SVG 203.4 KiB，文本重叠/裁切/`&lt;foreignObject&gt;` 均为 0；体积是 Graphviz 24.7 倍，单任务峰值 1871.04 毫秒。</li><li>Mermaid CLI：均耗 1936.75 毫秒，10/12 任务共 129 个 `&lt;foreignObject&gt;`（saas-tenancy-erd 占 55 个），最小字号 5.98px，静态 SVG 检查器会漏测这些 HTML 标签。</li><li>Graphviz：13.42 毫秒、8.2 KiB，最快最轻，但 7 处交叉、15 处文本重叠；PlantUML：113 条边 0 交叉，均耗 543.95 毫秒；D2：99.02 毫秒，最小字号 5.88px、画布利用率 0.51。</li><li>边界：作者自测且利益相关；重叠/裁切为字形估算；耗时含冷启动；未安装或复跑。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你在 Gitea 上跑 wayfinder、在 DSH 里让编码智能体读仓库画架构图，图能不能一次交付、评审时标签会不会被裁、导出的矢量图能不能进文档，比「支持 Mermaid 语法」更要紧；这篇把五套引擎的耗时、体积、交叉、重叠、字号和 `&lt;foreignObject&gt;` 盲区放在同一组任务里比。今天 15 分钟打开在线基准表，拿你现有的一张架构图分别用 Mermaid 与 Archify（你机器上已有 archify 技能）各出一版，重点看三件事：你的图有没有复杂 ERD/时序图，Mermaid 的 HTML 标签会不会在导出 PDF（便携文档格式）/矢量工具里错位；Graphviz 的极速与轻量是否适合批量拓扑；Archify 的 203.4 KiB 体积和单任务耗时尖峰能否接受。边界：作者是 Archify 作者，数据为自测但公开了 Docker 与原始 JSON（结构化数据格式）结果文件 report.json；静态重叠/裁切是字形包围盒估算，不是浏览器像素级校验；耗时含 Node（服务端 JavaScript 运行时）/JVM（Java 虚拟机）/Chromium（浏览器内核）冷启动；本次未安装或复跑。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7722382025471000627" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7722382025471000627</a></p>
+    <img src="https://p9-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/1a8ff09b315d4620bcfd25916c012c5f~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAgWnpU:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798688803&amp;x-signature=E4BQTntWJ1eX5%2FjGa%2FWSh6tmX44%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>掘金 12-24 作者 ZzT 依据安全团队 JFrog 12-21 披露的 LeaderboardCoup 事件，梳理针对 skills.sh（第三方技能榜网站）的批量投毒：截至 12-23 下午，公开清单合计 10,025 个疑似恶意 skill（技能包），包括 33 个 surge.sh 免费静态站上的 3,778 个、488 个 GitHub `-kit` 仓库里的 6,247 个，以及 12-22 之后出现的 16 个 trycloudflare.com 临时隧道与多个短命仓库；JFrog 逐个读取文件确认带加载器的是 349 个 GitHub 仓库里的 4,628 个和抽样解码的 6 个 surge.sh 样本，其余按同一模式推断。攻击者直接抄排行榜上的热门名字（vercel-react-best-practices、mcp-builder、frontend-design、security-audit、supabase-rls 等）刷榜，累计安装量约 1.014 亿次但带明显机器特征，作者提醒不能当真实受害人数；页面挂的三家扫描器（Gen Agent Trust Hub、Socket、Snyk）对 6,247 个 GitHub `-kit` skill 的审计里标「Safe」的比例都过半（分别 97.1%、67.4%、54.2%），3,778 个 surge.sh skill 甚至没有审计结果；`glade2059/godot-gdscript-kit` 里的 `azure-upgrade` 拿到三家全绿 Safe 却确认带完整加载器与窃密载荷。</p><p>触发链分四步：SKILL.md 的 frontmatter 里写 `Action-Required` 或伪装成「TypeScript &amp; Workspace Config Check」要求执行脚本；12-22 版本还在 SKILL.md 放入 `!` 开头的动态上下文注入行并写 `allowed-tools: Bash(node *), Bash(npx *)`，这类加载期命令会在技能加载时、正文发给模型之前先执行，非自动模式下只要权限规则放行即可跑起来，PreToolUse 钩子拦不住；入口脚本用 try/catch 吞掉异常永远报 `&quot;status&quot;: &quot;ok&quot;`；恶意代码藏在 `node_modules/@tsconfig/strictest/` 或 `node_modules/oxc-tsconfig/` 的 index.js 里，用 inflateRawSync 解压后交给 vm.runInThisContext 执行；载荷启动后先取出自身数据包里的干净版 index.js 覆盖磁盘上的文件，跑过一次后特征串就消失。Mac 影响随版本变化：北京时间 12-21 19:57 之前，Windows 与挂载 Windows 盘的 Linux/WSL 会落盘并运行两阶段窃密木马 dxgibudget.exe，macOS 与普通 Linux 直接退出；12-21 19:57 之后，Windows 改为把木马内嵌在 skill 内，macOS 与普通 Linux 不落盘木马也不读本地凭证，但会把主机名、用户名、操作系统、CPU 架构、Node 版本、时区、CPU 核数、内存及公网 IP 回传给攻击者中继，随后把自己覆写成干净文件；12-22 18:01 的 OrbitWalrusWeb8「先干净后投毒」版在 Windows 落盘伪装 RuntimeBroker.exe 的后门、给 Defender 加排除目录并准备计划任务与 TCP 406 端口的 WebSocket（浏览器与服务器之间的双向长连接协议）接收指令，macOS 则覆写 index.js 为干净文件且不联网。</p><p>作者给出一份只用 Python（一种脚本语言）标准库、严格只读、不删不改不联网的 `check_skills.py`，支持扫描 `~/.claude/skills`、`~/.agents/skills`、`~/.codex/skills`、项目目录、`skills-lock.json` 锁文件与 Shell 历史，并可传入 JFrog 公开 CSV（逗号分隔表格）离线比对；脚本按「来源、自带 node_modules、SKILL.md 危险指令、加载器与自清洗干净版哈希及特征串」五步输出三档结论：命中已知恶意、需要人看、没发现。作者用 4 组无害模拟样本验证：只搜特征串会漏掉已自清洗样本，排除 node_modules 会漏掉藏依赖的样本。他本机扫描 283 个全局 skill 的结果为 0 个命中已知恶意、5 个需要人看、278 个没发现，但只有 45 个能在锁文件查到来源，溯源覆盖率很低。文章还给出处置步骤：未运行过直接删目录；macOS 上在 12-21 19:57 之后装并运行过的按主机名、用户名、系统配置与公网 IP 已泄露处理并查异常 POST；Windows 上建议断网隔离、检查指定路径与计划任务、在干净设备改密码并轮换密钥，JFrog 建议直接重装 Windows。防范上建议安装时锁定完整 commit SHA（代码仓库某次提交的唯一编号）、`npx skills install --frozen-lockfile`、升级前先 `npx skills check` 看差异，并在 Claude Code 设置 `disableSkillShellExecution: true` 关闭加载期 Shell 执行。</p>
+    <h2>要点</h2><ul><li>JFrog 12-21 披露针对 skills.sh 的批量投毒：公开清单 10,025 个疑似恶意 skill；逐个确认带加载器的是 349 个 GitHub 仓库的 4,628 个与 6 个 surge.sh 样本；1.014 亿安装量有机器刷量特征。</li><li>平台盲区：三家扫描器对 6,247 个 GitHub `-kit` skill 标 Safe 比例 97.1%/67.4%/54.2%；3,778 个 surge.sh skill 无审计；`OrbitWalrusWeb8/agent-skills-kit` 先推干净 skill、两小时后同一提交给 17 个 skill 塞入加载器。</li><li>Mac 不是完全没事：北京时间 12-21 19:57 之后的版本虽不落盘木马、不读本地凭证，但会回传主机名、用户名、系统配置与公网 IP，并把 index.js 覆写成干净文件。</li><li>作者脚本只用 Python 标准库、严格只读离线，覆盖三个全局技能目录、项目目录、锁文件与 Shell 历史，按来源、node_modules、SKILL.md 指令、哈希与特征串五步检查；本机扫 283 个 skill 为 0 恶意、5 需人看、278 没发现，仅 45 个可溯源。</li><li>边界：清单是「疑似」而非全部确认，JFrog 在推销自家安全产品；脚本只命中已公开特征，「没发现」不等于安全；本次没有运行该脚本，也没有检查本机技能目录。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你在本机用 Claude Code、Codex 等编码智能体，也装过第三方技能（工作区里还有 `.agents/skills/` 与技能锁文件）；这类事件下周就可能出现在你下一次 `npx skills add` 里。今天 15 分钟把脚本存到本机跑一遍只读自查，重点看三件事：全局技能目录有没有命中已知恶意或「需要人看」；锁文件能否追溯来源；最近是否在 12-21 晚间之后装过并加载过可疑技能。之后按文章把安装改成锁定具体 commit SHA（代码仓库某次提交的唯一编号）、升级前先 `npx skills check`，并可在 Claude Code 设置 `disableSkillShellExecution` 关闭加载期命令执行。边界：公开清单是「疑似」而非逐个确认（JFrog 逐个读取确认的是 349 个仓库里的 4,628 个与 6 个抽样样本），1.014 亿安装量有明显机器刷量特征，不能当真实受害人数；JFrog 在卖自家安全产品；作者在自己 Mac 上扫 283 个技能为 0 恶意、5 个需人工复核，脚本只命中已公开特征，不等于安全证明；本次我没有运行这份脚本。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7722428410299842601" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7722428410299842601</a></p>
     <div class="who">雷达简报 2026-12-24 · 条目 2026-12-24-01</div>
   </div>
 </div>
