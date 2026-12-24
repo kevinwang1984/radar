@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inferrax：在 Apple 芯片 Mac 上把 95B 混合专家模型压进 23 GiB · 雷达详情</title>
+<title>给 AI 智能体设硬预算：亚马逊云科技开源 Agent Tokenomics 框架 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>Inferrax：在 Apple 芯片 Mac 上把 95B 混合专家模型压进 23 GiB</h1>
+      <h1>给 AI 智能体设硬预算：亚马逊云科技开源 Agent Tokenomics 框架</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-24-03" data-date="2026-12-24" data-t="Inferrax：在 Apple 芯片 Mac 上把 95B 混合专家模型压进 23 GiB"
-        data-o="苹果芯片 Mac 上本地跑 95B 模型的引擎" data-hd="1">☆</button>
+        data-id="2026-12-24-03" data-date="2026-12-24" data-t="给 AI 智能体设硬预算：亚马逊云科技开源 Agent Tokenomics 框架"
+        data-o="在智能体执行循环里按预算熔断的参考框架" data-hd="1">☆</button>
     </div>
-    <div class="lead">苹果芯片 Mac 上本地跑 95B 模型的引擎</div>
+    <div class="lead">在智能体执行循环里按预算熔断的参考框架</div>
     <div class="metaline">
-      <span class="chip tool">小而美</span>
-      <span class="cost slow">1 小时（Apple 芯片 Mac 上安装 Rust 工具链并构建，先用 Qwen4-35B 起服务）</span>
-      <span class="src">hn:show</span>
+      <span class="chip cn">中文</span>
+      <span class="cost slow">1 小时（读仓库与部署说明，把预算钩子与上限检查移植到自己的智能体循环）</span>
+      <span class="src">cn:infoq</span>
     </div>
-    <img src="https://github.com/erfanzar/inferrax/raw/main/docs/speedup-light.gif" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>Inferrax 是 GitHub 项目 erfanzar/inferrax（MIT 许可，一种宽松开源许可证），12-23 登上 HN（Hacker News，技术社区）Show 获 293 分。它用 Rust（一种系统编程语言）和 Metal 4.1（苹果的图形与计算接口）从零写成一个纯推理引擎与 OpenAI/Anthropic 兼容服务端：直接以只读内存映射读取 MLX SafeTensors（一种模型权重文件格式）权重文件，不依赖 Python（一种脚本语言）、苹果 MLX（苹果的本地机器学习框架）运行时或 llama.cpp（常用本地推理工具）。针对 95B-A7B 这类 MoE（混合专家模型，每次只激活部分参数）模型，它不在启动时把整个 46.55 GiB 检查点读进内存，而是只让每词元需要的 10/512 个专家（1.95%）常驻显存，其余专家按路由结果从 SSD（固态硬盘）按需读取，共享权重加载时再量化到 MXFP4/NVFP4（4 位浮点格式，4.31 GiB → 2.27 GiB）。</p><p>作者在 Apple M5 Max（40 核 GPU（图形处理器）、64 GiB 统一内存、macOS 27.3）上给出基准：Qwen4-35B-A3B（4 位 MoE）普通解码 182.8 词元/秒，对比苹果 MLX 81.5 词元/秒（2.2 倍），峰值内存 11–12.5 GiB；加 DFlash2（草稿投机解码，小模型先猜再由主模型验证）274.9 词元/秒（3.37 倍）、12.51 GiB。Mistral 5 95B-A7B（磁盘 46.55 GiB）在 19 GiB 专家缓存上限下 91.1 词元/秒（MLX 58.8），峰值 23.19 GiB、新增交换区 0；28 GiB 缓存上限可到 160.1 词元/秒、24.95 GiB；收紧到 12 GiB 时降到 25.5 词元/秒、16.08 GiB。服务端提供 `/v1/chat/completions`、`/v1/completions`、`/v1/messages`、`/v1/messages/count_tokens`、`/v1/models`、`/health` 等端点，支持流式推理与工具调用解析、多检查点滚动前缀缓存，并带终端遥测界面；Claude Code 可以把 `ANTHROPIC_BASE_URL` 指向本地服务。</p><p>边界：仅支持 Apple 芯片 macOS，Windows 与 Intel Mac 用不上；当前是纯文本运行时，多模态附件会被替换成占位符；所有吞吐、内存数字是作者在 M5 Max 上的自测，不是独立基准；95B 模型权重需另行下载 46.55 GiB；测试包括 52 个调度器核心测试与 213 个 Rust/Metal 测试，本文未编译、未实测。</p>
-    <h2>要点</h2><ul><li>erfanzar/inferrax，MIT；Rust + Metal 4.1 从零写的推理引擎与 OpenAI/Anthropic 兼容服务端，直接读 MLX SafeTensors，不依赖 Python/MLX/llama.cpp。</li><li>95B-A7B MoE：每词元只激活 10/512 个专家（1.95%），共享权重加载时量化 MXFP4/NVFP4（4.31 GiB → 2.27 GiB），约 23 GiB 统一内存、0 交换区。</li><li>M5 Max 基准：Qwen4-35B-A3B 182.8 词元/秒（MLX 81.5），加 DFlash2 274.9 词元/秒；Mistral 5 95B 91.1 词元/秒（MLX 58.8），23.19 GiB。</li><li>服务端提供 OpenAI/Anthropic 端点与流式工具调用解析，Claude Code 可经 `ANTHROPIC_BASE_URL` 直连；支持 Mistral Large 5、Qwen4 MoE、Qwen3.5/3-Next。</li><li>边界：仅 Apple 芯片 macOS、纯文本、作者自测、权重需另下 46.55 GiB；本次未编译实测。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你在用 DSH、Codex/Claude Code 和本地模型做推理选型，也关注 95B 级 MoE 能否在个人机器上跑；Inferrax 的「只让路由到的专家常驻、其余按需从 SSD（固态硬盘）读」是把大模型塞进 32–36 GiB Mac 的具体工程做法，而且直接兼容 OpenAI/Anthropic 接口，能拿来测本地编码智能体的延迟和内存边界。今天 1 小时在 Apple 芯片 Mac 上 `cargo build --release` 后拿 Qwen4-35B-A3B 起服务，用 Claude Code 或 OpenAI SDK（程序调用接口开发包）指过去，重点看三件事：你机器的内存能否落在 19 GiB 缓存上限内；首字延迟（TTFT）与多轮缓存命中是否符合你的交互节奏；Intel（英特尔）/Windows 机器是否还需要另一套方案。边界：只支持 Apple 芯片 macOS，Windows 用不上；数字是作者在 M5 Max 上的自测，不是独立基准；95B 权重 46.55 GiB 需另行下载，项目只有 HN 293 分与作者测试，本次未编译、未实测。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://github.com/erfanzar/inferrax" target="_blank" rel="noopener noreferrer">https://github.com/erfanzar/inferrax</a></p>
+    <img src="https://imgopt.infoq.com/fit-in/3000x4000/filters:quality(85)/filters:no_upscale()/news/2026/12/aws-tokenomics-agent/en/resources/1header-1797262226146.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>InfoQ 12-24 编译亚马逊云科技 12-07 的开源博客：亚马逊云科技把 Agent Tokenomics Framework 以 Apache-2.0 许可（一种宽松开源许可证）开源在 GitHub 仓库 `awslabs/agent-tokenomics-framework`，作为运行在 Amazon Bedrock AgentCore 与 Strands Agents SDK 上的参考实现，目标是控制多智能体应用的词元（token，模型读写文本的基本单位）成本。框架把问题拆成三根支柱：优化（平时每次运行少花词元）、治理（在异常运行烧穿预算前设硬上限）、可观测性（按美元看清词元花在哪）。实现分四部分：应用平面是一个电商客服示例（Claude Sonnet 5.5 做编排者，把问题分给使用 Claude Haiku 5.5 的订单专员与知识专员）；控制平面提供按智能体、用户与时间窗口的美元化用量看板、配额治理、功能开关与基准对比；只读顾问智能体用自然语言回答「下一步该优化什么」，答案基于指标表、当前开关、治理设置与设计模式知识库；还有一条以 Agent Skills 开放格式打包的 Tokenomics Agent Skill（技能包），可在 Kiro 等兼容工具里读取代码并提示哪里该放提示词缓存、模型路由或预算上限。</p><p>计量与治理都在执行路径上：每轮交互后应用发出用量事件，包含输入、输出与缓存词元数、所用模型编号、美元成本、用户/会话/智能体标签及触发的治理限制，事件发到 Amazon EventBridge（事件总线），由 AWS Lambda（无服务器函数）消费并写入 Amazon DynamoDB（键值数据库）指标表，看板、治理报告与顾问都从这张表读取。治理限制在智能体循环内部强制执行：Strands 的 `BeforeModelCallEvent` 钩子会在每次调用模型前检查每位用户的配额，Strands 本身限制迭代次数与词元数，Bedrock 的 `maxTokens` 限制输出长度；同一套配额钩子挂在编排者与两个专员上，触及限制时本次运行干净停止并提示触发了哪项限制。五种优化模式都能在控制平面用功能开关切换、无需改代码或重新部署：提示词缓存放置、上下文管理（屏蔽旧工具历史、滑动窗口与摘要式对话管理）、由大语言模型充当评判者按步骤复杂度把简单提示路由到更便宜的模型、系统提示词优化、以及用 AgentCore Memory 作为会话记忆基线；基准测试会用基线配置与候选功能组合各跑一遍相同多轮对话，比较输入/输出词元、每会话成本、模型调用次数与带正负号的成本节省额。</p><p>部署方式与边界：框架用 AWS CDK（基础设施即代码工具）部署到自己的 AWS 账号，前置条件包括 AWS 账号、已安装并认证的 AWS CLI v2、Claude Sonnet 5.5 / Claude Haiku 5.5 / Amazon Nova Lite 的 Bedrock 模型权限、Python 3.12 以上、Node.js 20.19 以上或 22.12 以上与一个容器运行时（Docker、Finch 或 Podman），支持三个美国区域（弗吉尼亚北部、俄亥俄、俄勒冈），`bash scripts/deploy-all.sh` 一键部署，`bash scripts/destroy-all.sh` 清理资源。亚马逊云科技没有公布示例应用自身的成本节省数字，唯一数据来自合作伙伴 SourceFuse：在特定工作流中每次运行少用 3 万到 4.5 万词元、修订环节词元用量减少 70% 到 80%。框架绑定 AgentCore 与 Strands，官方称设计模式可移植到其他环境；InfoQ 同时列出 LiteLLM、Portkey、Langfuse、Helicone 等网关层或追踪层的类似预算与成本工具作对照。本次没有部署、没有调用 Bedrock（亚马逊云科技模型服务），所有节省数字均为厂商与合作伙伴口径。</p>
+    <h2>要点</h2><ul><li>亚马逊云科技 12-07 开源 Agent Tokenomics Framework（Apache-2.0，仓库 `awslabs/agent-tokenomics-framework`），基于 Bedrock AgentCore 与 Strands Agents SDK，分优化、治理、可观测性三根支柱。</li><li>四部分：电商客服示例应用平面（Claude Sonnet 5.5 编排、Haiku 5.5 专员）、带看板/配额/功能开关/基准的控制平面、只读顾问智能体、Agent Skills 格式的 Tokenomics Agent Skill。</li><li>治理在智能体循环内：`BeforeModelCallEvent` 钩子每次模型调用前查用户配额，Strands 限制迭代与词元数，Bedrock `maxTokens` 限制输出；触发时停止运行并说明触发了哪项限制。</li><li>五种可开关优化模式：提示词缓存放置、上下文管理、按复杂度路由模型、系统提示词优化、AgentCore Memory 会话记忆；用量事件经 EventBridge、Lambda 写入 DynamoDB 指标表。</li><li>边界：需 AWS 账号、Bedrock 模型权限、CDK 与容器运行时，支持三个美国区域；无官方示例应用成本节省数据，唯一数字来自 SourceFuse（每次少 3 万至 4.5 万词元、修订省 70% 至 80%）；本次未部署未实测。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你在 DSH（DeepSeek 的智能体运行时）、Codex、Claude Code 里会同时跑多个智能体，「月底账单说不清」和失控循环是同类问题；这个框架的关键不是某个云产品，而是把预算熔断放在每次调用模型之前，而不是等数小时后账单告警。今天 1 小时读仓库 README 与五种优化模式，把你自己的模型调用封装对照一遍，重点看三件事：有没有在循环里先查配额再调用模型；上下文与工具结果有没有硬上限；模型路由与缓存开关能不能不改代码切换并跑基准对比。边界：官方没有公布示例应用自身的节省数字，唯一数据来自合作伙伴 SourceFuse（特定工作流每次少 3 万至 4.5 万词元、修订环节省 70% 至 80%），是厂商口径；框架绑定 AgentCore 与 Strands，换环境要自己移植；本次没有部署、没有调用 Bedrock。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://www.infoq.cn/article/gVI3R84XyoOflhtsJRkb" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/gVI3R84XyoOflhtsJRkb</a></p>
     <div class="who">雷达简报 2026-12-24 · 条目 2026-12-24-03</div>
   </div>
 </div>
