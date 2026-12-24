@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenAI 谈持续模式、Skydive 与 dots：长任务怎么验收 · 雷达详情</title>
+<title>GLM-5.4 权重放出来了，你的显卡能跑吗？我把 12 月四个开源模型的显存账单算了一遍 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>OpenAI 谈持续模式、Skydive 与 dots：长任务怎么验收</h1>
+      <h1>GLM-5.4 权重放出来了，你的显卡能跑吗？我把 12 月四个开源模型的显存账单算了一遍</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-24-05" data-date="2026-12-24" data-t="OpenAI 谈持续模式、Skydive 与 dots：长任务怎么验收"
-        data-o="给连续跑数小时的智能体定验收与上下文规矩" data-hd="1">☆</button>
+        data-id="2026-12-24-05" data-date="2026-12-24" data-t="GLM-5.4 权重放出来了，你的显卡能跑吗？我把 12 月四个开源模型的显存账单算了一遍"
+        data-o="把几款开源大模型的显存与量化账算清" data-hd="1">☆</button>
     </div>
-    <div class="lead">给连续跑数小时的智能体定验收与上下文规矩</div>
+    <div class="lead">把几款开源大模型的显存与量化账算清</div>
     <div class="metaline">
-      <span class="chip people">跟人</span>
-      <span class="cost fast">15 分钟（读访谈，为一条长任务写 3 条可验收条件并放进 AGENTS.md）</span>
-      <span class="src">people:latent-space</span>
+      <span class="chip cn">中文</span>
+      <span class="cost fast">15 分钟（按显存表核对模型、量化档位与商用许可）</span>
+      <span class="src">cn:juejin</span>
     </div>
-    <img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/c82ab807-9f3b-4fc2-b768-ea09a82c36b3/openai-interactions-feature2.png?t=1798026179" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>Latent Space 12-23 发表 Richard MacManus 对 OpenAI 开发者体验与社区负责人 Vaibhav“VB”Srivastav 的采访，围绕 OpenAI 近期三个交互方式：GPT-6.3 Astra 在 Codex 与 Responses API（程序调用接口）中的持续模式（Persistent Mode，把整个任务放进一个超长回合，智能体可连续工作数小时甚至超过一天并自己检查进度）、语音优先的 Computer Use（让模型直接操作电脑界面的能力）产品 Skydive，以及个人智能体 dots。Srivastav 解释说，一年前的模型通常半小时到 45 分钟就会放弃或提前停止，后来的「目标模式」靠多轮推进目标，但轮次之间会丢上下文；持续模式把任务扩成一个超长回合，适合代码迁移、升级代码库、对遗留代码做安全审计这类枯燥长任务。他自己用 6.3 Astra 从 OpenAI 开发者文档里删掉了 2–3 万行重复代码。</p><p>长任务怎么验收：他说关键是预先定义「什么算好输出」，视觉类任务容易，代码重构类要落到具体指标（例如 Web 服务/API 引擎/模型推理引擎的冷启动秒数），明确什么是好、什么是坏之后才放智能体自己跑；同时把项目规则与护栏放进 AGENTS.md（给编码智能体的规则文件），并让它能访问相关讨论（Slack、GitHub、Linear 等）。关于 Skydive，文章称它是约快 10 倍的 Computer Use，使用 GPT-6.1 Terra（2026-10 发布），在 ChatGPT Mac/Windows 桌面端部分付费套餐提供（英国与欧洲更受限），用视频/音频流替代截图，适合同步工作流（例如从不同用户视角检查新设计、跨版本 QA（质量测试）），但隐私（需要直播桌面）与词元成本是明显代价。dots 部分，Srivastav 每天早晨花 5 分钟让他的 dot（叫 Max）汇报过去 12–24 小时的合并请求、Slack 优先级与待回邮件，只让它起草回复、不代发，还让它盯 PR（合并请求）的 CI（持续集成，自动跑构建与测试的流程）出错就修，并在日历上腾出 15 分钟时间块。</p><p>边界：持续模式 12-12、Skydive 12-16/17 已多次出现，这篇是 OpenAI 员工的实践访谈，不是新功能或新模型发布；文中 2–3 万行、10 倍等是受访者口径；访谈由 Union.ai 赞助；Skydive 有地区与套餐限制；本次只读访谈，没有实际测试这些模式。</p>
-    <h2>要点</h2><ul><li>持续模式在 Codex 与 Responses API 中把整个任务放进一个超长回合，可连续工作数小时至一天以上；目标模式按轮次推进会丢上下文。</li><li>受访者用 6.3 Astra 从 OpenAI 开发者文档删掉 2–3 万行重复代码；建议先定义好/坏输出（如冷启动秒数），再把规则写进 AGENTS.md、开放相关讨论入口。</li><li>Skydive：约快 10 倍的 Computer Use，基于 GPT-6.1 Terra，视频/音频流替代截图，Mac/Windows 付费套餐部分可用，隐私与词元成本是代价，适合同步工作流。</li><li>dots：每天 5 分钟晨间汇报、起草回复、盯 PR 的 CI 出错即修、自动占 15 分钟日历时间块。</li><li>边界：并非新发布，属于实践访谈；数字为受访者口径；访谈由 Union.ai 赞助；本次未实测。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你在 DSH 和 Codex 里跑长任务、在 Gitea 上跑 wayfinder，真正卡住交付的往往不是能不能启动，而是跑几小时后回来「怎么判断它做对了」；这篇把 OpenAI 自己的验收清单讲成了可照抄的动作：先定可量化的好/坏输出，再把项目规则放进 AGENTS.md，给足相关讨论与工具权限，最后才放它长跑。今天 15 分钟读访谈，拿你手上一条超过 1 小时的任务，写下 3 条可机器判断的验收条件（例如冷启动时间、接口返回码、测试通过项），再决定要不要放进 AGENTS.md，重点看三件事：你的任务能不能像代码迁移/安全审计那样定义清楚边界；有没有给智能体访问需求与历史讨论的入口；若用 Skydive 这类直播桌面方案，隐私与成本能否接受。边界：持续模式 12-12、Skydive 12-16/17 已评，这篇是 OpenAI 员工的实践访谈，不是新模型发布；文中 2–3 万行、10 倍等是受访者口径；访谈由 Union.ai 赞助；Skydive 有地区与套餐限制，本次没有实测。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://latent.space/p/openai-agentic-modes/" target="_blank" rel="noopener noreferrer">https://latent.space/p/openai-agentic-modes/</a></p>
+    <img src="https://p3-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/2d0aa249db4c4c06a2633cea3fb561f9~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAgYWZ1bXU=:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798686292&amp;x-signature=vT6%2Fh19D3QYRgARnrH7oQPrRTrc%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>掘金 12-24 作者 afumu 在 Hugging Face（模型托管站）现查仓库，把 12 月几个开源模型的参数、权重体积、许可与下载量整理成一张显存账单：Kimi-K3.1-Pro（11-02，2.78 万亿参数，BF16 1561 GB，许可 other，月下载 19.3 万、点赞 2592）；GLM-5.4（12-23 放权重、HN 334 分与 64 条评论，7540 亿参数，原生 FP8 780 GB、BF16 1508 GB，许可 other，月下载 328、点赞 563）；GLM-5.3-Flash（3210 亿，BF16 328 GB，MIT 许可，月下载 276 万、点赞 3346）；Mistral NemoChonk-Nano-95B-A7B 预览（950 亿总参数、70 亿活跃，仓库未给 safetensors 汇总，许可 other，月下载 3.5 万、点赞 2545）；Qwen4-35B-A3B（35B 活跃 3B 加 20B n-gram 与 2B MTP，仓库合计 56.8B，BF16 113.6 GB，Apache-2.0 许可，月下载 49.6 万、点赞 11477）。文章引 HN 评论区的第一反应：GLM-5.4 的较小量化版说明建议跑在 8 张 B300 上，整机约 55 万美元，这不是普通本地部署。</p><p>量化现状决定「能不能跑」：GLM-5.4 的 GGUF 仓库几乎 0 下载，社区可见只有 RadixArk 的 NVFP4 466 GB 与 INT8 758 GB，仍装不进单卡；GLM-5.3-Flash 的 unsloth GGUF 有 Q2_K_XL 108.7 GB 与 Q4_K_XL 199.7 GB，该仓库 96 万下载；Qwen4-35B-A3B 的 unsloth GGUF 有 Q4_K_M 35.2 GB、Q3_K_XL 30.9 GB、Q2_K_XL 27.7 GB、Q8 62.3 GB，该仓库 4200 万下载，模型卡写明上下文原生 100 万词元；Mistral 预览权重走另一条路，社区 antirez 的 GGUF 仓库 4.9 万下载；Kimi 3.2 Flash 这次只有 API（程序调用接口）没有权重，本地能拿到的还是 2.78 万亿参数的 K3.1-Pro。文章按显存给出对号入座表：24 GB（4090/4080 级）连 Qwen4 的 Q2_K_XL 27.7 GB 也吃力，需更小 14B 级；32 GB 可跑 Qwen4 的 Q3_K_XL 30.9 GB 但上下文要砍短；48 GB 可舒服跑 Q4_K_M 35.2 GB；128–141 GB（单张 H200 级）能塞 GLM-5.3-Flash 的 Q2_K_XL 108.7 GB，Q4 不行；8 卡级才轮到 GLM-5.4 的 FP8 780 GB；不想买卡就走 API。</p><p>文章最后给四条自查：一是先算显存预算，权重体积乘 1.2 左右才是实际跑起来的占用粗算（还要加键值缓存与框架开销）；二是看 GGUF 仓库下载量，GLM-5.4 那边全是 0、Qwen4 那边 4000 万，生态在哪说明能跑在哪；三是商用先读许可，GLM-5.4、Kimi 3.1-Pro、Mistral 预览权重都写 other 自定义条款，GLM-5.3-Flash 是 MIT、Qwen4-35B-A3B 是 Apache-2.0；四是别等「本地跑大模型」，真要本地就在 35B 级以下挑并接受能力比前沿差一档，要前沿能力预算应花在 API 费而非一张显卡。作者也留了反方观点：量化技术一年比一年狠，今天装不进的半年后可能被压进 INT4；但许可条款与能力体积错位短期不会变。边界：数字是 12-24 在 Hugging Face 现查的汇总，量化仓库更新很快；「乘 1.2」是作者粗算；评论区内容为主观判断未核实；文章不是新模型发布，GLM-5.4 已在 11-25 评过；本次没有下载权重或实测显存。</p>
+    <h2>要点</h2><ul><li>12-24 在 Hugging Face 现查的显存账单：Kimi-K3.1-Pro 2.78 万亿/1561 GB、GLM-5.4 7540 亿/FP8 780 GB、GLM-5.3-Flash 3210 亿/328 GB（MIT）、Mistral 95B-A7B 预览、Qwen4-35B-A3B 仓库合计 56.8B/113.6 GB（Apache-2.0）。</li><li>量化生态：GLM-5.4 的 GGUF 仓库几乎 0 下载，只有 NVFP4 466 GB 与 INT8 758 GB；Qwen4-35B-A3B 的 unsloth Q4_K_M 35.2 GB、Q3 30.9 GB、Q2 27.7 GB、Q8 62.3 GB，4200 万下载。</li><li>显存对号：24 GB 勉强、32 GB 跑 Qwen4 Q3、48 GB 跑 Q4、128–141 GB 跑 GLM-5.3-Flash Q2、8 卡级才轮到 GLM-5.4 FP8 780 GB。</li><li>四条自查：权重体积乘 1.2 粗算实际占用（另加键值缓存与框架开销）；看 GGUF 下载量；商用先读许可（other 对 MIT/Apache-2.0）；本地就在 35B 以下挑，前沿能力走 API。</li><li>边界：数字为 12-24 现查、量化更新快、乘 1.2 为粗算、评论未核实、GLM-5.4 11-25 已评；本次未下载权重或实测。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你在挑本地可跑的模型时，最贵的错误是按「开源权重」四个字下载几十到上千 GB 却装不下；这篇把 12 月几个热门开源模型的权重体积、量化档位与许可以一张表对齐。今天 15 分钟按自己显卡显存对号入座，重点看三件事：你的目标模型有没有可用的社区量化档；权重体积乘 1.2 加对话状态缓存（KV 缓存，推理时保存上下文的显存占用）后是否还塞得进；商用许可写的是 other 还是 MIT 或 Apache-2.0。边界：数字是 12-24 在 Hugging Face 现查的汇总，量化更新很快；「乘 1.2」是作者粗算；评论区说法为主观判断未核实；文章不是新模型发布，GLM-5.4 已在 11-25 评过；本次未下载权重或实测显存。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7722428410299301929" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7722428410299301929</a></p>
     <div class="who">雷达简报 2026-12-24 · 条目 2026-12-24-05</div>
   </div>
 </div>
