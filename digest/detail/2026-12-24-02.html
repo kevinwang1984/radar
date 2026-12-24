@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Memgraph Context Graph：保留智能体会话历史，按需召回 · 雷达详情</title>
+<title>别急着改代码：AI 编程里，规范才是该长期维护的源码 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>Memgraph Context Graph：保留智能体会话历史，按需召回</h1>
+      <h1>别急着改代码：AI 编程里，规范才是该长期维护的源码</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-24-02" data-date="2026-12-24" data-t="Memgraph Context Graph：保留智能体会话历史，按需召回"
-        data-o="给编码智能体保留完整会话并检索召回的记忆层" data-hd="1">☆</button>
+        data-id="2026-12-24-02" data-date="2026-12-24" data-t="别急着改代码：AI 编程里，规范才是该长期维护的源码"
+        data-o="用可运行脚本检查 AI 编程规范写没写清" data-hd="1">☆</button>
     </div>
-    <div class="lead">给编码智能体保留完整会话并检索召回的记忆层</div>
+    <div class="lead">用可运行脚本检查 AI 编程规范写没写清</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost slow">1 小时（按安装脚本接一个编码智能体，用真实会话测试召回与遮蔽）</span>
+      <span class="cost fast">15 分钟（复制脚本，给一条现有规则补条款并跑一次）</span>
       <span class="src">cn:juejin</span>
     </div>
-    <img src="https://p3-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/f316bb3aac0146e6a77f00a29734ae41~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5o6Y6YeR5a6J5Lic5bC8:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798670394&amp;x-signature=g89ss%2F8fSp69lnhgzz8yst1eMe8%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>掘金 12-23 编译 Memgraph 博客（原作者 Sara Tilly，原文 2026-12-04），介绍开源的 AI 记忆项目 Context Graph（仓库 memgraph/ai-toolkit 的 context-graph 目录）。它不把过去压缩成摘要：智能体会话里的每条提示、回复、工具调用和结果都会在发生时记入 Memgraph（图数据库），记忆文件（智能体自己选择保存的笔记）和会话结束后抽出的实体/关系都指回原始会话；召回工具 `recall` 按需返回带日期的往来消息及相邻上下文，必要时回到证据。文章用一次 214 个事件的会话说明：从里面抽出 3 条事实可以回答「怎么修的」，但回答不了「为什么选 fresh_token_cache 而不是改 TTL（缓存过期时间）」，后者需要保留会话历史。</p><p>在公开长记忆基准 LongMemEval-S 上，每个问题附约 115,000 个词元（token，模型读写文本的单位）的聊天历史；Context Graph 0.12.0 版报告平均每题召回 5,863 个词元、答案得分 87.4%、召回平均耗时 1.56 秒；仓库 README 另列 BEAM 100K 的 400 题结果：答案得分 63.1%、证据召回 0.70、检索 5,865 个词元、平均 0.50 秒。它默认与记忆文件共享约 6,000 个词元预算；早期设计里每会话写一个摘要节点，因为 recall 从不读、还多花一次大模型（LLM）调用，后来被去掉。安装脚本支持 Claude Code、Codex、Copilot CLI、Cursor、OpenCode、Antigravity CLI、Grok Build 等连接器，也提供 Claude Agent SDK（程序调用接口开发包）/ OpenAI Agents SDK 集成；用本地 GLiNER2（一种本地实体识别模型）抽实体、不需要大模型密钥，需要 Memgraph 3.6 以上与 MAGE（Memgraph 的图算法扩展）镜像。</p><p>隐私与边界：采集前会删除 `&lt;private&gt;` 标记文本、遮蔽已识别凭证，默认把任何单个文本字段（如工具输出）限制在最多 100,000 个字符，可按工具或项目排除，`forget` 删除一次会话及抽出事实。需要注意这是 Memgraph（图数据库厂商）的产品博客与官方自测；LongMemEval-S 测的是长对话，不是充满工具调用的编码智能体会话；安装需要额外跑一个 Memgraph 数据库（脚本会起 Docker 容器）；本文未安装或实测召回质量。</p>
-    <h2>要点</h2><ul><li>Context Graph（memgraph/ai-toolkit）记录智能体完整会话历史，记忆文件与抽出实体只做索引，不替代原始会话；`recall` 返回带日期的消息与相邻上下文。</li><li>LongMemEval-S：完整历史约 115,000 词元/题，0.12.0 版平均召回 5,863 词元、答案得分 87.4%、平均 1.56 秒；BEAM 100K：得分 63.1%、5,865 词元、0.50 秒。</li><li>214 个事件会话可只抽 3 条事实，但「为什么这样修」要回原始历史；默认记忆文件与召回共享约 6,000 词元预算；每会话摘要节点因无读取已移除。</li><li>支持 Claude Code、Codex、Cursor、OpenCode 等连接器；本地 GLiNER2 抽实体，不需要大模型密钥；需 Memgraph 3.6+ 与 MAGE 镜像。</li><li>边界：厂商博客与官方自测；LongMemEval-S 非编码会话；需 Docker/Memgraph；本次未安装实测。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你每天用 DSH、Codex/Claude Code 在 wayfinder 里干活，会话一长，「把历史摘要成几条事实」会丢掉当时为什么否决另一个方案、失败过哪些尝试；Context Graph 给的是「保留原始历史、只检索要紧部分」的工程示范，而且能给你现有的编码智能体直接装插件。今天 1 小时按 README（项目说明文件）安装脚本接一个测试仓库，在一个真实任务后问它「上周为什么改用方案 A 而不是 B」，重点看三件事：召回结果有没有带日期和相邻上下文；它只取回约 6,000 个词元够不够；默认遮蔽 `&lt;private&gt;` 标记与凭证、按项目排除采集是否符合你的隐私要求。边界：这是 Memgraph（图数据库厂商）的产品博客与官方自测，LongMemEval-S 测的是长对话，不是充满工具调用的编码会话；需要额外跑一个 Memgraph 数据库（安装脚本会起 Docker 容器）；本次未安装、未实测召回质量。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7722318003694796835" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7722318003694796835</a></p>
+    
+    <h2>摘要 · 译自原文</h2><p>掘金 12-24 作者 ENCI 的方法论文章，核心主张是：用编码智能体写功能时，真正该长期维护的源文件是规范（spec，用自然语言写成、可逐条验收的行为约定），代码、测试与文档都是它的产物。文章给规范下了一个可判定的定义——每条规则都能翻译成一条测试，不用再追问「你指的是哪种情况」；用优惠券结算举例说明含糊写法的代价：「满 200 减 30」「满减和折扣可叠加」「金额四舍五入」「积分可以抵扣」四句话各至少两种合理读法，两两组合至少能生出 16 种实现，只有一种是结算页想要的。作者把无歧义规范拆成五件套：输入与输出、边界与阈值、不变量与顺序、错误与降级、验收判据；每条规则给一个 R 编号，下面挂「给定/当/则」（GIVEN/WHEN/THEN）三步验收，前置状态、触发动作、可观察结果写成能直接抄进测试函数的样子，并单独列出不变量（无论走哪条分支都必须成立的事）。</p><p>工具与流程部分：文章引用 GitHub 2025 年 9 月开源的 Spec Kit（Specify → Plan → Tasks → Implement 四段）、Kiro 的 Requirements → Design → Tasks 三份文档与 Tessl 的「规范而非代码是主产物」，并用 Thoughtworks 的 Birgitta Böckeler 的三层划分（规范先行、规范锚定、规范即源码）指出多数工具停在第一层，「长期维护」落在第二、第三层。作者也承认规范会「漂移」（spec drift，实现变了规范没变），给出四条对策：规范和代码同仓同一次合并请求（PR）改、测试名或注释带 R 编号、改行为先改规范并在持续集成（CI，自动跑构建与测试的流程）里检查动了源码却没动规范的合并请求、隔两周从代码与线上行为反向校对一次规范。针对「瀑布模型回魂」的反对意见，文章引用 Marmelab 的案例（有人用 GitHub Spec Kit 只为在计时应用显示当前日期，产出 8 个文件、1,300 行文字）划边界：一次性脚本和周末原型不写规范，小改动只写一条「给定/当/则」加一句不变量，会有人接手的新功能用五件套加编号，长期演进的多人系统才把规范进仓并用 CI 查漂移。文章还引用 METR 2025 年 7 月的随机对照试验（16 名资深开源开发者、246 个真实任务，允许用 AI 的一组平均多花 19% 时间却仍觉得自己快了 20%），并在 2026 年 2 月的补注里说明后续实验信号不可靠，这只代表 2025 年初快照。</p><p>文章给的体检工具是一份约 70 行的 `spec_lint.py`（Python，一种脚本语言；只用标准库）：按 `## R` 标题拆规范、查编号是否重复、每条规则是否包含「给定/当/则」三步、是否出现「尽快、适当、合理、尽量、大概、若干、等等、视情况、酌情」等含糊词、`tests` 目录下的 Python 测试是否引用了对应 R 编号；任一不过就退出码 1，可直接挂进 CI。示例里 R3 缺「则」、出现含糊词「尽量」、没有测试引用，脚本打印问题并以退出码 1 结束；补全后输出「规则 3 条，问题 0 处」退出码 0。作者明确局限：只查形式，含糊词表要按团队补，语义对不对管不了（规范写「按原价」、实现按折后价算，检查脚本不会报错）。文章最后给出两条可直接复制的提示词，分别让 AI 起草规范条款与反例、按规范生成 pytest 测试，并强调人只审两件事：有没有歧义、验收能不能跑。边界：这是方法论专栏，不是新工具发布；METR 样本小且后续信号不可靠；本次没有实际运行该脚本。</p>
+    <h2>要点</h2><ul><li>主张把规范当长期维护的源文件、代码当产物；无歧义规范五件套：输入输出、边界阈值、不变量与顺序、错误与降级、验收判据。</li><li>规则写法：R 编号 +「给定/当/则」三步验收；优惠券四句含糊话至少能生出 16 种实现，文章用具体反例说明歧义就是缺陷。</li><li>约 70 行 Python 规范检查脚本 `spec_lint.py`：查编号重复、缺步骤、含糊词（尽快/适当/合理/尽量等）、测试未引用编号，有问题退出码 1，可挂 CI。</li><li>规范漂移四条对策：同仓同合并请求改、测试引用 R 编号、改行为先改规范、每两周反向校对；边界：一次性脚本与周末原型不写规范，小改动只写一条验收。</li><li>边界：检查脚本只查形式不查语义；Marmelab 批评为小功能产出 8 个文件 1,300 行；METR 试验是 16 人 246 任务的小样本且后续信号不可靠；本次未运行脚本。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你在 wayfinder 里用编码智能体改代码，很多返工来自需求里没说出口的约定；这条给的是一个 15 分钟能落地的检查动作，而不是又一篇文章。今天拿你手上一份规则文档，挑 1–2 条补上 R 编号与「给定/当/则」，跑 `python spec_lint.py specs/... tests`，重点看三件事：你的验收判据能不能直接抄进测试函数；哪些词属于「尽量/合理/适当」这类必须删掉的含糊词；CI 能不能用退出码拦下动了代码却没动规范的提交。边界：脚本只查形式（编号、步骤、含糊词表、测试引用），不查语义对不对，含糊词表要按团队补；文章是方法论专栏，不是新工具发布；METR 的「平均多花 19% 时间却自觉快 20%」是 2025 年初的小样本随机对照试验，作者 2026 年补注后续实验信号不可靠；本次没有实际运行该脚本。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7722423112957542409" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7722423112957542409</a></p>
     <div class="who">雷达简报 2026-12-24 · 条目 2026-12-24-02</div>
   </div>
 </div>
