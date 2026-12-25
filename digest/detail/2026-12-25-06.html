@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 代码评审会取代人吗？Greptile CEO 谈评审的精度、召回与独立性 · 雷达详情</title>
+<title>safehttpx 实测：抓取用户给的网址，先防内网探测与内存爆表 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>AI 代码评审会取代人吗？Greptile CEO 谈评审的精度、召回与独立性</h1>
+      <h1>safehttpx 实测：抓取用户给的网址，先防内网探测与内存爆表</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-25-06" data-date="2026-12-25" data-t="AI 代码评审会取代人吗？Greptile CEO 谈评审的精度、召回与独立性"
-        data-o="给自动代码评审打分的精度、召回与独立性三项指标" data-hd="1">☆</button>
+        data-id="2026-12-25-06" data-date="2026-12-25" data-t="safehttpx 实测：抓取用户给的网址，先防内网探测与内存爆表"
+        data-o="抓取用户网址时防内网探测与内存爆炸的库" data-hd="1">☆</button>
     </div>
-    <div class="lead">给自动代码评审打分的精度、召回与独立性三项指标</div>
+    <div class="lead">抓取用户网址时防内网探测与内存爆炸的库</div>
     <div class="metaline">
       <span class="chip people">跟人</span>
-      <span class="cost fast">15 分钟（读简介与两三个章节，用三项指标回看一次现有评审记录）</span>
-      <span class="src">people:latent-space</span>
+      <span class="cost slow">1 小时（读博文与 research 报告，对照现有抓取函数检查公网 IP 校验、流式读取与超时上限）</span>
+      <span class="src">people:simonwillison</span>
     </div>
-    <img src="https://i.ytimg.com/vi/-qR0XiuQCDo/maxresdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>Latent Space 12-24 发布 85 分钟访谈，对话 Greptile（一个自动评审代码合并请求的服务）联合创始人兼 CEO Daksh Gupta。文章开头写道：Greptile 的客户先给了机器人合并 PR（合并请求，Pull Request）的权限，做产品的团队才跟进；做产品的人清楚它会在哪些地方出错。起源是 2024 年夏伦敦一家医疗科技公司用 Greptile 的 API（程序调用接口）评审 PR，到年底评审机器人占了大部分 API 用量，随后客户把评审接回编码智能体：Greptile 指出 bug、智能体推修复、Greptile 再检查一遍，观察一段时间后团队把这套循环做成 Grep Loop。访谈围绕「一条坏评论的代价」展开：人可以把挑刺的建议翻个白眼跳过，智能体却可能认真重写本来能跑的代码，因此评审系统要换一套打分方式。</p><p>文章给出三项衡量指标：precision（建议里值得动手的比例）、recall（把推理档调低、让一次评审从 8 美元降到 50 美分时会漏掉哪些 bug）、independence（第二个智能体能不能抓到第一个犯的错）；还讨论什么算 bug、代码库上下文、语义缓存、自建还是采购、推理采购、定价与自动合并、作者意图、软件工厂、安全检查与智能体团队等话题。录制后 Greptile 发布了 v6，在其自建的 Validation Bench（验证基准）上，1 美元档 Base 评审自报抓到 69.8% 的严重与关键 bug；文章同时链接了《How to Build a Code Review Agent》与《How to Kill the Code Review》等延伸阅读。文中注明本期由 GiveDirectly 赞助，节目提供视频、字幕与章节时间轴。</p>
-    <h2>要点</h2><ul><li>Latent Space 12-24 访谈 Greptile 联合创始人兼 CEO Daksh Gupta，85 分钟播客（音频访谈）加文字简介；Greptile 是自动评审代码合并请求的服务，起源是 2024 年夏伦敦医疗科技公司用其 API 评审 PR。</li><li>Grep Loop：Greptile 指出 bug、编码智能体推修复、Greptile 再查一遍的循环，是客户先接起来、团队观察后产品化的。</li><li>三项评审指标：precision（建议值得动手的比例）、recall（降推理档把单次评审从 8 美元降到 50 美分时漏掉哪些 bug）、independence（第二个智能体能否抓住第一个的错）；核心提醒是坏评论会让智能体重写能跑的代码。</li><li>Greptile 自报 v6 在其自建 Validation Bench 上，1 美元档 Base 评审抓到 69.8% 的严重与关键 bug；章节覆盖代码库上下文、语义缓存、推理采购、定价与自动合并、软件工厂与安全检查。</li><li>边界：69.8% 是 Greptile 在自家基准上自报、非独立评测；本期由 GiveDirectly 赞助；本次只读文字简介与章节目录，未听音频或注册试用。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你在 Gitea（自建代码托管）上跑 wayfinder，编码智能体写代码越来越快，评审成了瓶颈；这篇把「AI 评审好不好」从感觉换成可比较的三项指标：建议值不值得动手、降成本后漏了什么、第二个评审能不能抓住第一个的错，并提醒坏评论会把能跑的代码改坏。今天 15 分钟读文字简介并挑两三个章节（例如 08:11 精度与成本、37:40 代码库上下文、58:51 定价与自动合并），拿手头一次智能体评审记录核一遍：哪些建议你会动手、哪些是噪音、有没有让第二个智能体复核。边界：这是 85 分钟播客（音频访谈）的文字简介与视频，不是产品实测；69.8% 是 Greptile 在自家 Validation Bench 上自报的数字，不是独立评测；访谈由 GiveDirectly 赞助；本次只读简介与章节目录，没有听完整音频或注册 Greptile 试用。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://latent.space/p/greptile/" target="_blank" rel="noopener noreferrer">https://latent.space/p/greptile/</a></p>
+    
+    <h2>摘要 · 译自原文</h2><p>Simon Willison 12-21 发研究笔记：他让 Codex + GPT-6.3 Astra 评估 Gradio 维护的 Python（一种脚本语言）库 safehttpx 0.2.3（底层重构到 httpx2 上）。背景是从 Web 应用里替用户发起 HTTP 请求要处理三类常见攻击：SSRF（服务端请求伪造，攻击者借你的服务器去访问它本来访问不到的内网地址，例如云厂商元数据 `http://169.254.169.254/latest/meta-data/`）、恶意超大响应或「滴答滴答」慢速吐内容的 URL（把客户端连接和线程拖住）、DNS 重绑定（域名解析在初次检查后切到恶意地址）。</p><p>评测结果：safehttpx 的 GET 辅助函数会校验并固定公网 IP（互联网地址），能缓解 DNS 重绑定；但它的 GET 会缓冲整个响应，128 MiB（兆字节）响应时内存峰值约 345–354 MiB，而改用 HTTPX2 流式读取时峰值约 44 MiB，另一条 1 GiB HTTPS 流式下载只增加 5.2 MiB。报告还发现：当本地解析只返回私有地址时，safehttpx 可能把这个本地私有主机名发给 Google DNS（域名解析服务）。这意味着它能挡住一部分内网地址，但对「本地私有主机名外发」与超大响应内存占用仍有盲区。</p><p>对做内容平台的团队来说，这篇报告的价值是把「拿现成库抓用户 URL」的风险和边界说清楚：不能只检查 URL 字符串或第一次 DNS 解析，要限制解析结果必须为公网地址并固定、流式读取并设置最大字节与超时、失败时不要把内网主机名转给公共 DNS，同时记住它不解决内容安全、恶意文件或所有 SSRF 变体。研究报告里附有完整测试环境与复现细节，作者是让 AI 辅助评测，并非独立安全审计。</p>
+    <h2>要点</h2><ul><li>评测对象 safehttpx 0.2.3（Gradio 维护、基于 httpx2）；GET 辅助函数校验并固定公网 IP，能缓解 DNS 重绑定。</li><li>内存：GET 缓冲 128 MiB 响应时峰值约 345–354 MiB；HTTPX2 流式读取约 44 MiB；1 GiB HTTPS 流式下载只增加 5.2 MiB。</li><li>发现盲区：本地解析只返回私有地址时，可能把本地私有主机名发给 Google DNS；文档未说已修复。</li><li>需要防的三类攻击：SSRF（如 169.254.169.254 元数据）、超大/慢速滴灌响应、DNS 重绑定。</li><li>边界：针对 0.2.3 版本，行为可能随版本变；不解决所有 SSRF 与内容安全；本次只读博文与摘要，未安装库或复跑测试。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你的内容平台会接收用户上传或粘贴的素材链接、参考图/视频 URL，如果后端直接 `httpx.get`（Python 的 HTTP 客户端）替用户抓取，就同时暴露内网探测、超大响应打爆内存与慢速连接占满工作线程三类风险；safehttpx 的实测把「库能防什么、不能防什么」说得很具体。今天 1 小时读博文与 research README，把你现在抓用户 URL 的函数按三件事核对：解析后是否只允许公网 IP 且固定解析结果、是否用流式读取并设最大字节/超时、失败时是否不把本地私有主机名外发给公共 DNS。边界：测试针对 safehttpx 0.2.3，库行为可能随版本变；它只缓解 DNS 重绑定，不解决所有 SSRF 与内容安全；本地主机名外发问题作者发现了但未说已修复；本次只读博文与摘要，未安装库或复跑测试。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/" target="_blank" rel="noopener noreferrer">https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/</a></p>
     <div class="who">雷达简报 2026-12-25 · 条目 2026-12-25-06</div>
   </div>
 </div>
