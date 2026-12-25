@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雷达简报 2026-12-25</title>
+<script>
+(function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
+var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
+document.documentElement.setAttribute('data-theme',d?'dark':'light');})();
+</script>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#16181d;--ink2:#4a4f5a;--ink3:#878d99;--line:#e6e8ec;--bg:#fff;--bg2:#f7f8fa;
+  --ok:#0f7b53;--warm:#c2410c;--link:#1d4ed8;
+  --tap:#f7f8fa;--seg-bg:#fff;--seg-on-ink:#fff;--btn-bg:#fff;
+  --c-model:#1d4ed8;--c-model-bg:#f2f5ff;--c-model-line:#dbe4ff;
+  --c-skill:#7c2d12;--c-skill-bg:#fff6f1;--c-skill-line:#ffe4d3;
+  --c-tool:#0f7b53;--c-tool-bg:#f1fbf6;--c-tool-line:#d6f0e4;
+  --c-cn:#7e22ce;--c-cn-bg:#faf5ff;--c-cn-line:#efe0ff;
+  --c-people:#0369a1;--c-people-bg:#f2f9ff;--c-people-line:#d6ecfb;
+  --c-method:#4a4f5a;--c-method-bg:#f7f8fa;--c-method-line:#e6e8ec;
+  --card-bg:#f5f6f9;--card-line:#d9dde7;--card-spine:#2f5bd7;--card-det:#edeff4;
+  --card-sep:#e2e5ed;--card-k:#69738c;--card-det-ink:#3f4553;
+  --more-bg:#f2f5ff;--more-line:#dbe4ff;--more-bg-on:#fff;--more-line-on:#ccd6ec;
+  --star:#c9ced8;--star-on:#e8a90c;--star-hover:#d9a406;
+  --fav-bg:#fffdf6;--fav-line:#ece5cf;--fav-ink:#8a6d1f;--fav-sep:#f2eddd;
+  --drift-bg:#fff7ed;--drift-line:#fed7aa;--drift-ink:#9a3412;
+}
+/* 暗色。**只覆盖变量**，不动任何规则 —— 所以明暗两套永远不会走偏。
+   JS 会把 data-theme 落到 <html> 上：auto 由脚本解析成实际的 light/dark，
+   所以 CSS 里不需要再写一遍 @media (prefers-color-scheme)。 */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#e4e7ee;--ink2:#a6adbb;--ink3:#79808e;--line:#2a2f38;--bg:#14161a;--bg2:#0e1013;
+  --ok:#54c894;--warm:#f2935e;--link:#7fa6ff;
+  --tap:#1b1f27;--seg-bg:#1c212a;--seg-on-ink:#14161a;--btn-bg:#1c212a;
+  --c-model:#8fb4ff;--c-model-bg:#182338;--c-model-line:#28395a;
+  --c-skill:#f0a97f;--c-skill-bg:#2a1e17;--c-skill-line:#44301f;
+  --c-tool:#6ed3a4;--c-tool-bg:#14291f;--c-tool-line:#204434;
+  --c-cn:#c6a4f2;--c-cn-bg:#221a30;--c-cn-line:#372a4b;
+  --c-people:#74c2e8;--c-people-bg:#132530;--c-people-line:#1f3d4d;
+  --c-method:#a6adbb;--c-method-bg:#1c212a;--c-method-line:#2a2f38;
+  --card-bg:#1c212a;--card-line:#333a46;--card-spine:#5b82f0;--card-det:#171b22;
+  --card-sep:#2b313b;--card-k:#8b93a3;--card-det-ink:#c3c9d4;
+  --more-bg:#1b2740;--more-line:#2c3d5f;--more-bg-on:#20242d;--more-line-on:#343c4a;
+  --star:#4c525e;--star-on:#f0b429;--star-hover:#ffc94d;
+  --fav-bg:#1f1b12;--fav-line:#3a3221;--fav-ink:#dcb862;--fav-sep:#2b2618;
+  --drift-bg:#2a1c12;--drift-line:#4a3320;--drift-ink:#f0a97f;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg2);color:var(--ink);
+font:15px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+body{padding:0 0 40px}
+.phone{max-width:460px;margin:0 auto;background:var(--bg);min-height:100vh}
+/* 宽屏（电脑）：容器放宽一倍（460 -> 920），字号与内边距同步放大，读起来不空 */
+@media (min-width:960px){
+  .phone{max-width:920px;box-shadow:0 0 0 1px var(--line)}
+  body{font-size:16px}
+  .head{padding:26px 32px 14px}
+  .count{padding:10px 32px 4px}
+  .hit{padding:14px 32px}
+  .det{padding:12px 32px 20px 68px}
+  .fold,.foot{padding-left:32px;padding-right:32px;margin-left:0;margin-right:0}
+  .drift{margin-left:32px;margin-right:32px}
+}
+@media (max-width:520px){.phone{box-shadow:none}}
+.kicker{font-size:11px;letter-spacing:.14em;color:var(--ink3);font-weight:600;
+font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.drift{margin:12px 18px 0;padding:10px 12px;border-radius:10px;background:var(--drift-bg);
+border:1px solid var(--drift-line);color:var(--drift-ink);font-size:13px}
+.head{padding:18px 18px 12px}
+h1{font-size:19px;margin:0 0 4px;letter-spacing:-.01em}
+.strap{font-size:12px;color:var(--ink2)}
+/* 固定块（中概股 · 美股收盘）：跟正文条目分开 —— 它不参与上面三个筛选，
+   所以永远可见；当天的详情页入口由 detailIds 决定有没有。 */
+.wealth{margin:14px 18px 4px;padding:12px 14px;border-radius:12px;
+ background:var(--bg2);border:1px solid var(--line)}
+.wealth h4{margin:0 0 8px;font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:.03em}
+.wealth h4 a{margin-left:6px;font-weight:600;color:var(--link);text-decoration:none}
+.wealth ul{margin:0;padding:0;list-style:none}
+.wealth li{padding:7px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.5}
+.wealth li:first-child{border-top:0;padding-top:0}
+.wealth li:last-child{padding-bottom:0}
+.wealth .t{color:var(--ink3);margin-right:6px;font-variant-numeric:tabular-nums;font-size:12px}
+.wealth .n{font-weight:600}
+.wealth .n a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+.wealth .n a:active{opacity:.6}
+.wealth .o{display:block;margin-top:2px;color:var(--ink2);font-size:12.5px}
+@media (min-width:960px){.wealth{margin-left:32px;margin-right:32px}}
+.segs{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.seg{font-size:12px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);
+background:var(--seg-bg);color:var(--ink2);cursor:pointer;font-weight:600;font-family:inherit}
+.seg[aria-pressed="true"]{background:var(--ink);color:var(--seg-on-ink);border-color:var(--ink)}
+/* 主题开关：在 kicker 那一行的最右边。三态循环 自动 → 亮 → 暗 → 自动，
+   按钮上显示的是**当前**状态（而不是"点了会变成什么"）—— 后者每次都得在脑子里转一道 */
+.kickerrow{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.themebtn{flex:none;border:1px solid var(--line);background:var(--btn-bg);color:var(--ink3);
+ border-radius:99px;font:inherit;font-size:11px;font-weight:600;padding:3px 10px;cursor:pointer;
+ font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+.themebtn:active{transform:scale(.96)}
+.count{font-size:11px;color:var(--ink3);padding:8px 18px 4px;font-family:ui-monospace,Menlo,monospace}
+/* 四条边都预留：折叠态只留最上面那条细线，左右和下边是**透明**占位 ——
+   展开时把整圈轮廓点亮，宽度不变（否则一展开内容会横向抖一下）。左边留 3px 给脊线。 */
+.row{border:1px solid transparent;border-top-color:var(--line);border-left-width:3px}
+.row:last-of-type{border-bottom-color:var(--line)}
+.hit{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:12px 18px;
+background:none;border:0;font:inherit;color:inherit;cursor:pointer;list-style:none}
+.hit::-webkit-details-marker{display:none}
+.hit:active{background:var(--tap)}
+.n{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--ink3);width:16px;flex:none}
+.tt{flex:1;min-width:0}
+.t1{font-weight:600;font-size:14.5px;line-height:1.35;display:block}
+.t1b{margin-top:2px;font-size:12.5px;color:var(--ink2);line-height:1.45;
+ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.t2{margin-top:3px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.car{color:var(--ink3);font-size:16px;flex:none;transition:transform .15s,color .15s}
+
+/* ── 展开态：整条（摘要头 + 正文区）合起来是**一张卡** ──────────────────
+   折叠态 = 白底、只有细线分隔，安静地排成一列（这是拿来扫读的）。
+   展开态 = 整圈**中性灰**轮廓收边，左边加粗成一条蓝色脊线；摘要头和正文区同属一个
+            灰阶、只差深浅，看着是"这一条展开了"而不是"下面贴了另一块东西"。
+   底色**刻意用灰不用蓝**：第一版把摘要头和正文区都染成浅蓝，一整块大面积蓝底压着字，
+   读起来发闷、也显得比实际更"重"。蓝色只留给脊线和星标这种小面积强调。 */
+.row[open]{background:var(--card-bg);border-color:var(--card-line);border-left-color:var(--card-spine)}
+.row[open] + .row{border-top-color:transparent} /* 别和上面那张卡的下轮廓叠成两像素 */
+.row[open] .hit{background:transparent}
+.row[open] .n{color:var(--card-spine);font-weight:700}
+.row[open] .t1b{-webkit-line-clamp:3}
+.row[open] .car{color:var(--card-spine);transform:rotate(90deg)}
+.row[open] .det{background:var(--card-det);border-top:1px solid var(--card-sep);color:var(--card-det-ink);
+ animation:detin .18s ease-out}
+.row[open] .det .k{color:var(--card-k)} /* 底变深了，小标签得跟着压深一点才够清楚 */
+.row[open] .det .more{background:var(--more-bg-on);border-color:var(--more-line-on)}
+@keyframes detin{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.row[open] .det{animation:none}}
+.chip{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);
+color:var(--ink2);background:var(--bg2);font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+.chip.model{color:var(--c-model);border-color:var(--c-model-line);background:var(--c-model-bg)}
+.chip.skill{color:var(--c-skill);border-color:var(--c-skill-line);background:var(--c-skill-bg)}
+.chip.tool{color:var(--c-tool);border-color:var(--c-tool-line);background:var(--c-tool-bg)}
+.chip.cn{color:var(--c-cn);border-color:var(--c-cn-line);background:var(--c-cn-bg)}
+.chip.people{color:var(--c-people);border-color:var(--c-people-line);background:var(--c-people-bg)}
+.chip.method{color:var(--c-method);border-color:var(--c-method-line);background:var(--c-method-bg)}
+.cost{font-weight:700}.cost.fast{color:var(--ok)}.cost.slow{color:var(--warm)}
+.src{font-size:11px;color:var(--ink3);font-family:ui-monospace,Menlo,monospace}
+.det{padding:12px 18px 16px 44px;font-size:13.5px;color:var(--ink2)}
+.det .k{color:var(--ink3);font-size:11px;display:block;margin:8px 0 1px;font-family:ui-monospace,Menlo,monospace}
+.det a{color:var(--link);word-break:break-all}
+.det .more{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;color:var(--link);
+ text-decoration:none;border:1px solid var(--more-line);background:var(--more-bg);padding:6px 12px;border-radius:99px}
+
+/* ── 收藏 ───────────────────────────────────────────────────────────────
+   星标是行内一个独立可点的小按钮：点它**只收藏、不展开**（在 click 里 preventDefault
+   拦掉 summary 的默认展开行为）。它故意做得比箭头显眼：箭头是"看更多"，星是"留下"。
+   颜色只用星星该有的琥珀色，不跟正文抢注意力（页面主色是灰 + 一个克制的蓝）。 */
+.star{flex:none;border:0;background:none;padding:2px 0 2px 6px;cursor:pointer;font:inherit;
+ font-size:19px;line-height:1;color:var(--star);transition:color .15s,transform .12s}
+.star:hover{color:var(--star-hover)}
+.star:active{transform:scale(.85)}
+.star[aria-pressed="true"]{color:var(--star-on)}
+/* 收藏盒：只在有收藏时才出现（否则每天早上都挂一个空盒子，是噪音） */
+.favbox{margin:0 18px 12px;border:1px solid var(--fav-line);background:var(--fav-bg);border-radius:10px}
+.favbox>summary{cursor:pointer;list-style:none;padding:9px 12px;font-size:12.5px;font-weight:700;
+ color:var(--fav-ink);font-family:ui-monospace,Menlo,monospace}
+.favbox>summary::-webkit-details-marker{display:none}
+.favbox>summary::before{content:"▸ "}
+.favbox[open]>summary::before{content:"▾ "}
+.favlist{padding:0 12px}
+.favrow{padding:7px 0;border-top:1px solid var(--fav-sep)}
+.favt{display:block;font-size:13.5px;font-weight:600;color:var(--link);text-decoration:none;line-height:1.4}
+.favo{margin-top:2px;font-size:12px;color:var(--ink2);line-height:1.45}
+.favm{display:flex;gap:10px;align-items:center;margin-top:3px}
+.favd{font-size:11px;color:var(--ink3);font-family:ui-monospace,Menlo,monospace}
+.favrm,.favcopy{border:1px solid var(--line);background:var(--btn-bg);color:var(--ink2);border-radius:99px;
+ font:inherit;font-size:11px;padding:2px 9px;cursor:pointer}
+.favcopy{display:block;margin:6px 12px 11px}
+.empty{padding:22px 18px;color:var(--ink3);font-size:13px}
+.fold{margin:16px 18px 0;font-size:12px;color:var(--ink3);line-height:1.7}
+.foot{margin-top:22px;padding:16px 18px 26px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3);line-height:1.9}
+.foot b{color:var(--ink2)}
+details.rej{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+details.rej summary{cursor:pointer;font-weight:600;color:var(--ink3);list-style:none}
+details.rej summary::-webkit-details-marker{display:none}
+details.rej summary::before{content:"▸ "}
+details.rej[open] summary::before{content:"▾ "}
+.rejrow{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--bg2);font-size:12px}
+.rejrow .t{flex:1;color:var(--ink2)}.rejrow .r{color:var(--ink3);flex:1.2}
+</style>
+</head><body>
+<div class="phone">
+  <div class="drift">⚠️ 本地技能补丁漂移：implement、code-review（详情：radar\skill-drift.md）</div>
+  <div class="head">
+    <div class="kickerrow">
+      <span class="kicker">雷达简报 · 2026-12-25</span>
+      <button class="themebtn" id="themebtn" type="button">◐ 自动</button>
+    </div>
+    <h1>6 条 · 先扫，再展开</h1>
+    <div class="strap">候选 209 条 / 36 源（34 成功，其中 3 个 0 条 · 2 源失败）· 新增 181 条 · seen（往期已出现）28 条 · 正文 6 条 · 折叠 2 条 · 中概股 0（行情源失败）· 预判回看 0（没有预判账本）· 财富拾贝 0（源失败）· 砍掉 201 条。</div>
+    <div class="segs">
+      <button class="seg" data-f="all" aria-pressed="true">全部 6</button>
+      <button class="seg" data-f="fast" aria-pressed="false">15 分钟 5</button>
+      <button class="seg" data-f="tool" aria-pressed="false">技能工具 0</button>
+      <button class="seg" data-f="fav" aria-pressed="false">★ 收藏 <span id="favn">0</span></button>
+    </div>
+  </div>
+  <div class="count" id="cnt">显示 6 / 6 条</div>
+  <details class="favbox" id="favbox" style="display:none">
+    <summary>我的收藏 <span id="favcnt">0</span></summary>
+    <div class="favlist" id="favlist"></div>
+    <button class="favcopy" id="favcopy" type="button">复制清单</button>
+  </details>
+  
+    <details class="row" data-fast="1" data-tool="0">
+      <summary class="hit">
+        <span class="n">01</span>
+        <span class="tt">
+          <span class="t1">前端与设计协作踩坑实录：Canvas/PSD 导出图片偏色与透明边缘黑边根因排查</span>
+          <span class="t1b">排查网页导图偏色与透明黑边的根因与脚本</span>
+          <span class="t2">
+            <span class="chip cn">中文</span>
+            <span class="cost fast">15 分钟</span>
+            <span class="src">cn:juejin</span>
+          </span>
+        </span>
+        <span class="car">›</span>
+        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
+          data-id="2026-12-25-01" data-date="2026-12-25" data-t="前端与设计协作踩坑实录：Canvas/PSD 导出图片偏色与透明边缘黑边根因排查"
+          data-o="排查网页导图偏色与透明黑边的根因与脚本" data-hd="1">☆</button>
+      </summary>
+      <div class="det">
+        <span class="k">是什么</span>掘金 12-24 作者图叮AI 拆两个线上高频问题。其一是偏色：设计师在 Photoshop（图像编辑软件）里用 Display P3（苹果的广色域色彩空间）导出、保留色彩配置文件的切图，经 Canvas（浏览器里用代码绘制图片的画布接口）`drawImage` 接 `toBlob` 二次导出时，如果没声明色域，像素会按 sRGB（通用色彩空间标准）解析而原 ICC（嵌入图片的色彩配置文件）被剥离；不少 CDN（内容分发网络）裁剪或转 WebP 的转码参数带了去元数据也会顺手删掉。定位命令是 `sips -g profile -g space` 或 `exiftool -ProfileDescription -ColorSpace`，原图显示 Display P3、线上图变空值或 sRGB 且像素没做色域映射，即可锁定配置被剥；工程侧取 Canvas 2D 上下文可显式 `{ colorSpace: 'srgb' }`，后端 Sharp 转码先 `.toColorspace('srgb')` 再清无关 EXIF；设计侧导出要勾「转换为 sRGB」（只取消嵌入而不转换，反而让 P3 数值裸奔进 sRGB 立刻偏色）。其二是透明边缘黑边：PNG 规范按直通 Alpha（颜色与透明度分开存储）存像素，抠图软件常把全透明区 RGB 清零成黑色，双线性插值缩放时半透明白边会和相邻 `(0,0,0,0)` 加权平均出一圈暗灰边；文章给出浏览器控制台 `inspectTransparentFringe` 的 ImageData 检测脚本，统计半透明带（透明度 10–200）里亮度低于 35 的嫌疑像素比例，浅色主体 `suspectRatio` 超过 0.25 基本可确认；修复三法是自研缩放先预乘 Alpha（颜色先乘透明度）→滤波→反预乘（`a === 0` 跳过）、PNG 边缘外扩 1–2 像素、Photoshop「图层→修边→移去黑色杂边」。文末把排查收成上线前 30 秒检查：入库抽查 iCCP、转 sRGB 再压缩、商品透明图转 WebP 优先无损或 `alphaQuality: 100`、图片预览组件挂浅色/深色棋盘格切换。
+        <span class="k">为什么值得你花时间</span>你做图像生成与画布工作流，用户上传的 PSD/PNG 素材和画布二次导出是每天都在走的链路；偏色与黑边经常被误判成「模型生成质量差」或设计师没切好，实际是色彩配置与预乘 Alpha 两处工程细节。今天 15 分钟拿一张线上偏色图和原图跑两条命令，再在控制台跑检测脚本看黑边嫌疑，顺手核对三件事：Canvas 导出上下文是否声明色域、后端缩图是否先转 sRGB 再 strip 元数据、缩放与滤镜是否按预乘顺序处理。边界：这是前端与设计协作的踩坑文，不是新工具发布；控制台脚本的亮度阈值 35 与比例 0.25 是作者经验值；本次只读掘金全文，没有在项目里运行脚本或修改导出链路。
+        <span class="k">上手成本</span>15 分钟（对一张问题图跑两条命令与一段控制台脚本，按检查表核对导出链路）
+        <span class="k">入口</span><a href="https://juejin.cn/post/7722675179207720995" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7722675179207720995</a>
+        <a class="more" href="detail/2026-12-25-01.html">读详情（翻译 + 要点）→</a>
+      </div>
+    </details>
+
+    <details class="row" data-fast="0" data-tool="0">
+      <summary class="hit">
+        <span class="n">02</span>
+        <span class="tt">
+          <span class="t1">不接模型，我把 NVIDIA 开源的 computer-use agent 跑通了：它的安全控制全在模型外面</span>
+          <span class="t1b">把模型拿掉也能跑通的电脑操作智能体控制链路</span>
+          <span class="t2">
+            <span class="chip cn">中文</span>
+            <span class="cost slow">1 小时</span>
+            <span class="src">cn:juejin</span>
+          </span>
+        </span>
+        <span class="car">›</span>
+        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
+          data-id="2026-12-25-02" data-date="2026-12-25" data-t="不接模型，我把 NVIDIA 开源的 computer-use agent 跑通了：它的安全控制全在模型外面"
+          data-o="把模型拿掉也能跑通的电脑操作智能体控制链路" data-hd="1">☆</button>
+      </summary>
+      <div class="det">
+        <span class="k">是什么</span>掘金 12-24 作者 Flynt 实测 NVIDIA Labs 12-17 放论文（arXiv 2612.29645）、12-18 发博客、12-19 官宣的开源项目 NVIDIA/NOCA（NVIDIA Open Computer Agent，Apache-2.0 许可，一种宽松开源许可证；作者称 GitHub 单日增 2957 星）。官方主张是「模型负责提议动作，决定动作能不能执行的是模型外面的运行时代码」，博客给出五项控制（分离权限、观察绑定、对账而非重放、精确审批、证据门控）来限制 computer-use agent（能直接操作电脑界面、浏览器与命令行的智能体）。仓库分三块：Go（一种系统编程语言）写的 CLI（命令行工具，编排虚拟机和沙箱）、Python（一种脚本语言）写的 agent（基于 Pydantic AI，规划、执行、评估三角色）以及 Computer/Browser/Terminal 三个独立 FastAPI 控制器（走 HTTPS 加密传输加 bearer token 令牌）。作者走的是 Lite 模式（不接模型的轻量模式）：不需要模型、API key（程序调用接口密钥）或 Docker（容器工具），在无桌面无 GPU（图形处理器）的 Linux 容器里只起 Terminal 控制器；绕开两个坑（共享 requirements 里钉死的 playwright 只有 Browser 用、`service_transport` 路径没进 `sys.path`）后按官方部署文档自签两天证书与随机 token，验证不带 token 得 401、错 token 得 403、不存在路径得 404；再用 `noca-agent` 的 `lite-start` / `lite-request` 发 `uname -r &amp;&amp; python3 --version &amp;&amp; echo hello-noca`，57 毫秒回包，输出内核 6.6.95.bck.4-rc6-amd64、Python 3.13.15 与 hello-noca。审计库 `lite.sqlite3`（本地 SQLite 数据库）有 sessions 与 requests 两张表，请求发出前先写一行、返回后再补完；请求里塞的 `password`、`api_key` 按字段名匹配六个关键词（api_key、auth_token、password、authorization、signature、encrypted_content）替换成 `[redacted]`，但自由文本 `command` 不清洗；`mutating` 标记（标识请求会不会改变目标机的路由元数据）被作者看作审批体系的地基；会话互斥（`session_running`，需 `--force` 把旧会话标成 interrupted）、路径校验（`/command/../execute` 被客户端拒为 `invalid_path`）、异步执行（`execute-async` 给 `operation_id`，3 秒后轮询为 completed）也都试了。README 基准表列 OSWorld 1.0 用 Claude Opus 5.5 达 88.1%（括号含部分分 90.8%），项目整体标为实验性，博客与论文没有公布对抗提示注入（把隐藏指令塞进网页或文档、诱使智能体执行）的量化测试。
+        <span class="k">为什么值得你花时间</span>你在做智能体与画布节点执行器，安全边界正从「靠提示词约束」转向「运行时拦动作并逐条留证据」；NOCA 把拦截、状态绑定和审批做成模型外代码，而 Lite 模式让你零模型调用、零费用先把控制链路验证一遍（57 毫秒回包、每请求先落审计、密码字段自动脱敏）。今天 1 小时按 `agent/docs/guides/lite.md` 起一个 Terminal 控制器，发两条命令再查 `lite.sqlite3`，重点看三件事：审计是否在请求发出前就落行、按字段名的脱敏能覆盖你日志里的哪些秘密、将来接模型时哪些动作应归为要审批的 `mutating`。边界：作者没有接模型、没测 Browser 控制器，也没跑完整虚拟机/沙箱；仓库标 experimental（实验性）；57 毫秒是作者容器实测，OSWorld 88.1% 是 NVIDIA 官方口径；本次只读掘金原文与 GitHub README，没有安装或运行 NOCA。
+        <span class="k">上手成本</span>1 小时（按 Lite 指南起 Terminal 控制器、发命令并检查审计库，无模型也能跑）
+        <span class="k">入口</span><a href="https://github.com/NVIDIA/NOCA" target="_blank" rel="noopener noreferrer">https://github.com/NVIDIA/NOCA</a>
+        <a class="more" href="detail/2026-12-25-02.html">读详情（翻译 + 要点）→</a>
+      </div>
+    </details>
+
+    <details class="row" data-fast="1" data-tool="0">
+      <summary class="hit">
+        <span class="n">03</span>
+        <span class="tt">
+          <span class="t1">我给 AI 塞了整份代码库，它却把三条消息前的约束忘了</span>
+          <span class="t1b">用最小上下文、可判定约束与人写验收管 AI 编码</span>
+          <span class="t2">
+            <span class="chip cn">中文</span>
+            <span class="cost fast">15 分钟</span>
+            <span class="src">cn:juejin</span>
+          </span>
+        </span>
+        <span class="car">›</span>
+        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
+          data-id="2026-12-25-03" data-date="2026-12-25" data-t="我给 AI 塞了整份代码库，它却把三条消息前的约束忘了"
+          data-o="用最小上下文、可判定约束与人写验收管 AI 编码" data-hd="1">☆</button>
+      </summary>
+      <div class="det">
+        <span class="k">是什么</span>掘金 12-24 作者 ENCI 的《AI 开发范式》专栏文章：把整份代码库与全部文档一次塞进上下文，会把关键约束推到长文本中间而被淹没。文章引用两个已公开的实测现象作依据：NVIDIA（英伟达）与华盛顿大学 2023 年的 Lost in the Middle（信息放开头和结尾答得准、放中间显著变差）、Chroma 2025-07 的 context rot（上下文腐烂：输入越长性能越降，无关材料稀释关键信息），并转述 Anthropic 的「找最小一组高信号词元」原则。落地做法是三件套：材料只给目标函数、要动的文件、不能动的边界，其余靠各目录 README 让 AI 自己 grep 查；约束必须可判定——能翻成一条测试或 lint 规则，例如「只改 `app/pricing/calculator.py` 的 `calculate_order_total`、diff 不超过 50 行」「函数执行不超过 100ms」「返回值保持整数分」「已有 12 条 pytest 全绿、不许删」「不引入新依赖」；验收用例必须人写人跑，AI 自证等于没验证（引用 METR 2025-07 试验：允许用 AI 的开发者平均多花 19% 时间却仍觉得自己快了 20%），失败按「上下文没给够 / 约束没写清 / 实现偏离」三路回退。文末给出可直接运行的 `context_audit.py`（Python 标准库）：把本次喂给 AI 的文件写进 `given_files.txt`、实际打开或引用的写进 `used_files.txt`，脚本输出「给了但没引用」的噪声清单，噪声占比超过 30% 退出码 1；示例 7 个文件只引用 2 个、噪声 6 个（约 86%）退出码 1。文中还有 6 行症状→原因→解法对照表与两条四段式提示词草稿模板。
+        <span class="k">为什么值得你花时间</span>你在 DSH（DeepSeek 的智能体运行时）、Codex（OpenAI 的编码智能体）和 Claude Code 里改代码，昨天（12-24）刚看过「规范体检」脚本，今天这篇补的是输入侧：少给材料、把约束写成能自动报警的规则、验收自己跑；两个脚本可以一起挂进本地检查或 CI（持续集成，自动跑构建与测试的流程）。今天 15 分钟抄走 `context_audit.py`，拿最近一次 AI 任务写两份清单跑一遍，重点看三件事：噪声占比有没有超过 30%、约束里是否还有「尽量/适当」这类口号、验收用例是不是你亲手写的；再把四段式提示词套到手头一个小改动上。边界：Lost in the Middle、Chroma Context Rot、Anthropic 上下文工程与 METR 试验都是原文转述，未逐篇核对；METR 试验是小样本且后续信号不可靠；脚本只数文件层级噪声，数不出同一文件里哪几段是噪声，也查不了语义；本次只读原文，未运行脚本。
+        <span class="k">上手成本</span>15 分钟（抄脚本、写两份文件清单跑一次，再把四段式提示词套到一个任务上）
+        <span class="k">入口</span><a href="https://juejin.cn/post/7722742431655034906" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7722742431655034906</a>
+        <a class="more" href="detail/2026-12-25-03.html">读详情（翻译 + 要点）→</a>
+      </div>
+    </details>
+
+    <details class="row" data-fast="1" data-tool="0">
+      <summary class="hit">
+        <span class="n">04</span>
+        <span class="tt">
+          <span class="t1">从「三个网关来回切」到「一个列表随便选」——一次完整的 Codex 配置改造复盘</span>
+          <span class="t1b">把多个模型网关合并进一个模型列表的配置法</span>
+          <span class="t2">
+            <span class="chip cn">中文</span>
+            <span class="cost fast">15 分钟</span>
+            <span class="src">cn:juejin</span>
+          </span>
+        </span>
+        <span class="car">›</span>
+        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
+          data-id="2026-12-25-04" data-date="2026-12-25" data-t="从「三个网关来回切」到「一个列表随便选」——一次完整的 Codex 配置改造复盘"
+          data-o="把多个模型网关合并进一个模型列表的配置法" data-hd="1">☆</button>
+      </summary>
+      <div class="det">
+        <span class="k">是什么</span>掘金 12-24 作者 IT小辉同学记录把 Codex（OpenAI 的编码智能体）从「一个网关对应一个模型清单」改成「三个网关六个模型同列」：改造前想换模型要同时改 `model_provider`、`model_catalog_json` 和 `model` 三行并重启。两个关键认知：一是 `model_catalog_json`（模型目录）只负责列表里显示哪些模型、不负责路由，`model_provider`（模型服务商配置）全局唯一，只合并目录会让另外 5 个模型的请求全发到当前那一个网关报错；二是 `[profiles.xxx]`（可切换配置档）才是「模型 + 网关」的绑定包，目录管显示、profile 管绑定、provider 管发送。执行时发现 gateway-b 与 gateway-c 的模型 ID 完全一样（Qwen3-14B、bge-m3、bge-reranker-v2-m3、qwen3.6），处理两步：目录里给 slug（列表里展示的唯一短名）加网关后缀区分，profile 里的 `model` 写回真实 ID（带后缀会报 model not found）。在 `~/.codex` 用 PowerShell 的 `Copy-Item` 建备份被运行环境沙盒策略拒绝后，他把 `models-all.json` 放到工作区、配置里用绝对路径引用；顺手把中文网关名的乱码改回正常中文，并用不带 BOM（字节顺序标记）的 UTF-8 重写 TOML（一种配置文件格式）。改完日常用 `codex --profile model-x-large` 或桌面端下拉列表选模型；文末提醒 `experimental_bearer_token` 是明文密钥字段，生产环境应改 `env_key` 配环境变量。
+        <span class="k">为什么值得你花时间</span>你在 Codex 以及类似的编码智能体里会接多个网关和模型做对比选型，手动改三行配置再重启，会让「临时换模型问一句」的摩擦高到不想做；这篇把 provider / catalog / profile 三层分工、同名模型 slug 冲突与受保护目录写入被拒的绕法讲成了可照抄的配置骨架。今天 15 分钟读完整 TOML 骨架，把其中一个网关加进统一清单并建一个 profile 验证，重点看三件事：切换是否不再改全局默认、同名模型的 slug 与真实 ID 是否分清、密钥是否挪到环境变量而非明文配置。边界：文中网关名、模型名、密钥均已替换为示例值，6 个模型是作者环境；本次只读原文，没有改动本机 Codex 配置或实测切换；同名模型后缀只在作者示例里验证过。
+        <span class="k">上手成本</span>15 分钟（对照骨架改 `config.toml`、建统一清单与一个 profile，用 `--profile` 切一次）
+        <span class="k">入口</span><a href="https://juejin.cn/post/7722675179207426083" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7722675179207426083</a>
+        <a class="more" href="detail/2026-12-25-04.html">读详情（翻译 + 要点）→</a>
+      </div>
+    </details>
+
+    <details class="row" data-fast="1" data-tool="0">
+      <summary class="hit">
+        <span class="n">05</span>
+        <span class="tt">
+          <span class="t1">写给女儿的圣诞礼物：一棵会回应小手的极光圣诞树</span>
+          <span class="t1b">用摄像头手势操控粒子圣诞树的网页礼物</span>
+          <span class="t2">
+            <span class="chip cn">中文</span>
+            <span class="cost fast">15 分钟</span>
+            <span class="src">cn:juejin</span>
+          </span>
+        </span>
+        <span class="car">›</span>
+        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
+          data-id="2026-12-25-05" data-date="2026-12-25" data-t="写给女儿的圣诞礼物：一棵会回应小手的极光圣诞树"
+          data-o="用摄像头手势操控粒子圣诞树的网页礼物" data-hd="1">☆</button>
+      </summary>
+      <div class="det">
+        <span class="k">是什么</span>掘金 12-24 作者 Mh 做的浏览器网页礼物（在线预览 `mhrealm.top/christmas-tree/index.html`，另给源码查看页与完整复刻提示词）：Three.js（浏览器三维渲染库）渲染约 3.8 万颗粒子的圣诞树、5 条螺旋灯带、立体五角星、8 张绕树旋转的拍立得照片、流动极光与雪花/爱心雨粒子，叠 UnrealBloomPass 发光后处理；手势识别用 Google MediaPipe（谷歌的手势与视觉模型工具集）的 Hand Landmarker 模型取 21 个关键点，用指关节弯曲夹角的余弦（cos 小于 -0.35 视为伸直）与掌长归一化距离判断握拳、张开、OK 捏合、比心、单伸食指、剪刀手与张手挥动，连续多帧确认防抖；手势模型（约 7.5MB）与运行库放本地，不请求第三方 CDN（内容分发网络），摄像头画面只在浏览器本地算关键点、不上传；八音盒版《Jingle Bells》用 Web Audio（浏览器内置音频接口）振荡器合成，不需要音频文件；拒绝摄像头或加载失败时有鼠标/触屏与键盘兜底（空格切换绽放/收拢、T 换配色、F 全屏、H 隐藏界面），照片只存在当前页面内存、刷新即恢复默认。
+        <span class="k">为什么值得你花时间</span>你做画布工作流与图像/视频生成，浏览器端的手势 + 粒子 + 后处理是一套「零上传、零推理费用」的交互样本，也可直接当节日互动页或给孩子做礼物的现成脚本；文末的复刻提示词把 3D 场景、7 种手势与兜底逻辑写到了可执行粒度。今天 15 分钟打开预览页，允许摄像头后试「张手散成星云 / 握拳聚回 / 比心爱心雨 / 剪刀手下大雪」，重点看三件事：手势触发延迟与多帧防抖是否舒服、7.5MB 模型的加载与首屏时间、如果接进你的画布节点，MediaPipe 的本地手势识别能否复用。边界：这是个人作品，没有公开仓库（只给在线预览、源码查看页与提示词），未核对许可证与商用条款；3.8 万粒子、4 套配色等是作者页面自述；本次只读掘金原文并打开预览页确认标题与手势说明，没有开摄像头实测。
+        <span class="k">上手成本</span>15 分钟（打开在线预览，允许摄像头按手势表试一遍；不想开摄像头可用鼠标或键盘）
+        <span class="k">入口</span><a href="https://mhrealm.top/christmas-tree/index.html" target="_blank" rel="noopener noreferrer">https://mhrealm.top/christmas-tree/index.html</a>
+        <a class="more" href="detail/2026-12-25-05.html">读详情（翻译 + 要点）→</a>
+      </div>
+    </details>
+
+    <details class="row" data-fast="1" data-tool="0">
+      <summary class="hit">
+        <span class="n">06</span>
+        <span class="tt">
+          <span class="t1">AI 代码评审会取代人吗？Greptile CEO 谈评审的精度、召回与独立性</span>
+          <span class="t1b">给自动代码评审打分的精度、召回与独立性三项指标</span>
+          <span class="t2">
+            <span class="chip people">跟人</span>
+            <span class="cost fast">15 分钟</span>
+            <span class="src">people:latent-space</span>
+          </span>
+        </span>
+        <span class="car">›</span>
+        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
+          data-id="2026-12-25-06" data-date="2026-12-25" data-t="AI 代码评审会取代人吗？Greptile CEO 谈评审的精度、召回与独立性"
+          data-o="给自动代码评审打分的精度、召回与独立性三项指标" data-hd="1">☆</button>
+      </summary>
+      <div class="det">
+        <span class="k">是什么</span>Latent Space 12-24 发布 85 分钟访谈（文字简介、视频与字幕），对话 Greptile（一个自动评审代码合并请求的服务）联合创始人兼 CEO Daksh Gupta；文章开头说客户的机器人获得合并 PR（合并请求，Pull Request）权限早于 Greptile 自己，做产品的人清楚它会在哪些地方出错。起源是 2024 年夏伦敦一家医疗科技公司用 Greptile 的 API（程序调用接口）评审 PR，到年底评审机器人占了大部分 API 用量，随后客户把评审接回编码智能体形成「报 bug → 智能体改 → 再查」的循环，团队把它做成 Grep Loop。文章强调一组指标与代价：precision（建议里值得动手的比例）、recall（把推理档调低、让一次评审从 8 美元降到 50 美分时会漏掉哪些 bug）、independence（第二个智能体能不能抓到第一个犯的错）；还提醒「坏评论的代价」——人会翻白眼跳过挑刺，智能体会认真重写本来能跑的代码。文内提到 Greptile 已发布 v6，在其自建 Validation Bench（验证基准）上，1 美元档 Base 评审自报抓到 69.8% 的严重与关键 bug；章节覆盖代码评审验证、精度与成本、代码库上下文、语义缓存、自建还是采购、推理采购、定价与自动合并、作者意图、软件工厂、安全检查与智能体团队等。
+        <span class="k">为什么值得你花时间</span>你在 Gitea（自建代码托管）上跑 wayfinder，编码智能体写代码越来越快，评审成了瓶颈；这篇把「AI 评审好不好」从感觉换成可比较的三项指标：建议值不值得动手、降成本后漏了什么、第二个评审能不能抓住第一个的错，并提醒坏评论会把能跑的代码改坏。今天 15 分钟读文字简介并挑两三个章节（例如 08:11 精度与成本、37:40 代码库上下文、58:51 定价与自动合并），拿手头一次智能体评审记录核一遍：哪些建议你会动手、哪些是噪音、有没有让第二个智能体复核。边界：这是 85 分钟播客（音频访谈）的文字简介与视频，不是产品实测；69.8% 是 Greptile 在自家 Validation Bench 上自报的数字，不是独立评测；访谈由 GiveDirectly 赞助；本次只读简介与章节目录，没有听完整音频或注册 Greptile 试用。
+        <span class="k">上手成本</span>15 分钟（读简介与两三个章节，用三项指标回看一次现有评审记录）
+        <span class="k">入口</span><a href="https://latent.space/p/greptile/" target="_blank" rel="noopener noreferrer">https://latent.space/p/greptile/</a>
+        <a class="more" href="detail/2026-12-25-06.html">读详情（翻译 + 要点）→</a>
+      </div>
+    </details>
+  <div class="empty" id="empty" style="display:none">这个筛选下没有条目。</div>
+  
+  
+  
+  <div class="fold">还有 2 条：①【**知情**】**火山引擎 AI 视频云四大产品**：InfoQ 12-24 报道 2026 火山引擎 FORCE 大会多模态 AI 应用论坛，视频云负责人梁建把 AI 视频云归纳为 AI MediaKit（媒体处理与生产）、GenLive（生成式直播，首期接自研模型「流光见影」，抖音直播已用观众送礼触发主播实时换装）、Real-time Multimodal（实时多模态平台，传输层引入 MoQ（Media over QUIC，面向实时媒体的新传输协议））与 IGA（智能全球加速）四项，并称能力已封装为 API、SDK（给开发者调用服务的工具包）、MCP（模型上下文协议，让智能体调用外部工具的标准接口）、Skill（技能包）与 Plugin（插件）供模型与智能体调用；文中引 IDC（市场研究机构）《中国 AI 视频云市场份额，2025》：2025 年智能媒体生产与处理市场 7.83 亿元、同比 +427.0%，实时互动市场 1.55 亿元、同比 +223.0%；今天只有大会稿与直播回放，没有可直接试用的接口页或仓库，下周用不上但值得知道视频云正在按 Agent 调用重构（https://www.infoq.cn/article/Il2JDxUoMkVl9rtV8swV）。② **方法溢出 · 内容主编的五层 AI 工作法**：InfoQ 12-24 极客邦自家案例，InfoQ 内容业务负责人（化名 Steven）按「输入、处理、控制、反馈、接入」五层搭个人 AI 工作架构——本地知识库存审稿偏好、选题框架、采访方法与半成品；三套工具分工并留产能备份；把老手经验封成近十套技能包（责任编辑审稿六维打分、深度采访提纲、按新闻价值五要素打分的选题策划、七步任务接收法），核心上限 10 个以防规矩打架；每天夜里自动做六维复盘；用长期开机设备做中转；他称平均来回沟通从 3.4 轮降到 1.7 轮，每天自动推 10–15 条选题已稳定两周以上，客户方案从 3–5 天缩到不到 1 天；没有公开技能包或仓库入口，所以降级折叠（https://www.infoq.cn/article/I3bSOeehIV0fRuf57fOF）。</div>
+  <div class="foot">
+    <b>每源今日条数</b><br>✅ hf-org:deepseek-ai 3（2 条 seen） · ✅ hf-org:Qwen 3（1 条 seen） · ✅ hf-org:zai-org 3 · ✅ hf-org:MiniMaxAI 3（2 条 seen） · ✅ hf-org:moonshotai 3（2 条 seen） · ✅ vendor:openai 15（2 条 seen） · ✅ vendor:deepmind 10（2 条 seen） · ✅ vendor:mistral 10（3 条 seen） · ✅ skills:trending 0（今天 0 条，非失败） · ✅ repo:anthropics/claude-code 3 · ✅ repo:openai/codex 3 · ✅ repo:google-gemini/gemini-cli 3 · ✅ repo:github/spec-kit 3 · ✅ repo:sst/opencode 3 · ✅ repo:modelcontextprotocol/servers 3 · ✅ repo:mattpocock/skills 3 · ✅ repo:deepseek-ai/deepseek-harness 3 · ✅ commit:deepseek-ai/deepseek-harness 6 · ✅ docs:deepseek-api 0（今天没变化，非死源） · ✅ hn:show 12（3 条 seen） · ✅ hf:spaces-trending 20（4 条 seen） · ✅ people:simonwillison 12（1 条 seen） · ✅ hn:stories 10（3 条 seen） · ✅ cn:juejin 10（正文 01、02、03、04、05） · ✅ cn:sspai 10 · ✅ cn:qbitai 10 · ✅ cn:infoq 10（折叠 ①、②） · ❌ market:hxc 0（失败：行情缺 4/15 只（251.HXC、100.NDX、100.HSI、124.HSTECH），拒绝输出残缺快照；中概股整节不出现） · ✅ market:verify 0（没有预判账本） · ✅ people:latent-space 6（1 条 seen；正文 06） · ✅ people:interconnects 6（1 条 seen） · ✅ people:hf-blog 8（1 条 seen） · ✅ people:import-ai 5 · ✅ people:baoyu 5 · ✅ people:one-useful-thing 5 · ❌ people:xhs-财富拾贝 0（失败：页面里没有 `__INITIAL_STATE__`（可能被风控拦了）；财富拾贝整节不出现）
+    <details class="rej"><summary>被过滤器砍掉的 29 条（信任雷达的依据）</summary>
+        <div class="rejrow"><span class="t">3 条（2 条 seen）</span><span class="r">2 条 seen（DeepSeek-V4.1-Flash-1214、V4.1-Flash）；V4.1-Flash-1017 是 10-17 旧版</span></div><div class="rejrow"><span class="t">3 条（1 条 seen）</span><span class="r">1 条 seen（Qwen4-35B-A3B）；Qwen4-35B-A3B-FP8 是已评模型的 8 位浮点（FP8）精度变体；Qwen-Image-2.1-Turbo 是 10-09 旧版</span></div><div class="rejrow"><span class="t">3 条</span><span class="r">GLM-5.4 11-25 已评；GLM-5.4-BF16 与 GLM-5.4-FP8 是 16 位/8 位浮点精度变体</span></div><div class="rejrow"><span class="t">3 条（2 条 seen）</span><span class="r">2 条 seen（MiniMax-H3-Image-PE、H3-Image）；MiniMax-M3.1-Flash 是 10-17 旧版</span></div><div class="rejrow"><span class="t">3 条（2 条 seen）</span><span class="r">2 条 seen（Kimi-K3.1-Pro、Kimi-K3）；Kimi-K2.7-Code 是 06-11 旧版</span></div><div class="rejrow"><span class="t">15 条（2 条 seen）</span><span class="r">2 条 seen（Intelligent UI、GPT-Live-1.2）；Animating worlds 是 GPT-Ada 后续预览、仅 Voyager 定向开放、无公开入口；其余金融服务、安全案例、加拿大办公室、Voyager 计划、GPT-Ada 物理与游戏案例、Hebbia 与 Qodo 客户案例、GPT-6.2 Cyber（网络安全垂类、Daybreak Red 早鸟）、人工监督研究、Marketing 插件等，无 AIGC（用 AI 生成内容）内容平台可执行入口或与本业距离远</span></div><div class="rejrow"><span class="t">10 条（2 条 seen）</span><span class="r">2 条 seen（实时安全监督、Nano Banana 3）；其余 Gemini Live 1 与 Duplex 1、Titanium、Lyria 4、Gemini 4 科研、Decision 2、电网、转写、AlphaFold Kinome 等往期已评或旧发布、垂直方向</span></div><div class="rejrow"><span class="t">10 条（3 条 seen）</span><span class="r">3 条 seen；Discovery 是科研团队公告与既有模型基准（Mistral 5 12-18 已评）；Crash Dynamics、Keyrings 与 TextOrca 为垂直或论文研究；内容溯源、GLM-5.4 上 Mistral Cloud、Voxtral Transcribe 3、Le Chonk 与 Studio 为旧闻或分发消息</span></div><div class="rejrow"><span class="t">0 条</span><span class="r">今天 0 条（非失败）</span></div><div class="rejrow"><span class="t">24 条（8 个仓库各 3 条）</span><span class="r">claude-code v2.1.358/357/356、codex 0.181.0-alpha.20/19/18、gemini-cli 0.76.0-nightly ×2 与 0.75.0-preview.1、spec-kit 1.5.1/1.5.0/1.4.9、opencode-native 0.1.0-preview.9/8 与 v2.6.7、MCP（模型上下文协议，让智能体调用外部工具的标准接口）servers v2.9.0/2.8.0/2.7.0、mattpocock/skills v1.3.2/1.3.1/1.3.0、DSH（DeepSeek 的智能体运行时）v0.4.0-alpha.1 与 v0.3.0-rc.5/rc.4，全是版本号、nightly（每夜构建）、RC（候选发布版）、alpha（内部测试版）、preview（预览版）流水</span></div><div class="rejrow"><span class="t">6 条</span><span class="r">发布同步、Session 格式参考计数、输出上限估算修复、菜单状态样式、插件恢复测试、辅助模型下拉菜单等提交流水</span></div><div class="rejrow"><span class="t">0 条</span><span class="r">今天 0 条（没有新文档变化，非死源）</span></div><div class="rejrow"><span class="t">12 条（3 条 seen）</span><span class="r">3 条 seen（chonk.cpp 推理引擎、MesmerTools 文本转语音、Supergif）；Inferrax 是 12-24 正文 04（今天以 inferrex URL 重复出现，URL 与昨天不同但为同一 HN 候选）；其余为 HN 情绪追踪页（无仓库/入口）、浏览器兔子洞、EU 股价 API（金融数据）、Berlin Wall 3D（个人展示）、PirateContextProtocol（给网页大模型读写权限的协议，与 AIGC 入口距离远）、ESP-DECT 与 51 条退订链接（硬件与消费清单）</span></div><div class="rejrow"><span class="t">20 条（4 条 seen）</span><span class="r">4 条 seen（Local LLM Leaderboard、harness-leaderboard、ACE-Music-V1-Flash、diffusers.js）；其余为旧模型与旧 demo（Wan2.2 复刻、MiniMax H3-Image、smol-training-playbook、Qwen-Image-Edit 与 Custom LoRA（轻量风格权重）等）、换脸与 NSFW（不适宜工作场合）内容、机器人/三维研究（ActionMeshV2、Ora）、Songpress Studio（12-16 已判与 Mureka 重复）、社区实验页（Myspace、pi-H3 等），无新可执行入口或与本业距离远</span></div><div class="rejrow"><span class="t">12 条（1 条 seen）</span><span class="r">1 条 seen（Claude 5.6）；Datasette Advent Day 20–24 教程（Day 24 是 dbshare.town 分享 SQLite 数据库）、datasette-export-database 0.3a3、llm-anthropic 0.32、asgi-gzip 0.4、safehttpx 研究及两条引语（Boris Cherny、Artificial Analysis），与 AIGC 开发入口距离远或为版本/观点</span></div><div class="rejrow"><span class="t">10 条（3 条 seen）</span><span class="r">3 条 seen（MITNC-1.0、Claude 5.6 发布、Opus 5.6 数据保留）；其余为 Claude XSS 审计、Tell HN「Claude is stopping my everything」、Ask HN 迁移与是否停用、Don't pay Claude API rates、Claude 5.6 取消保证 JSON 输出（12-23 折叠行 ③ 同事件，今天掘金同题文章也不重复）、Anthropic 拦截预训练等讨论/观点/同事件</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">正文 01（Canvas/PSD 偏色与黑边）、02（NOCA 跑通）、03（上下文体检）、04（Codex 配置改造）、05（极光圣诞树）；其余 5 条：Kimi K3.2 Flash 是 12-22 正文 04 已评的同一发布；NVIDIA NOCA 与 Agentic RL 的 REA 拆解与正文 02 同一项目、无新增可执行入口；Claude 5.6 JSON 输出不再保证合法是 12-23 折叠行 ③ 同事件（附自测脚本仍不重复占席）；OpenFeign 首次调用调优是 Java 后端性能、与 AIGC 内容平台无关；失业半月谈是个人随笔</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">养老计划、蓝光碟入门、AI「神迹」感想、派早报、年度计划、东芝 Portege 怀旧、iPhone Duo、社区速递、lil babel 等，无 AIGC 开发入口</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">海信 E8T 发布、AI 新药结构预测、科研 Personal Agent Fili、特斯拉 Cybercab、Claude Code 之父长文、OpenAI 算法专家具身创业、谷歌复盘 Gemini、WPS 年终汇报、智能体接手用例编写、百度百舸具身基础设施，均为硬件/科学/机器人/观点/厂商稿，无可执行 AIGC 入口</span></div><div class="rejrow"><span class="t">8 条</span><span class="r">折叠 ①（火山引擎 AI 视频云）、②（内容主编五层 AI 工作法）；其余 8 条：MDC 摩尔线程、2027 组织形态、刘知远预判、智能组织重建、IoT 终端、ToB 售前 Skills 案例（无公开技能包与仓库）、企业 AI 落地、极客邦参编国标，均为基础设施/观点/推广或无公开入口</span></div><div class="rejrow"><span class="t">0 条</span><span class="r">失败：行情缺 4/15 只（251.HXC、100.NDX、100.HSI、124.HSTECH），拒绝输出残缺快照；中概股整节不出现</span></div><div class="rejrow"><span class="t">0 条</span><span class="r">没有预判账本；预判回看整节不出现</span></div><div class="rejrow"><span class="t">5 条（1 条 seen）</span><span class="r">1 条 seen（OpenAI 持续模式访谈）；正文 06（Greptile 访谈）；其余 AINews Agent Oversight、AINews $100M 企业数据市场、AINews Claude Opus 与 Sonnet 5.6、YC 访谈，无新可执行入口</span></div><div class="rejrow"><span class="t">6 条（1 条 seen）</span><span class="r">1 条 seen（Anthropic 限制开放科学）；Hugging Face 下载量观点、Latest open artifacts #26、新人 ML（机器学习）建议、RSI（递归自我改进）人为因素、播客 #21，无新可执行入口</span></div><div class="rejrow"><span class="t">8 条（1 条 seen）</span><span class="r">1 条 seen（LFM3-DFlash2）；NVIDIA Microduck（机器人仿真）、Qwen4 harness adapters（12-19 正文 04 已评）、Molmo 3 的 vLLM（大模型推理框架）分割/指向、Granite Switch 4.1.2（旧系列迭代）、Mapping AI Evaluation（报告）、SmolSwarm（12-18 正文 07 已评）、Hugging Face Memo Series（安全政策）</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">11–12 月通讯与观点，无新可执行入口</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">08–10 月旧文（NotebookLM 视频总结构建流程、GPT 6 Astra 桃花源记、电商 AI 智能体解剖、AI 原生思维、Warp 自我进化），无新入口</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">Machines I Built in My Sleep（Opus 5.6 评论，12-22 正文 03 同事件）与 4 条 09–11 月观点文，无新可执行入口</span></div><div class="rejrow"><span class="t">0 条</span><span class="r">失败：页面里没有 `__INITIAL_STATE__`（可能被风控拦了）；财富拾贝整节不出现</span></div>
+      </details>
+  </div>
+</div>
+<script>
+var THEME_ORDER=['auto','light','dark'];
+var THEME_LABEL={auto:'◐ 自动',light:'☀ 亮',dark:'☾ 暗'};
+function themeMode(){try{var m=localStorage.getItem('radar.theme');return THEME_ORDER.indexOf(m)>=0?m:'auto'}catch(e){return 'auto'}}
+function themeApply(){
+  var m=themeMode();
+  var dark=(m==='dark')||(m==='auto'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+  var b=document.getElementById('themebtn');
+  if(b){
+    b.textContent=THEME_LABEL[m];   /* 显示的是**当前**状态，不是"点了会变成什么" */
+    b.title='主题：'+(m==='auto'?'跟随系统':(m==='dark'?'暗色':'亮色'))+'（点击切换）';
+  }
+}
+function themeWire(){
+  var b=document.getElementById('themebtn');
+  if(b)b.addEventListener('click',function(){
+    var i=THEME_ORDER.indexOf(themeMode());
+    var next=THEME_ORDER[(i+1)%THEME_ORDER.length];
+    try{localStorage.setItem('radar.theme',next)}catch(e){}
+    themeApply();
+  });
+  /* 停在"自动"时，系统换了主题要跟着换（不用刷新页面） */
+  if(window.matchMedia){
+    var mq=window.matchMedia('(prefers-color-scheme: dark)');
+    var h=function(){if(themeMode()==='auto')themeApply()};
+    if(mq.addEventListener)mq.addEventListener('change',h);else if(mq.addListener)mq.addListener(h);
+  }
+  themeApply();
+}
+
+function favOK(){try{localStorage.setItem('radar.probe','1');localStorage.removeItem('radar.probe');return true}catch(e){return false}}
+var FAV_ON=favOK();
+function favEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function favAll(){if(!FAV_ON)return[];try{var a=JSON.parse(localStorage.getItem('radar.fav.v1')||'[]');return a instanceof Array?a:[]}catch(e){return[]}}
+function favSave(a){if(!FAV_ON)return;try{localStorage.setItem('radar.fav.v1',JSON.stringify(a))}catch(e){}}
+function favToggle(o){
+  var a=favAll(),i=-1,k;
+  for(k=0;k<a.length;k++){if(a[k].id===o.id){i=k;break}}
+  if(i>=0){a.splice(i,1)}else{a.unshift({id:o.id,date:o.date,t:o.t,o:o.o,hd:o.hd,ts:Date.now()})}
+  favSave(a);return i<0;
+}
+/* 相对路径，所以本机 file:// 打开和线上 Pages 打开都能点 */
+function favURL(x){return location.pathname.replace(/[^/]*$/,'')+(x.hd?'detail/'+x.id+'.html':x.date+'.html')}
+function favPaint(){
+  var a=favAll(),ids={},k;
+  for(k=0;k<a.length;k++){ids[a[k].id]=1}
+  document.querySelectorAll('.star').forEach(function(b){
+    var on=!!ids[b.dataset.id];
+    b.setAttribute('aria-pressed',on?'true':'false');
+    b.textContent=on?'★':'☆';
+    b.title=on?'取消收藏':'收藏这一条';
+    var row=b.closest('.row');
+    if(row)row.classList.toggle('fav',on);
+  });
+  var n=document.getElementById('favn');if(n)n.textContent=String(a.length);
+  var c=document.getElementById('favcnt');if(c)c.textContent=String(a.length);
+  var box=document.getElementById('favbox');
+  if(box)box.style.display=a.length?'':'none';   /* 一条收藏都没有时，别在页面上挂个空盒子 */
+  var list=document.getElementById('favlist');
+  if(list){
+    var h='';
+    for(k=0;k<a.length;k++){
+      var x=a[k];
+      h+='<div class="favrow"><a class="favt" href="'+favURL(x)+'">'+favEsc(x.t)+'</a>'
+       +'<div class="favo">'+favEsc(x.o)+'</div>'
+       +'<div class="favm"><span class="favd">'+favEsc(x.date)+'</span>'
+       +'<button class="favrm" type="button" data-id="'+favEsc(x.id)+'">移除</button></div></div>';
+    }
+    list.innerHTML=h;
+  }
+}
+function favWire(){
+  if(!FAV_ON){
+    /* 浏览器不给存（Safari 打开 file:// 就是这样）→ 干脆不显示星标，免得点了没反应 */
+    document.querySelectorAll('.star').forEach(function(b){b.style.display='none'});
+    return;
+  }
+  document.querySelectorAll('.star').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();   /* 关键：点星只收藏，不展开这一条 */
+      favToggle({id:b.dataset.id,date:b.dataset.date,t:b.dataset.t,o:b.dataset.o,hd:b.dataset.hd==='1'});
+      favPaint();
+      if(typeof afterFav==='function')afterFav();
+    });
+  });
+  var box=document.getElementById('favbox');
+  if(box)box.addEventListener('click',function(e){
+    var rm=e.target.closest('.favrm');
+    if(!rm)return;
+    e.preventDefault();
+    favSave(favAll().filter(function(x){return x.id!==rm.dataset.id}));
+    favPaint();
+    if(typeof afterFav==='function')afterFav();
+  });
+  var cp=document.getElementById('favcopy');
+  if(cp)cp.addEventListener('click',function(){
+    var a=favAll(),lines=[],k;
+    for(k=0;k<a.length;k++)lines.push('- '+a[k].date+' · '+a[k].t+' — '+location.origin+favURL(a[k]));
+    var txt=lines.join(String.fromCharCode(10));
+    var done=function(ok){cp.textContent=ok?'已复制':'复制失败，请长按选择';setTimeout(function(){cp.textContent='复制清单'},1800)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(false)});
+    }else{
+      var ta=document.createElement('textarea');ta.value=txt;
+      ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+      var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+      document.body.removeChild(ta);done(ok);
+    }
+  });
+  favPaint();
+}
+
+var f='all';
+var rows=[].slice.call(document.querySelectorAll('.row'));
+var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+// 手风琴：任何时候只留一条展开，点开新的、旧的那条自动合上。
+// 不这么做的话八条能全开着 = 整份简报被摊平，"先扫再展开"的分诊就白做了。
+rows.forEach(function(r){
+  r.addEventListener('toggle',function(){
+    if(!r.open) return;
+    rows.forEach(function(o){ if(o!==r&&o.open) o.open=false; });
+    // 刚合上的那条如果在本条上方，页面会整体上移、把本条顶出视口 —— 拉回来
+    if(r.getBoundingClientRect().top<8){
+      r.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});
+    }
+  });
+});
+
+function apply(){
+  var shown=0;
+  rows.forEach(function(r){
+    var ok = f==='all' || (f==='fast'&&r.dataset.fast==='1') || (f==='tool'&&r.dataset.tool==='1')
+      || (f==='fav'&&r.classList.contains('fav'));
+    r.style.display = ok ? '' : 'none';
+    if(ok) shown++;
+    // 被筛掉时顺手合上：留着它"开着"没意义，切回来还会自己弹开
+    else if(r.open) r.open=false;
+  });
+  document.getElementById('cnt').textContent='显示 '+shown+' / '+rows.length+' 条';
+  document.getElementById('empty').style.display = shown ? 'none' : '';
+  document.querySelectorAll('.seg').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.f===f)); });
+}
+document.querySelectorAll('.seg').forEach(function(b){ b.addEventListener('click',function(){ f=b.dataset.f; apply(); }); });
+/* 收藏变了要重算筛选：正在看「★ 收藏」时取消收藏，那一条得当场消失 */
+function afterFav(){ apply(); }
+themeWire();
+favWire();
+apply();
+</script>
+</body></html>
