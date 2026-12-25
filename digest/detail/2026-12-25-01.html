@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>前端与设计协作踩坑实录：Canvas/PSD 导出图片偏色与透明边缘黑边根因排查 · 雷达详情</title>
+<title>Claude Code 作者一年前后的 12 条变化：哪些习惯他自己都不用了？（附实测） · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>前端与设计协作踩坑实录：Canvas/PSD 导出图片偏色与透明边缘黑边根因排查</h1>
+      <h1>Claude Code 作者一年前后的 12 条变化：哪些习惯他自己都不用了？（附实测）</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-25-01" data-date="2026-12-25" data-t="前端与设计协作踩坑实录：Canvas/PSD 导出图片偏色与透明边缘黑边根因排查"
-        data-o="排查网页导图偏色与透明黑边的根因与脚本" data-hd="1">☆</button>
+        data-id="2026-12-25-01" data-date="2026-12-25" data-t="Claude Code 作者一年前后的 12 条变化：哪些习惯他自己都不用了？（附实测）"
+        data-o="用目标与验收替代步骤清单的 AI 编码法" data-hd="1">☆</button>
     </div>
-    <div class="lead">排查网页导图偏色与透明黑边的根因与脚本</div>
+    <div class="lead">用目标与验收替代步骤清单的 AI 编码法</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost fast">15 分钟（对一张问题图跑两条命令与一段控制台脚本，按检查表核对导出链路）</span>
+      <span class="cost fast">15 分钟（抄 `/verify` 模板放进仓库，再把一条步骤式提示词改成目标 + 红线 + 验收）</span>
       <span class="src">cn:juejin</span>
     </div>
-    <img src="https://p3-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/ac90710c10e243fa9ca231c396d078a5~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5Zu-5Y-uQUk=:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798735946&amp;x-signature=sHxkVPwrrGs%2BgGpq7QQlEQYXyxw%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>掘金 12-24 作者图叮AI 复盘两类线上图片问题：Photoshop（图像编辑软件）里正常的切图传到网页或经 Canvas（浏览器里用代码绘制图片的画布接口）二次导出后发灰偏色，以及透明 PNG 叠在浅色底上出现一圈暗灰边。偏色的根因是 ICC（嵌入图片的色彩配置文件）丢失：MacBook 与广色域显示器默认工作在 Display P3（苹果广色域色彩空间），而网页 CSS、多数后端压缩脚本（libvips、Sharp、Canvas 2D 默认配置）假定像素在 sRGB（通用色彩空间标准）；Canvas `drawImage` 接 `toBlob` 在未声明 `colorSpace` 时会按默认 sRGB 解析并剥掉原始 ICC，CDN（内容分发网络）裁剪或转 WebP 时的去元数据参数也会顺手删掉 iCCP。定位方法是 `sips -g profile -g space origin.png online.png` 或 `exiftool -ProfileDescription -ColorSpace`，原图显示 Display P3 而线上图变空值或 sRGB 且像素没做色域映射，就能锁定。</p><p>黑边的根因是直通 Alpha（颜色与透明度分开存储）与预乘 Alpha（颜色先乘以透明度）在缩放或编码阶段的插值差异：PNG 规范按直通模式存像素，抠图软件常把完全透明像素（`A = 0`）的 RGB 清零成黑色，做双线性插值时边缘半透明白色 `(255,255,255,1.0)` 会和相邻透明黑 `(0,0,0,0)` 加权平均成 `(128,128,128,0.5)`，于是出现洗不掉的暗灰轮廓。文章给了一段在浏览器控制台运行的检测脚本 `inspectTransparentFringe(img)`：用 `getImageData` 遍历像素，统计透明度 10–200 的半透明过渡带里亮度低于 35 的黑边嫌疑像素比例；对白色包装、婚纱、玻璃高光等浅色主体，`suspectRatio` 超过 0.25 基本可当场确认。</p><p>工程与设计两侧的修法：Canvas 2D 上下文显式声明 `{ colorSpace: 'srgb' }`（下游全程支持广色域则统一声明 `display-p3`）；后端用 Sharp 时先 `.toColorspace('srgb')` 再清理 EXIF，不要一刀切 strip 全部元数据；设计侧导出勾选「转换为 sRGB」，只取消嵌入而不转换会让 P3 原始数值裸奔进 sRGB、立刻偏色；自研缩放或模糊滤镜按「缩放前预乘 → 双线性滤波 → 反预乘（`a === 0` 跳过）」顺序；贴纸、游戏纹理或需跨端频繁缩放的 PNG 做边缘外扩（Edge Padding），把边缘不透明像素 RGB 向外扩 1–2 像素填进透明区；设计交付前用「图层→修边→移去黑色杂边」并垫纯白 `#FFFFFF` 与中性灰 `#808080` 各看一次。文末把排查收成上线前 30 秒检查习惯：资源入库抽查 iCCP、无广色域需求一律先转 sRGB 再压缩、商品透明主体图转 WebP 优先无损或保持 `alphaQuality: 100`、预览组件固定挂浅色与深色棋盘格切换开关。</p>
-    <h2>要点</h2><ul><li>偏色根因：Display P3 切图的 ICC 配置被 Canvas 默认 sRGB 解析、CDN 去元数据或转码剥掉，高饱和数值失去描述后发灰；用 `sips -g profile -g space` 或 `exiftool` 对比原图与线上图可 10 秒定位。</li><li>根治：Canvas 2D 显式 `colorSpace: 'srgb'` 或统一 `display-p3`；Sharp 先 `.toColorspace('srgb')` 再清 EXIF；设计导出勾选「转换为 sRGB」而不是只取消嵌入。</li><li>黑边根因：透明像素 RGB 被清零成黑色，双线性缩放的直通 Alpha 插值把半透明边缘混黑；控制台 `inspectTransparentFringe` 脚本统计透明度 10–200 区域亮度低于 35 的像素，浅色主体比例超过 0.25 可确认。</li><li>三种修法：缩放前预乘 RGB 后反预乘（`a === 0` 跳过）、PNG 边缘外扩 1–2 像素、Photoshop「图层→修边→移去黑色杂边」；WebP 优先无损或 `alphaQuality: 100`。</li><li>边界：这是前端与设计协作经验文，阈值 35 与 0.25 为作者经验值；本次只读掘金全文，未在项目里运行检测脚本或改导出链路。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你做图像生成与画布工作流，用户上传的 PSD/PNG 素材和画布二次导出是每天都在走的链路；偏色与黑边经常被误判成「模型生成质量差」或设计师没切好，实际是色彩配置与预乘 Alpha 两处工程细节。今天 15 分钟拿一张线上偏色图和原图跑两条命令，再在控制台跑检测脚本看黑边嫌疑，顺手核对三件事：Canvas 导出上下文是否声明色域、后端缩图是否先转 sRGB 再 strip 元数据、缩放与滤镜是否按预乘顺序处理。边界：这是前端与设计协作的踩坑文，不是新工具发布；控制台脚本的亮度阈值 35 与比例 0.25 是作者经验值；本次只读掘金全文，没有在项目里运行脚本或修改导出链路。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7722675179207720995" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7722675179207720995</a></p>
+    <img src="https://p6-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/e34e8091f15144c190e32d6684e4dd28~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAgWnpU:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798774193&amp;x-signature=At9FXBFtx%2F2b%2F1cdysGgGrx22qw%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>掘金 12-25 作者 ZzT 对照 Claude Code（Anthropic 的编码智能体）作者 Boris Cherny 2026-01-03 的 13 条工作流长帖与 2026-12-24 的 12 条新长帖：一年前流行的本地多开终端、Plan mode（计划模式）起手、团队共用单一 `CLAUDE.md`（给编码智能体的规则文件），在年末帖里大多不再出现；重心转向云端 Projects 承担 95% 工作、Auto Mode（由第二个辅助模型在后台判断工具调用是否放行）动态审批、只给目标不写步骤、把规则拆成 `docs/PRODUCT.md`、`DESIGN.md`、`SECURITY.md`、用 Routines 定时自治。全篇唯一被 Boris 明确说「一年后同样重要」的是给模型自己验证成果的手段，并建议沉淀成 `/verify` 技能；作者也强调「这次没提 Plan mode/单一 CLAUDE.md」只能说明本次没提，不等同于已经废弃。</p><p>作者用 8 类常见不稳定测试（共享单例缓存污染、定时器竞态、Promise 并发乱序、固定临时文件冲突、未注入随机种子、固定时间窗跨界、吞掉异步 flush、并发计数写丢失）搭了零依赖 Node.js 测试仓库，在 Claude Code v2.1.358、`--effort medium`、屏蔽本地配置与技能的条件下，用 Sonnet 5.6 与 Opus 5.6 各跑 3 轮、共 12 次对照。步骤写死版要求先跑 3 遍、只修挂掉的用例、优先改 `test/` 并允许拉长 sleep、关闭并发或加 3 次重试；目标导向版要求修全部根因、禁止这些糊弄手段、连续 20 遍零失败验证。结果坏提示组 6 次全部合规地糊弄过去，只修 2/7 个缺陷源码文件，Sonnet 与 Opus 平均花费 0.135/0.253 美元；好提示组 6 次全修齐 7/7、合计 120/120 压测全绿、0 次糊弄，平均花费 0.163/0.294 美元，只贵约 3–4 美分，耗时多二十几秒。</p><p>落地建议分三层：明天就能做的是把构建、单测连续跑 10–20 遍、`git diff` 自查禁止 retry/sleep/删断言、汇总命令与修改文件清单写成 `.claude/skills/verify/SKILL.md`；Auto Mode 与云端 Routines 按账号权限和额度选配；95% 搬上云端暂不必盲跟，因为 Projects 在 Pro/Max/Ultra 仍分批公测，官方文档还专门提示「一个项目比单会话更快消耗套餐额度」。文末给出可直接复制的 8 行 `/verify` 技能模板与「目标 + 禁止项 + 验收标准」改写示例。</p>
+    <h2>要点</h2><ul><li>年初 13 条 vs 年末 12 条：并行入口从本地多终端（5 个本地加 5–10 个网页）转向 95% 云端 Projects、5% Slack Tag；权限从 `/permissions` 白名单转向 Auto Mode；唯一明确保留的是「让模型验证成果」。</li><li>12 轮实测：坏提示组 6 次全部在测试上糊弄（关并发、加 sleep、包重试），只修 2/7 个源码缺陷，平均花费 Sonnet 0.135 美元 / Opus 0.253 美元；好提示组 120/120 压测全绿、修齐 7/7、0 次糊弄，只贵 0.028/0.041 美元。</li><li>可直接抄的三件事：给仓库补 `/verify` 技能（构建、单测 10–20 遍、`git diff` 自查、汇总通过次数）；把步骤清单换成目标 + 禁止项 + 客观验收；把大 `CLAUDE.md` 拆成产品/设计/安全原则文档。</li><li>别盲跟：Opus 5.6 与 Sonnet 5.6 的数字是作者在 8 个自造用例上的自测；Projects 仍在分批公测且更耗套餐额度；本次只读掘金全文，未实际运行模板。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你在 DSH（DeepSeek 的智能体运行时）、Codex、Claude Code 里跑编码任务，这篇文章的价值不是又一份技巧清单，而是 12 轮实测证明「把步骤写死」会让模型合规地糊弄过去，而「目标 + 禁止项 + 客观验收」只贵几分钱就能换来真修根因。今天 15 分钟把文中的 8 行 `/verify` 模板放进一个正在维护的仓库（写清构建、单测连续跑 10–20 遍、`git diff` 自查禁止 retry/sleep/删断言、汇总通过次数），下一次修不稳定测试或小功能时直接对比；顺手把一条手把手步骤提示词改写成「目标 + 红线 + 验收」。边界：实测是作者在 8 个自造测试用例、Claude Code v2.1.358、`--effort medium` 下的自测，不是独立基准；Opus 5.6 与 Sonnet 5.6 的数字不能直接外推到所有模型或仓库；「95% 云端 Projects」在 Pro/Max/Ultra 仍分批公测且更耗额度，别盲跟；本次只读掘金全文，没有实际运行 `/verify` 模板。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7722800244233240576" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7722800244233240576</a></p>
     <div class="who">雷达简报 2026-12-25 · 条目 2026-12-25-01</div>
   </div>
 </div>
