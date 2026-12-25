@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>不接模型，我把 NVIDIA 开源的 computer-use agent 跑通了：它的安全控制全在模型外面 · 雷达详情</title>
+<title>只读 SQL 接进 Agent，8 万字符进了上下文 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>不接模型，我把 NVIDIA 开源的 computer-use agent 跑通了：它的安全控制全在模型外面</h1>
+      <h1>只读 SQL 接进 Agent，8 万字符进了上下文</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-25-02" data-date="2026-12-25" data-t="不接模型，我把 NVIDIA 开源的 computer-use agent 跑通了：它的安全控制全在模型外面"
-        data-o="把模型拿掉也能跑通的电脑操作智能体控制链路" data-hd="1">☆</button>
+        data-id="2026-12-25-02" data-date="2026-12-25" data-t="只读 SQL 接进 Agent，8 万字符进了上下文"
+        data-o="给只读 SQL 工具加引擎白名单、预算与脱敏" data-hd="1">☆</button>
     </div>
-    <div class="lead">把模型拿掉也能跑通的电脑操作智能体控制链路</div>
+    <div class="lead">给只读 SQL 工具加引擎白名单、预算与脱敏</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost slow">1 小时（按 Lite 指南起 Terminal 控制器、发命令并检查审计库，无模型也能跑）</span>
+      <span class="cost fast">15 分钟（抄两段标准库代码，按 7 条语句清单验收表/列/函数白名单、预算与脱敏）</span>
       <span class="src">cn:juejin</span>
     </div>
     
-    <h2>摘要 · 译自原文</h2><p>掘金 12-24 作者 Flynt 记录在无桌面、无 GPU（图形处理器）的普通 Linux 容器里，用 Lite 模式（不接模型的轻量模式）跑通 NVIDIA Labs 开源的 NOCA（NVIDIA Open Computer Agent，Apache-2.0 许可，一种宽松开源许可证；论文 arXiv 2612.29645，12-17 放论文、12-18 发博客、12-19 官宣，作者称 GitHub 单日涨 2957 星）。官方架构主张是「模型负责提议动作，决定动作能不能执行的是模型外面的运行时代码」，配套博客讲五项控制（分离权限、观察绑定、对账而非重放、精确审批、证据门控）怎么把 computer-use agent（能直接操作电脑界面、浏览器与命令行的智能体）限制在授权范围内。仓库分三块：Go（一种系统编程语言）写的 CLI（命令行工具，编排虚拟机与沙箱）、Python（一种脚本语言）写的 agent（基于 Pydantic AI，分规划、执行、评估三角色）以及 Computer/Browser/Terminal 三个独立 FastAPI 控制器（走 HTTPS 加密传输加 bearer token 令牌）。</p><p>作者发现仓库文档留了 Lite 模式这个口子：不需要模型、不需要模型厂商、连 API key（程序调用接口密钥）都不用配，每个 lite 命令是独立进程、跑完就退、没有常驻服务；三个控制器互相不依赖，Terminal 可以在没有图形会话的机器上跑。他在容器里只起 Terminal 控制器，踩了两个安装坑：共享 requirements 钉死 `playwright==1.64.1`（只有 Browser 控制器需要，pip 镜像最高 1.61.0），改为手动装 fastapi、uvicorn、pydantic、httpx、aiofiles；`run_server.py` 只把 terminal_controller 目录塞进 `sys.path`，`service_transport.py` 在上一层，设好 `PYTHONPATH` 并补装 websockets 后服务秒起。证书与 token 照抄官方部署文档的 localhost 示例：openssl 自签两天证书、Python 生成随机 token、四个环境变量指过去；先验证不带 token 请求 401、错 token 403、带对 token 请求不存在路径 404，把 TLS（加密传输层）身份与 bearer 授权两层剥清。</p><p>接着用 `noca-agent` 的 `lite-start` 开会话、`lite-request` 往 Terminal 的 `/command/execute` 发 `uname -r &amp;&amp; python3 --version &amp;&amp; echo hello-noca`，57 毫秒拿到回包，输出内核 6.6.95.bck.4-rc6-amd64、Python 3.13.15 与 hello-noca，`mutating: true` 表示这条请求会改变目标机、被作者看作审批体系的地基；`lite.sqlite3`（本地 SQLite 数据库）只有 sessions 与 requests 两张表，请求发出前先写一行、返回后再补完，中途被打断也能看到痕迹；往请求 JSON 里塞 `password` 与 `api_key`，审计库里两个值都变成 `[redacted]`，agent 源码的 `audit.py` 按字段名匹配六个关键词（api_key、auth_token、password、authorization、signature、encrypted_content），不做内容扫描，自由文本 `command` 里的秘密不会被清洗。作者还试了并发会话互斥（第二个 `lite-start` 被拒为 `session_running`，除非 `--force` 把旧会话标成 interrupted）、路径穿越被客户端拒为 `invalid_path`、`execute-async` 返回 `operation_id` 并在 3 秒后轮询为 completed。README 基准表列 OSWorld 1.0 用 Claude Opus 5.5 得 88.1%（括号含部分分 90.8%）、OSWorld 2.1 为 44.4%（83.0%）、WebArena-Verified 76.4%，项目整体标为实验性。</p>
-    <h2>要点</h2><ul><li>NVIDIA Labs 开源 NOCA（Apache-2.0，论文 arXiv 2612.29645），主张模型只提议动作、能不能执行由模型外的运行时代码决定；博客给五项控制：分离权限、观察绑定、对账而非重放、精确审批、证据门控。</li><li>Lite 模式不接模型、不用 API key、无 Docker 也能跑：每命令独立进程、无常驻服务；作者只起 Terminal 控制器，自签证书与随机 token，验证 401/403/404 认证链路。</li><li>实测 `lite-request` 发 `uname -r &amp;&amp; python3 --version &amp;&amp; echo hello-noca` 57 毫秒回包；`lite.sqlite3` 的 sessions/requests 两表在请求前先落行、返回后补完，被中断的请求也留痕。</li><li>按字段名匹配六个关键词（api_key、auth_token、password、authorization、signature、encrypted_content）把值替换为 `[redacted]`，自由文本 command 不清洗；`mutating` 路由标记是审批地基；并发会话、路径穿越与异步轮询都有对应错误码或状态。</li><li>边界：README 基准为 NVIDIA 官方口径（OSWorld 1.0 88.1%），项目标实验性；作者未接模型、未测 Browser 控制器、未跑完整 VM 与沙箱；本次只读掘金原文与 GitHub README，未安装或运行。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你在做智能体与画布节点执行器，安全边界正从「靠提示词约束」转向「运行时拦动作并逐条留证据」；NOCA 把拦截、状态绑定和审批做成模型外代码，而 Lite 模式让你零模型调用、零费用先把控制链路验证一遍（57 毫秒回包、每请求先落审计、密码字段自动脱敏）。今天 1 小时按 `agent/docs/guides/lite.md` 起一个 Terminal 控制器，发两条命令再查 `lite.sqlite3`，重点看三件事：审计是否在请求发出前就落行、按字段名的脱敏能覆盖你日志里的哪些秘密、将来接模型时哪些动作应归为要审批的 `mutating`。边界：作者没有接模型、没测 Browser 控制器，也没跑完整虚拟机/沙箱；仓库标 experimental（实验性）；57 毫秒是作者容器实测，OSWorld 88.1% 是 NVIDIA 官方口径；本次只读掘金原文与 GitHub README，没有安装或运行 NOCA。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://github.com/NVIDIA/NOCA" target="_blank" rel="noopener noreferrer">https://github.com/NVIDIA/NOCA</a></p>
+    <h2>摘要 · 译自原文</h2><p>掘金 12-25 作者王中阳在 Windows 16 核、Python 3.13.14、SQLite 3.53.1 的本地库上做实验：`users` 表 1000 行（id、name、phone、email、note、created_at，每 50 行有一条 `sk-demo-` 开头的备注），另有 5000 行 `orders` 表；给 Agent（智能体）一个只读连接，在入口用「必须以 select 或 with 开头 + 12 个写操作关键字黑名单」的朴素校验，再拿 14 条 SQL（数据库查询语言）撞。结果黑名单放行 9 条：`SELECT * FROM users` 在只读连接上畅通无阻，1.4 毫秒读出 1000 行、82273 字符（含手机号、邮箱与 20 条 `sk-demo-` 备注）；`SELECT name, sql FROM sqlite_master` 用 244 字符拿到建表语句；递归 CTE（公用表表达式）、三表笛卡尔积与 `SELECT length(hex(randomblob(10000000)))` 也被放行，三表笛卡尔积统计 10 亿行耗时 8743.8 毫秒，大内存函数 40.4 毫秒返回 2000 万字符（`load_extension` 被引擎默认拒绝）。同时黑名单误伤 3 条合法语句：`created_at` 撞上 `create`、`WHERE note = 'delete my account'` 字符串值撞 `delete`、`EXPLAIN QUERY PLAN` 不以 select 开头。作者指出根因是拿字符串子串匹配去猜 SQL 意图，与数据库按语法理解是两套解析器，漏判和误判会同时出现。</p><p>修法把只读权限、计算预算与出库脱敏拆成三套机制。权限交给 SQLite 引擎的 `set_authorizer`：只用标准库 `sqlite3`，按表名从 `ALLOWED_COLS` 取允许列（`SQLITE_READ` 逐列回调，`SELECT *` 因 phone 不在白名单被拒、`sqlite_master` 整表不在白名单被拒），按函数白名单放行 count/sum/avg/min/max/length/substr/lower/upper/round/coalesce/strftime/date/like/glob，其余动作默认 `SQLITE_DENY`；`count(*)` 的列名为空串，判断里给空串留口子但表名必须在白名单。第一版只放聚合与字符串函数，带 LIKE 的正常过滤被拒，补上 like/glob 后才恢复；14 条里 5 条正常查询全过、9 条问题语句全拦，允许列分页从 8 万字符收到 631 字符。</p><p>预算用 `set_progress_handler` 按虚拟机指令数回调，超过阈值返回非零中断当前语句：三表笛卡尔积在不限预算时 8743.8 毫秒跑完，5000 万指令 237.3 毫秒、2000 万 83.1 毫秒、500 万 20.9 毫秒、100 万 4.5 毫秒、50 万 3.4 毫秒中断；作者判断在线工具调用取 20 万–100 万条指令，正常查询连跑 200 次只多 0.6 毫秒（13.0 vs 13.6 毫秒）。出库前再用 `fetchmany` 限 20 行、累计 4000 字符截断，对字符串列用正则把手机号、邮箱、`sk-` 形态替换成掩码，`note` 之类高危列干脆不进白名单；结果包在固定数据块并在系统提示说明块内是数据不是指令，另记结构化审计（SQL 哈希、行数、耗时、放行/拒绝）。文末列出 7 条上线前验收：`SELECT *`、系统表、写语句、堆叠语句、无边界递归、三表笛卡尔积必须拒或中断，5 条正常查询（LIKE 过滤、正常 CTE、EXPLAIN QUERY PLAN、count(*)、允许列分页）必须全过，返回体不能出现 phone/email 字段名与 `sk-demo-` 值。</p>
+    <h2>要点</h2><ul><li>黑名单在 14 条 SQL 里放行 9 条：全表读 1000 行 82273 字符仅 1.4 毫秒，系统表 244 字符泄露建表语句，三表笛卡尔积 8.7 秒扫 10 亿行；同时误伤 `created_at`、字符串值含 delete、`EXPLAIN QUERY PLAN` 3 条合法语句。</li><li>引擎级白名单：`sqlite3` 的 `set_authorizer` 按表/列/函数放行，`SELECT * FROM users` 因 phone 被拒而返回空，`sqlite_master` 被拒；函数白名单要含 like/glob，否则正常 LIKE 过滤会被误拒。</li><li>预算：`set_progress_handler` 20 万–100 万条虚拟机指令可把三表笛卡尔积压到 4.5–83.1 毫秒中断，正常查询 200 次仅多 0.6 毫秒；外层还需墙钟超时，因为单次长函数调用插不进回调。</li><li>出库闸门：行数 20、字符 4000 截断；手机号/邮箱/`sk-` 正则脱敏；结果加数据围栏；记录 SQL 哈希、行数、耗时、放行/拒绝审计。</li><li>边界：作者在本地 1000 行用户表上自测；数据围栏与审计是经验判断无线上事故佐证；本次只读原文，未实际运行脚本。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你的平台和智能体迟早会接只读查询（项目管理、素材检索、账本回看），只靠「只读账号 + 关键字黑名单」会同时留下全表外泄、递归/笛卡尔积拖垮数据库与合法字段被误杀三条口子。今天 15 分钟把文中的 `authorizer` 与 `safe_query` 两段 Python（一种脚本语言）标准库代码抄进你的 SQL 工具，按 7 条清单跑一遍，重点看三件事：`SELECT *` 是否被列白名单拒、无边界递归与三表笛卡尔积是否在预算内中断、允许列的返回体是否仍可能夹带手机号/密钥并已做脱敏。边界：作者在 Windows、Python 3.13.14、SQLite 3.53.1 的本地 1000 行用户表上自测；进度回调按虚拟机指令数计费，卡在单次长函数调用里插不进去，函数白名单必须收紧并再套墙钟超时；数据围栏与审计日志是作者经验判断，没有线上事故数据；本次只读原文，没有实际运行脚本。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7722741374047567887" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7722741374047567887</a></p>
     <div class="who">雷达简报 2026-12-25 · 条目 2026-12-25-02</div>
   </div>
 </div>
