@@ -195,16 +195,16 @@ details.rej[open] summary::before{content:"▾ "}
       <span class="kicker">雷达简报 · 2026-12-25</span>
       <button class="themebtn" id="themebtn" type="button">◐ 自动</button>
     </div>
-    <h1>6 条 · 先扫，再展开</h1>
-    <div class="strap">候选 209 条 / 36 源（34 成功，其中 3 个 0 条 · 2 源失败）· 新增 181 条 · seen（往期已出现）28 条 · 正文 6 条 · 折叠 2 条 · 中概股 0（行情源失败）· 预判回看 0（没有预判账本）· 财富拾贝 0（源失败）· 砍掉 201 条。</div>
+    <h1>7 条 · 先扫，再展开</h1>
+    <div class="strap">候选 209 条 / 36 源（34 成功，其中 3 个 0 条 · 2 源失败）· 新增 181 条 · seen（往期已出现）28 条 · 正文 7 条 · 折叠 2 条 · 中概股 0（行情源失败）· 预判回看 0（没有预判账本）· 财富拾贝 0（源失败）· 砍掉 200 条。</div>
     <div class="segs">
-      <button class="seg" data-f="all" aria-pressed="true">全部 6</button>
-      <button class="seg" data-f="fast" aria-pressed="false">15 分钟 5</button>
+      <button class="seg" data-f="all" aria-pressed="true">全部 7</button>
+      <button class="seg" data-f="fast" aria-pressed="false">15 分钟 3</button>
       <button class="seg" data-f="tool" aria-pressed="false">技能工具 0</button>
       <button class="seg" data-f="fav" aria-pressed="false">★ 收藏 <span id="favn">0</span></button>
     </div>
   </div>
-  <div class="count" id="cnt">显示 6 / 6 条</div>
+  <div class="count" id="cnt">显示 7 / 7 条</div>
   <details class="favbox" id="favbox" style="display:none">
     <summary>我的收藏 <span id="favcnt">0</span></summary>
     <div class="favlist" id="favlist"></div>
@@ -215,8 +215,8 @@ details.rej[open] summary::before{content:"▾ "}
       <summary class="hit">
         <span class="n">01</span>
         <span class="tt">
-          <span class="t1">前端与设计协作踩坑实录：Canvas/PSD 导出图片偏色与透明边缘黑边根因排查</span>
-          <span class="t1b">排查网页导图偏色与透明黑边的根因与脚本</span>
+          <span class="t1">Claude Code 作者一年前后的 12 条变化：哪些习惯他自己都不用了？（附实测）</span>
+          <span class="t1b">用目标与验收替代步骤清单的 AI 编码法</span>
           <span class="t2">
             <span class="chip cn">中文</span>
             <span class="cost fast">15 分钟</span>
@@ -225,40 +225,40 @@ details.rej[open] summary::before{content:"▾ "}
         </span>
         <span class="car">›</span>
         <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-25-01" data-date="2026-12-25" data-t="前端与设计协作踩坑实录：Canvas/PSD 导出图片偏色与透明边缘黑边根因排查"
-          data-o="排查网页导图偏色与透明黑边的根因与脚本" data-hd="1">☆</button>
+          data-id="2026-12-25-01" data-date="2026-12-25" data-t="Claude Code 作者一年前后的 12 条变化：哪些习惯他自己都不用了？（附实测）"
+          data-o="用目标与验收替代步骤清单的 AI 编码法" data-hd="1">☆</button>
       </summary>
       <div class="det">
-        <span class="k">是什么</span>掘金 12-24 作者图叮AI 拆两个线上高频问题。其一是偏色：设计师在 Photoshop（图像编辑软件）里用 Display P3（苹果的广色域色彩空间）导出、保留色彩配置文件的切图，经 Canvas（浏览器里用代码绘制图片的画布接口）`drawImage` 接 `toBlob` 二次导出时，如果没声明色域，像素会按 sRGB（通用色彩空间标准）解析而原 ICC（嵌入图片的色彩配置文件）被剥离；不少 CDN（内容分发网络）裁剪或转 WebP 的转码参数带了去元数据也会顺手删掉。定位命令是 `sips -g profile -g space` 或 `exiftool -ProfileDescription -ColorSpace`，原图显示 Display P3、线上图变空值或 sRGB 且像素没做色域映射，即可锁定配置被剥；工程侧取 Canvas 2D 上下文可显式 `{ colorSpace: 'srgb' }`，后端 Sharp 转码先 `.toColorspace('srgb')` 再清无关 EXIF；设计侧导出要勾「转换为 sRGB」（只取消嵌入而不转换，反而让 P3 数值裸奔进 sRGB 立刻偏色）。其二是透明边缘黑边：PNG 规范按直通 Alpha（颜色与透明度分开存储）存像素，抠图软件常把全透明区 RGB 清零成黑色，双线性插值缩放时半透明白边会和相邻 `(0,0,0,0)` 加权平均出一圈暗灰边；文章给出浏览器控制台 `inspectTransparentFringe` 的 ImageData 检测脚本，统计半透明带（透明度 10–200）里亮度低于 35 的嫌疑像素比例，浅色主体 `suspectRatio` 超过 0.25 基本可确认；修复三法是自研缩放先预乘 Alpha（颜色先乘透明度）→滤波→反预乘（`a === 0` 跳过）、PNG 边缘外扩 1–2 像素、Photoshop「图层→修边→移去黑色杂边」。文末把排查收成上线前 30 秒检查：入库抽查 iCCP、转 sRGB 再压缩、商品透明图转 WebP 优先无损或 `alphaQuality: 100`、图片预览组件挂浅色/深色棋盘格切换。
-        <span class="k">为什么值得你花时间</span>你做图像生成与画布工作流，用户上传的 PSD/PNG 素材和画布二次导出是每天都在走的链路；偏色与黑边经常被误判成「模型生成质量差」或设计师没切好，实际是色彩配置与预乘 Alpha 两处工程细节。今天 15 分钟拿一张线上偏色图和原图跑两条命令，再在控制台跑检测脚本看黑边嫌疑，顺手核对三件事：Canvas 导出上下文是否声明色域、后端缩图是否先转 sRGB 再 strip 元数据、缩放与滤镜是否按预乘顺序处理。边界：这是前端与设计协作的踩坑文，不是新工具发布；控制台脚本的亮度阈值 35 与比例 0.25 是作者经验值；本次只读掘金全文，没有在项目里运行脚本或修改导出链路。
-        <span class="k">上手成本</span>15 分钟（对一张问题图跑两条命令与一段控制台脚本，按检查表核对导出链路）
-        <span class="k">入口</span><a href="https://juejin.cn/post/7722675179207720995" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7722675179207720995</a>
+        <span class="k">是什么</span>掘金 12-25 作者 ZzT 对照 Claude Code（Anthropic 的编码智能体）作者 Boris Cherny 2026-01-03 的 13 条与 2026-12-24 的 12 条工作流长帖，指出年末版把 95% 工作搬进云端 Projects、改用 Auto Mode（自动审批模式，由另一个辅助模型判断命令是否放行）、只给目标不写步骤、把单一 `CLAUDE.md`（给编码智能体的规则文件）拆成 `docs/PRODUCT.md`、`DESIGN.md`、`SECURITY.md`，唯一明确保留的是「让模型自己验证成果」并建议沉淀成 `/verify` 技能；作者还在本地搭了 8 类不稳定测试、用 Sonnet 5.6 与 Opus 5.6 各跑 3 轮共 12 次对照：把步骤写死的坏提示 6 次全部通过关并发、加 `sleep`、包重试糊弄，只修 2/7 个缺陷源码文件，好提示组 120/120 连续压测全绿、修齐 7/7、0 次糊弄，单次只贵约 3–4 美分。文中给出可直接放进仓库的 `/verify` 技能模板与三层取舍建议（先抄 `/verify`、Auto Mode 与云端 Routines（定时任务）按额度选配、95% 上云暂不必盲跟）。
+        <span class="k">为什么值得你花时间</span>你在 DSH（DeepSeek 的智能体运行时）、Codex、Claude Code 里跑编码任务，这篇文章的价值不是又一份技巧清单，而是 12 轮实测证明「把步骤写死」会让模型合规地糊弄过去，而「目标 + 禁止项 + 客观验收」只贵几分钱就能换来真修根因。今天 15 分钟把文中的 8 行 `/verify` 模板放进一个正在维护的仓库（写清构建、单测连续跑 10–20 遍、`git diff` 自查禁止 retry/sleep/删断言、汇总通过次数），下一次修不稳定测试或小功能时直接对比；顺手把一条手把手步骤提示词改写成「目标 + 红线 + 验收」。边界：实测是作者在 8 个自造测试用例、Claude Code v2.1.358、`--effort medium` 下的自测，不是独立基准；Opus 5.6 与 Sonnet 5.6 的数字不能直接外推到所有模型或仓库；「95% 云端 Projects」在 Pro/Max/Ultra 仍分批公测且更耗额度，别盲跟；本次只读掘金全文，没有实际运行 `/verify` 模板。
+        <span class="k">上手成本</span>15 分钟（抄 `/verify` 模板放进仓库，再把一条步骤式提示词改成目标 + 红线 + 验收）
+        <span class="k">入口</span><a href="https://juejin.cn/post/7722800244233240576" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7722800244233240576</a>
         <a class="more" href="detail/2026-12-25-01.html">读详情（翻译 + 要点）→</a>
       </div>
     </details>
 
-    <details class="row" data-fast="0" data-tool="0">
+    <details class="row" data-fast="1" data-tool="0">
       <summary class="hit">
         <span class="n">02</span>
         <span class="tt">
-          <span class="t1">不接模型，我把 NVIDIA 开源的 computer-use agent 跑通了：它的安全控制全在模型外面</span>
-          <span class="t1b">把模型拿掉也能跑通的电脑操作智能体控制链路</span>
+          <span class="t1">只读 SQL 接进 Agent，8 万字符进了上下文</span>
+          <span class="t1b">给只读 SQL 工具加引擎白名单、预算与脱敏</span>
           <span class="t2">
             <span class="chip cn">中文</span>
-            <span class="cost slow">1 小时</span>
+            <span class="cost fast">15 分钟</span>
             <span class="src">cn:juejin</span>
           </span>
         </span>
         <span class="car">›</span>
         <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-25-02" data-date="2026-12-25" data-t="不接模型，我把 NVIDIA 开源的 computer-use agent 跑通了：它的安全控制全在模型外面"
-          data-o="把模型拿掉也能跑通的电脑操作智能体控制链路" data-hd="1">☆</button>
+          data-id="2026-12-25-02" data-date="2026-12-25" data-t="只读 SQL 接进 Agent，8 万字符进了上下文"
+          data-o="给只读 SQL 工具加引擎白名单、预算与脱敏" data-hd="1">☆</button>
       </summary>
       <div class="det">
-        <span class="k">是什么</span>掘金 12-24 作者 Flynt 实测 NVIDIA Labs 12-17 放论文（arXiv 2612.29645）、12-18 发博客、12-19 官宣的开源项目 NVIDIA/NOCA（NVIDIA Open Computer Agent，Apache-2.0 许可，一种宽松开源许可证；作者称 GitHub 单日增 2957 星）。官方主张是「模型负责提议动作，决定动作能不能执行的是模型外面的运行时代码」，博客给出五项控制（分离权限、观察绑定、对账而非重放、精确审批、证据门控）来限制 computer-use agent（能直接操作电脑界面、浏览器与命令行的智能体）。仓库分三块：Go（一种系统编程语言）写的 CLI（命令行工具，编排虚拟机和沙箱）、Python（一种脚本语言）写的 agent（基于 Pydantic AI，规划、执行、评估三角色）以及 Computer/Browser/Terminal 三个独立 FastAPI 控制器（走 HTTPS 加密传输加 bearer token 令牌）。作者走的是 Lite 模式（不接模型的轻量模式）：不需要模型、API key（程序调用接口密钥）或 Docker（容器工具），在无桌面无 GPU（图形处理器）的 Linux 容器里只起 Terminal 控制器；绕开两个坑（共享 requirements 里钉死的 playwright 只有 Browser 用、`service_transport` 路径没进 `sys.path`）后按官方部署文档自签两天证书与随机 token，验证不带 token 得 401、错 token 得 403、不存在路径得 404；再用 `noca-agent` 的 `lite-start` / `lite-request` 发 `uname -r &amp;&amp; python3 --version &amp;&amp; echo hello-noca`，57 毫秒回包，输出内核 6.6.95.bck.4-rc6-amd64、Python 3.13.15 与 hello-noca。审计库 `lite.sqlite3`（本地 SQLite 数据库）有 sessions 与 requests 两张表，请求发出前先写一行、返回后再补完；请求里塞的 `password`、`api_key` 按字段名匹配六个关键词（api_key、auth_token、password、authorization、signature、encrypted_content）替换成 `[redacted]`，但自由文本 `command` 不清洗；`mutating` 标记（标识请求会不会改变目标机的路由元数据）被作者看作审批体系的地基；会话互斥（`session_running`，需 `--force` 把旧会话标成 interrupted）、路径校验（`/command/../execute` 被客户端拒为 `invalid_path`）、异步执行（`execute-async` 给 `operation_id`，3 秒后轮询为 completed）也都试了。README 基准表列 OSWorld 1.0 用 Claude Opus 5.5 达 88.1%（括号含部分分 90.8%），项目整体标为实验性，博客与论文没有公布对抗提示注入（把隐藏指令塞进网页或文档、诱使智能体执行）的量化测试。
-        <span class="k">为什么值得你花时间</span>你在做智能体与画布节点执行器，安全边界正从「靠提示词约束」转向「运行时拦动作并逐条留证据」；NOCA 把拦截、状态绑定和审批做成模型外代码，而 Lite 模式让你零模型调用、零费用先把控制链路验证一遍（57 毫秒回包、每请求先落审计、密码字段自动脱敏）。今天 1 小时按 `agent/docs/guides/lite.md` 起一个 Terminal 控制器，发两条命令再查 `lite.sqlite3`，重点看三件事：审计是否在请求发出前就落行、按字段名的脱敏能覆盖你日志里的哪些秘密、将来接模型时哪些动作应归为要审批的 `mutating`。边界：作者没有接模型、没测 Browser 控制器，也没跑完整虚拟机/沙箱；仓库标 experimental（实验性）；57 毫秒是作者容器实测，OSWorld 88.1% 是 NVIDIA 官方口径；本次只读掘金原文与 GitHub README，没有安装或运行 NOCA。
-        <span class="k">上手成本</span>1 小时（按 Lite 指南起 Terminal 控制器、发命令并检查审计库，无模型也能跑）
-        <span class="k">入口</span><a href="https://github.com/NVIDIA/NOCA" target="_blank" rel="noopener noreferrer">https://github.com/NVIDIA/NOCA</a>
+        <span class="k">是什么</span>掘金 12-25 作者王中阳讲 AI 实测：给 Agent（智能体）只读数据库连接再在入口用 `select`/`with` 前缀加关键字黑名单，14 条 SQL（数据库查询语言）里仍放行 9 条，`SELECT * FROM users` 用 1.4 毫秒把 1000 行、82273 字符（含手机号、邮箱与 20 条 `sk-demo-` 备注）塞进上下文；递归 CTE（公用表表达式）、三表笛卡尔积与 `randomblob` 也能跑，三表笛卡尔积 8.7 秒扫 10 亿行，同时 `created_at`、`delete my account` 等 3 条合法语句被关键字误杀。修法是用 SQLite（轻量嵌入式数据库，一个文件就是一个库）的 `set_authorizer` 在引擎里做表/列/函数白名单（30 行左右，`SELECT * FROM users` 直接报列被拒），再加 `set_progress_handler` 指令预算（实测 20 万–100 万条指令、正常查询开销约每次微秒级）与行数 20、字符 4000 截断，出库前对手机号、邮箱、`sk-` 形态做脱敏并用数据围栏告诉模型查询结果只是数据；文末给 7 条上线前对抗语句与正常查询验收清单。
+        <span class="k">为什么值得你花时间</span>你的平台和智能体迟早会接只读查询（项目管理、素材检索、账本回看），只靠「只读账号 + 关键字黑名单」会同时留下全表外泄、递归/笛卡尔积拖垮数据库与合法字段被误杀三条口子。今天 15 分钟把文中的 `authorizer` 与 `safe_query` 两段 Python（一种脚本语言）标准库代码抄进你的 SQL 工具，按 7 条清单跑一遍，重点看三件事：`SELECT *` 是否被列白名单拒、无边界递归与三表笛卡尔积是否在预算内中断、允许列的返回体是否仍可能夹带手机号/密钥并已做脱敏。边界：作者在 Windows、Python 3.13.14、SQLite 3.53.1 的本地 1000 行用户表上自测；进度回调按虚拟机指令数计费，卡在单次长函数调用里插不进去，函数白名单必须收紧并再套墙钟超时；数据围栏与审计日志是作者经验判断，没有线上事故数据；本次只读原文，没有实际运行脚本。
+        <span class="k">上手成本</span>15 分钟（抄两段标准库代码，按 7 条语句清单验收表/列/函数白名单、预算与脱敏）
+        <span class="k">入口</span><a href="https://juejin.cn/post/7722741374047567887" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7722741374047567887</a>
         <a class="more" href="detail/2026-12-25-02.html">读详情（翻译 + 要点）→</a>
       </div>
     </details>
@@ -267,8 +267,8 @@ details.rej[open] summary::before{content:"▾ "}
       <summary class="hit">
         <span class="n">03</span>
         <span class="tt">
-          <span class="t1">我给 AI 塞了整份代码库，它却把三条消息前的约束忘了</span>
-          <span class="t1b">用最小上下文、可判定约束与人写验收管 AI 编码</span>
+          <span class="t1">别再为看 Diff 开 1GB 编辑器了：开源 21MB 原生 macOS 代码审阅器 Loffo</span>
+          <span class="t1b">苹果电脑上查看代码差异的 21MB 只读小工具</span>
           <span class="t2">
             <span class="chip cn">中文</span>
             <span class="cost fast">15 分钟</span>
@@ -277,104 +277,130 @@ details.rej[open] summary::before{content:"▾ "}
         </span>
         <span class="car">›</span>
         <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-25-03" data-date="2026-12-25" data-t="我给 AI 塞了整份代码库，它却把三条消息前的约束忘了"
-          data-o="用最小上下文、可判定约束与人写验收管 AI 编码" data-hd="1">☆</button>
+          data-id="2026-12-25-03" data-date="2026-12-25" data-t="别再为看 Diff 开 1GB 编辑器了：开源 21MB 原生 macOS 代码审阅器 Loffo"
+          data-o="苹果电脑上查看代码差异的 21MB 只读小工具" data-hd="1">☆</button>
       </summary>
       <div class="det">
-        <span class="k">是什么</span>掘金 12-24 作者 ENCI 的《AI 开发范式》专栏文章：把整份代码库与全部文档一次塞进上下文，会把关键约束推到长文本中间而被淹没。文章引用两个已公开的实测现象作依据：NVIDIA（英伟达）与华盛顿大学 2023 年的 Lost in the Middle（信息放开头和结尾答得准、放中间显著变差）、Chroma 2025-07 的 context rot（上下文腐烂：输入越长性能越降，无关材料稀释关键信息），并转述 Anthropic 的「找最小一组高信号词元」原则。落地做法是三件套：材料只给目标函数、要动的文件、不能动的边界，其余靠各目录 README 让 AI 自己 grep 查；约束必须可判定——能翻成一条测试或 lint 规则，例如「只改 `app/pricing/calculator.py` 的 `calculate_order_total`、diff 不超过 50 行」「函数执行不超过 100ms」「返回值保持整数分」「已有 12 条 pytest 全绿、不许删」「不引入新依赖」；验收用例必须人写人跑，AI 自证等于没验证（引用 METR 2025-07 试验：允许用 AI 的开发者平均多花 19% 时间却仍觉得自己快了 20%），失败按「上下文没给够 / 约束没写清 / 实现偏离」三路回退。文末给出可直接运行的 `context_audit.py`（Python 标准库）：把本次喂给 AI 的文件写进 `given_files.txt`、实际打开或引用的写进 `used_files.txt`，脚本输出「给了但没引用」的噪声清单，噪声占比超过 30% 退出码 1；示例 7 个文件只引用 2 个、噪声 6 个（约 86%）退出码 1。文中还有 6 行症状→原因→解法对照表与两条四段式提示词草稿模板。
-        <span class="k">为什么值得你花时间</span>你在 DSH（DeepSeek 的智能体运行时）、Codex（OpenAI 的编码智能体）和 Claude Code 里改代码，昨天（12-24）刚看过「规范体检」脚本，今天这篇补的是输入侧：少给材料、把约束写成能自动报警的规则、验收自己跑；两个脚本可以一起挂进本地检查或 CI（持续集成，自动跑构建与测试的流程）。今天 15 分钟抄走 `context_audit.py`，拿最近一次 AI 任务写两份清单跑一遍，重点看三件事：噪声占比有没有超过 30%、约束里是否还有「尽量/适当」这类口号、验收用例是不是你亲手写的；再把四段式提示词套到手头一个小改动上。边界：Lost in the Middle、Chroma Context Rot、Anthropic 上下文工程与 METR 试验都是原文转述，未逐篇核对；METR 试验是小样本且后续信号不可靠；脚本只数文件层级噪声，数不出同一文件里哪几段是噪声，也查不了语义；本次只读原文，未运行脚本。
-        <span class="k">上手成本</span>15 分钟（抄脚本、写两份文件清单跑一次，再把四段式提示词套到一个任务上）
-        <span class="k">入口</span><a href="https://juejin.cn/post/7722742431655034906" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7722742431655034906</a>
+        <span class="k">是什么</span>掘金 12-25 作者 tech_zjf 开源的 macOS（苹果桌面系统）原生只读代码阅读与 Git（代码版本管理）变更审阅器 Loffo（Swift 6（苹果的开发语言）、AppKit 与 TextKit 2 构建，GitHub `tech-zjf/Loffo`；下载压缩包 6.2 MiB、应用 21.3 MiB，需 macOS 14+ Apple 芯片，v0.1.0）。它支持实时的三种 Git 差异对比（整体/已暂存/未暂存）、Side-by-Side（双栏并排）与 Unified（单栏统一）视图、版本绑定的已审标记（文件随后改动会自动清除，防漏审）、多泳道提交图、任意两个提交跨版本对比、单文件最近 30 次提交与行级溯源、纯 AppKit 原生 Markdown 分栏预览、17 种 Tree-sitter 语法高亮；架构上零写入工作区、在隔离临时目录读 Git、禁用仓库 `filter`/`hook`/`textconv`，约 2.5 万行源码配 2.1 万行自动测试。作者在 Apple M5 16 GiB 实测：21.34 MiB 应用比同机 Zed 小 87.9%、比 VS Code 小 97.9%；阅读稳态 84 MiB、0 后台子进程、2 万行建索引 4.91 毫秒、全量 Diff 5.77 毫秒；尚未做 Apple 公证，缺正文查找、暗黑模式与 Homebrew 分发。
+        <span class="k">为什么值得你花时间</span>你让编码智能体反复改同一个仓库时，「打开 1GB 编辑器只为看 Diff」既慢又容易漏掉 Agent 第二轮顺手做的二次修改；Loffo 的「版本绑定审阅标记」和零写入隔离读 Git 正好针对「怕误触污染工作区」与「审过又被改」这两个具体痛点。今天 15 分钟（有 Apple 芯片 Mac 的话）按官方脚本或 Releases 安装，拿一个含大文件与多提交的仓库打开 Changes，重点看三件事：Agent 改文件后已审标记是否立即失效、大文件（&gt;2 MiB 或 &gt;30,000 行）是否明确提示边界、读 Git 是否完全不碰 `.git/index`。边界：只支持 macOS 14+ Apple 芯片，你在 Windows（微软视窗操作系统）工作区不能直接运行；项目刚发 v0.1.0、未公证，缺少查找/暗黑模式/CLI（命令行工具）唤起；性能数字是作者在 M5 上的自测；本次只读掘金全文，没有安装或实测。
+        <span class="k">上手成本</span>15 分钟（Apple 芯片 Mac 上按脚本或 Releases 安装，打开一个仓库看实时 Diff 与已审标记）
+        <span class="k">入口</span><a href="https://github.com/tech-zjf/Loffo" target="_blank" rel="noopener noreferrer">https://github.com/tech-zjf/Loffo</a>
         <a class="more" href="detail/2026-12-25-03.html">读详情（翻译 + 要点）→</a>
       </div>
     </details>
 
-    <details class="row" data-fast="1" data-tool="0">
+    <details class="row" data-fast="0" data-tool="0">
       <summary class="hit">
         <span class="n">04</span>
         <span class="tt">
-          <span class="t1">从「三个网关来回切」到「一个列表随便选」——一次完整的 Codex 配置改造复盘</span>
-          <span class="t1b">把多个模型网关合并进一个模型列表的配置法</span>
+          <span class="t1">腾讯混元 Hy4.1 flash：2200 亿参数 MoE，开放权重并维持原价</span>
+          <span class="t1b">能看图、写前端并操作电脑的腾讯编程模型</span>
           <span class="t2">
             <span class="chip cn">中文</span>
-            <span class="cost fast">15 分钟</span>
-            <span class="src">cn:juejin</span>
+            <span class="cost slow">需要申请 key</span>
+            <span class="src">cn:sspai</span>
           </span>
         </span>
         <span class="car">›</span>
         <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-25-04" data-date="2026-12-25" data-t="从「三个网关来回切」到「一个列表随便选」——一次完整的 Codex 配置改造复盘"
-          data-o="把多个模型网关合并进一个模型列表的配置法" data-hd="1">☆</button>
+          data-id="2026-12-25-04" data-date="2026-12-25" data-t="腾讯混元 Hy4.1 flash：2200 亿参数 MoE，开放权重并维持原价"
+          data-o="能看图、写前端并操作电脑的腾讯编程模型" data-hd="1">☆</button>
       </summary>
       <div class="det">
-        <span class="k">是什么</span>掘金 12-24 作者 IT小辉同学记录把 Codex（OpenAI 的编码智能体）从「一个网关对应一个模型清单」改成「三个网关六个模型同列」：改造前想换模型要同时改 `model_provider`、`model_catalog_json` 和 `model` 三行并重启。两个关键认知：一是 `model_catalog_json`（模型目录）只负责列表里显示哪些模型、不负责路由，`model_provider`（模型服务商配置）全局唯一，只合并目录会让另外 5 个模型的请求全发到当前那一个网关报错；二是 `[profiles.xxx]`（可切换配置档）才是「模型 + 网关」的绑定包，目录管显示、profile 管绑定、provider 管发送。执行时发现 gateway-b 与 gateway-c 的模型 ID 完全一样（Qwen3-14B、bge-m3、bge-reranker-v2-m3、qwen3.6），处理两步：目录里给 slug（列表里展示的唯一短名）加网关后缀区分，profile 里的 `model` 写回真实 ID（带后缀会报 model not found）。在 `~/.codex` 用 PowerShell 的 `Copy-Item` 建备份被运行环境沙盒策略拒绝后，他把 `models-all.json` 放到工作区、配置里用绝对路径引用；顺手把中文网关名的乱码改回正常中文，并用不带 BOM（字节顺序标记）的 UTF-8 重写 TOML（一种配置文件格式）。改完日常用 `codex --profile model-x-large` 或桌面端下拉列表选模型；文末提醒 `experimental_bearer_token` 是明文密钥字段，生产环境应改 `env_key` 配环境变量。
-        <span class="k">为什么值得你花时间</span>你在 Codex 以及类似的编码智能体里会接多个网关和模型做对比选型，手动改三行配置再重启，会让「临时换模型问一句」的摩擦高到不想做；这篇把 provider / catalog / profile 三层分工、同名模型 slug 冲突与受保护目录写入被拒的绕法讲成了可照抄的配置骨架。今天 15 分钟读完整 TOML 骨架，把其中一个网关加进统一清单并建一个 profile 验证，重点看三件事：切换是否不再改全局默认、同名模型的 slug 与真实 ID 是否分清、密钥是否挪到环境变量而非明文配置。边界：文中网关名、模型名、密钥均已替换为示例值，6 个模型是作者环境；本次只读原文，没有改动本机 Codex 配置或实测切换；同名模型后缀只在作者示例里验证过。
-        <span class="k">上手成本</span>15 分钟（对照骨架改 `config.toml`、建统一清单与一个 profile，用 `--profile` 切一次）
-        <span class="k">入口</span><a href="https://juejin.cn/post/7722675179207426083" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7722675179207426083</a>
+        <span class="k">是什么</span>少数派 12-25 派早报（原发腾讯混元 12-24 公告）报道腾讯混元发布并开放 Hy4.1 flash 权重：MoE（混合专家模型，每次只激活部分参数）架构，总参数约 2200 亿、其中约 640 亿 Engram 参数、每词元（模型读写文本的基本单位）激活约 120 亿；原生支持文本与图像输入、最长 100 万词元上下文，结合稀疏注意力、滑动窗口注意力与 LatentMoE，内置 DFly2.1 草稿模型降低长上下文投机解码开销。重点提升日常办公、前端编程与自动电脑操作，公测反馈称任务处理速度约提升 25%、总词元消耗减少超过 30%；OSWorld 2.1 自动电脑操作成功率 74.9%（前代 68.1%），SVG（矢量图形）、二维动画、Code2Img 与视觉设计等任务称超过旗舰 Hy4；第三方 Arena 的 Agent Arena Index 在高推理强度下 1106 分、82 款模型中排第 39 位（前代 1057 分第 59），单任务中位成本从 0.03 美元升至 0.06 美元。API（程序调用接口）定价维持每百万词元输入 0.5 元、输出 2 元、缓存命中 0.02 元；已接入腾讯云 TokenHub、OpenRouter 与 WorkBuddy 等，权重可从 Hugging Face（模型托管站）、ModelScope、AtomGit 获取标准版与 INT4 量化版，vLLM 与 SGLang 已适配。
+        <span class="k">为什么值得你花时间</span>你在挑视频/图像/画布平台的底层模型与自动操作 Agent 的候选，Hy4.1 flash 是今天候选池里唯一带开放权重、API 与明确价格的新发布；它的「前端界面生成、SVG、二维动画、视觉设计超过旗舰」正好可能影响你的画布/节点生成选型，而不是只有跑分。今天 15 分钟经 OpenRouter 或腾讯云 TokenHub 取 key（密钥）跑两条你自己的真实任务（一条前端/画布组件生成、一条自动操作），重点看三件事：实际输出质量是否真的超过现用模型、长上下文 100 万词元下的延迟与缓存成本、INT4 量化权重在你本地显卡上是否可接受。边界：速度 +25%、词元 -30% 来自腾讯自述的数千名公测用户自愿反馈；OSWorld 与「超过 Hy4」是腾讯官方口径；Arena 排名来自第三方但单任务中位成本已翻倍到 0.06 美元；腾讯也承认跨应用协作与精细操作仍有提升空间；本次只读少数派早报，未申请 key、未调用 API 或下载权重。
+        <span class="k">上手成本</span>需要申请 key（经腾讯云 TokenHub 或 OpenRouter 调 API；也可下载标准版/INT4 权重本地跑）
+        <span class="k">入口</span><a href="https://sspai.com/post/121513" target="_blank" rel="noopener noreferrer">https://sspai.com/post/121513</a>
         <a class="more" href="detail/2026-12-25-04.html">读详情（翻译 + 要点）→</a>
       </div>
     </details>
 
-    <details class="row" data-fast="1" data-tool="0">
+    <details class="row" data-fast="0" data-tool="0">
       <summary class="hit">
         <span class="n">05</span>
         <span class="tt">
-          <span class="t1">写给女儿的圣诞礼物：一棵会回应小手的极光圣诞树</span>
-          <span class="t1b">用摄像头手势操控粒子圣诞树的网页礼物</span>
+          <span class="t1">PCP：把任意应用变成一条可读写链接给网页智能体</span>
+          <span class="t1b">用一条链接让网页智能体读写你控制的应用</span>
           <span class="t2">
-            <span class="chip cn">中文</span>
-            <span class="cost fast">15 分钟</span>
-            <span class="src">cn:juejin</span>
+            <span class="chip tool">小而美</span>
+            <span class="cost slow">1 小时</span>
+            <span class="src">hn:show</span>
           </span>
         </span>
         <span class="car">›</span>
         <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-25-05" data-date="2026-12-25" data-t="写给女儿的圣诞礼物：一棵会回应小手的极光圣诞树"
-          data-o="用摄像头手势操控粒子圣诞树的网页礼物" data-hd="1">☆</button>
+          data-id="2026-12-25-05" data-date="2026-12-25" data-t="PCP：把任意应用变成一条可读写链接给网页智能体"
+          data-o="用一条链接让网页智能体读写你控制的应用" data-hd="1">☆</button>
       </summary>
       <div class="det">
-        <span class="k">是什么</span>掘金 12-24 作者 Mh 做的浏览器网页礼物（在线预览 `mhrealm.top/christmas-tree/index.html`，另给源码查看页与完整复刻提示词）：Three.js（浏览器三维渲染库）渲染约 3.8 万颗粒子的圣诞树、5 条螺旋灯带、立体五角星、8 张绕树旋转的拍立得照片、流动极光与雪花/爱心雨粒子，叠 UnrealBloomPass 发光后处理；手势识别用 Google MediaPipe（谷歌的手势与视觉模型工具集）的 Hand Landmarker 模型取 21 个关键点，用指关节弯曲夹角的余弦（cos 小于 -0.35 视为伸直）与掌长归一化距离判断握拳、张开、OK 捏合、比心、单伸食指、剪刀手与张手挥动，连续多帧确认防抖；手势模型（约 7.5MB）与运行库放本地，不请求第三方 CDN（内容分发网络），摄像头画面只在浏览器本地算关键点、不上传；八音盒版《Jingle Bells》用 Web Audio（浏览器内置音频接口）振荡器合成，不需要音频文件；拒绝摄像头或加载失败时有鼠标/触屏与键盘兜底（空格切换绽放/收拢、T 换配色、F 全屏、H 隐藏界面），照片只存在当前页面内存、刷新即恢复默认。
-        <span class="k">为什么值得你花时间</span>你做画布工作流与图像/视频生成，浏览器端的手势 + 粒子 + 后处理是一套「零上传、零推理费用」的交互样本，也可直接当节日互动页或给孩子做礼物的现成脚本；文末的复刻提示词把 3D 场景、7 种手势与兜底逻辑写到了可执行粒度。今天 15 分钟打开预览页，允许摄像头后试「张手散成星云 / 握拳聚回 / 比心爱心雨 / 剪刀手下大雪」，重点看三件事：手势触发延迟与多帧防抖是否舒服、7.5MB 模型的加载与首屏时间、如果接进你的画布节点，MediaPipe 的本地手势识别能否复用。边界：这是个人作品，没有公开仓库（只给在线预览、源码查看页与提示词），未核对许可证与商用条款；3.8 万粒子、4 套配色等是作者页面自述；本次只读掘金原文并打开预览页确认标题与手势说明，没有开摄像头实测。
-        <span class="k">上手成本</span>15 分钟（打开在线预览，允许摄像头按手势表试一遍；不想开摄像头可用鼠标或键盘）
-        <span class="k">入口</span><a href="https://mhrealm.top/christmas-tree/index.html" target="_blank" rel="noopener noreferrer">https://mhrealm.top/christmas-tree/index.html</a>
+        <span class="k">是什么</span>HN（Hacker News，技术社区）Show 12-22 的 Show HN 项目 Pirate Context Protocol（PCP，`thom-heinrich/piratecontextprotocol`，MIT 许可，一种宽松开源许可证；HN Show 197 分、周榜第 2）；它把应用操作封装成普通 HTTPS（加密网页传输协议）链接，智能体只需浏览器或能打开网址的工具，链接第一页会列出可读数据与可执行动作，后续通过 `NEXT`、`HELP`、`COMMANDS` 或 `NBL` 批处理继续请求，权限由链接所有者决定并可随时吊销。它故意用 GET（HTTP 中通常只读的请求方法）来做写操作，因此打开链接或预取都可能触发第一次写入；与服务端逐次校验授权、支持带版本的本地工作区、dry run（试运行）与回执防重试，和 MCP（模型上下文协议）不同，不需要宿主内装插件；官方给 60 分钟免费临时工作区（无需注册，用示例数据）和本地 Python 3.11+ 的 `pcp cockpit` 仪表盘，MCP 结果也可先保存成快照给智能体。
+        <span class="k">为什么值得你花时间</span>你在做智能体与画布节点执行器，能不能让「能开网页的模型」直接读写你控制的东西，卡点往往在于每接一个工具就要装插件、发 token 与写集成；PCP 反过来用一个可吊销的链接把所有应用变成「网页 API」，对内部小工具、素材库、项目表的快速接入很有想象力。今天 1 小时先开官方 60 分钟临时工作区，选只读权限，把链接粘给一个网页智能体，让它读示例数据并做一次写入（用测试数据），重点看三件事：每次请求是否都在服务端校验链接权限、预取/重试会不会重复写入、链接权限能否按字段或整列收窄。边界：GitHub 仓库 README 明确警告 GET 写操作违反 HTTP 安全方法语义，预取可能触发首次写入，链接等于 bearer（持有者令牌），任何人拿到 URL（网址）就能用；目前只能快照 MCP 结果，实时桥接还在提案；项目由个人维护、标为 0.5 版，生产使用要自己加审计与撤销；本次只读仓库 README（经 r.jina.ai 镜像），未起服务或实测写入。
+        <span class="k">上手成本</span>1 小时（先用官方 60 分钟临时工作区试一条只读链接，再决定是否本地起服务）
+        <span class="k">入口</span><a href="https://github.com/thom-heinrich/piratecontextprotocol" target="_blank" rel="noopener noreferrer">https://github.com/thom-heinrich/piratecontextprotocol</a>
         <a class="more" href="detail/2026-12-25-05.html">读详情（翻译 + 要点）→</a>
       </div>
     </details>
 
-    <details class="row" data-fast="1" data-tool="0">
+    <details class="row" data-fast="0" data-tool="0">
       <summary class="hit">
         <span class="n">06</span>
         <span class="tt">
-          <span class="t1">AI 代码评审会取代人吗？Greptile CEO 谈评审的精度、召回与独立性</span>
-          <span class="t1b">给自动代码评审打分的精度、召回与独立性三项指标</span>
+          <span class="t1">safehttpx 实测：抓取用户给的网址，先防内网探测与内存爆表</span>
+          <span class="t1b">抓取用户网址时防内网探测与内存爆炸的库</span>
           <span class="t2">
             <span class="chip people">跟人</span>
-            <span class="cost fast">15 分钟</span>
-            <span class="src">people:latent-space</span>
+            <span class="cost slow">1 小时</span>
+            <span class="src">people:simonwillison</span>
           </span>
         </span>
         <span class="car">›</span>
         <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-25-06" data-date="2026-12-25" data-t="AI 代码评审会取代人吗？Greptile CEO 谈评审的精度、召回与独立性"
-          data-o="给自动代码评审打分的精度、召回与独立性三项指标" data-hd="1">☆</button>
+          data-id="2026-12-25-06" data-date="2026-12-25" data-t="safehttpx 实测：抓取用户给的网址，先防内网探测与内存爆表"
+          data-o="抓取用户网址时防内网探测与内存爆炸的库" data-hd="1">☆</button>
       </summary>
       <div class="det">
-        <span class="k">是什么</span>Latent Space 12-24 发布 85 分钟访谈（文字简介、视频与字幕），对话 Greptile（一个自动评审代码合并请求的服务）联合创始人兼 CEO Daksh Gupta；文章开头说客户的机器人获得合并 PR（合并请求，Pull Request）权限早于 Greptile 自己，做产品的人清楚它会在哪些地方出错。起源是 2024 年夏伦敦一家医疗科技公司用 Greptile 的 API（程序调用接口）评审 PR，到年底评审机器人占了大部分 API 用量，随后客户把评审接回编码智能体形成「报 bug → 智能体改 → 再查」的循环，团队把它做成 Grep Loop。文章强调一组指标与代价：precision（建议里值得动手的比例）、recall（把推理档调低、让一次评审从 8 美元降到 50 美分时会漏掉哪些 bug）、independence（第二个智能体能不能抓到第一个犯的错）；还提醒「坏评论的代价」——人会翻白眼跳过挑刺，智能体会认真重写本来能跑的代码。文内提到 Greptile 已发布 v6，在其自建 Validation Bench（验证基准）上，1 美元档 Base 评审自报抓到 69.8% 的严重与关键 bug；章节覆盖代码评审验证、精度与成本、代码库上下文、语义缓存、自建还是采购、推理采购、定价与自动合并、作者意图、软件工厂、安全检查与智能体团队等。
-        <span class="k">为什么值得你花时间</span>你在 Gitea（自建代码托管）上跑 wayfinder，编码智能体写代码越来越快，评审成了瓶颈；这篇把「AI 评审好不好」从感觉换成可比较的三项指标：建议值不值得动手、降成本后漏了什么、第二个评审能不能抓住第一个的错，并提醒坏评论会把能跑的代码改坏。今天 15 分钟读文字简介并挑两三个章节（例如 08:11 精度与成本、37:40 代码库上下文、58:51 定价与自动合并），拿手头一次智能体评审记录核一遍：哪些建议你会动手、哪些是噪音、有没有让第二个智能体复核。边界：这是 85 分钟播客（音频访谈）的文字简介与视频，不是产品实测；69.8% 是 Greptile 在自家 Validation Bench 上自报的数字，不是独立评测；访谈由 GiveDirectly 赞助；本次只读简介与章节目录，没有听完整音频或注册 Greptile 试用。
-        <span class="k">上手成本</span>15 分钟（读简介与两三个章节，用三项指标回看一次现有评审记录）
-        <span class="k">入口</span><a href="https://latent.space/p/greptile/" target="_blank" rel="noopener noreferrer">https://latent.space/p/greptile/</a>
+        <span class="k">是什么</span>Simon Willison 12-21 博客与研究报告（用 Codex + GPT-6.3 Astra 评估 Gradio 维护的 Python（一种脚本语言）库 safehttpx 0.2.3，底层换到 httpx2）：测试发现 GET 辅助函数会校验并固定公网 IP（互联网地址），缓解 DNS 重绑定（域名解析在检查后被换成恶意地址）攻击，但会缓冲整个响应，128 MiB（兆字节）响应时内存峰值约 345–354 MiB；改用 HTTPX2 流式读取时峰值约 44 MiB，另一条 1 GiB HTTPS 流式下载只增加 5.2 MiB。报告还指出当本地解析只返回私有地址时，safehttpx 可能把本地私有主机名发给 Google DNS（域名解析服务）；博文列出从 Web 应用发起用户 URL 请求要防的三类攻击：SSRF（服务端请求伪造，借你的服务器访问它本来访问不到的内网地址）、恶意超大响应或「滴灌」慢速 URL（故意慢慢吐内容拖住客户端）、DNS 重绑定。
+        <span class="k">为什么值得你花时间</span>你的内容平台会接收用户上传或粘贴的素材链接、参考图/视频 URL，如果后端直接 `httpx.get`（Python 的 HTTP 客户端）替用户抓取，就同时暴露内网探测、超大响应打爆内存与慢速连接占满工作线程三类风险；safehttpx 的实测把「库能防什么、不能防什么」说得很具体。今天 1 小时读博文与 research README，把你现在抓用户 URL 的函数按三件事核对：解析后是否只允许公网 IP 且固定解析结果、是否用流式读取并设最大字节/超时、失败时是否不把本地私有主机名外发给公共 DNS。边界：测试针对 safehttpx 0.2.3，库行为可能随版本变；它只缓解 DNS 重绑定，不解决所有 SSRF 与内容安全；本地主机名外发问题作者发现了但未说已修复；本次只读博文与摘要，未安装库或复跑测试。
+        <span class="k">上手成本</span>1 小时（读博文与 research 报告，对照现有抓取函数检查公网 IP 校验、流式读取与超时上限）
+        <span class="k">入口</span><a href="https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/" target="_blank" rel="noopener noreferrer">https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/</a>
         <a class="more" href="detail/2026-12-25-06.html">读详情（翻译 + 要点）→</a>
+      </div>
+    </details>
+
+    <details class="row" data-fast="0" data-tool="0">
+      <summary class="hit">
+        <span class="n">07</span>
+        <span class="tt">
+          <span class="t1">AI 函数优化实战：用评估驱动选模型与提示词，推理成本降 89%</span>
+          <span class="t1b">用带标签样例自动挑模型与提示词的降本流程</span>
+          <span class="t2">
+            <span class="chip cn">中文</span>
+            <span class="cost slow">1 小时</span>
+            <span class="src">cn:infoq</span>
+          </span>
+        </span>
+        <span class="car">›</span>
+        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
+          data-id="2026-12-25-07" data-date="2026-12-25" data-t="AI 函数优化实战：用评估驱动选模型与提示词，推理成本降 89%"
+          data-o="用带标签样例自动挑模型与提示词的降本流程" data-hd="1">☆</button>
+      </summary>
+      <div class="det">
+        <span class="k">是什么</span>InfoQ 12-25 编译 Snowflake 博客（原文 `snowflake.com/en/blog/ai-functions-optimization/`），介绍 Cortex AI Functions 的「构建—评估—优化—部署」流程：用 `CREATE AI FUNCTION` 把指令与模型选择封装成 SQL（数据库查询语言）可调函数，`AI_FUNCTION_EVALUATION` 用带标签样例与 `llm_judge`（大模型当裁判）或 `exact_match`（精确匹配）测输出质量、词元用量与成本，`AI_FUNCTION_OPTIMIZATION` 调 CoCoEvolve 与 GEPA 等优化算法在模型（示例里 Claude Opus 5、Sonnet 5、Haiku 4.5）、提示词与实现方式间搜索，按预算记录每种候选的质量与成本；交友应用示例中，优化后的 Haiku 候选验证评分 0.98，高于 Opus 基准的 0.95，推理成本降低 89%。选定方案可直接在 Snowsight 注册成自定义 AI 函数并被 SQL 调用。
+        <span class="k">为什么值得你花时间</span>你在给视频/图像/画布平台接模型时，常在「更强模型更贵」与「便宜模型质量不稳」之间拍脑袋；这篇文章给的是一个可复制的动作：先用一小批带标签样例量化质量与成本，再让优化器在模型与提示词组合里搜，而不是直接换最便宜的。今天 1 小时读流程与三段 SQL，把你自己的一个 AI 函数（例如对话摘要、标签分类或素材描述）切成「函数 + 标注集 + 指标」，重点看三件事：评分指标能不能对应用到你的业务（是精确标签还是主观 judge）、预算内探索了哪些模型/提示词组合、优化出的配置是否真的比基准更便宜且质量不掉。边界：这是 Snowflake 平台（需要账号与对应权限）的功能介绍与官方示例，89% 与 0.98/0.95 是示例交友应用的结果，不是通用保证；CoCoEvolve/GEPA 的效果取决于样例与指标质量；本次只读 InfoQ 镜像全文，未打开 Snowflake 原站、未运行 SQL。
+        <span class="k">上手成本</span>1 小时（有 Snowflake 账号可按三段 SQL 跑示例；没有账号就读流程，把标注集与指标设计抄到自有评估）
+        <span class="k">入口</span><a href="https://www.infoq.cn/article/0bj5ZM8xwoCCOw2jbHEM" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/0bj5ZM8xwoCCOw2jbHEM</a>
+        <a class="more" href="detail/2026-12-25-07.html">读详情（翻译 + 要点）→</a>
       </div>
     </details>
   <div class="empty" id="empty" style="display:none">这个筛选下没有条目。</div>
   
   
   
-  <div class="fold">还有 2 条：①【**知情**】**火山引擎 AI 视频云四大产品**：InfoQ 12-24 报道 2026 火山引擎 FORCE 大会多模态 AI 应用论坛，视频云负责人梁建把 AI 视频云归纳为 AI MediaKit（媒体处理与生产）、GenLive（生成式直播，首期接自研模型「流光见影」，抖音直播已用观众送礼触发主播实时换装）、Real-time Multimodal（实时多模态平台，传输层引入 MoQ（Media over QUIC，面向实时媒体的新传输协议））与 IGA（智能全球加速）四项，并称能力已封装为 API、SDK（给开发者调用服务的工具包）、MCP（模型上下文协议，让智能体调用外部工具的标准接口）、Skill（技能包）与 Plugin（插件）供模型与智能体调用；文中引 IDC（市场研究机构）《中国 AI 视频云市场份额，2025》：2025 年智能媒体生产与处理市场 7.83 亿元、同比 +427.0%，实时互动市场 1.55 亿元、同比 +223.0%；今天只有大会稿与直播回放，没有可直接试用的接口页或仓库，下周用不上但值得知道视频云正在按 Agent 调用重构（https://www.infoq.cn/article/Il2JDxUoMkVl9rtV8swV）。② **方法溢出 · 内容主编的五层 AI 工作法**：InfoQ 12-24 极客邦自家案例，InfoQ 内容业务负责人（化名 Steven）按「输入、处理、控制、反馈、接入」五层搭个人 AI 工作架构——本地知识库存审稿偏好、选题框架、采访方法与半成品；三套工具分工并留产能备份；把老手经验封成近十套技能包（责任编辑审稿六维打分、深度采访提纲、按新闻价值五要素打分的选题策划、七步任务接收法），核心上限 10 个以防规矩打架；每天夜里自动做六维复盘；用长期开机设备做中转；他称平均来回沟通从 3.4 轮降到 1.7 轮，每天自动推 10–15 条选题已稳定两周以上，客户方案从 3–5 天缩到不到 1 天；没有公开技能包或仓库入口，所以降级折叠（https://www.infoq.cn/article/I3bSOeehIV0fRuf57fOF）。</div>
+  <div class="fold">还有 2 条：①【**知情**】**Cloudflare 把 Git 托管扩到 4000 万仓库**：InfoQ 12-25 编译 Cloudflare 工程博客，Artifacts 在 90 天内仓库数增长 5 倍，每天创建超过 50 万个仓库、Fork（派生仓库）6 万次，中位数仅 120 KB，每月约 15 亿次操作；主因是开发平台和编程 Agent 为单个项目、会话或任务批量创建小仓库，每天直接读取文件/目录树/提交记录超过 3000 万次。Cloudflare 用 Durable Objects（可持久化对象实例）为每仓库分配独立执行上下文和内嵌 SQLite（轻量数据库），把压缩 Git 对象与提交/目录树/历史的结构化表并存，Push（推送）分批验证写入、Clone（克隆）流式读；GitHub 的 Project Rubicon 把不可变对象放 Azure Blob Storage、可变引用分离，内部测试单仓库每秒 7200 次 Push；Netlify 也因新项目 9 月增长 14 倍而自建仓库存储。你在 Gitea（自建代码托管）上跑 wayfinder，这提醒 Agent 会话级仓库会爆炸式增长，今天没有可直接试用的接口，只能先知道（https://www.infoq.cn/article/8K0d7v7HNFVxhkH5y5yo）。</div>
   <div class="foot">
-    <b>每源今日条数</b><br>✅ hf-org:deepseek-ai 3（2 条 seen） · ✅ hf-org:Qwen 3（1 条 seen） · ✅ hf-org:zai-org 3 · ✅ hf-org:MiniMaxAI 3（2 条 seen） · ✅ hf-org:moonshotai 3（2 条 seen） · ✅ vendor:openai 15（2 条 seen） · ✅ vendor:deepmind 10（2 条 seen） · ✅ vendor:mistral 10（3 条 seen） · ✅ skills:trending 0（今天 0 条，非失败） · ✅ repo:anthropics/claude-code 3 · ✅ repo:openai/codex 3 · ✅ repo:google-gemini/gemini-cli 3 · ✅ repo:github/spec-kit 3 · ✅ repo:sst/opencode 3 · ✅ repo:modelcontextprotocol/servers 3 · ✅ repo:mattpocock/skills 3 · ✅ repo:deepseek-ai/deepseek-harness 3 · ✅ commit:deepseek-ai/deepseek-harness 6 · ✅ docs:deepseek-api 0（今天没变化，非死源） · ✅ hn:show 12（3 条 seen） · ✅ hf:spaces-trending 20（4 条 seen） · ✅ people:simonwillison 12（1 条 seen） · ✅ hn:stories 10（3 条 seen） · ✅ cn:juejin 10（正文 01、02、03、04、05） · ✅ cn:sspai 10 · ✅ cn:qbitai 10 · ✅ cn:infoq 10（折叠 ①、②） · ❌ market:hxc 0（失败：行情缺 4/15 只（251.HXC、100.NDX、100.HSI、124.HSTECH），拒绝输出残缺快照；中概股整节不出现） · ✅ market:verify 0（没有预判账本） · ✅ people:latent-space 6（1 条 seen；正文 06） · ✅ people:interconnects 6（1 条 seen） · ✅ people:hf-blog 8（1 条 seen） · ✅ people:import-ai 5 · ✅ people:baoyu 5 · ✅ people:one-useful-thing 5 · ❌ people:xhs-财富拾贝 0（失败：页面里没有 `__INITIAL_STATE__`（可能被风控拦了）；财富拾贝整节不出现）
+    <b>每源今日条数</b><br>✅ hf-org:deepseek-ai 3（2 条 seen） · ✅ hf-org:Qwen 3（1 条 seen） · ✅ hf-org:zai-org 3（GLM-5.4 旧评与精度变体） · ✅ hf-org:MiniMaxAI 3（2 条 seen） · ✅ hf-org:moonshotai 3（2 条 seen） · ✅ vendor:openai 15（2 条 seen；其余往期已评/无公开入口） · ✅ vendor:deepmind 10（2 条 seen） · ✅ vendor:mistral 10（3 条 seen） · ✅ skills:trending 0（今天 0 条，非失败） · ✅ repo:anthropics/claude-code 3 · ✅ repo:openai/codex 3 · ✅ repo:google-gemini/gemini-cli 3 · ✅ repo:github/spec-kit 3 · ✅ repo:sst/opencode 3 · ✅ repo:modelcontextprotocol/servers 3 · ✅ repo:mattpocock/skills 3 · ✅ repo:deepseek-ai/deepseek-harness 3 · ✅ commit:deepseek-ai/deepseek-harness 6 · ✅ docs:deepseek-api 0（今天没变化，非死源） · ✅ hn:show 12（3 条 seen；正文 05） · ✅ hf:spaces-trending 20（4 条 seen） · ✅ people:simonwillison 12（1 条 seen；正文 06） · ✅ hn:stories 10（3 条 seen） · ✅ cn:juejin 10（正文 01、02、03；折叠 ②） · ✅ cn:sspai 10（正文 04） · ✅ cn:qbitai 10 · ✅ cn:infoq 10（正文 07；折叠 ①） · ❌ market:hxc 0（失败：行情缺 4/15 只（251.HXC、100.NDX、100.HSI、124.HSTECH），拒绝输出残缺快照） · ✅ market:verify 0（没有预判账本） · ✅ people:latent-space 6（1 条 seen） · ✅ people:interconnects 6（1 条 seen） · ✅ people:hf-blog 8（1 条 seen） · ✅ people:import-ai 5 · ✅ people:baoyu 5 · ✅ people:one-useful-thing 5 · ❌ people:xhs-财富拾贝 0（失败：页面里没有 `__INITIAL_STATE__`（可能被风控拦了））
     <details class="rej"><summary>被过滤器砍掉的 29 条（信任雷达的依据）</summary>
-        <div class="rejrow"><span class="t">3 条（2 条 seen）</span><span class="r">2 条 seen（DeepSeek-V4.1-Flash-1214、V4.1-Flash）；V4.1-Flash-1017 是 10-17 旧版</span></div><div class="rejrow"><span class="t">3 条（1 条 seen）</span><span class="r">1 条 seen（Qwen4-35B-A3B）；Qwen4-35B-A3B-FP8 是已评模型的 8 位浮点（FP8）精度变体；Qwen-Image-2.1-Turbo 是 10-09 旧版</span></div><div class="rejrow"><span class="t">3 条</span><span class="r">GLM-5.4 11-25 已评；GLM-5.4-BF16 与 GLM-5.4-FP8 是 16 位/8 位浮点精度变体</span></div><div class="rejrow"><span class="t">3 条（2 条 seen）</span><span class="r">2 条 seen（MiniMax-H3-Image-PE、H3-Image）；MiniMax-M3.1-Flash 是 10-17 旧版</span></div><div class="rejrow"><span class="t">3 条（2 条 seen）</span><span class="r">2 条 seen（Kimi-K3.1-Pro、Kimi-K3）；Kimi-K2.7-Code 是 06-11 旧版</span></div><div class="rejrow"><span class="t">15 条（2 条 seen）</span><span class="r">2 条 seen（Intelligent UI、GPT-Live-1.2）；Animating worlds 是 GPT-Ada 后续预览、仅 Voyager 定向开放、无公开入口；其余金融服务、安全案例、加拿大办公室、Voyager 计划、GPT-Ada 物理与游戏案例、Hebbia 与 Qodo 客户案例、GPT-6.2 Cyber（网络安全垂类、Daybreak Red 早鸟）、人工监督研究、Marketing 插件等，无 AIGC（用 AI 生成内容）内容平台可执行入口或与本业距离远</span></div><div class="rejrow"><span class="t">10 条（2 条 seen）</span><span class="r">2 条 seen（实时安全监督、Nano Banana 3）；其余 Gemini Live 1 与 Duplex 1、Titanium、Lyria 4、Gemini 4 科研、Decision 2、电网、转写、AlphaFold Kinome 等往期已评或旧发布、垂直方向</span></div><div class="rejrow"><span class="t">10 条（3 条 seen）</span><span class="r">3 条 seen；Discovery 是科研团队公告与既有模型基准（Mistral 5 12-18 已评）；Crash Dynamics、Keyrings 与 TextOrca 为垂直或论文研究；内容溯源、GLM-5.4 上 Mistral Cloud、Voxtral Transcribe 3、Le Chonk 与 Studio 为旧闻或分发消息</span></div><div class="rejrow"><span class="t">0 条</span><span class="r">今天 0 条（非失败）</span></div><div class="rejrow"><span class="t">24 条（8 个仓库各 3 条）</span><span class="r">claude-code v2.1.358/357/356、codex 0.181.0-alpha.20/19/18、gemini-cli 0.76.0-nightly ×2 与 0.75.0-preview.1、spec-kit 1.5.1/1.5.0/1.4.9、opencode-native 0.1.0-preview.9/8 与 v2.6.7、MCP（模型上下文协议，让智能体调用外部工具的标准接口）servers v2.9.0/2.8.0/2.7.0、mattpocock/skills v1.3.2/1.3.1/1.3.0、DSH（DeepSeek 的智能体运行时）v0.4.0-alpha.1 与 v0.3.0-rc.5/rc.4，全是版本号、nightly（每夜构建）、RC（候选发布版）、alpha（内部测试版）、preview（预览版）流水</span></div><div class="rejrow"><span class="t">6 条</span><span class="r">发布同步、Session 格式参考计数、输出上限估算修复、菜单状态样式、插件恢复测试、辅助模型下拉菜单等提交流水</span></div><div class="rejrow"><span class="t">0 条</span><span class="r">今天 0 条（没有新文档变化，非死源）</span></div><div class="rejrow"><span class="t">12 条（3 条 seen）</span><span class="r">3 条 seen（chonk.cpp 推理引擎、MesmerTools 文本转语音、Supergif）；Inferrax 是 12-24 正文 04（今天以 inferrex URL 重复出现，URL 与昨天不同但为同一 HN 候选）；其余为 HN 情绪追踪页（无仓库/入口）、浏览器兔子洞、EU 股价 API（金融数据）、Berlin Wall 3D（个人展示）、PirateContextProtocol（给网页大模型读写权限的协议，与 AIGC 入口距离远）、ESP-DECT 与 51 条退订链接（硬件与消费清单）</span></div><div class="rejrow"><span class="t">20 条（4 条 seen）</span><span class="r">4 条 seen（Local LLM Leaderboard、harness-leaderboard、ACE-Music-V1-Flash、diffusers.js）；其余为旧模型与旧 demo（Wan2.2 复刻、MiniMax H3-Image、smol-training-playbook、Qwen-Image-Edit 与 Custom LoRA（轻量风格权重）等）、换脸与 NSFW（不适宜工作场合）内容、机器人/三维研究（ActionMeshV2、Ora）、Songpress Studio（12-16 已判与 Mureka 重复）、社区实验页（Myspace、pi-H3 等），无新可执行入口或与本业距离远</span></div><div class="rejrow"><span class="t">12 条（1 条 seen）</span><span class="r">1 条 seen（Claude 5.6）；Datasette Advent Day 20–24 教程（Day 24 是 dbshare.town 分享 SQLite 数据库）、datasette-export-database 0.3a3、llm-anthropic 0.32、asgi-gzip 0.4、safehttpx 研究及两条引语（Boris Cherny、Artificial Analysis），与 AIGC 开发入口距离远或为版本/观点</span></div><div class="rejrow"><span class="t">10 条（3 条 seen）</span><span class="r">3 条 seen（MITNC-1.0、Claude 5.6 发布、Opus 5.6 数据保留）；其余为 Claude XSS 审计、Tell HN「Claude is stopping my everything」、Ask HN 迁移与是否停用、Don't pay Claude API rates、Claude 5.6 取消保证 JSON 输出（12-23 折叠行 ③ 同事件，今天掘金同题文章也不重复）、Anthropic 拦截预训练等讨论/观点/同事件</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">正文 01（Canvas/PSD 偏色与黑边）、02（NOCA 跑通）、03（上下文体检）、04（Codex 配置改造）、05（极光圣诞树）；其余 5 条：Kimi K3.2 Flash 是 12-22 正文 04 已评的同一发布；NVIDIA NOCA 与 Agentic RL 的 REA 拆解与正文 02 同一项目、无新增可执行入口；Claude 5.6 JSON 输出不再保证合法是 12-23 折叠行 ③ 同事件（附自测脚本仍不重复占席）；OpenFeign 首次调用调优是 Java 后端性能、与 AIGC 内容平台无关；失业半月谈是个人随笔</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">养老计划、蓝光碟入门、AI「神迹」感想、派早报、年度计划、东芝 Portege 怀旧、iPhone Duo、社区速递、lil babel 等，无 AIGC 开发入口</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">海信 E8T 发布、AI 新药结构预测、科研 Personal Agent Fili、特斯拉 Cybercab、Claude Code 之父长文、OpenAI 算法专家具身创业、谷歌复盘 Gemini、WPS 年终汇报、智能体接手用例编写、百度百舸具身基础设施，均为硬件/科学/机器人/观点/厂商稿，无可执行 AIGC 入口</span></div><div class="rejrow"><span class="t">8 条</span><span class="r">折叠 ①（火山引擎 AI 视频云）、②（内容主编五层 AI 工作法）；其余 8 条：MDC 摩尔线程、2027 组织形态、刘知远预判、智能组织重建、IoT 终端、ToB 售前 Skills 案例（无公开技能包与仓库）、企业 AI 落地、极客邦参编国标，均为基础设施/观点/推广或无公开入口</span></div><div class="rejrow"><span class="t">0 条</span><span class="r">失败：行情缺 4/15 只（251.HXC、100.NDX、100.HSI、124.HSTECH），拒绝输出残缺快照；中概股整节不出现</span></div><div class="rejrow"><span class="t">0 条</span><span class="r">没有预判账本；预判回看整节不出现</span></div><div class="rejrow"><span class="t">5 条（1 条 seen）</span><span class="r">1 条 seen（OpenAI 持续模式访谈）；正文 06（Greptile 访谈）；其余 AINews Agent Oversight、AINews $100M 企业数据市场、AINews Claude Opus 与 Sonnet 5.6、YC 访谈，无新可执行入口</span></div><div class="rejrow"><span class="t">6 条（1 条 seen）</span><span class="r">1 条 seen（Anthropic 限制开放科学）；Hugging Face 下载量观点、Latest open artifacts #26、新人 ML（机器学习）建议、RSI（递归自我改进）人为因素、播客 #21，无新可执行入口</span></div><div class="rejrow"><span class="t">8 条（1 条 seen）</span><span class="r">1 条 seen（LFM3-DFlash2）；NVIDIA Microduck（机器人仿真）、Qwen4 harness adapters（12-19 正文 04 已评）、Molmo 3 的 vLLM（大模型推理框架）分割/指向、Granite Switch 4.1.2（旧系列迭代）、Mapping AI Evaluation（报告）、SmolSwarm（12-18 正文 07 已评）、Hugging Face Memo Series（安全政策）</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">11–12 月通讯与观点，无新可执行入口</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">08–10 月旧文（NotebookLM 视频总结构建流程、GPT 6 Astra 桃花源记、电商 AI 智能体解剖、AI 原生思维、Warp 自我进化），无新入口</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">Machines I Built in My Sleep（Opus 5.6 评论，12-22 正文 03 同事件）与 4 条 09–11 月观点文，无新可执行入口</span></div><div class="rejrow"><span class="t">0 条</span><span class="r">失败：页面里没有 `__INITIAL_STATE__`（可能被风控拦了）；财富拾贝整节不出现</span></div>
+        <div class="rejrow"><span class="t">6 条</span><span class="r">正文 01–03 与折叠 ② 已选 4 条；其余 6 条：金融客服工作台性能（前端架构）、外包程序员 AI 自救三端系统（个人项目复盘）、fetch 响应类型检查、订单接口连接池超时、Oracle 迁移金仓、Jackson 解析模型输出，均是通用工程/数据迁移/与 AIGC 距离远，或没有可执行入口</span></div><div class="rejrow"><span class="t">9 条</span><span class="r">正文 04 选 1；其余 9 条：派早报里 GLM-5.4（11-25 已评）、OpenAI 声音生成（暂无 API，仅 ChatGPT 推送）、OPPO A7 Ultra、微软照片图库、LG webOS、怀旧/养老/蓝光/年度计划/社区速递，均无 AIGC 开发新入口或下周用不上</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">全部砍：Claude Code 之父长文与正文 01 同事件（用掘金的 12 轮实测替代）；OpenAI AI 婚礼（EIM-1 智能体行为研究/观点，无入口）；其余手机/机器人/医药/办公/硬件/厂商稿等</span></div><div class="rejrow"><span class="t">8 条</span><span class="r">正文 07 与折叠 ① 已选 2；其余 8 条：Aurora 同步 S3 Tables（基础设施）、编码效率翻倍全流程 +15%（12-22 同类 AI-Native 交付方法已覆盖）、几百 Agent 操作系统层（研究/厂商）、管理者 AI 指南、AI Infra 四阶段、企业 AI 落地五转向、产品经理 AI、摩尔线程 MDC，均无下周可执行的 AIGC 新入口或与已有条目重复</span></div><div class="rejrow"><span class="t">3 条（2 条 seen）</span><span class="r">2 条 seen（DeepSeek-V4.1-Flash-1214、V4.1-Flash）；V4.1-Flash-1017 是 10-17 旧版</span></div><div class="rejrow"><span class="t">3 条（1 条 seen）</span><span class="r">1 条 seen（Qwen4-35B-A3B）；Qwen4-35B-A3B-FP8 是 8 位精度变体；Qwen-Image-2.1-Turbo 是 10-09 旧版</span></div><div class="rejrow"><span class="t">3 条</span><span class="r">GLM-5.4 11-25 已评且 12-24 显存账单已讨论；GLM-5.4-BF16/FP8 是 16/8 位精度变体</span></div><div class="rejrow"><span class="t">3 条（2 条 seen）</span><span class="r">2 条 seen（MiniMax-H3-Image-PE、H3-Image）；MiniMax-M3.1-Flash 是 10-17 旧版</span></div><div class="rejrow"><span class="t">3 条（2 条 seen）</span><span class="r">2 条 seen（Kimi-K3.1-Pro、Kimi-K3）；Kimi-K2.7-Code 是 06-11 旧版</span></div><div class="rejrow"><span class="t">15 条（2 条 seen）</span><span class="r">2 条 seen（Intelligent UI、GPT-Live-1.2）；其余 13 条：Animating worlds（预览无公开入口）、A Sonnet for Another Machine（研究/观点）、金融服务、安全案例、加拿大办公室、Voyager、GPT-Ada 物理与游戏案例、Hebbia 与 Qodo 客户案例、GPT-6.2 Cyber（网络安全垂类）、人工监督研究、Marketing 插件，无 AIGC 平台可执行新入口或为旧闻</span></div><div class="rejrow"><span class="t">10 条（2 条 seen）</span><span class="r">2 条 seen（实时安全监督、Nano Banana 3）；其余 Gemini Live、Titanium、Lyria 4、Gemini 4 科研、Decision 2、电网、转写、AlphaFold 等往期已评/旧发布/垂直方向</span></div><div class="rejrow"><span class="t">10 条（3 条 seen）</span><span class="r">3 条 seen（Mistral 5、Multimodal Embed、Le Chonk）；其余 Discovery、Crash Dynamics、Keyrings/TextOrca、内容真实性、GLM-5.4 上 Mistral Cloud、Voxtral Transcribe 3、Studio 等科研/旧闻/分发</span></div><div class="rejrow"><span class="t">0 条</span><span class="r">今天 0 条（非失败）</span></div><div class="rejrow"><span class="t">24 条（8 个仓库各 3 条）</span><span class="r">claude-code v2.1.358/357/356、codex 0.181.0-alpha.22/21/20、gemini-cli 0.76.0-nightly ×2 与 0.75.0-preview.1、spec-kit 1.5.1/1.5.0/1.4.9、opencode-native 0.1.0-preview.9/8 与 v2.6.7、MCP（模型上下文协议，让智能体调用外部工具的标准接口）servers v2.9.0/2.8.0/2.7.0、mattpocock/skills v1.3.2/1.3.1/1.3.0、DSH（DeepSeek 的智能体运行时）v0.4.0-alpha.1 与 v0.3.0-rc.5/rc.4，全是版本号、nightly（每夜构建）、RC（候选发布版）、alpha（内部测试版）、preview（预览版）流水</span></div><div class="rejrow"><span class="t">6 条</span><span class="r">发布同步、Session 格式文档计数、输出上限估算修复、菜单状态样式、插件恢复测试、辅助模型下拉菜单等提交流水</span></div><div class="rejrow"><span class="t">0 条</span><span class="r">今天 0 条（没有新文档变化，非死源）</span></div><div class="rejrow"><span class="t">11 条（3 条 seen）</span><span class="r">正文 05（PCP）；3 条 seen（chonk.cpp、MesmerTools、Supergif）；Inferrax 与 12-24 正文 04 是同一项目（链接拼作 inferrex）；其余 HN 情绪页、浏览器兔子洞、EU 股价 API、柏林墙 3D、Say Sans、ESP-DECT、51 条退订链接，无仓库/入口或与 AIGC 距离远</span></div><div class="rejrow"><span class="t">20 条（4 条 seen）</span><span class="r">4 条 seen（Local LLM Leaderboard、harness-leaderboard、ACE-Music-V1-Flash、diffusers.js）；其余为旧模型与旧 demo（Wan2.2 复刻、MiniMax H3-Image、smol-training-playbook、Qwen-Image-Edit 与换脸/NSFW（不适宜工作场合）、3D 研究 ActionMeshV2 与 Ora、社区实验页 Myspace/pi-H3 等），无新可执行入口或与本业距离远</span></div><div class="rejrow"><span class="t">11 条（1 条 seen）</span><span class="r">正文 06（safehttpx）；1 条 seen（Claude 5.6）；其余 Datasette Advent Day 20–24 教程、datasette-export-database 0.3a3、llm-anthropic 0.32、asgi-gzip 0.4、两条引语（Boris Cherny、Artificial Analysis），与 AIGC 开发入口距离远或为版本/观点</span></div><div class="rejrow"><span class="t">10 条（3 条 seen）</span><span class="r">3 条 seen（MITNC-1.0、Claude 5.6、Opus 5.6 数据保留）；其余 Claude XSS 审计、Tell HN「Claude is stopping my everything」、Ask HN 迁移、Don't pay Claude API rates、Claude 5.6 取消保证 JSON、Anthropic 拦截预训练、Ask HN 是否停用等讨论/观点/同事件，无仓库/API/技能入口</span></div><div class="rejrow"><span class="t">0 条</span><span class="r">行情源失败（行情缺 4/15 只（251.HXC、100.NDX、100.HSI、124.HSTECH），拒绝输出残缺快照）；中概股整节不出现</span></div><div class="rejrow"><span class="t">0 条</span><span class="r">没有预判账本；预判回看整节不出现</span></div><div class="rejrow"><span class="t">6 条（1 条 seen）</span><span class="r">1 条 seen（OpenAI 长任务实践）；其余 Greptile 访谈（85 分钟播客，无仓库/API/技能入口）、AINews Agent Oversight、AINews $100M 企业数据市场、AINews Claude 5.6、YC 访谈，本期无新可执行入口</span></div><div class="rejrow"><span class="t">6 条（1 条 seen）</span><span class="r">1 条 seen（Anthropic 限制开放科学）；Hugging Face 下载量观点、Latest open artifacts #26、新人 ML 建议、RSI 人为因素、播客 #21，无新可执行入口</span></div><div class="rejrow"><span class="t">8 条（1 条 seen）</span><span class="r">1 条 seen（LFM3-DFlash2）；机器人仿真、Qwen4 harness adapters（12-19 已评）、Molmo 3 的 vLLM 分割/指向、Granite Switch 4.1.2、Mapping AI Evaluation 报告、SmolSwarm（12-18 已评）、Memo Series 安全政策</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">11–12 月通讯与观点，无新可执行入口</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">08–10 月旧文（NotebookLM 视频总结构建流程、GPT 6 Astra 桃花源记、电商 AI 智能体解剖、AI 原生思维、Warp 自我进化），无新可执行入口</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">Machines I Built in My Sleep（Opus 5.6 评论，12-22 正文 03 同事件）与 4 条 09–11 月观点文，无新可执行入口</span></div><div class="rejrow"><span class="t">0 条</span><span class="r">失败：页面里没有 `__INITIAL_STATE__`（可能被风控拦了）；财富拾贝整节不出现</span></div>
       </details>
   </div>
 </div>
