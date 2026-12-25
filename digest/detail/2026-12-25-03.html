@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>我给 AI 塞了整份代码库，它却把三条消息前的约束忘了 · 雷达详情</title>
+<title>别再为看 Diff 开 1GB 编辑器了：开源 21MB 原生 macOS 代码审阅器 Loffo · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>我给 AI 塞了整份代码库，它却把三条消息前的约束忘了</h1>
+      <h1>别再为看 Diff 开 1GB 编辑器了：开源 21MB 原生 macOS 代码审阅器 Loffo</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-25-03" data-date="2026-12-25" data-t="我给 AI 塞了整份代码库，它却把三条消息前的约束忘了"
-        data-o="用最小上下文、可判定约束与人写验收管 AI 编码" data-hd="1">☆</button>
+        data-id="2026-12-25-03" data-date="2026-12-25" data-t="别再为看 Diff 开 1GB 编辑器了：开源 21MB 原生 macOS 代码审阅器 Loffo"
+        data-o="苹果电脑上查看代码差异的 21MB 只读小工具" data-hd="1">☆</button>
     </div>
-    <div class="lead">用最小上下文、可判定约束与人写验收管 AI 编码</div>
+    <div class="lead">苹果电脑上查看代码差异的 21MB 只读小工具</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost fast">15 分钟（抄脚本、写两份文件清单跑一次，再把四段式提示词套到一个任务上）</span>
+      <span class="cost fast">15 分钟（Apple 芯片 Mac 上按脚本或 Releases 安装，打开一个仓库看实时 Diff 与已审标记）</span>
       <span class="src">cn:juejin</span>
     </div>
-    
-    <h2>摘要 · 译自原文</h2><p>掘金 12-24 作者 ENCI 的《AI 开发范式》专栏文章，核心结论是 AI Coding（用 AI 写代码）的质量瓶颈不在让 AI 写更多代码，而在输入是否最小、约束是否可判定、验收是否由人写。文章用两个已公开的现象解释「为什么塞越多越乱」：NVIDIA（英伟达）与华盛顿大学 2023 年的 Lost in the Middle 把关键信息放在长文档不同位置测试，结果呈 U 型曲线，放开头和结尾答得准、放正中间显著下降；Chroma 2025-07 的 context rot（上下文腐烂）报告评估 18 个前沿模型，固定任务复杂度只拉长输入，每个模型性能都随长度持续下降，且问题与关键信息语义相似度越低退化越快。文章还转述 Anthropic 2025 年《Effective context engineering for AI agents》的注意力预算与「找尽可能小的那组高信号词元」原则，以及 VS Code 的 keep sessions focused（保持会话聚焦）建议。</p><p>落地方案是「三件套」：人只给目标函数、要动的文件、不能动的边界，其余材料用各目录 README 做索引，让 AI 自己用 grep 查（判据是「AI 两步内能找到的就不替它塞」）；约束改成可判定规则，能翻成一条测试或 lint 规则，例如「只改 `app/pricing/calculator.py` 的 `calculate_order_total`，diff 不超过 50 行」「该函数执行不超过 100ms，用 pytest-benchmark 卡」「返回值保持整数分，不许改 float 或 Decimal」「已有 12 条 pytest 全绿、不许删改测试期望」「不许引入新第三方依赖」；验收用例必须人写人跑，引用 Anthropic 博客「让 AI 自证等于没验证」及 METR 2025-07-10 的随机对照试验（允许用 AI 的开发者平均多花 19% 时间，却自觉快了 20%），失败按「上下文没给够 / 约束没写清 / 实现偏离」三条岔路回退。文章还给了 6 行症状→原因→解法对照表与两条可直接复制的四段式提示词草稿模板。</p><p>工具部分是一份只依赖 Python（一种脚本语言）标准库的 `context_audit.py`：把本次喂给 AI 的全部文件路径写进 `given_files.txt`，把 AI 实际打开或引用过的写进 `used_files.txt`，脚本输出「给了但没用上」的噪声清单并打印「给了 N 个文件、本次引用 M 个、噪声 K 个」；噪声占比超过 30% 时退出码 1，可挂进 CI（持续集成，自动跑构建与测试的流程）。示例中 7 个文件只引用 2 个、噪声 6 个（约 86%），输出退出码 1。作者明确局限：脚本只数文件层级噪声，数不出同一个文件里哪几段是噪声，也无法判断规范是否被绕过；边界一节还说明一次性脚本与周末原型可以多给，长期演进的多人系统才需要严格三件套。</p>
-    <h2>要点</h2><ul><li>两个实测依据：Lost in the Middle（关键信息放中间答对率显著下降，呈 U 型曲线）与 Chroma Context Rot（18 个模型性能随输入长度下降）；转述 Anthropic「最小高信号词元集合」原则。</li><li>三件套材料：目标函数（输入什么输出什么）、要动的文件（只列 1–3 个）、不能动的边界（哪些函数模块不许碰）；其余靠 README 与 grep 索引，两步内能查到的不塞。</li><li>可判定约束示例：diff 不超过 50 行、函数不超过 100ms 用 pytest-benchmark 卡、返回值保持整数分、已有 12 条 pytest 全绿不许删、不引入新依赖；判断标准是违反时 CI 或测试能否自动报警。</li><li>验收必须人写人跑，失败按上下文/约束/实现三路回退；20 行左右的 `context_audit.py` 对比 given 与 used 清单，噪声占比超过 30% 退出码 1，示例 7 个文件噪声 6 个约 86%。</li><li>边界：引用论文与报告为二手转述；METR 试验小样本且后续信号不可靠；脚本只查文件清单、不查语义；本次只读原文，未运行脚本。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你在 DSH（DeepSeek 的智能体运行时）、Codex（OpenAI 的编码智能体）和 Claude Code 里改代码，昨天（12-24）刚看过「规范体检」脚本，今天这篇补的是输入侧：少给材料、把约束写成能自动报警的规则、验收自己跑；两个脚本可以一起挂进本地检查或 CI（持续集成，自动跑构建与测试的流程）。今天 15 分钟抄走 `context_audit.py`，拿最近一次 AI 任务写两份清单跑一遍，重点看三件事：噪声占比有没有超过 30%、约束里是否还有「尽量/适当」这类口号、验收用例是不是你亲手写的；再把四段式提示词套到手头一个小改动上。边界：Lost in the Middle、Chroma Context Rot、Anthropic 上下文工程与 METR 试验都是原文转述，未逐篇核对；METR 试验是小样本且后续信号不可靠；脚本只数文件层级噪声，数不出同一文件里哪几段是噪声，也查不了语义；本次只读原文，未运行脚本。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7722742431655034906" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7722742431655034906</a></p>
+    <img src="https://p6-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/caadbdad10b54d52938619050087a6ed~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAgdGVjaF96amY=:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798775565&amp;x-signature=CEqK07fagCGolI4SdeN5hkTcwEs%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>掘金 12-25 作者 tech_zjf 介绍自己开源的 macOS（苹果桌面系统）原生只读代码阅读与 Git（代码版本管理）变更审阅工具 Loffo（Swift 6（苹果的开发语言）、AppKit 与 TextKit 2 构建，GitHub `tech-zjf/Loffo`；下载压缩包 6.2 MiB、应用本体 21.3 MiB，支持 macOS 14+ Apple 芯片，刚发 v0.1.0）。定位是「不替代编辑器，只做轻量只读伴侣」：不编辑代码、不跑重型 LSP（语言服务器）、不装插件、不内置终端，只把读源码、审实时 Git 变更、查提交历史与预览 Markdown 文档四件事做到原生级轻量，并承诺零写入工作区。</p><p>核心功能包括：用 `⌘O` 打开任意仓库切到 Changes，外部保存或 Agent 改文件会毫秒级自动同步，支持整体/已暂存/未暂存三种对比、Side-by-Side（双栏并排）与 Unified（单栏统一）视图切换、`⌥↓`/`⌥↑` 跳转修改块；版本绑定的已审标记（`⌥⌘R`）绑定当前内容快照，文件随后发生任何新改动会自动清除；原生多泳道 Git Graph 支持分支/Tag 可达性过滤、待拉取/待推送筛选、右键任意两个 Commit 跨版本对比、`⌘F` 搜索标题/作者/分支/SHA；双栏分屏可左源码右 Diff/Graph，非活跃标签只存轻量阅读位置书签；单文件最近 30 次提交、跨重命名单行溯源（Last change to line）与符号大纲；纯 AppKit 原生 Markdown 分栏预览、宽表独立虚拟化；Quick Open、17 种 Tree-sitter 语法高亮、导入 VS Code/Zed 主题、仓库图片/PDF 前 12 页/本地视频预览。</p><p>底层约束有三层：零写入工作区，所有 Git 读取通过参数数组在隔离临时目录执行，禁用仓库自定义 `filter`/`hook`/`textconv`，文件读取逐级 `O_NOFOLLOW` 校验防符号链接逃逸；全局 `WorkAdmission` 管控解析、Diff、索引与缩略图解码的 CPU/内存配额，TextKit 2 只对当前视口按需着色；Swift 6 严格并发，拆成 9 个职责隔离模块（CI 自动校验模块依赖边界），约 2.5 万行源码配 2.1 万行自动测试，超预算大文件（&gt;2 MiB 或 &gt;30,000 行）明确提示边界。作者在 Apple M5 16 GiB 上实测：应用 21.34 MiB，比同机 Zed 175.74 MiB 小 87.9%、比 VS Code 1000.43 MiB 小 97.9%；代码阅读稳态内存 84.02 MiB、60 秒前台静置 CPU 约 0.001% 单核、0 后台子进程；实时 Diff 稳态 136.64–138.49 MiB；2 万行建索引 4.91 毫秒/全量 Diff 5.77 毫秒。目前尚未做 Apple 公证，缺正文查找、暗黑模式、字号调节与 Homebrew 分发，后续计划补 Copy for AI、审阅批注队列与 VS Code/Cursor/Zed 打开。</p>
+    <h2>要点</h2><ul><li>应用 21.34 MiB（ZIP 6.16 MiB），对比同机 Zed 小 87.9%、VS Code 小 97.9%；阅读稳态 84.02 MiB、0 后台子进程，Diff 稳态 136.64–138.49 MiB。</li><li>已审标记 `⌥⌘R` 绑定内容快照，文件被 Agent 或外部工具再改会自动清除；支持三种 Git 对比、Side-by-Side/Unified、多泳道提交图与任意双提交对比。</li><li>零写入隔离读 Git：临时目录执行、禁用仓库 filter/hook/textconv、逐级 O_NOFOLLOW；约 2.5 万行源码配 2.1 万行自动测试，9 个模块由 CI 校验依赖边界。</li><li>安装：macOS 14+ Apple 芯片，官方脚本或 Releases；未公证需 `xattr -dr com.apple.quarantine /Applications/Loffo.app`；当前缺查找、暗黑模式与 Homebrew。</li><li>边界：只支持 macOS 14+ Apple 芯片，Windows 工作区不能直接运行；性能为作者 M5 自测；本次只读掘金全文，未安装或实测。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你让编码智能体反复改同一个仓库时，「打开 1GB 编辑器只为看 Diff」既慢又容易漏掉 Agent 第二轮顺手做的二次修改；Loffo 的「版本绑定审阅标记」和零写入隔离读 Git 正好针对「怕误触污染工作区」与「审过又被改」这两个具体痛点。今天 15 分钟（有 Apple 芯片 Mac 的话）按官方脚本或 Releases 安装，拿一个含大文件与多提交的仓库打开 Changes，重点看三件事：Agent 改文件后已审标记是否立即失效、大文件（&gt;2 MiB 或 &gt;30,000 行）是否明确提示边界、读 Git 是否完全不碰 `.git/index`。边界：只支持 macOS 14+ Apple 芯片，你在 Windows（微软视窗操作系统）工作区不能直接运行；项目刚发 v0.1.0、未公证，缺少查找/暗黑模式/CLI（命令行工具）唤起；性能数字是作者在 M5 上的自测；本次只读掘金全文，没有安装或实测。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://github.com/tech-zjf/Loffo" target="_blank" rel="noopener noreferrer">https://github.com/tech-zjf/Loffo</a></p>
     <div class="who">雷达简报 2026-12-25 · 条目 2026-12-25-03</div>
   </div>
 </div>
