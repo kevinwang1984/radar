@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>写给女儿的圣诞礼物：一棵会回应小手的极光圣诞树 · 雷达详情</title>
+<title>PCP：把任意应用变成一条可读写链接给网页智能体 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>写给女儿的圣诞礼物：一棵会回应小手的极光圣诞树</h1>
+      <h1>PCP：把任意应用变成一条可读写链接给网页智能体</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-25-05" data-date="2026-12-25" data-t="写给女儿的圣诞礼物：一棵会回应小手的极光圣诞树"
-        data-o="用摄像头手势操控粒子圣诞树的网页礼物" data-hd="1">☆</button>
+        data-id="2026-12-25-05" data-date="2026-12-25" data-t="PCP：把任意应用变成一条可读写链接给网页智能体"
+        data-o="用一条链接让网页智能体读写你控制的应用" data-hd="1">☆</button>
     </div>
-    <div class="lead">用摄像头手势操控粒子圣诞树的网页礼物</div>
+    <div class="lead">用一条链接让网页智能体读写你控制的应用</div>
     <div class="metaline">
-      <span class="chip cn">中文</span>
-      <span class="cost fast">15 分钟（打开在线预览，允许摄像头按手势表试一遍；不想开摄像头可用鼠标或键盘）</span>
-      <span class="src">cn:juejin</span>
+      <span class="chip tool">小而美</span>
+      <span class="cost slow">1 小时（先用官方 60 分钟临时工作区试一条只读链接，再决定是否本地起服务）</span>
+      <span class="src">hn:show</span>
     </div>
-    <img src="https://p3-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/ba9a84cf1aea48a696317aeab4f49e2e~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAgTWg=:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798730027&amp;x-signature=rT6NWTkJWwBu5Q6zgLchTUMC0Nk%3D | https://p3-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/1db2c31d36104caf87e6d4ba8b10720b~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAgTWg=:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798730027&amp;x-signature=c5UOyr0lzo7w9zs3uYVvhr%2BmVnM%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>掘金 12-24 作者 Mh 写给女儿的浏览器网页礼物（在线预览 `https://mhrealm.top/christmas-tree/index.html`，另有源码查看页与可复制的完整复刻提示词）。画面用 Three.js（浏览器三维渲染库）渲染约 3.8 万颗粒子的圣诞树（外层冰蓝、内层极光粉）、5 条螺旋灯带、立体五角星树顶、金属质感彩球、底部发光光环、8 张绕树旋转的拍立得风格照片，背景是 ShaderMaterial 画的流动极光与星空，叠 UnrealBloomPass 发光后处理；另有独立雪花粒子系统（普通雪与大雪两档）与爱心雨粒子系统，四套配色（冰蓝×极光粉、极光青×月光白、星紫×蜜桃粉、祖母绿×香槟金）会一起切换天空、树体、灯带、彩球、雪花与 bloom 强度。</p><p>手势识别用 Google MediaPipe（谷歌的手势与视觉模型工具集）的 Hand Landmarker 模型取手掌 21 个关键点，用指关节弯曲夹角余弦（cos 小于 -0.35 视为伸直）与掌长（腕点到中指根距离）归一化距离判断手指是否伸直，判断弯曲不靠指尖到手腕距离；支持七种手势：握拳（粒子收拢回树形）、张开（绽放成星云，张开幅度控制散开半径，左右上下移动驱动相机旋转）、OK 捏合（抓一张照片放大，松开放回）、比心（爱心雨加祝福横幅，排除握拳拇指搭食指的误判）、单伸食指（换配色）、剪刀手（开关大雪）、张手挥动（转视角），离散手势做连续多帧确认防抖与冷却，摄像头画面镜像显示并在右下角画关键点连线与当前手势文字。隐私上，手势模型约 7.5MB 与运行库都放本地 `public/`，不请求第三方 CDN（内容分发网络），摄像头画面只在浏览器本地算关键点、不上传；八音盒版《Jingle Bells》用 Web Audio（浏览器内置音频接口）振荡器合成并加延迟回音，不需要任何音频文件。没有摄像头或模型加载失败时可点「先用鼠标 / 触屏体验」，支持拖拽旋转、滚轮缩放、点击照片放大/放回，键盘有空格切换绽放/收拢、T 换配色、F 全屏、H 隐藏全部界面；上传的照片只存在当前页面内存、刷新恢复默认，永久预置需在源码里改 `public/photos/manifest.json`。文章还给出带孩子上手的七个手势速查表、拍照光线/距离/停半秒等实操提示，以及两段可直接丢给 AI 编程助手的提示词。</p>
-    <h2>要点</h2><ul><li>浏览器网页礼物：Three.js 渲染约 3.8 万颗粒子圣诞树、5 条螺旋灯带、立体五角星、8 张环绕拍立得照片、流动极光与雪花/爱心雨粒子，叠 UnrealBloomPass 发光后处理，四套配色联动切换。</li><li>手势用 MediaPipe Hand Landmarker 的 21 个关键点，按指关节弯曲夹角（cos 小于 -0.35 视伸直）与掌长归一化距离识别 7 种手势，连续多帧确认防抖；模型约 7.5MB 与运行库本地化，摄像头画面不上传。</li><li>音乐用 Web Audio 振荡器合成八音盒版《Jingle Bells》，无音频文件；拒绝摄像头时有鼠标/触屏与键盘兜底（空格、T、F、H），照片仅存页面内存。</li><li>文末给完整复刻提示词与定制追加提示词（改祝福语、批量复制照片并生成 manifest、支持 URL 参数传名字），可照着让 AI 再做生日蛋糕或新年烟花主题。</li><li>边界：没有公开仓库，只给在线预览、源码查看页与提示词，未核对许可证与商用条款；粒子数、配色等为作者自述；本次只读原文并打开预览页，未开摄像头实测。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你做画布工作流与图像/视频生成，浏览器端的手势 + 粒子 + 后处理是一套「零上传、零推理费用」的交互样本，也可直接当节日互动页或给孩子做礼物的现成脚本；文末的复刻提示词把 3D 场景、7 种手势与兜底逻辑写到了可执行粒度。今天 15 分钟打开预览页，允许摄像头后试「张手散成星云 / 握拳聚回 / 比心爱心雨 / 剪刀手下大雪」，重点看三件事：手势触发延迟与多帧防抖是否舒服、7.5MB 模型的加载与首屏时间、如果接进你的画布节点，MediaPipe 的本地手势识别能否复用。边界：这是个人作品，没有公开仓库（只给在线预览、源码查看页与提示词），未核对许可证与商用条款；3.8 万粒子、4 套配色等是作者页面自述；本次只读掘金原文并打开预览页确认标题与手势说明，没有开摄像头实测。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7722675179207458851" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7722675179207458851</a></p>
+    <img src="https://github.com/thom-heinrich/piratecontextprotocol/raw/main/assets/PCP-README-Banner.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>PCP（Pirate Context Protocol）是 HN（Hacker News，技术社区）Show 12-22 出现的开源项目（MIT 许可，一种宽松开源许可证；作者 Thom Heinrich，Show HN 197 分、周榜第 2），开放协议让 AI 智能体通过普通 HTTPS（加密网页传输协议）链接使用应用，所有者决定每个链接允许智能体读取或修改什么。智能体只需要浏览器或能打开链接的网页工具，第一页会列出当前可用数据与可执行动作，之后按 `NEXT`、`HELP`、`COMMANDS` 或通过 URL 传 NBL 批处理继续请求；服务器在每次调用检查授权，链接可随时吊销。它把链接当作 bearer（持有者令牌），所以任何人拿到 URL（网址）就拥有对应权限。</p><p>和 MCP（模型上下文协议，让智能体调用外部工具的标准接口）相比，PCP 不要求宿主应用安装插件，传输用 HTTPS GET（HTTP 中通常只读的请求方法，默认 URL 上限 2000 字节），返回 HTML 或 Markdown 并附带后续动作，状态保存在带版本的工作区；写入支持本地原子批处理、dry run（试运行）、版本检查与重试回执。当前可以把 MCP 结果保存成快照给网页智能体读取，实时桥接（让网页智能体经 PCP 链接调用 MCP 工具、凭据留在所有者手里）还是提案。参考服务器支持 PCP 0.5 Basic、NBL 0.1 标准库与 Liberation Protocol LP-01/02 等模块，应用接口通过 YAML 清单加 Python（一种脚本语言）处理器扩展。</p><p>官方提供两条上手路径：在 `pcp.cx` 开 60 分钟免费临时工作区（无需注册，可空手或选示例数据，选权限级别后把提示词粘进聊天，看到链接打开或保存回复；测试数据用后可提前删除工作区），或者给有终端权限的编码智能体一条提示词在 localhost 起本地服务器；本地也可以在 Linux、macOS 或 WSL（Windows 的 Linux 子系统）用 Python 3.11+ 建虚拟环境、`pip install .` 后运行 `pcp cockpit` 打开 `127.0.0.1:8766` 仪表盘，或 `pcp serve --host 127.0.0.1` 监听 8765。README 明确写出安全提醒：PCP 用 GET 做写操作，违反 HTTP 的安全方法语义，预取可能在防重放之外触发第一次写入，分享链接要谨慎。</p>
+    <h2>要点</h2><ul><li>开源协议与参考实现（MIT，个人维护，server 0.5.10）；Show HN 197 分、周榜第 2，核心是「一个可吊销链接 = 一组应用读写权限」。</li><li>智能体不需要插件，只要浏览器/网页工具能开链接；首页给数据与动作，用 `NEXT`/`HELP`/`COMMANDS` 与 NBL 批处理，服务端每次调用校验权限。</li><li>支持工作区持久化、本地原子批处理、dry run、版本检查与重试回执；当前可分享 MCP 结果快照，实时 MCP 桥接仍是提案。</li><li>上手指南：60 分钟免费临时工作区（免注册）或本地 Python 3.11+ `pcp cockpit`；链接等同于 bearer 令牌，GET 写操作可能被预取触发，需谨慎分享并加审计。</li><li>边界：由个人维护、标 0.5 版；本次只读 GitHub 仓库 README（经 r.jina.ai 镜像），未起服务、未实测写入。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你在做智能体与画布节点执行器，能不能让「能开网页的模型」直接读写你控制的东西，卡点往往在于每接一个工具就要装插件、发 token 与写集成；PCP 反过来用一个可吊销的链接把所有应用变成「网页 API」，对内部小工具、素材库、项目表的快速接入很有想象力。今天 1 小时先开官方 60 分钟临时工作区，选只读权限，把链接粘给一个网页智能体，让它读示例数据并做一次写入（用测试数据），重点看三件事：每次请求是否都在服务端校验链接权限、预取/重试会不会重复写入、链接权限能否按字段或整列收窄。边界：GitHub 仓库 README 明确警告 GET 写操作违反 HTTP 安全方法语义，预取可能触发首次写入，链接等于 bearer（持有者令牌），任何人拿到 URL（网址）就能用；目前只能快照 MCP 结果，实时桥接还在提案；项目由个人维护、标为 0.5 版，生产使用要自己加审计与撤销；本次只读仓库 README（经 r.jina.ai 镜像），未起服务或实测写入。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://github.com/thom-heinrich/piratecontextprotocol" target="_blank" rel="noopener noreferrer">https://github.com/thom-heinrich/piratecontextprotocol</a></p>
     <div class="who">雷达简报 2026-12-25 · 条目 2026-12-25-05</div>
   </div>
 </div>
