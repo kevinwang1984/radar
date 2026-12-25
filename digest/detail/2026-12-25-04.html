@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>从「三个网关来回切」到「一个列表随便选」——一次完整的 Codex 配置改造复盘 · 雷达详情</title>
+<title>腾讯混元 Hy4.1 flash：2200 亿参数 MoE，开放权重并维持原价 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>从「三个网关来回切」到「一个列表随便选」——一次完整的 Codex 配置改造复盘</h1>
+      <h1>腾讯混元 Hy4.1 flash：2200 亿参数 MoE，开放权重并维持原价</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-25-04" data-date="2026-12-25" data-t="从「三个网关来回切」到「一个列表随便选」——一次完整的 Codex 配置改造复盘"
-        data-o="把多个模型网关合并进一个模型列表的配置法" data-hd="1">☆</button>
+        data-id="2026-12-25-04" data-date="2026-12-25" data-t="腾讯混元 Hy4.1 flash：2200 亿参数 MoE，开放权重并维持原价"
+        data-o="能看图、写前端并操作电脑的腾讯编程模型" data-hd="1">☆</button>
     </div>
-    <div class="lead">把多个模型网关合并进一个模型列表的配置法</div>
+    <div class="lead">能看图、写前端并操作电脑的腾讯编程模型</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost fast">15 分钟（对照骨架改 `config.toml`、建统一清单与一个 profile，用 `--profile` 切一次）</span>
-      <span class="src">cn:juejin</span>
+      <span class="cost slow">需要申请 key（经腾讯云 TokenHub 或 OpenRouter 调 API；也可下载标准版/INT4 权重本地跑）</span>
+      <span class="src">cn:sspai</span>
     </div>
-    
-    <h2>摘要 · 译自原文</h2><p>掘金 12-24 作者 IT小辉同学记录把 Codex（OpenAI 的编码智能体）配置从「一个网关对应一个模型清单」改成「三个网关六个模型同时出现在一个列表」。改造前同时注册了 gateway-a/b/c 三个 `model_providers`（模型服务商配置段），但全局只有一份 `model_catalog_json`（模型目录）和 `model_provider`（当前服务商），换模型要改 `model_provider`、`model_catalog_json` 与 `model` 三行并重启，同一时刻只能看到一个网关的模型。作者先踩了一个认知弯路：把所有模型塞进同一个目录文件并不能路由，因为 `model_catalog_json` 只管列表显示哪些模型，`model_provider` 决定请求发往哪个网关且全局唯一，只合并目录会让另外 5 个模型全部发到当前网关报错；必须引入 `[profiles.xxx]`（可切换配置档）把「模型 + 提供商」打包绑定，于是形成「目录管显示、profile 管绑定、provider 管发送」三层。</p><p>执行时遇到同名模型冲突：直接查两个网关的 `/v1/models` 接口（程序调用接口），gateway-b 与 gateway-c 返回的模型 ID 完全一样（Qwen3-14B、bge-m3、bge-reranker-v2-m3、qwen3.6）。处理分两步：目录里用 `slug`（列表里展示的唯一短名）加网关后缀区分，如 `qwen3.6-gateway-b` 与 `qwen3.6-gateway-c`；profile 里的 `model` 字段必须写回真实 ID `qwen3.6`，否则列表能看到、一用就报 model not found。第二个障碍是权限：用 PowerShell `Copy-Item` 在 `~/.codex` 建 `config.toml.bak` 被运行环境沙盒策略拒绝（文件本身不是只读，是受保护目录不允许新建文件），绕法是把统一清单 `models-all.json` 放到工作区目录、配置里用绝对路径引用，备份也放工作区；另外把原配置里中文网关名的乱码改回正常中文，并用不带 BOM（字节顺序标记）的 UTF-8 重写 TOML（一种配置文件格式），避免某些解析器报语法错误。最终三个 provider 的地址、协议、密钥全不动，只加统一目录与六个 profile，日常用 `codex --profile model-x-large` 或桌面端下拉列表切换；文末提醒 `experimental_bearer_token` 是明文密钥字段，生产建议改用 `env_key = &quot;MY_API_KEY&quot;` 配环境变量。</p>
-    <h2>要点</h2><ul><li>三层分工：`model_catalog_json` 管列表显示什么、`model_provider` 管请求发往哪个网关（全局唯一）、`[profiles.xxx]` 管「模型 + 网关」绑定；只合并目录不会改变路由。</li><li>同名模型处理：gateway-b 与 gateway-c 都有 Qwen3-14B、bge-m3、bge-reranker-v2-m3、qwen3.6；目录 slug 加网关后缀区分，profile 的 model 写回真实 ID，混了会报 model not found。</li><li>写权限坑：`~/.codex` 新建备份被沙盒策略拒绝，改用工作区存放 `models-all.json` 并以绝对路径引用；用不带 BOM 的 UTF-8 重写 TOML 修复中文网关名乱码。</li><li>最终六个 profile 覆盖三个 provider 的六个模型，`codex --profile model-x-large` 或桌面下拉直接切换；provider 配置原样保留，新增网关只需加 provider 与 profile。</li><li>边界：文中网关名、模型名、密钥均为示例值，6 个模型为作者环境；`experimental_bearer_token` 为明文密钥、生产应改 `env_key`；本次只读原文，未改动本机配置或实测切换。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你在 Codex 以及类似的编码智能体里会接多个网关和模型做对比选型，手动改三行配置再重启，会让「临时换模型问一句」的摩擦高到不想做；这篇把 provider / catalog / profile 三层分工、同名模型 slug 冲突与受保护目录写入被拒的绕法讲成了可照抄的配置骨架。今天 15 分钟读完整 TOML 骨架，把其中一个网关加进统一清单并建一个 profile 验证，重点看三件事：切换是否不再改全局默认、同名模型的 slug 与真实 ID 是否分清、密钥是否挪到环境变量而非明文配置。边界：文中网关名、模型名、密钥均已替换为示例值，6 个模型是作者环境；本次只读原文，没有改动本机 Codex 配置或实测切换；同名模型后缀只在作者示例里验证过。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7722675179207426083" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7722675179207426083</a></p>
+    <img src="https://cdnfile.sspai.com/12/25/2026/article/0e80de41-4cd7-1c86-e10e-0ae59a996679.png?imageMogr2/auto-orient/thumbnail/!1536x660r/gravity/center/crop/1536x660/format/webp/ignore-error/1" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>少数派 12-25 派早报（原发腾讯混元 12-24 公告）报道腾讯混元正式发布并开放 Hy4.1 flash 模型权重。它是 Hy4 flash 的迭代版：MoE（混合专家模型，每次只激活部分参数）架构，总参数约 2200 亿，其中包含约 640 亿 Engram 参数，每词元（模型读写文本的基本单位）激活约 120 亿；原生支持文本与图像输入，最长 100 万词元上下文；架构结合稀疏注意力、滑动窗口注意力与 LatentMoE，并内置 DFly2.1 草稿模型，通过复用主模型的 KV 缓存与稀疏注意力索引降低长上下文场景下投机解码的额外开销。</p><p>能力与数据方面：日常办公把 WorkBuddy 的智能体运行框架引入强化学习并扩大演示文稿、Word、电子表格场景的训练数据；腾讯称数千名公测用户自愿反馈中，Hy4.1 flash 相比 Hy4 flash 任务处理速度提升约 25%、总词元消耗减少超过 30%。自动电脑操作已通过 WorkBuddy 提供网页操作、表单填写与文件整理，腾讯公布的 OSWorld 2.1 任务成功率 74.9%（前代 68.1%，提升 6.8 个百分点），同时承认跨应用协作与专业化精细操作仍有提升空间。前端界面生成方面，腾讯称其在 SVG（矢量图形）图形生成、二维动画、Code2Img 及视觉设计等任务上表现超过旗舰 Hy4。第三方评测平台 Arena 的数据显示，Hy4.1 flash 在高推理强度下取得 1106 分 Agent Arena Index，82 款模型中第 39 位（Hy4 flash 1057 分、第 59 位），但单次任务中位成本从 0.03 美元升至 0.06 美元。</p><p>定价方面，Hy4.1 flash 维持前代每百万词元输入 0.5 元、输出 2 元、缓存命中 0.02 元；腾讯同时更新旗舰 Hy4 以缓解过度思考，API 定价不变。目前 Hy4.1 flash 已接入 WorkBuddy、元宝、ima、企业微信智能助理大圆、QQ、Marvis 与腾讯新闻等产品，并通过腾讯云 TokenHub、OpenRouter 等提供 API（程序调用接口），支持 OpenCode、Hermes Agent 等开发工具；开发者还可从 Hugging Face（模型托管站）、ModelScope 和 AtomGit 获取标准版及 INT4 量化版权重，vLLM 和 SGLang 等推理框架已完成适配。</p>
+    <h2>要点</h2><ul><li>腾讯混元 12-24 发布并开放 Hy4.1 flash 权重：MoE 总参数约 2200 亿、含约 640 亿 Engram 参数、每词元激活约 120 亿；原生文本+图像输入，100 万词元上下文。</li><li>腾讯称数千名公测用户反馈中任务处理速度提升约 25%、总词元消耗减少超过 30%；OSWorld 2.1 自动电脑操作成功率 74.9%（前代 68.1%）。</li><li>第三方 Arena：高推理强度 Agent Arena Index 1106 分、82 款模型第 39 位（前代 1057 分第 59）；单任务中位成本 0.03→0.06 美元。</li><li>价格维持每百万词元输入 0.5 元、输出 2 元、缓存命中 0.02 元；经腾讯云 TokenHub、OpenRouter 提供 API，权重可从 Hugging Face/ModelScope/AtomGit 获取标准版与 INT4 量化版，vLLM/SGLang 已适配。</li><li>边界：速度、词元节省、OSWorld 与「超过 Hy4」为腾讯官方口径；Arena 为第三方但成本已翻倍；本次只读少数派早报，未申请 key、未调用 API 或下载权重。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你在挑视频/图像/画布平台的底层模型与自动操作 Agent 的候选，Hy4.1 flash 是今天候选池里唯一带开放权重、API 与明确价格的新发布；它的「前端界面生成、SVG、二维动画、视觉设计超过旗舰」正好可能影响你的画布/节点生成选型，而不是只有跑分。今天 15 分钟经 OpenRouter 或腾讯云 TokenHub 取 key（密钥）跑两条你自己的真实任务（一条前端/画布组件生成、一条自动操作），重点看三件事：实际输出质量是否真的超过现用模型、长上下文 100 万词元下的延迟与缓存成本、INT4 量化权重在你本地显卡上是否可接受。边界：速度 +25%、词元 -30% 来自腾讯自述的数千名公测用户自愿反馈；OSWorld 与「超过 Hy4」是腾讯官方口径；Arena 排名来自第三方但单任务中位成本已翻倍到 0.06 美元；腾讯也承认跨应用协作与精细操作仍有提升空间；本次只读少数派早报，未申请 key、未调用 API 或下载权重。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://sspai.com/post/121513" target="_blank" rel="noopener noreferrer">https://sspai.com/post/121513</a></p>
     <div class="who">雷达简报 2026-12-25 · 条目 2026-12-25-04</div>
   </div>
 </div>
