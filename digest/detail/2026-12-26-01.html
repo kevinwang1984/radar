@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DeepSeek API 新增 Web Fetch：把网页转成 Markdown，按成功请求计费 · 雷达详情</title>
+<title>Archify：内网离线把私有仓库画成可拖拽架构图 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>DeepSeek API 新增 Web Fetch：把网页转成 Markdown，按成功请求计费</h1>
+      <h1>Archify：内网离线把私有仓库画成可拖拽架构图</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-26-01" data-date="2026-12-26" data-t="DeepSeek API 新增 Web Fetch：把网页转成 Markdown，按成功请求计费"
-        data-o="把指定网页抓成 Markdown 文本的接口" data-hd="1">☆</button>
+        data-id="2026-12-26-01" data-date="2026-12-26" data-t="Archify：内网离线把私有仓库画成可拖拽架构图"
+        data-o="把私有仓库离线画成可编辑架构图" data-hd="1">☆</button>
     </div>
-    <div class="lead">把指定网页抓成 Markdown 文本的接口</div>
+    <div class="lead">把私有仓库离线画成可编辑架构图</div>
     <div class="metaline">
-      <span class="chip other">其他</span>
-      <span class="cost fast">15 分钟（用现有 Key 发一次请求，拿 3 个真实内容页看标题、正文完整度与错误码）</span>
-      <span class="src">docs:deepseek-api</span>
+      <span class="chip cn">中文</span>
+      <span class="cost fast">15 分钟（在本地仓库跑 `code-analysis prepare` 并打开离线 HTML；接本地模型整理图稿另加约 1 小时）</span>
+      <span class="src">cn:juejin</span>
     </div>
     
-    <h2>摘要 · 译自原文</h2><p>DeepSeek API（程序调用接口）官方文档新增 Web Fetch（网页抓取）指南：它把「抓取单个网页并返回标题与正文」做成原始 JSON（结构化数据格式）接口 `POST https://api.deepseek.com/v1/tools/fetch`，鉴权方式与 DeepSeek 现有 API 相同，都使用 Bearer（持有者令牌）。请求头需要 `Authorization: Bearer &lt;DeepSeek API Key&gt;` 与 `Content-Type: application/json`；请求体只有一个必填字段 `url`，要求最长 8192 个字符、是带主机名的 HTTP（明文网页传输协议）或 HTTPS（加密网页传输协议）地址，且不能包含用户名或密码。返回字段只有 `title`（页面标题，取不到时为空串）与 `content`（页面正文，转成 Markdown（一种用纯文本表示排版的格式）文本）；文档明确它是只读接口，抓取结果受目标站点可用性与访问策略约束。</p><p>计费按成功请求而不是按词元或页面大小：每 1000 次成功请求 0.75 美元，只有返回 HTTP 200 且包含页面内容才计费，失败请求与超时不计费。速率限制方面，账号级 QPS（每秒请求数）上限是 25，按账号而不是按 API Key 计算，并且与模型并发限制分开；除账号级限制外，还有按目标域名的 QPS 限制，任一限制超限都会返回 HTTP 429。错误表把 400（请求头或请求体无效，含 JSON 畸形或字段值非法）、401（Key 缺失或无效）、402（余额不足）、403（被安全策略拒绝）、404（取不到可用页面内容，例如网址不可用、被站点策略拦截、目标站报错、内容类型不支持或页面没有可提取的 Markdown）、408（读取请求体超时）、413（请求体过大）、429（超过抓取 QPS）、500（内部错误）、504（下游超时）分开列出；文档建议只对 408、429 与 5xx 等待后重试，402 先充值，其余 4xx 不要不改请求就重试。</p><p>对做内容平台的团队来说，这个接口可以替代一部分自建「用户贴链接→抓正文」的流程：不用自己维护代理、解析与超时重试，按成功次数付费也便于估算成本；但文档没有承诺处理登录墙、动态渲染页面或反爬，403/404 与每域名限流仍要在业务层兜底。建议先用现有 Key 拿三类真实链接各试一次（普通文章页、需要登录/被拦截的页面、含大量图片或脚本的页面），记录返回 Markdown 的正文完整度、标题准确度与失败码，再决定是否把它放到用户提交链接的入口后面。</p>
-    <h2>要点</h2><ul><li>接口：`POST https://api.deepseek.com/v1/tools/fetch`，Bearer 鉴权，请求体 `{ &quot;url&quot;: &quot;...&quot; }`；URL 最长 8192 字符，仅支持 HTTP/HTTPS 且不能带用户名密码。</li><li>返回 `title` 与 Markdown 格式的 `content`；文档标注为只读接口，结果受目标站点可用性与访问策略影响。</li><li>计费：每 1000 次成功请求 0.75 美元；只有 HTTP 200 且返回内容才计费，失败与超时不计费。</li><li>限流：账号级 QPS 25，另有按域名 QPS 限制；超限返回 429，且与模型并发限制分开。</li><li>错误：400/401/402/403/404/408/413/429/500/504；只有 408/429/5xx 建议重试，402 先充值，其余 4xx 不要原样重试。</li><li>边界：只读单页，未承诺登录墙/动态渲染/反爬处理；本次只读官方文档页，未调用接口。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你的内容平台会接收用户粘贴或上传的网页链接，智能体也要读网页；自建抓取要处理代理、解析、超时、限流与域名封禁，DeepSeek 把「抓单页并转 Markdown」做成按成功次数计费的接口，15 分钟就能用现有 Key（模型调用密钥）拿 curl（命令行请求工具）或 Python（一种脚本语言）实测一条。重点验证三件事：目标站点是否被 403/404 拒绝、同一域名连续请求会不会触发每域名 QPS（每秒请求数）上限、返回的 Markdown 是否丢掉你需要的正文与图片说明。边界：只读、单页，返回受目标站点可用性与访问策略约束；文档没有承诺处理登录墙、动态渲染或反爬；本次只读官方文档页，未调用接口，也未验证你的 Key 是否已开通。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://api-docs.deepseek.com/guides/fetch/" target="_blank" rel="noopener noreferrer">https://api-docs.deepseek.com/guides/fetch/</a></p>
+    <h2>摘要 · 译自原文</h2><p>掘金 12-26 作者也无风雨也雾晴实测 Archify（Apache-2.0（一种宽松开源许可证）开源、中文站 archify.si、仓库 `tt-a1i/archify`），场景是公司有一个不能上传外网的私有仓库，下周要做架构评审。它的本地静态分析入口是 `code-analysis prepare`：支持 JS/TS（JavaScript 与 TypeScript，后者是给 JavaScript 加类型检查的编程语言）、Python（一种脚本语言）、Java、Kotlin、Go、Rust、C、C++ 八种适配器，提取模块依赖、循环引用、耦合热点、复杂度问题与分层规则违规；示例命令在 `archify/` 目录下设置 `ARCHIFY_UPDATE_CHECK_DISABLED=1`，再执行 `node bin/archify.mjs code-analysis prepare /work/private-order-service --out /work/reports/order-analysis --language ts --locale zh-CN`，结束后不留下常驻分析服务器，打开 `/work/reports/order-analysis/analysis/repo.analysis.html` 离线查看。没有传 `--ir` 时 `prepare` 只生成分析工作台和 Atlas 等内容、`diagram` 返回 `null`；已有架构图 JSON（结构化数据格式）可用 `--ir` 与分析结果结合。文章提醒静态分析报告本身可能包含源码片段、路径与待处理任务，不能因为扩展名是 `.html` 就直接外发；`prepare` 本身不调用 Ollama（本地模型运行工具），想自动整理图稿需要由支持本地模型接口的 Agent（智能体）或客户端连 Ollama，生成符合规范的图稿后再跑 `validate architecture` 与 `render architecture`。</p><p>生成后的 HTML 支持离线交互编辑：按 `Shift+E` 进入 Direct Edit，可拖拽节点、磁吸对齐、多选、改文字与样式，方向键微调 1 像素、配合 Shift 移动 8 像素，支持撤销重做；10 种图里 `architecture`、`workflow`、`dataflow`、`lifecycle`、`erd`、`class`、`tree` 这 7 种节点可移动，`sequence`、`timeline`、`waterfall` 这 3 种只允许改标签与样式，避免打乱时间顺序。点 Done 保存当前编辑，原始 HTML 与源 JSON 不会被自动覆盖，可下载 `.patch.json` 之后再导入；浏览器里按 `S` 可循环切换 8 种预设风格（classic、signal-flow、blueprint、editorial 这些工程风格，sketch、pastel、playbook、notebook 这些手绘风格），按 `E` 可导出当前视图的 Excalidraw 文件，已有图稿也可用 `node bin/archify.mjs export-excalidraw` 转成手绘版。PowerPoint（PPT，演示文稿）目前只支持 CLI（命令行工具）导出：先 `story draft` 生成 Story 草稿并补全页面内容，再 `story pptx ... --json` 生成带原生形状、文字与连接线的可编辑 `.pptx`，浏览器导出菜单里没有 PPT 按钮，浏览器草稿也不会自动同步回命令行输入文件。</p><p>文章还汇总了项目方公开的跨工具基准：12 个工程绘图任务、5 种工具各跑一次、共 60 次 Docker（容器运行环境）渲染（Linux ARM64、Node.js 22.14.0，2026-12-23）。Archify 3.4.1-dev.1 平均渲染 570.17 毫秒、连线交叉总数 2、文字重叠 0、裁切 0；Mermaid 11.4.2 为 1936.75 毫秒、4 交叉、0 重叠（129 处 `foreignObject` 文本未被静态评估器测量）、6 裁切；D2 0.6.9 为 99.02 毫秒、4 交叉、4 重叠、0 裁切；Graphviz 2.43.0 为 13.42 毫秒、7 交叉、15 重叠、0 裁切；PlantUML 1.2025.0 为 543.95 毫秒、0 交叉、1 重叠、1 裁切。文章明确这是项目方提供的实测，每个任务每款工具只计时一次、包含 CLI 启动开销，文字边界由静态 SVG（矢量图形格式）评估器估算，不能证明哪个 AI 更懂代码，也没有测试网络隐私或人工编辑效率。</p>
+    <h2>要点</h2><ul><li>Apache-2.0 开源，仓库 `tt-a1i/archify`，中文站 archify.si；本地静态分析支持 JS/TS、Python、Java、Kotlin、Go、Rust、C、C++ 八种适配器，提取模块依赖、循环引用、耦合热点、复杂度与分层违规。</li><li>`code-analysis prepare` 走本地路径、不调用云端也不消耗模型 Token；无 `--ir` 时只出分析工作台（`diagram` 为 `null`）；`ARCHIFY_UPDATE_CHECK_DISABLED=1` 关闭更新检查，但零代码上传和零网络请求需要分别验收。</li><li>离线 HTML：`Shift+E` 拖拽/磁吸/多选/改文字样式，方向键 1 像素、Shift 8 像素；7 种图可移动节点，sequence/timeline/waterfall 只改标签；`S` 切 8 种风格；`.patch.json` 保存编辑补丁，原 HTML/JSON 不覆盖。</li><li>导出：Excalidraw 可从当前 Viewer 或 CLI 导出；可编辑 PPT 只能 CLI 经 `story draft` 与 `story pptx` 生成，浏览器草稿不会自动同步到命令行。</li><li>60 次 Docker 渲染基准：Archify 平均 570.17 毫秒、2 交叉、0 重叠、0 裁切；Graphviz 最快 13.42 毫秒但 7 交叉、15 重叠；PlantUML 0 交叉、1 重叠、1 裁切；该基准由项目方提供且每任务每工具只计时一次。</li><li>边界：分析报告可能含源码片段、路径与待处理任务，不能直接外发；严格内网要提前准备工具链和依赖（例如 Rust 分析器首次使用可能获取辅助程序依赖）；本次只读掘金全文与文中链接，未下载或运行 Archify。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你手上常有不能上传外网的私有仓库，架构评审前又得同时满足研发看依赖、架构师调布局、业务负责人要可改 PPT；Archify 把「读私有仓库→出离线架构图→现场拖拽→导出 Excalidraw/PPT」串成一条可断网的路。今天 15 分钟先在一个本地仓库跑 `code-analysis prepare` 打开离线报告，重点验三件事：分析过程是否真的不联网、混合语言仓库是否要按适配器分别跑、生成的 HTML 里夹带的源码片段/路径能不能对外发（文章明确提醒报告本身也可能敏感）。边界：基准由项目方提供且每任务只计时一次，不能证明布局一定优于 Mermaid/PlantUML；本地分析报告与正式架构图是两种交付物（不传 `--ir` 时 `diagram` 为 `null`）；本次只读掘金全文与文中链接，未下载或运行 Archify。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7723136970894753846" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7723136970894753846</a></p>
     <div class="who">雷达简报 2026-12-26 · 条目 2026-12-26-01</div>
   </div>
 </div>
