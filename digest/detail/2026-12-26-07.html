@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>快手电商导购 Harness Loop：复杂业务 Agent 的持续进化实践 · 雷达详情</title>
+<script>
+(function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
+var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
+document.documentElement.setAttribute('data-theme',d?'dark':'light');})();
+</script>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#16181d;--ink2:#4a4f5a;--ink3:#878d99;--line:#e6e8ec;--bg:#fff;--bg2:#f7f8fa;
+  --ok:#0f7b53;--warm:#c2410c;--link:#1d4ed8;
+  --tap:#f7f8fa;--seg-bg:#fff;--seg-on-ink:#fff;--btn-bg:#fff;
+  --c-model:#1d4ed8;--c-model-bg:#f2f5ff;--c-model-line:#dbe4ff;
+  --c-skill:#7c2d12;--c-skill-bg:#fff6f1;--c-skill-line:#ffe4d3;
+  --c-tool:#0f7b53;--c-tool-bg:#f1fbf6;--c-tool-line:#d6f0e4;
+  --c-cn:#7e22ce;--c-cn-bg:#faf5ff;--c-cn-line:#efe0ff;
+  --c-people:#0369a1;--c-people-bg:#f2f9ff;--c-people-line:#d6ecfb;
+  --c-method:#4a4f5a;--c-method-bg:#f7f8fa;--c-method-line:#e6e8ec;
+  --card-bg:#f5f6f9;--card-line:#d9dde7;--card-spine:#2f5bd7;--card-det:#edeff4;
+  --card-sep:#e2e5ed;--card-k:#69738c;--card-det-ink:#3f4553;
+  --more-bg:#f2f5ff;--more-line:#dbe4ff;--more-bg-on:#fff;--more-line-on:#ccd6ec;
+  --star:#c9ced8;--star-on:#e8a90c;--star-hover:#d9a406;
+  --fav-bg:#fffdf6;--fav-line:#ece5cf;--fav-ink:#8a6d1f;--fav-sep:#f2eddd;
+  --drift-bg:#fff7ed;--drift-line:#fed7aa;--drift-ink:#9a3412;
+}
+/* 暗色。**只覆盖变量**，不动任何规则 —— 所以明暗两套永远不会走偏。
+   JS 会把 data-theme 落到 <html> 上：auto 由脚本解析成实际的 light/dark，
+   所以 CSS 里不需要再写一遍 @media (prefers-color-scheme)。 */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#e4e7ee;--ink2:#a6adbb;--ink3:#79808e;--line:#2a2f38;--bg:#14161a;--bg2:#0e1013;
+  --ok:#54c894;--warm:#f2935e;--link:#7fa6ff;
+  --tap:#1b1f27;--seg-bg:#1c212a;--seg-on-ink:#14161a;--btn-bg:#1c212a;
+  --c-model:#8fb4ff;--c-model-bg:#182338;--c-model-line:#28395a;
+  --c-skill:#f0a97f;--c-skill-bg:#2a1e17;--c-skill-line:#44301f;
+  --c-tool:#6ed3a4;--c-tool-bg:#14291f;--c-tool-line:#204434;
+  --c-cn:#c6a4f2;--c-cn-bg:#221a30;--c-cn-line:#372a4b;
+  --c-people:#74c2e8;--c-people-bg:#132530;--c-people-line:#1f3d4d;
+  --c-method:#a6adbb;--c-method-bg:#1c212a;--c-method-line:#2a2f38;
+  --card-bg:#1c212a;--card-line:#333a46;--card-spine:#5b82f0;--card-det:#171b22;
+  --card-sep:#2b313b;--card-k:#8b93a3;--card-det-ink:#c3c9d4;
+  --more-bg:#1b2740;--more-line:#2c3d5f;--more-bg-on:#20242d;--more-line-on:#343c4a;
+  --star:#4c525e;--star-on:#f0b429;--star-hover:#ffc94d;
+  --fav-bg:#1f1b12;--fav-line:#3a3221;--fav-ink:#dcb862;--fav-sep:#2b2618;
+  --drift-bg:#2a1c12;--drift-line:#4a3320;--drift-ink:#f0a97f;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg2);color:var(--ink);
+font:15px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+body{padding:0 0 40px}
+.phone{max-width:460px;margin:0 auto;background:var(--bg);min-height:100vh}
+/* 宽屏（电脑）：容器放宽一倍（460 -> 920），字号与内边距同步放大，读起来不空 */
+@media (min-width:960px){
+  .phone{max-width:920px;box-shadow:0 0 0 1px var(--line)}
+  body{font-size:16px}
+  .head{padding:26px 32px 14px}
+  .count{padding:10px 32px 4px}
+  .hit{padding:14px 32px}
+  .det{padding:12px 32px 20px 68px}
+  .fold,.foot{padding-left:32px;padding-right:32px;margin-left:0;margin-right:0}
+  .drift{margin-left:32px;margin-right:32px}
+}
+@media (max-width:520px){.phone{box-shadow:none}}
+.kicker{font-size:11px;letter-spacing:.14em;color:var(--ink3);font-weight:600;
+font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.drift{margin:12px 18px 0;padding:10px 12px;border-radius:10px;background:var(--drift-bg);
+border:1px solid var(--drift-line);color:var(--drift-ink);font-size:13px}
+.head{padding:18px 18px 12px}
+h1{font-size:19px;margin:0 0 4px;letter-spacing:-.01em}
+.strap{font-size:12px;color:var(--ink2)}
+/* 固定块（中概股 · 美股收盘）：跟正文条目分开 —— 它不参与上面三个筛选，
+   所以永远可见；当天的详情页入口由 detailIds 决定有没有。 */
+.wealth{margin:14px 18px 4px;padding:12px 14px;border-radius:12px;
+ background:var(--bg2);border:1px solid var(--line)}
+.wealth h4{margin:0 0 8px;font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:.03em}
+.wealth h4 a{margin-left:6px;font-weight:600;color:var(--link);text-decoration:none}
+.wealth ul{margin:0;padding:0;list-style:none}
+.wealth li{padding:7px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.5}
+.wealth li:first-child{border-top:0;padding-top:0}
+.wealth li:last-child{padding-bottom:0}
+.wealth .t{color:var(--ink3);margin-right:6px;font-variant-numeric:tabular-nums;font-size:12px}
+.wealth .n{font-weight:600}
+.wealth .n a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+.wealth .n a:active{opacity:.6}
+.wealth .o{display:block;margin-top:2px;color:var(--ink2);font-size:12.5px}
+@media (min-width:960px){.wealth{margin-left:32px;margin-right:32px}}
+.segs{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.seg{font-size:12px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);
+background:var(--seg-bg);color:var(--ink2);cursor:pointer;font-weight:600;font-family:inherit}
+.seg[aria-pressed="true"]{background:var(--ink);color:var(--seg-on-ink);border-color:var(--ink)}
+/* 主题开关：在 kicker 那一行的最右边。三态循环 自动 → 亮 → 暗 → 自动，
+   按钮上显示的是**当前**状态（而不是"点了会变成什么"）—— 后者每次都得在脑子里转一道 */
+.kickerrow{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.themebtn{flex:none;border:1px solid var(--line);background:var(--btn-bg);color:var(--ink3);
+ border-radius:99px;font:inherit;font-size:11px;font-weight:600;padding:3px 10px;cursor:pointer;
+ font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+.themebtn:active{transform:scale(.96)}
+.count{font-size:11px;color:var(--ink3);padding:8px 18px 4px;font-family:ui-monospace,Menlo,monospace}
+/* 四条边都预留：折叠态只留最上面那条细线，左右和下边是**透明**占位 ——
+   展开时把整圈轮廓点亮，宽度不变（否则一展开内容会横向抖一下）。左边留 3px 给脊线。 */
+.row{border:1px solid transparent;border-top-color:var(--line);border-left-width:3px}
+.row:last-of-type{border-bottom-color:var(--line)}
+.hit{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:12px 18px;
+background:none;border:0;font:inherit;color:inherit;cursor:pointer;list-style:none}
+.hit::-webkit-details-marker{display:none}
+.hit:active{background:var(--tap)}
+.n{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--ink3);width:16px;flex:none}
+.tt{flex:1;min-width:0}
+.t1{font-weight:600;font-size:14.5px;line-height:1.35;display:block}
+.t1b{margin-top:2px;font-size:12.5px;color:var(--ink2);line-height:1.45;
+ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.t2{margin-top:3px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.car{color:var(--ink3);font-size:16px;flex:none;transition:transform .15s,color .15s}
+
+/* ── 展开态：整条（摘要头 + 正文区）合起来是**一张卡** ──────────────────
+   折叠态 = 白底、只有细线分隔，安静地排成一列（这是拿来扫读的）。
+   展开态 = 整圈**中性灰**轮廓收边，左边加粗成一条蓝色脊线；摘要头和正文区同属一个
+            灰阶、只差深浅，看着是"这一条展开了"而不是"下面贴了另一块东西"。
+   底色**刻意用灰不用蓝**：第一版把摘要头和正文区都染成浅蓝，一整块大面积蓝底压着字，
+   读起来发闷、也显得比实际更"重"。蓝色只留给脊线和星标这种小面积强调。 */
+.row[open]{background:var(--card-bg);border-color:var(--card-line);border-left-color:var(--card-spine)}
+.row[open] + .row{border-top-color:transparent} /* 别和上面那张卡的下轮廓叠成两像素 */
+.row[open] .hit{background:transparent}
+.row[open] .n{color:var(--card-spine);font-weight:700}
+.row[open] .t1b{-webkit-line-clamp:3}
+.row[open] .car{color:var(--card-spine);transform:rotate(90deg)}
+.row[open] .det{background:var(--card-det);border-top:1px solid var(--card-sep);color:var(--card-det-ink);
+ animation:detin .18s ease-out}
+.row[open] .det .k{color:var(--card-k)} /* 底变深了，小标签得跟着压深一点才够清楚 */
+.row[open] .det .more{background:var(--more-bg-on);border-color:var(--more-line-on)}
+@keyframes detin{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.row[open] .det{animation:none}}
+.chip{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);
+color:var(--ink2);background:var(--bg2);font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+.chip.model{color:var(--c-model);border-color:var(--c-model-line);background:var(--c-model-bg)}
+.chip.skill{color:var(--c-skill);border-color:var(--c-skill-line);background:var(--c-skill-bg)}
+.chip.tool{color:var(--c-tool);border-color:var(--c-tool-line);background:var(--c-tool-bg)}
+.chip.cn{color:var(--c-cn);border-color:var(--c-cn-line);background:var(--c-cn-bg)}
+.chip.people{color:var(--c-people);border-color:var(--c-people-line);background:var(--c-people-bg)}
+.chip.method{color:var(--c-method);border-color:var(--c-method-line);background:var(--c-method-bg)}
+.cost{font-weight:700}.cost.fast{color:var(--ok)}.cost.slow{color:var(--warm)}
+.src{font-size:11px;color:var(--ink3);font-family:ui-monospace,Menlo,monospace}
+.det{padding:12px 18px 16px 44px;font-size:13.5px;color:var(--ink2)}
+.det .k{color:var(--ink3);font-size:11px;display:block;margin:8px 0 1px;font-family:ui-monospace,Menlo,monospace}
+.det a{color:var(--link);word-break:break-all}
+.det .more{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;color:var(--link);
+ text-decoration:none;border:1px solid var(--more-line);background:var(--more-bg);padding:6px 12px;border-radius:99px}
+
+/* ── 收藏 ───────────────────────────────────────────────────────────────
+   星标是行内一个独立可点的小按钮：点它**只收藏、不展开**（在 click 里 preventDefault
+   拦掉 summary 的默认展开行为）。它故意做得比箭头显眼：箭头是"看更多"，星是"留下"。
+   颜色只用星星该有的琥珀色，不跟正文抢注意力（页面主色是灰 + 一个克制的蓝）。 */
+.star{flex:none;border:0;background:none;padding:2px 0 2px 6px;cursor:pointer;font:inherit;
+ font-size:19px;line-height:1;color:var(--star);transition:color .15s,transform .12s}
+.star:hover{color:var(--star-hover)}
+.star:active{transform:scale(.85)}
+.star[aria-pressed="true"]{color:var(--star-on)}
+/* 收藏盒：只在有收藏时才出现（否则每天早上都挂一个空盒子，是噪音） */
+.favbox{margin:0 18px 12px;border:1px solid var(--fav-line);background:var(--fav-bg);border-radius:10px}
+.favbox>summary{cursor:pointer;list-style:none;padding:9px 12px;font-size:12.5px;font-weight:700;
+ color:var(--fav-ink);font-family:ui-monospace,Menlo,monospace}
+.favbox>summary::-webkit-details-marker{display:none}
+.favbox>summary::before{content:"▸ "}
+.favbox[open]>summary::before{content:"▾ "}
+.favlist{padding:0 12px}
+.favrow{padding:7px 0;border-top:1px solid var(--fav-sep)}
+.favt{display:block;font-size:13.5px;font-weight:600;color:var(--link);text-decoration:none;line-height:1.4}
+.favo{margin-top:2px;font-size:12px;color:var(--ink2);line-height:1.45}
+.favm{display:flex;gap:10px;align-items:center;margin-top:3px}
+.favd{font-size:11px;color:var(--ink3);font-family:ui-monospace,Menlo,monospace}
+.favrm,.favcopy{border:1px solid var(--line);background:var(--btn-bg);color:var(--ink2);border-radius:99px;
+ font:inherit;font-size:11px;padding:2px 9px;cursor:pointer}
+.favcopy{display:block;margin:6px 12px 11px}
+.empty{padding:22px 18px;color:var(--ink3);font-size:13px}
+.fold{margin:16px 18px 0;font-size:12px;color:var(--ink3);line-height:1.7}
+.foot{margin-top:22px;padding:16px 18px 26px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3);line-height:1.9}
+.foot b{color:var(--ink2)}
+details.rej{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+details.rej summary{cursor:pointer;font-weight:600;color:var(--ink3);list-style:none}
+details.rej summary::-webkit-details-marker{display:none}
+details.rej summary::before{content:"▸ "}
+details.rej[open] summary::before{content:"▾ "}
+.rejrow{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--bg2);font-size:12px}
+.rejrow .t{flex:1;color:var(--ink2)}.rejrow .r{color:var(--ink3);flex:1.2}
+
+.art{max-width:460px;margin:0 auto;background:var(--bg);min-height:100vh;padding:0 0 70px}
+@media (min-width:960px){ .art{max-width:820px;box-shadow:0 0 0 1px var(--line)} }
+.back{display:inline-block;margin:16px 18px 0;font-size:13px;color:var(--ink3);text-decoration:none}
+/* 详情页顶部一行：返回 + 主题开关（同一套开关，两页行为一致） */
+.art .toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 18px 0}
+.art .toprow .back{margin:0}
+.wrap{padding:0 18px}
+@media (min-width:960px){ .wrap{padding:0 40px} .art .toprow{margin-left:40px;margin-right:40px} }
+.art h1{font-size:24px;line-height:1.35;margin:12px 0 8px;letter-spacing:-.02em}
+.art .lead{font-size:15px;color:var(--ink2);margin:0 0 14px;line-height:1.6}
+.art .metaline{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.art img{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin:10px 0;display:block}
+.art h2{font-size:12px;color:var(--ink3);font-weight:600;margin:26px 0 10px;letter-spacing:.1em;
+ font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.art p{margin:0 0 12px;font-size:15.5px;line-height:1.78}
+.art ul{margin:0;padding-left:20px}
+.art li{margin:0 0 8px;font-size:15px;line-height:1.72}
+.art .src-link{word-break:break-all;color:var(--link)}
+.art .who{font-size:12px;color:var(--ink3);margin-top:34px;border-top:1px solid var(--line);padding-top:14px}
+/* 详情页的星标和列表页共用一套逻辑，只是排在大标题右边、做得更大一点（这页只有它一个动作） */
+.art .titlerow{display:flex;gap:10px;align-items:flex-start}
+.art .titlerow h1{flex:1;min-width:0}
+.art .titlerow .star{font-size:27px;padding:14px 0 0}
+</style>
+</head><body>
+<div class="art">
+  <div class="toprow">
+    <a class="back" href="../2026-12-26.html">← 返回简报</a>
+    <button class="themebtn" id="themebtn" type="button">◐ 自动</button>
+  </div>
+  <div class="wrap">
+    <div class="titlerow">
+      <h1>快手电商导购 Harness Loop：复杂业务 Agent 的持续进化实践</h1>
+      <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
+        data-id="2026-12-26-07" data-date="2026-12-26" data-t="快手电商导购 Harness Loop：复杂业务 Agent 的持续进化实践"
+        data-o="把复杂业务智能体的坏例发现、归因与修复串成回路" data-hd="1">☆</button>
+    </div>
+    <div class="lead">把复杂业务智能体的坏例发现、归因与修复串成回路</div>
+    <div class="metaline">
+      <span class="chip cn">中文</span>
+      <span class="cost slow">1 小时（读 QCon 实录，对照 wayfinder 标出可拆的子 Agent、上下文保护与 Bad Case 回路）</span>
+      <span class="src">cn:infoq</span>
+    </div>
+    <img src="https://static001.geekbang.org/infoq/a3/a35a26ffc012e7f5a8a83bd829f2c20a.jpeg · https://static001.geekbang.org/infoq/b1/b1f2d283176399cb3416b46f8798b9a2.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>InfoQ 12-26 整理快手资深技术专家包磊在 QCon（技术大会）2026 上海站的分享《复杂业务 Agent 的持续进化：快手电商导购的 Harness Loop 实践》（编辑宇琪、审核 Kitty、QCon 策划；作者有 11 年互联网经验，曾任蚂蚁集团高级技术专家，2024 年加入快手，负责电商 AI 基座工程团队，负责商业体系的 Agent OS、大模型 MaaS 等基础平台能力）。场景特点是电商导购 Agent（智能体）要跨导购、营销、交易、履约、售后五个业务域协同，用户完成一次购物平均经历 30 多轮对话；聊天过程中条件（预算、面料、款式）、对话对象（从商品 A 切到推荐的 B）与任务进度（是否已下单）都在持续变化，早期很多 Bad Case（坏例，指线上失败案例）在 20 轮以后跑偏；个性化推荐强依赖用户历史购物行为与消费偏好。团队早期以 Workflow（固定工作流）为主，靠意图识别与槽位抽取再走预定义流程，今年年初随着模型推理与自主规划能力提升升级为模型驱动的 Agent Loop 架构。最初让每个业务域把现成服务接口一键转换成 Skill（技能说明）或 Tool（工具）接入主 Agent，Runtime（运行时）组装 Session、Prompt、Memory，主 Agent 负责推理、工具调用、执行与结果回填；这套架构很快暴露上下文持续膨胀、能力边界不清、规则变更相互牵连三个问题。于是把策略高频变动、知识域复杂的售后与营销拆成独立 SubAgent（子智能体），没有走 A2A 协议，而是用 SubAgent as Tool（把子智能体当成主 Agent 可调用的工具）接入；主 Agent 负责需求理解、任务推进与跨域整合，子 Agent 若能在本轮完整解决就直接返回用户，不必再回主 Agent 绕一圈。分治后设三条约束：每个 SubAgent 有独立评测集与交付标准；按显式、结构化的上下文契约传递必须拿到的信息；Skill 上线前走标准化 CI/CD（持续集成与持续交付）做一致性校验、回归、发布与冲突检测。</p><p>上下文与记忆：常规压缩手段几乎都做过（针对 Tool Call Result 做规则裁剪、用模型生成历史会话增量摘要、滑动窗口保留最近几轮完整交互、原始上下文外置存储并支持模型通过 Search 重新溯源），考虑 To C 场景对时延敏感，也会在每轮对话结束后按 Token（词元，模型读写文本的基本单位）消耗提前触发异步压缩。更难的是压缩中保证关键业务信息不丢：第一，明确哪些指令不可压缩，分析哪些规则放在 System Prompt、Skill 里、哪些 Skill 属于强策略，设计保留与压缩后重新注入机制；第二，独立维护结构化上下文，拆成 Task Context（用户目标、有效约束、任务进度与待办事项）与业务 Context（当前商品、SKU（库存量单位）、订单及对应业务状态；业务对象及其状态以业务系统返回数据为准，下一轮按需注入），每轮结束后用小模型提取和更新目标、约束与进度；第三，增加二次遗漏校验，把摘要和对应原始上下文区间交给模型比对用户约束、关键业务对象、任务状态与未完成事项是否遗漏；第四，在关键业务节点保存 Checkpoint（检查点，例如下单完成后、SubAgent 返回后、调用高风险工具之前）。用户 Memory（记忆模块）有三条数据链路：离调用微调的小参数模型从历史购买、浏览、种草等行为提取稳定特征与消费偏好；近线加工用户进入 Agent 对话前的行为序列（近期浏览、加购、直播间互动）；在线用一个内置 Memory Write Skill 让模型在对话中判断哪些信息值得长期保留、哪些已有记忆需要更新。记忆的组织从向量检索加关键词检索的混合架构升级为知识图谱：把用户、家庭成员、商品、订单、偏好与历史事件抽象成不同类型节点，用关系关联分散信息；事实维度维护来源、生效时间、适用范围与置信度，支持去重、更新、冲突消解与溯源；把用户明确表达的事实与模型基于历史行为推断的结论分开管理，推断记忆保留所依赖的原始事实、原始事实变化时相关推断要重新评估。检索上基础加载用户特征摘要与近期行为摘要，并把订单查询、购物车查询、类目偏好检索等能力以 Tool 形式给 Agent 按任务自主选择；图谱检索由模型识别关键实体、程序匹配预定义参数化查询模板做多跳关系查询，召回后归并、去重、压缩并按需注入。</p><p>持续进化链路：轨迹采集最初评估 Langfuse、LangSmith 等可观测性平台，因需要归因到 Session（会话）与用户维度、且底层 Agent Loop 是 TypeScript 而中间夹 Java 胶水层，开源组件适配性不够，最后自研一套按 OTel（OpenTelemetry，可观测性标准）协议的分层采集；轨迹里的 Span（可观测链路节点）很长，存储前先提取异常节点做初步归因，并把查询能力做成 CLI（命令行工具）向产研开放。评测体系除了端到端分数，还针对 Memory 与 Skill 做单点评测框架、跑开源 Memory Benchmark；评测集分一层稳定的基础 Benchmark 作上线观测水位，一层 Golden 回归集（必须全过的核心回归用例集）放高频问题、安全敏感与底线问题，版本发布前基础 Benchmark 允许一定波动，Golden 回归集必须全过，线上巡检发现并复核的 Case 可补充进去。Bad Case 发现走规则筛选（工具报错、协议异常、同一工具用相同入参重复调用、用户明确负反馈或多次纠正）加模型抽样判定（重点看对话极短就离开、或聊得很长但没成交两类，输出失败项与依据），再人工复核分歧与高风险样本。归因最初把完整上下文、完整轨迹、相关代码与执行快照全塞给 Coding Agent（编码智能体）自由诊断，结果归因不稳定、模型修复倾向太强（总爱往 System Prompt 里加 System Reminder（系统提醒）或调大执行轮次上限，而不追查是哪个 Tool 的 Description 定义有问题导致重复调用）、可解释性差；后来拆成三步：分类约束（先告诉模型 Harness 链路模块边界：Memory、Tool、Skill、模型、业务实现或策略、外部依赖、评测，让模型先判断问题大概出在哪一两个模块）、Agent 取证（在收敛范围里按需调用查询工具看轨迹、Session、Memory、代码与业务数据做交叉核验）、共因归并（按失效机制聚合，区分问题模块、失效机制、触发条件与证据特征，再决定修 Prompt、Skill、Tool 校验还是 Harness 机制）。团队做过受控对比：先分类再由 Agent 定向诊断在故障组件归因与异常步骤定位两个维度都优于直接塞完整轨迹；又联合算法基于内部模型在线上 Bad Case 上做专项训练，再叠加 Agent 诊断比通用模型进一步提升。修改原则是受控修改：第一层独立沙箱（容器云开发机上独立环境、独立分支，Agent 在沙箱里运行、修改、发起评测，版本流转、变更差异与每版运行记录都留痕）；第二层分层修改，Prompt 约束、Skill、Tool Description 这类偏文本的可让 Agent 直接改并在沙箱里多轮迭代自测，Context 管理、Memory 策略这类影响整条对话链路的只让 AI 定位问题并给出方案，必须人工二次审查确认后才能改。验证看三件事：这一类 Bad Case 是否真的改善（必须用独立 Bad Case 集，不能把让模型分析归因的那批 Case 再喂回去，否则容易针对样本 Mock（按样本硬凑））；整体能力是否退化（完整评测集回归）；线上业务指标是否稳定（涉及业务策略的改动跑线上 A/B 实验（把流量分组对比），综合看业务效果、响应时延与推理成本再逐步放量；文中例子是某个 Skill 被修得过于完善导致上下文变大、推理 RT（响应时间）变长，效果指标上来但性能下降，最后 A/B 里 GMV（成交额）反而波动下跌）。团队体感是链路初步跑通但修复能力分化明显：工程 Bug 类最容易修，执行与代码问题验证结果明确，前几次偏功能性的线上问题 AI 都能较快诊断修复；Skill、Prompt 这类效果问题能修但效率不高，要做很多轮自我迭代；Memory 与知识库这类信息问题仍难让 AI 直接修，很多问题发生在更上游的数据加工环节（例如关键信息在离线抽取时已丢失），证据链不够完整，AI 更多只能辅助定位。边界：这是 QCon 演讲的编辑整理与团队口径，不是独立评测；没有公开仓库或 API（程序调用接口），不能直接下载来跑；本次只读 InfoQ 实录（经 r.jina.ai 镜像），未联系团队或复现。</p>
+    <h2>要点</h2><ul><li>快手电商导购 Agent 跨导购、营销、交易、履约、售后五个业务域，用户完成一次购物平均 30 多轮对话；团队从 Workflow 升级为模型驱动 Agent Loop，把售后与营销拆成 SubAgent（以 SubAgent as Tool 接入，不走 A2A），每个子 Agent 有独立评测集与交付标准、结构化上下文契约与 Skill 的 CI/CD 治理。</li><li>上下文保护四层：不可压缩指令保留与重新注入；Task Context（目标/约束/进度/待办）与业务 Context（商品/SKU/订单/状态，业务系统为准）分离并用小模型更新；摘要与原文区间二次遗漏校验；下单后、SubAgent 返回后、高风险工具前等关键节点保存 Checkpoint。</li><li>用户 Memory 从向量+关键词混合检索升级为知识图谱，节点覆盖用户/家庭成员/商品/订单/偏好/历史事件，事实维度带来源、生效时间、适用范围与置信度，用户明说事实与模型推断分开管理；检索结合基础摘要、Tool 查询与参数化多跳模板。</li><li>持续进化：自研基于 OTel 的分层轨迹采集与 CLI；评测分稳定基础 Benchmark 与 Golden 回归集；Bad Case 走规则筛选 + 模型抽样 + 人工复核；归因改为分类约束 → Agent 按需取证 → 共因归并；修复在独立沙箱分层进行，Context/Memory 策略必须人工二次审查；验证看独立 Bad Case 集、完整评测集回归与线上 A/B（业务效果、响应时间、推理成本）。</li><li>能力分化与边界：工程 Bug 类最易修，Skill/Prompt 效果问题能修但低效，Memory 与知识库信息问题目前 AI 难独立修；这是 QCon 演讲整理与团队口径，不是独立评测、无公开仓库/API；本次只读 InfoQ 实录（经镜像），未复现。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你在 Gitea 上跑 wayfinder、用 DSH（DeepSeek 的智能体运行时）管多步任务，这篇给的是可直接对照的复杂业务 Agent 运维清单：子 Agent 拆分边界、独立评测集与 Golden 回归集（必须全过的核心回归用例集）、结构化上下文契约、上下文压缩时哪些业务信息绝不能丢、Bad Case 如何先收敛模块再取证、哪些能自动改哪些必须人工确认。今天 1 小时读实录，挑三件事对照你的项目：wayfinder 的失败案例能否按模块分类归因；评测集是否有稳定基线加 Golden 回归集；上下文压缩后关键约束与任务状态是否有二次校验与检查点。边界：这是 QCon 演讲的编辑整理与团队口径，不是独立评测；没有公开仓库或 API（程序调用接口），不能直接下载来跑；文中对比实验与线上调整均为团队自述；本次只读 InfoQ 译文（经镜像），未联系团队或复现。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://www.infoq.cn/article/3jbql9ZjS9V4GVDAfQUk" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/3jbql9ZjS9V4GVDAfQUk</a></p>
+    <div class="who">雷达简报 2026-12-26 · 条目 2026-12-26-07</div>
+  </div>
+</div>
+<script>
+var THEME_ORDER=['auto','light','dark'];
+var THEME_LABEL={auto:'◐ 自动',light:'☀ 亮',dark:'☾ 暗'};
+function themeMode(){try{var m=localStorage.getItem('radar.theme');return THEME_ORDER.indexOf(m)>=0?m:'auto'}catch(e){return 'auto'}}
+function themeApply(){
+  var m=themeMode();
+  var dark=(m==='dark')||(m==='auto'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+  var b=document.getElementById('themebtn');
+  if(b){
+    b.textContent=THEME_LABEL[m];   /* 显示的是**当前**状态，不是"点了会变成什么" */
+    b.title='主题：'+(m==='auto'?'跟随系统':(m==='dark'?'暗色':'亮色'))+'（点击切换）';
+  }
+}
+function themeWire(){
+  var b=document.getElementById('themebtn');
+  if(b)b.addEventListener('click',function(){
+    var i=THEME_ORDER.indexOf(themeMode());
+    var next=THEME_ORDER[(i+1)%THEME_ORDER.length];
+    try{localStorage.setItem('radar.theme',next)}catch(e){}
+    themeApply();
+  });
+  /* 停在"自动"时，系统换了主题要跟着换（不用刷新页面） */
+  if(window.matchMedia){
+    var mq=window.matchMedia('(prefers-color-scheme: dark)');
+    var h=function(){if(themeMode()==='auto')themeApply()};
+    if(mq.addEventListener)mq.addEventListener('change',h);else if(mq.addListener)mq.addListener(h);
+  }
+  themeApply();
+}
+
+function favOK(){try{localStorage.setItem('radar.probe','1');localStorage.removeItem('radar.probe');return true}catch(e){return false}}
+var FAV_ON=favOK();
+function favEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function favAll(){if(!FAV_ON)return[];try{var a=JSON.parse(localStorage.getItem('radar.fav.v1')||'[]');return a instanceof Array?a:[]}catch(e){return[]}}
+function favSave(a){if(!FAV_ON)return;try{localStorage.setItem('radar.fav.v1',JSON.stringify(a))}catch(e){}}
+function favToggle(o){
+  var a=favAll(),i=-1,k;
+  for(k=0;k<a.length;k++){if(a[k].id===o.id){i=k;break}}
+  if(i>=0){a.splice(i,1)}else{a.unshift({id:o.id,date:o.date,t:o.t,o:o.o,hd:o.hd,ts:Date.now()})}
+  favSave(a);return i<0;
+}
+/* 相对路径，所以本机 file:// 打开和线上 Pages 打开都能点 */
+function favURL(x){return location.pathname.replace(/[^/]*$/,'')+(x.hd?'detail/'+x.id+'.html':x.date+'.html')}
+function favPaint(){
+  var a=favAll(),ids={},k;
+  for(k=0;k<a.length;k++){ids[a[k].id]=1}
+  document.querySelectorAll('.star').forEach(function(b){
+    var on=!!ids[b.dataset.id];
+    b.setAttribute('aria-pressed',on?'true':'false');
+    b.textContent=on?'★':'☆';
+    b.title=on?'取消收藏':'收藏这一条';
+    var row=b.closest('.row');
+    if(row)row.classList.toggle('fav',on);
+  });
+  var n=document.getElementById('favn');if(n)n.textContent=String(a.length);
+  var c=document.getElementById('favcnt');if(c)c.textContent=String(a.length);
+  var box=document.getElementById('favbox');
+  if(box)box.style.display=a.length?'':'none';   /* 一条收藏都没有时，别在页面上挂个空盒子 */
+  var list=document.getElementById('favlist');
+  if(list){
+    var h='';
+    for(k=0;k<a.length;k++){
+      var x=a[k];
+      h+='<div class="favrow"><a class="favt" href="'+favURL(x)+'">'+favEsc(x.t)+'</a>'
+       +'<div class="favo">'+favEsc(x.o)+'</div>'
+       +'<div class="favm"><span class="favd">'+favEsc(x.date)+'</span>'
+       +'<button class="favrm" type="button" data-id="'+favEsc(x.id)+'">移除</button></div></div>';
+    }
+    list.innerHTML=h;
+  }
+}
+function favWire(){
+  if(!FAV_ON){
+    /* 浏览器不给存（Safari 打开 file:// 就是这样）→ 干脆不显示星标，免得点了没反应 */
+    document.querySelectorAll('.star').forEach(function(b){b.style.display='none'});
+    return;
+  }
+  document.querySelectorAll('.star').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();   /* 关键：点星只收藏，不展开这一条 */
+      favToggle({id:b.dataset.id,date:b.dataset.date,t:b.dataset.t,o:b.dataset.o,hd:b.dataset.hd==='1'});
+      favPaint();
+      if(typeof afterFav==='function')afterFav();
+    });
+  });
+  var box=document.getElementById('favbox');
+  if(box)box.addEventListener('click',function(e){
+    var rm=e.target.closest('.favrm');
+    if(!rm)return;
+    e.preventDefault();
+    favSave(favAll().filter(function(x){return x.id!==rm.dataset.id}));
+    favPaint();
+    if(typeof afterFav==='function')afterFav();
+  });
+  var cp=document.getElementById('favcopy');
+  if(cp)cp.addEventListener('click',function(){
+    var a=favAll(),lines=[],k;
+    for(k=0;k<a.length;k++)lines.push('- '+a[k].date+' · '+a[k].t+' — '+location.origin+favURL(a[k]));
+    var txt=lines.join(String.fromCharCode(10));
+    var done=function(ok){cp.textContent=ok?'已复制':'复制失败，请长按选择';setTimeout(function(){cp.textContent='复制清单'},1800)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(false)});
+    }else{
+      var ta=document.createElement('textarea');ta.value=txt;
+      ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+      var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+      document.body.removeChild(ta);done(ok);
+    }
+  });
+  favPaint();
+}
+
+themeWire();
+favWire();
+</script>
+</body></html>
