@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>别急着换语言：Java 和 Go 做 Agent 的三条路线 · 雷达详情</title>
+<title>Pixel：在终端里用 React 画像素级图形界面 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>别急着换语言：Java 和 Go 做 Agent 的三条路线</h1>
+      <h1>Pixel：在终端里用 React 画像素级图形界面</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-26-06" data-date="2026-12-26" data-t="别急着换语言：Java 和 Go 做 Agent 的三条路线"
-        data-o="给 Java/Go 团队的智能体接入选型图" data-hd="1">☆</button>
+        data-id="2026-12-26-06" data-date="2026-12-26" data-t="Pixel：在终端里用 React 画像素级图形界面"
+        data-o="让终端里能跑真正的像素图形界面" data-hd="1">☆</button>
     </div>
-    <div class="lead">给 Java/Go 团队的智能体接入选型图</div>
+    <div class="lead">让终端里能跑真正的像素图形界面</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost slow">1 小时（读四维成本表、三条路线与七个坑，对照现有 Java/Go 服务决定接入层）</span>
-      <span class="src">cn:juejin</span>
+      <span class="cost fast">15 分钟（在 macOS/Linux 或 WSL 里用 `npm create @zenbu-labs/pixel@latest` 起示例；需支持 kitty 图形协议的终端）</span>
+      <span class="src">cn:infoq</span>
     </div>
-    <img src="https://oss.towao.com/proxy/plain/img/2026/cfb8490bccb47f6f8735a7359bd85eff.svg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>掘金 12-25 长文以「订单、风控、退款都在 Java 的 Spring Cloud 上，客服要接 Agent（智能体）并逐字流式回复」为场景，回答「把 Agent 塞进已有工程体系时，哪条路线综合成本最低」：先算四个成本维度——团队栈与微服务接入成本、高并发与长连接治理、生态演进速度、线上业务与离线算法的边界——再拆三条路线：Java 生态的 Spring AI 与 Reactor、Go 生态的 CloudWeGo Eino、以及站在 Harness（智能体运行外壳，含主循环、工具、上下文压缩与权限）层的官方 Agent SDK；最后给落地组合与踩坑清单。文章强调四条维度不是并列打分：第一条决定要不要动语言，第二条决定流式接入层放在哪，第三条决定谁负责实验迭代，第四条决定单语言还是双语混布。</p><p>Java 侧，Spring AI 2.x 的 `ChatClient` 每次调用走一条 Advisor（在模型调用前后改写请求/响应或负责工具循环的组件）链，默认挂会话记忆、`ToolCallingAdvisor`、RAG（检索增强生成）、日志、护栏与真正的模型调用；递归 Advisor 会放大它后面的所有 Advisor，恢复一次等待确认的工具调用会让整条链从头重跑，因此链上每个 Advisor 都要可重复执行，有副作用的操作不能只靠内存标记。工具超过 30 个或聚合多个 MCP Server（模型上下文协议服务）时，Spring AI 2.0 提供 `ToolSearchToolCallingAdvisor` 做渐进式披露，只先给模型一个搜索工具。流式输出用 Reactor 的 `Flux&lt;String&gt;` 交给 WebFlux 以 SSE（服务器推送事件，一种流式传输方式）写出，底层是 Reactor Netty 非阻塞事件循环，靠 Reactive Streams 的背压 `request(n)` 控制下游能接收多少块；事件循环线程上不能执行阻塞式 JDBC 查询或同步 Dubbo 调用，阻塞工具要切到 `Schedulers.boundedElastic()`，工具调用本身已被框架放在弹性调度器上。LangChain4j 是声明式路线（接口加 `@Tool`/`@MemoryId` 注解），但同一个 `@MemoryId` 并发调用可能破坏会话记忆；需要多步条件分支、挂起等审批、跨天恢复时，应上 LangGraph4j 或 Spring AI Alibaba Graph 的 `StateGraph` 与检查点，而不是在 Advisor 里硬写状态机。文章还区分了 Spring AI 2.1 的工具调用确认（单次工具暂停、由人允许或拒绝，暂停回复必须存服务端、不能信客户端，也不防重放）与业务审批状态机（跨多步、可跨天、要落盘与幂等）。</p><p>Go 侧介绍字节开源的 CloudWeGo Eino：原子组件（ChatModel、ChatTemplate、Retriever、Tool/ToolsNode、Indexer、Lambda）与编排分离，Lambda 可把任意 Go 业务函数包装成节点；三种编排范式里 Chain 线性无环、Graph 可有环且控制流与数据流合一、Workflow 无环但控数分离并支持字段级映射；流式提供 Invoke/Stream/Collect/Transform 四种输入输出范式，框架自动拼接、转换、合并与复制流句柄，但每个拿到 `StreamReader` 的消费端（含回调处理器）都必须 `defer sr.Close()`，漏关会慢慢泄漏 goroutine 与内存；Callbacks 有五个钩子用于日志、词元统计与进度推送；Eino ADK 提供 ReAct、顺序/并行/循环 Agent 与 Interrupt/Resume。官方 Agent SDK 路线里，Claude Agent SDK 只提供 Python 与 TypeScript 版本，Java/Go 团队要用的是进程外边车加协议通信；`systemPrompt` 不传时只是极简提示词，不包含 Claude Code 的完整工具指导与安全指令，要显式用 `claude_code` preset 或自定义；`CLAUDE.md` 通过 `settingSources` 作为上下文注入。Codex App Server 是常驻进程加 JSON-RPC（基于 JSON 的远程过程调用协议）2.0，默认 stdio 按行分隔 JSON（JSONL），核心实体是 Thread（持久会话）/Turn（单轮任务）/Item（消息、推理、命令、文件变更、工具调用），审批是协议一等公民，服务端可反向请求网络/文件权限或用户输入。多引擎统一用 `AgentExecutor` 适配器、内部标准事件流与分帧（按行缓冲或长度前缀防拆包/粘包）；文章列了七个坑：事件循环里做阻塞调用、把 Spring AI/LangChain4j/LangGraph4j 当平级替代品、以为 Claude Agent SDK 默认带完整 Claude Code 提示词、Eino 流不关闭、把底层 SDK 事件透传到业务层、接 JSON-RPC 忘了分帧、审批信任边界没守。</p>
-    <h2>要点</h2><ul><li>选型四维：团队栈与微服务接入、高并发长连接治理、生态演进速度、线上业务与离线算法边界；决定语言、流式接入层、实验归属与双语边界。</li><li>Java：Spring AI 2.x 的 Advisor 链/ToolCallingAdvisor/工具确认、Flux + WebFlux + Reactor Netty 背压（事件循环不能阻塞）；LangChain4j 注意同一 `@MemoryId` 并发；多步审批用 LangGraph4j/Spring AI Alibaba Graph。</li><li>Go：Eino 的 Chain/Graph/Workflow、流式四范式与 `defer sr.Close()`、五个回调钩子、ADK Interrupt/Resume。</li><li>官方 SDK：Claude Agent SDK 仅 Python/TypeScript，默认极简提示词需显式 `claude_code` preset；Codex App Server 走 JSON-RPC 2.0 与 Thread/Turn/Item；多引擎用适配器 + 标准事件流 + 分帧。</li><li>边界：文章是经验整理与代码骨架，无基准数据；相关框架版本与接口会变；本次只读掘金全文，未运行代码。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你本身在 Java 工程环境里跑 Gitea/wayfinder，这篇文章回答的正是「已经有一堆 Java 微服务，还要不要为 Agent 另起 Python 服务」：它把选型标准、Spring AI 的 Advisor 链与 Reactor 阻塞坑、Eino 的流关闭泄漏、Claude Agent SDK 默认提示词差异、Codex App Server 的审批与分帧问题讲成了可核对的具体条目，而不是语言排名。今天 1 小时读四维成本表、三条路线与七个坑，对照你现有服务标出认证、限流、SSE（服务器推送事件，一种流式传输方式）、写操作幂等与人工审批状态机应该留在哪一侧。边界：文章是经验整理与代码骨架，没有基准数据；Spring AI、Eino、Claude Agent SDK 与 Codex App Server 的版本和接口会变；本次只读掘金全文，未运行任何代码。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7723080415803818003" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7723080415803818003</a></p>
+    
+    <h2>摘要 · 译自原文</h2><p>InfoQ 12-26 译文（翻译自 InfoQ 英文报道 infoq.com/news/2026/12/pixel-react-terminal/）报道旧金山开发者工具初创公司 zenbu-labs（Y Combinator 2026 年春季批次，也是终端浏览器项目 Pixel Terminal 的幕后团队）发布开源工具包 Pixel，用于构建可直接在终端内运行的图形化应用程序。该库已在 npm（Node.js 的包管理器）以 `@zenbu-labs/pixel` 发布，文档在 pixelgui.com，定位是打破「终端只能渲染字符」的固有观念。Pixel 提供由原生 Rust（一种系统编程语言）渲染引擎支持的 TypeScript（给 JavaScript 加类型检查的编程语言）React（网页界面组件库）API，这个引擎基于 kitty 图形协议（让终端显示真实像素而非字符近似图的协议），允许程序显示真实像素而不是 ASCII（用字符拼出的近似图）近似图；它自带内嵌的 Chromium WebView（网页视图组件），因此应用可以在自身界面旁嵌入真实 Web 界面。网站宣称可实现 120 fps（每秒 120 帧）的像素级精准渲染，还宣传面向把终端当作控制界面的编码助手的「代理友好型」开发工具。项目可通过单条命令 `npm create @zenbu-labs/pixel@latest` 快速搭建，支持 npm、pnpm 与 bun 等包管理器。</p><p>平台与兼容性：支持基于 Apple Silicon 和英特尔处理器的 macOS，以及 arm64 与 x64 架构的 Linux；原生 Windows 支持仍在开发中，目前可以用 WSL（Windows 的 Linux 子系统）作为临时方案。工具包面向实现了 kitty 图形协议的终端，官网列出 Ghostty、iTerm2、Konsole、WezTerm、Warp、VS Code、Cursor 等。Pixel 是 zenbu-labs 更广为人知的终端浏览器 Pixel Terminal（在终端面板内渲染 Chromium，GitHub 数千星）的底层库；zenbu-labs 创始人、前 Vercel Next.js 团队工程师 Rob Pruzan 用同一个代码库演示了 Pixel 的能力：除了浏览器，还支持驱动 terminal-code 的基础组件、在终端内运行的 VS Code 实例以及 Zed 示例应用。随着越来越多开发者把终端作为主要工作空间，Pixel 允许这些工具不离开终端就打开可视化预览；SSH（远程登录协议）模式可以在本地运行浏览器、同时通过远程主机代理网络请求，避免端口转发，并且只有实际发生变化的像素才通过网络传输（Rob Pruzan 回复说明：它通过 PTY（伪终端，把程序当作标准终端来收发字节的通道）把变化后的像素以 Base64 格式发送，再由终端合成）。</p><p>文章提到相关 X 帖子获得超过 2.5k 点赞与 60 多条评论。正在评估替代方案的团队可以关注 OpenTUI（用 Zig 渲染内核，目前为 OpenCode 提供支持）与历史更久的 Ink（字符单元格方案，GitHub Copilot CLI 与 Cloudflare Wrangler 已集成）；Pixel 与两者的不同在于渲染真实的栅格图像而不是字符单元格，使用任一方案的团队建议从 Pixel 的仓库文档（github.com/zenbu-labs/terminal-browser/tree/main/pixel）开始了解。边界：这是 InfoQ 译文（本次经 r.jina.ai 镜像读取），未打开像素官网、仓库或实测；原生 Windows 尚未支持，只有 WSL 临时方案；120 fps 为官网口径，文章没有给独立基准；项目由 Y Combinator 2026 春季批次公司维护，仍属早期工具。</p>
+    <h2>要点</h2><ul><li>zenbu-labs 开源工具包 Pixel，npm 包 `@zenbu-labs/pixel`，文档 pixelgui.com；TypeScript React API 加原生 Rust 渲染引擎，基于 kitty 图形协议显示真实像素而非 ASCII；自带内嵌 Chromium WebView；官网宣称 120 fps。</li><li>平台支持 macOS（Apple Silicon/Intel）与 Linux（arm64/x64），原生 Windows 仍在开发、暂用 WSL；面向实现 kitty 图形协议的终端，官网列 Ghostty、iTerm2、Konsole、WezTerm、Warp、VS Code、Cursor。</li><li>起步命令 `npm create @zenbu-labs/pixel@latest`（npm/pnpm/bun）；SSH 模式本地跑浏览器、远程主机代理请求，只传变化像素（经 PTY 以 Base64 发送后由终端合成）。</li><li>Pixel 是终端浏览器 Pixel Terminal 的底层库，作者 Rob Pruzan（前 Vercel Next.js 团队工程师）演示了终端内 VS Code、Zed 示例等；替代路线 OpenTUI（Zig 内核，OpenCode 在用）与 Ink（字符单元格方案，Copilot CLI/Wrangler 在用）。</li><li>边界：120 fps 为官网口径；原生 Windows 未支持、只有 WSL；本次只读 InfoQ 译文（经镜像），未安装、起示例或实测帧率。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你日常在终端里用编码智能体，很多预览、图表或轻量面板仍要切到浏览器；Pixel 把 React 组件、真实像素渲染、内嵌 WebView 与代理友好开发方式放进终端，15 分钟能起一个示例看它是否适合做你的终端内预览面板。重点看三件事：你的终端是否支持 kitty 图形协议、Windows 上是否愿意走 WSL、SSH 差量传输在真实网络下是否流畅。边界：macOS/Linux 原生支持，Windows 只有 WSL 临时方案；120 fps 是官网口径；项目由 Y Combinator 2026 春季批次公司维护、并非成熟标准；本次只读 InfoQ 译文（经镜像），未安装、起示例或实测帧率。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://www.infoq.cn/article/ULVwZZPfiRdGxxHRyAru" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/ULVwZZPfiRdGxxHRyAru</a></p>
     <div class="who">雷达简报 2026-12-26 · 条目 2026-12-26-06</div>
   </div>
 </div>
