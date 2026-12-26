@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>20 种 Agent 驱动软件工程的模式，每种附一份 SKILL.md · 雷达详情</title>
+<title>GitHub 代理主机协议 AHP：让 AI 代理会话跨设备续上 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>20 种 Agent 驱动软件工程的模式，每种附一份 SKILL.md</h1>
+      <h1>GitHub 代理主机协议 AHP：让 AI 代理会话跨设备续上</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-26-05" data-date="2026-12-26" data-t="20 种 Agent 驱动软件工程的模式，每种附一份 SKILL.md"
-        data-o="20 份可直接放进仓库的智能体规范" data-hd="1">☆</button>
+        data-id="2026-12-26-05" data-date="2026-12-26" data-t="GitHub 代理主机协议 AHP：让 AI 代理会话跨设备续上"
+        data-o="让同一智能体会话在编辑器、手机与云端续跑" data-hd="1">☆</button>
     </div>
-    <div class="lead">20 份可直接放进仓库的智能体规范</div>
+    <div class="lead">让同一智能体会话在编辑器、手机与云端续跑</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost fast">15 分钟（挑 3 份模板抄进仓库的技能目录，按现有钩子接门禁）</span>
-      <span class="src">cn:juejin</span>
+      <span class="cost fast">15 分钟（读通道与 reducer 模型及六种语言库；跑通示例另加约 1 小时）</span>
+      <span class="src">cn:infoq</span>
     </div>
-    <img src="https://p3-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/73e7d48570a5449fb1d7aebc50512177~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5ZGo5pyr56iL5bqP54y_:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798815709&amp;x-signature=l12T804PlcKZkiqd4DFdl1ypmHA%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>掘金 12-25 作者周末程序猿的长文《技术总结|十分钟了解 Agent 驱动软件工程的20种模式》，讨论代码量上去、跨文件改动和长会话之后，编码智能体容易改偏接口、放宽断言甚至删测试的问题，进而把 20 多种「驱动」式软件工程方法按统一模板拆开：它是什么、传统怎么做、换成 Agent 后怎么做，以及一份可直接放进仓库的 `SKILL.md`（给编码智能体的技能说明文件）。文章先按「回答什么问题」列总表，包含 TDD（测试驱动开发）、BDD（行为驱动开发）、ATDD（验收测试驱动开发）、SDD（规格驱动开发）、MDD（模型驱动开发）、DDD（领域驱动设计）、UXDD（用户体验驱动开发）、事件驱动、数据驱动、组件驱动（CDD）、评测驱动、安全驱动（SecDD）、GitOps、意图驱动（IDD）、契约驱动、可观测性驱动、上下文驱动、性能驱动、故障驱动、成本驱动与合规驱动；每种模板都在 `description` 里写清触发词，正文写强制流程，`Never` 写禁止项，作者强调只在聊天框说一句「请用 TDD」聊过二十轮就会失效，必须把纪律写成技能文件并配钩子与测试门禁。</p><p>文章给出的模板里，TDD loop 要求先把测试冻结、再按红—绿—重构执行，禁止同一对话里同时发明测试与实现、禁止删测试或放宽断言；BDD scenarios 要求 Given/When/Then 只写可观察行为，不出现类名、表名、端点与 mock（模拟对象）调用；ATDD gate 要求验收文本冻结，实现不得修改验收期望，交付前用变异或反例确认验收会爆；spec-driven 要求先写 `spec.md`（问题、成功标准、用户故事、验收、Non-Goals、约束），未知标 `[NEEDS CLARIFICATION]`，再写 `plan.md` 与 `tasks.md`，每条实现任务必须依赖对应的失败测试任务；model-driven 要求模型文件（OpenAPI、Protobuf、状态机 DSL 等）进 Git，生成物标 `generated` 且禁止手改；domain-driven 要求先读统一语言词典与上下文地图；ux-driven 要求先用可点击原型与浏览器自动化走主路径、截图确认后再写后端；contract-first 要求先改接口契约再改实现，并在 CI 跑兼容性检查；observability-driven 要求功能实现时同步埋点并测试失败路径的日志与指标；context-keeper 要求 `AGENTS.md` 只做几十行索引、细则拆到 `docs` 并按需加载；performance-driven 要求基线、预算与 CI 退化阈值；failure-driven 要求每个外部调用写明超时、重试、退避、降级与幂等；cost-driven 把词元上限与存储预算写进规格；compliance-driven 要求敏感字段脱敏、测试不用真实个人信息并保留审计。</p><p>文章最后列出 9 个尚未想明白的问题：每种模式都配技能后是否导致指令膨胀与上下文腐烂；BDD 场景与 SDD 规格由谁维护、过期合同是否比没有合同更危险；评测集会不会被反复刷分变成另一种「假绿」；MDD 生成物与 Agent 手写代码长期谁说了算；GitOps 遇到六小时紧急事故是否还坚持只走 PR；并行 worktree 里的 Agent 改了公共库，其他分支持续按旧版写而 CI 各自全绿怎么办；重构时如何识别为修线上问题加的历史兼容判断；代码由一个 Agent 写、另一个 Agent 审，若读同一份有歧义需求可能同向理解错；Vibe Coding 到底省了多少时间，算到提交 PR 还是算上上线返工。作者自己的用法是：敏感逻辑的测试自己写、新页面先走通 UX 路径、跨服务先钉事件契约、改智能体配置与提示词时才跑评测；规格不要求每张工单都写，但跨上下文的工作写清规格前不让智能体并行开工。</p>
-    <h2>要点</h2><ul><li>20 多种模式，每种按「是什么 / 传统怎么做 / Agent 怎么做」拆解并附可复制的 `SKILL.md`；`description` 写触发词、正文写流程、`Never` 写禁止项。</li><li>模板覆盖：TDD loop、BDD scenarios、ATDD gate、spec-driven、model-driven、domain-driven、ux-driven、intent-driven、contract-first、observability-driven、context-keeper、performance-driven、failure-driven、cost-driven、compliance-driven 等。</li><li>核心纪律：冻结测试/验收/规格，测试作者与实现者隔离，长会话靠钩子与 CI 门禁而不是聊天里的一句「请用 TDD」。</li><li>文末列 9 个未解问题：技能膨胀、文档债、评测刷分、模型与代码双源、GitOps 紧急事故、并行 worktree、历史兼容判断、智能体互审同源偏差、Vibe Coding 工时核算。</li><li>边界：方法汇编不是基准测试，模板需按仓库改写；本次只读掘金全文，未运行任何模板。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你在 Gitea 上跑 wayfinder、日常让编码智能体改仓库，这篇文章的价值不是又列出 20 个名词，而是把 TDD 冻结测试、ATDD 冻结验收文本、SDD 写 WHAT 不写 HOW、契约先改 OpenAPI 再改两端、性能预算进 CI、故障注入覆盖超时/重试/幂等这些要求，直接写成可复制的 `SKILL.md`。今天 15 分钟先挑 TDD、SDD、契约驱动 3 份模板抄进仓库的技能目录，按现有钩子接上门禁，再用一个正在维护的小改动试一遍「红灯—绿灯—重构」是否真的留下证据。边界：这是方法汇编不是基准测试，模板需要按你的仓库与工具链改写，20 多种方法不要求同时全上；本次只读掘金全文，未运行任何模板。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7723090322436374578" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7723090322436374578</a></p>
+    <img src="https://static001.geekbang.org/infoq/ec/ec3e8d288ea8cba420705df05702243b.png · https://static001.geekbang.org/infoq/ec/ec190ff49916fc35a730798a07220115.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>InfoQ 12-26 译文（翻译自 InfoQ 英文报道，原文链接为 infoq.com/news/2026/12/github-agent-host-protocol/）报道 GitHub 推出代理主机协议 AHP（Agent Host Protocol，一种开放协议），让 AI 代理（智能体）会话在编辑器、应用程序、移动设备和云环境之间无缝延续。AHP 最初在 VS Code（微软的代码编辑器）里开发，核心是把代理会话与单个客户端分离，使开发者能从不同设备访问同一个会话；它解决的是此前的限制——跑在编辑器扩展里的代理会在编辑器窗口关闭或重启后停止。GitHub 早期的 Copilot（GitHub 的编程助手）实现把代理框架捆在 VS Code 扩展里，代理生命周期与编辑器绑定，而 Copilot 应用与 GitHub 移动应用又要各自与云端代理集成；共享协议为这些客户端提供统一接口，不需要为每种组合单独集成。</p><p>协议机制：用 URI（统一资源标识符）标识的通道表示能力，必需通道是 `root`、`session`、`chat`，可选通道支持终端、MCP（模型上下文协议）扩展与 OpenTelemetry（可观测性标准）报告；每个通道维护基于 reducer（纯函数状态更新器）的状态，客户端向主机发送有序操作，主机作为状态变更的权威节点广播更新；网络中断后客户端重放队列中的操作，等待主机做状态同步并确认这些操作。GitHub 在 VS Code 中采用 AHP 需要新的代理框架与栈：现有 Copilot Chat 扩展已膨胀到超过 40 万行 TypeScript（给 JavaScript 加类型检查的编程语言）代码（不含测试），并依赖 VS Code 扩展 API 与窗口生命周期，GitHub 把 Copilot SDK 作为新代理栈的基础。GitHub 开发了两个独立主机实现：基于 TypeScript 的 VS Code 主机与基于 Rust（一种系统编程语言）的 GitHub 云端主机；对比两者时发现协议上的差异，包括如何表示没有伪终端（PTY）支持的 shell 输出、以及对会话 URI 结构的假设，并利用这些差异改善客户端与主机的互操作性。</p><p>文章给的工作流示例：一名开发者在 Copilot 应用里启动「修复不稳定登录测试」任务，在手机上批准一次工具调用，在 VS Code 中审查代码差异，再让云代理创建一个拉取请求。AHP 库已提供 Rust、TypeScript、Kotlin（JVM 上的编程语言）、Swift（苹果生态编程语言）、.NET（微软开发框架）与 Go（一种编程语言）版本；GitHub 把协议作为开放标准发布，文档在 microsoft.github.io/agent-host-protocol，代码库在 github.com/microsoft/agent-host-protocol。文中也汇总 LinkedIn 上的讨论：有人指出跨设备延续的会话必须携带凭据，否则工作连续性会变成责任归属断裂；也有人强调长会话保持任务初衷的挑战，称周一输入的验收标准到周三已无人再读。边界：这是 InfoQ 译文（本次经 r.jina.ai 镜像读取），未打开 GitHub 原博客、协议文档或代码库，也未运行任何库；AHP 是早期开放标准，两个主机实现已有协议差异，生态仍待观察。</p>
+    <h2>要点</h2><ul><li>GitHub 推出开放协议 AHP（Agent Host Protocol），最初在 VS Code 内开发；把代理会话与单个客户端解耦，解决编辑器扩展关闭/重启导致代理停止的问题。</li><li>通道是 URI 标识的能力：必需 `root`、`session`、`chat`；可选终端、MCP 扩展与 OpenTelemetry 报告；每个通道用 reducer 维护状态，客户端发有序操作、主机权威广播，断网后重放队列并等主机同步确认。</li><li>Copilot Chat 扩展超过 40 万行 TypeScript 且绑定 VS Code 生命周期，GitHub 改用 Copilot SDK 作为新代理栈基础；两个主机实现（TypeScript VS Code 主机、Rust 云端主机）暴露协议差异（无 PTY 的 shell 输出表示、会话 URI 假设）并用于改善互操作。</li><li>已有 Rust、TypeScript、Kotlin、Swift、.NET 与 Go 六种库；文档 microsoft.github.io/agent-host-protocol，仓库 microsoft/agent-host-protocol；示例流程为应用启动 → 手机批准工具调用 → VS Code 审 diff → 云代理开 PR（拉取请求）。</li><li>边界：协议处于早期，社区讨论提醒凭据随身携带与长会话任务初衷漂移（例如 36 小时后无人再读验收标准）；本次只读 InfoQ 中文译文（经镜像），未打开协议文档/原博客或运行库。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你在 Gitea 上跑 wayfinder、也在用 DSH（DeepSeek 的智能体运行时）与编码智能体，「同一会话跨设备继续、在手机上批一次工具调用、让云代理开拉取请求」是选型里迟早要回答的问题；AHP 给的是「会话与客户端分离 + 有序操作/权威主机 + 通道可选能力」的可参考协议与现成多语言库，比各家自建一套会话协议更值得先评估。今天 15 分钟先读协议文档的通道与 reducers 模型，判断它能覆盖你现有 DSH/wayfinder 的哪些会话状态与审批点；需要再跑一个 TypeScript 或 Rust 示例。边界：这是 GitHub 为 Copilot/VS Code 体系发起的新协议，文章只提到两个主机实现的差异，生态与实现仍早；能否接入不依赖 GitHub 的 Gitea issue/PR 流程要自己评估；本次只读 InfoQ 译文（经镜像），未打开协议文档、博客原页或跑库。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://www.infoq.cn/article/GeEhzOEaxCUVyulsa04K" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/GeEhzOEaxCUVyulsa04K</a></p>
     <div class="who">雷达简报 2026-12-26 · 条目 2026-12-26-05</div>
   </div>
 </div>
