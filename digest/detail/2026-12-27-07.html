@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>在 Gemini 平台上用 Harbor 做技能对比测试：带技能 6/6，不带 0/6 · 雷达详情</title>
+<title>模型上下文协议（MCP）服务器隐私手册：查订单别把整份客户档案塞进模型 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>在 Gemini 平台上用 Harbor 做技能对比测试：带技能 6/6，不带 0/6</h1>
+      <h1>模型上下文协议（MCP）服务器隐私手册：查订单别把整份客户档案塞进模型</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-27-07" data-date="2026-12-27" data-t="在 Gemini 平台上用 Harbor 做技能对比测试：带技能 6/6，不带 0/6"
-        data-o="用隔离沙箱对比测试智能体技能是否值得保留" data-hd="1">☆</button>
+        data-id="2026-12-27-07" data-date="2026-12-27" data-t="模型上下文协议（MCP）服务器隐私手册：查订单别把整份客户档案塞进模型"
+        data-o="让智能体工具只返回任务真正需要的数据" data-hd="1">☆</button>
     </div>
-    <div class="lead">用隔离沙箱对比测试智能体技能是否值得保留</div>
+    <div class="lead">让智能体工具只返回任务真正需要的数据</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost slow">1 小时（打开 Colab 示例跑一遍；在 Gemini 平台跑需 Google Cloud 项目与权限）</span>
-      <span class="src">cn:juejin</span>
+      <span class="cost slow">1 小时（读六阶段手册与代码示例，先给一个自有 MCP 服务器加输出允许列表与会话预算，再补金丝雀测试）</span>
+      <span class="src">cn:infoq</span>
     </div>
-    <img src="https://p3-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/bf07d5afc28048ae95fb5d35dddc7772~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5o6Y6YeR5a6J5Lic5bC8:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798930825&amp;x-signature=9%2BPI6St1BCW0qu%2FsLXgavjzscoY%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>掘金 12-26 编译 Google Developers Blog 12-16 的《Evaluating sandbox agents with Harbor on Gemini platform》（作者 Dima Melnyk、Jonah Tang、Bo Zheng）：对会修改文件、数据库或服务的智能体，单看轨迹（智能体一路所做一切的记录）不够，还要在可复现的起始环境与隔离沙箱里跑真实命令，由 `test.sh` 检查最终状态，再用轨迹指标给过程打分。Harbor（Apache-2.0（一种宽松开源许可证）开源框架，Terminal-Bench 创建者推出）把一个任务打包成普通文件夹：`instruction.md` 任务提示、`environment/Dockerfile` 起始文件/工具/可选技能、`task.toml` 超时与资源限制、`tests/test.sh` 停后检查；每次构建干净 Docker（容器运行环境）容器或拉预构建镜像，以 ATIF（智能体轨迹交换格式）记录运行。任务可移植也可复用为强化学习环境（每次打分的运行叫 rollout，即一次带评分的执行），已有 40 多种 harness（包在模型外的运行脚手架）集成。Gemini 平台的评估服务新增公开预览，可在自己的 Google Cloud 项目内用 gVisor（把任务与宿主内核隔离的容器运行时）沙箱运行同一个开源 Harbor，同时给结果与轨迹指标打分；数据集有不可变修订版本与排行榜。</p><p>文章用 6 个报销任务演示技能消融（保留其他条件、只去掉被测技能）：Revision 1 不带技能，Revision 2 在同一批任务中加 `expense-policy/SKILL.md`（差旅规则：非美元按当日汇率换算并四舍五入到分、酒水不报、超 25 美元无收据不报、餐费每人每天上限 60 美元、住宿每晚上限 250 美元），提示词、数据与检查方式不变。在 `antigravity-cli` harness 上用 `gemini-3.8-flash` 与 `gemini-4-argon` 各跑三次：两个模型在 Revision 1 都是 0/6，在 Revision 2 都是 6/6。轨迹显示 Revision 1 的 36 次试验中 30 次一直寻找规则直到 600 秒上限、3 次触容器内存上限、1 次停下索要政策、仅 2 次靠猜（都错在 taxi-and-lunch 的 12 美元停车费）；Revision 2 的 36 次试验全部在没人提示下先打开 `SKILL.md` 再读报销文件；不带技能时每次试验的输入 Token 至少高 30 倍。文章据此给出三种结果对应的处理：无技能失败且从未打开技能→改技能描述；读了仍失败→改技能指令；无技能也通过→改任务或停用技能；并可用自定义指标检查是否真正读了技能。公开预览当前支持 antigravity-cli harness、Gemini 模型与经 Model Garden 的 Claude 模型，默认每次运行一台 16 vCPU 虚拟机、最多 10 个任务并行。</p>
-    <h2>要点</h2><ul><li>Harbor 是 Apache-2.0 开源框架，任务文件夹含 `instruction.md`、`environment/Dockerfile`、`task.toml`、`tests/test.sh`，以 ATIF 记录轨迹；支持 40+ harness、本地/云/自建 Kubernetes（容器编排平台）运行。</li><li>Gemini 平台评估服务公开预览：在用户自己的 Google Cloud 项目用 gVisor 沙箱运行 Harbor，结果检查 + 轨迹指标、数据集不可变修订版本与排行榜。</li><li>6 个报销任务对比：`gemini-3.8-flash` 与 `gemini-4-argon` 在无技能 Revision 1 均 0/6、带 `expense-policy/SKILL.md` 的 Revision 2 均 6/6。</li><li>轨迹细节：无技能 36 次试验中 30 次找到 600 秒上限、3 次触内存上限、1 次停下要政策、仅 2 次靠猜；带技能 36 次均先打开技能；无技能输入 Token 至少高 30 倍。</li><li>边界：这是 Google Cloud 公开预览功能的官方文章（掘金编译），本次只读译文（经 r.jina.ai 镜像）与文中链接，未打开 Colab、Harbor 仓库或调用 Gemini 平台；当前仅支持 antigravity-cli、Gemini 与 Model Garden 上的 Claude，默认 16 vCPU、最多 10 任务并行。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你给 wayfinder/DSH 加技能、提示词和记忆时，最怕「加了不知道有没有用、删了不知道会不会坏」；这篇文章把技能对比测试做成可执行流程：固定任务、Docker 与检查脚本，只换带/不带被测技能的两个修订版本，看通过率与轨迹来判断该改描述、改指令还是停用技能。今天 1 小时可打开配套 Colab 笔记本或用 Harbor CLI（命令行工具）在本地跑一个最小任务集；重点验三件事：你自己的测试脚本在「什么都不做」和「参考解法」下是否得 0 与满分、无技能时智能体是找不到规则还是猜错、有技能时它是否真的先读 `SKILL.md` 再动手。边界：这是 Google Cloud 公开预览功能的官方文章（掘金编译），本次只读译文（经 r.jina.ai 镜像）与文中链接，未打开 Colab、Harbor 仓库或调用 Gemini 平台；公开预览仅支持 antigravity-cli harness、Gemini 模型与通过 Model Garden 使用的 Claude 模型，每次运行默认 16 vCPU 虚拟机、最多 10 个任务并行，后续能力以官方文档为准。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7723231933267312655" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7723231933267312655</a></p>
+    <img src="https://static001.geekbang.org/infoq/26/26ec2c27ada85ff64c08b4ab12b0be89.png · https://static001.geekbang.org/infoq/99/9925c54776b3bc66ae162c6d85a06d2a.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>InfoQ 12-27 译文（英文原文《Building Privacy-Aware MCP Servers: an Engineering Runbook》）指出，MCP（模型上下文协议，让智能体调用外部工具的标准接口）服务器常见的问题不是程序错误、身份验证失败或传统安全漏洞，而是默认行为把超出任务需要的数据返回到模型上下文：一个查订单状态的工具可能只被问「发货了吗」，却把客户的姓名、邮箱、电话、两个地址、订单历史、付款摘要与所有客服备注整条记录返回；返回过的字段随后会进入模型上下文、对话历史、调试日志、遥测数据，甚至被复制到下一次工具调用里。文章用虚构的 Havenware 案例量化：三次工具调用共返回 25 行、49 个不同字段、22,214 字节序列化结果，调试日志另写 22,305 字节，连收件人姐姐的姓名、地址和礼物留言也一起进入上下文。</p><p>文章给出按构建顺序排列的六阶段工程手册：对服务器可访问字段做分类注册表，任何可访问字段缺分类就让 CI（持续集成）失败（Havenware 的 62 个字段已全部分类）；按用途而非数据库实体设计工具，把 `get_customer` 拆成 `get_shipment_status` 等六个意图工具；用共享中间件把输出 Schema（结构定义）允许列表、单次调用行数上限与会话总行数预算变成服务器端不变量；保护模型边界——发邮件用引用让服务器解析、跨记录关联用会话内令牌、地址只给部分确认信息、自由文本限长并检测删除邮箱/电话/街道；用结构化审计事件替代完整载荷日志，明确日志、对话、工单与令牌映射的保留期限；在 CI 用两个测试客户的金丝雀 PII（个人身份信息）测试覆盖每个工具的正常与错误路径，扫描输出、日志、异常消息和堆栈跟踪，文章称参考实现中基础服务器能查出五处标记，隐私保护型服务器一处也找不到。</p>
+    <h2>要点</h2><ul><li>典型泄漏：客服问物流状态，`get_customer` 却返回 25 行、49 个字段、22,214 字节完整客户记录；调试日志另写 22,305 字节，还带入第三方（收件人姐姐）的个人信息。</li><li>核心设计：按用户意图而非数据库实体设计工具（如 `get_shipment_status`），并在共享中间件强制输出允许列表、单次行数上限与会话行数预算。</li><li>模型边界：发送邮件用引用、跨记录关联用会话内令牌、地址给部分确认信息、自由文本限长并检测邮箱/电话/街道；日志只记审计事件不记完整载荷。</li><li>验证：字段分类注册表 + CI 在金丝雀 PII 测试中创建两个测试客户、覆盖所有工具与错误路径；参考实现中基础服务器查出五处标记，隐私保护型服务器零处。</li><li>边界：本次只读 InfoQ 12-27 译文（经 r.jina.ai 镜像）与英文原文标题，未打开配套参考仓库或运行测试；Havenware 是虚构公司与合成数据；文章不构成法律意见，六阶段改造会带来工具拆分与维护成本。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你在 wayfinder/DSH 与内容平台里迟早会封装或调用内部 MCP 服务，授权只回答「能不能访问这条记录」，隐私还要回答「完成任务是否真需要整条记录」；这篇文章把后者拆成可直接落代码的默认规则，避免客服问物流却把完整客户档案留在模型上下文、对话历史和日志里。今天 1 小时可先挑一个自有 MCP 服务器，照「意图工具 + 输出允许列表中间件 + 会话行数预算 + 令牌/引用」四步改一个只读工具，再补一个双客户金丝雀测试，重点看改造后任务仍能完成、返回字段与日志是否真的降到最小。边界：本次只读 InfoQ 12-27 译文（经 r.jina.ai 镜像）与英文原文标题，未打开配套参考仓库或运行测试；Havenware 是虚构公司与合成数据；文章不构成法律意见，六阶段改造也会带来工具拆分与维护成本，需要按业务权衡。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://www.infoq.cn/article/eIKrQlFtUVJXuJ2aL5sx" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/eIKrQlFtUVJXuJ2aL5sx</a></p>
     <div class="who">雷达简报 2026-12-27 · 条目 2026-12-27-07</div>
   </div>
 </div>
