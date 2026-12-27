@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>openJiuwen 轨迹诊断：让智能体的执行轨迹能归因、会思考 · 雷达详情</title>
+<title>在 Gemini 平台上用 Harbor 做技能对比测试：带技能 6/6，不带 0/6 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>openJiuwen 轨迹诊断：让智能体的执行轨迹能归因、会思考</h1>
+      <h1>在 Gemini 平台上用 Harbor 做技能对比测试：带技能 6/6，不带 0/6</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-27-06" data-date="2026-12-27" data-t="openJiuwen 轨迹诊断：让智能体的执行轨迹能归因、会思考"
-        data-o="给智能体长任务轨迹做归因并给出改进建议" data-hd="1">☆</button>
+        data-id="2026-12-27-06" data-date="2026-12-27" data-t="在 Gemini 平台上用 Harbor 做技能对比测试：带技能 6/6，不带 0/6"
+        data-o="用隔离沙箱对比测试智能体技能是否值得保留" data-hd="1">☆</button>
     </div>
-    <div class="lead">给智能体长任务轨迹做归因并给出改进建议</div>
+    <div class="lead">用隔离沙箱对比测试智能体技能是否值得保留</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost slow">1 小时（注册 openJiuwen AgentOS 并开启实验功能，选一段开启后的新轨迹跑诊断）</span>
-      <span class="src">cn:qbitai</span>
+      <span class="cost slow">1 小时（打开 Colab 示例跑一遍；在 Gemini 平台跑需 Google Cloud 项目与权限）</span>
+      <span class="src">cn:juejin</span>
     </div>
-    <img src="https://i.qbitai.com/wp-content/uploads/2026/12/b81af2959fdfb48ad486912c95161784.png · https://i.qbitai.com/wp-content/uploads/2026/12/59d08fcb6d053b2c674126dad63060c5.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>量子位 12-26 报道，openJiuwen 的 HyperAgent 架构中，自演进引擎（RSI Engine，递归自我改进引擎）以任务轨迹和反馈为输入提出并验证改进；为了避免在「只知道结果不理想、说不清错在哪一步」时盲目试错，openJiuwen 的 RSI 原生 AgentOS（智能体操作系统）正式上线「轨迹诊断」。它分四个阶段：轨迹摘要（按运行时记录的 Agent 与轮次切分片段，逐层汇总，保留原始步骤范围与回查入口）、任务解析（从用户原话确认要求，从工具记录识别交付物）、诊断分析（规则扫描执行异常，用团队提出的 Reward Engine（奖励引擎，按硬性要求与评分细则评估交付质量，证据不足标「未知」）并结合执行异常信号）、归因分析（沿线索定位相关 Agent/轮次/片段，按步骤范围读取原始工具调用、参数与返回值，给出故障定位与改进建议：修正当前交付、补 Skill（技能说明）步骤或检查项、沉淀经验）。</p><p>文章给出三个场景：把 Python 图片去背景工具迁 Rust，诊断发现拍照/粘贴输入与保存/分享输出缺口，并给出迁移技能改进建议；产品出厂审核中 M043 工单附件 HTTP 410 导致误扣，诊断回查发现 10:45 换件、11:20 通过整机复检（QC-243），按建议更新核查技能后第二轮凭 QC-243 放行、M042 因报告早于换件仍暂扣；单文件三维塔防诊断发现发电站被毁后未触发失败结算，并建议拉近开场镜头、标出可建塔位置。团队统计 10 次诊断（选区 139 至 3853 个轨迹节点，含同一局狼人杀会话的不同选区）耗时中位数约 11.2 分钟，其中 7 次 139–1689 节点约 5.8–11.6 分钟、同一会话 3 个较长选区约 22.7–33.6 分钟；单次诊断 Token 用量中位数约 294 万，为原任务所选轨迹 Token 用量的 12%–77%，8 次低于一半。上手路径：设置→实验功能→开启「启用轨迹诊断」（仅支持开启后新产生轨迹），任务交付后点「轨迹分析→诊断轨迹」按时间窗口/Agent 泳道/全部轨迹选范围，完成后在「诊断详情」看评分、问题与原始证据，再到「诊断建议」采纳条目交回 Agent 继续改。</p>
-    <h2>要点</h2><ul><li>openJiuwen AgentOS 上线「轨迹诊断」，四阶段：轨迹摘要、任务解析、诊断分析、归因分析；引入 Reward Engine（奖励引擎）评估交付质量。</li><li>10 次诊断：选区 139–3853 节点，耗时中位数约 11.2 分钟；较长选区 22.7–33.6 分钟；单次 Token 中位数约 294 万，占原执行 12%–77%（8 次低于一半）。</li><li>三个案例：Python 去背景工具迁 Rust 补齐输入/输出；出厂审核追查 HTTP 410 误扣并更新技能；三维塔防补失败结算与可建塔提示。</li><li>上手：设置→实验功能→启用轨迹诊断（仅新轨迹），会话右上角「轨迹分析→诊断轨迹」选范围，在诊断详情/建议中采纳后交回 Agent。</li><li>边界：团队自述案例与统计，非独立评测；本次只读量子位 12-26 原文，未打开 AgentOS、GitHub（代码托管平台）或论文（arXiv（论文预印本网站）:2610.22915v2）；只支持开启后新轨迹。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你在 wayfinder 与 DSH 里最缺的不是再跑一遍任务，而是任务跑完后能定位「哪一步真的影响了结果」并把教训写回技能或检查项；轨迹诊断把分层摘要、回查原始工具参数与返回值、交付物评分和可采纳建议串成一步，和自动改脚手架的 Harness²（12-26 正文 03）相比更偏「先把一次失败讲清楚」。今天 1 小时可在 openJiuwen AgentOS 开实验功能（注意只对开启后新轨迹生效），挑一条最近的长任务跑一次，重点看归因是否有原始步骤证据、建议能否直接转成技能改动、11.2 分钟/294 万 Token 的量级是否可接受。边界：这是 openJiuwen 产品功能与团队自述案例，非独立评测；本次只读量子位 12-26 原文，未打开 AgentOS、GitHub 或论文；长选区耗时 22.7–33.6 分钟，Token 占比与效果需用自己的任务复测。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://www.qbitai.com/2026/12/519664.html" target="_blank" rel="noopener noreferrer">https://www.qbitai.com/2026/12/519664.html</a></p>
+    <img src="https://p3-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/bf07d5afc28048ae95fb5d35dddc7772~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5o6Y6YeR5a6J5Lic5bC8:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798930825&amp;x-signature=9%2BPI6St1BCW0qu%2FsLXgavjzscoY%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>掘金 12-26 编译 Google Developers Blog 12-16 的《Evaluating sandbox agents with Harbor on Gemini platform》（作者 Dima Melnyk、Jonah Tang、Bo Zheng）：对会修改文件、数据库或服务的智能体，单看轨迹（智能体一路所做一切的记录）不够，还要在可复现的起始环境与隔离沙箱里跑真实命令，由 `test.sh` 检查最终状态，再用轨迹指标给过程打分。Harbor（Apache-2.0（一种宽松开源许可证）开源框架，Terminal-Bench 创建者推出）把一个任务打包成普通文件夹：`instruction.md` 任务提示、`environment/Dockerfile` 起始文件/工具/可选技能、`task.toml` 超时与资源限制、`tests/test.sh` 停后检查；每次构建干净 Docker（容器运行环境）容器或拉预构建镜像，以 ATIF（智能体轨迹交换格式）记录运行。任务可移植也可复用为强化学习环境（每次打分的运行叫 rollout，即一次带评分的执行），已有 40 多种 harness（包在模型外的运行脚手架）集成。Gemini 平台的评估服务新增公开预览，可在自己的 Google Cloud 项目内用 gVisor（把任务与宿主内核隔离的容器运行时）沙箱运行同一个开源 Harbor，同时给结果与轨迹指标打分；数据集有不可变修订版本与排行榜。</p><p>文章用 6 个报销任务演示技能消融（保留其他条件、只去掉被测技能）：Revision 1 不带技能，Revision 2 在同一批任务中加 `expense-policy/SKILL.md`（差旅规则：非美元按当日汇率换算并四舍五入到分、酒水不报、超 25 美元无收据不报、餐费每人每天上限 60 美元、住宿每晚上限 250 美元），提示词、数据与检查方式不变。在 `antigravity-cli` harness 上用 `gemini-3.8-flash` 与 `gemini-4-argon` 各跑三次：两个模型在 Revision 1 都是 0/6，在 Revision 2 都是 6/6。轨迹显示 Revision 1 的 36 次试验中 30 次一直寻找规则直到 600 秒上限、3 次触及容器内存上限、1 次停下索要政策、仅 2 次靠猜（都错在 taxi-and-lunch 的 12 美元停车费）；Revision 2 的 36 次试验全部在没人提示下先打开 `SKILL.md` 再读报销文件；不带技能时每次试验的输入 Token 至少高 30 倍。文章据此给出三种结果对应的处理：无技能失败且从未打开技能→改技能描述；读了仍失败→改技能指令；无技能也通过→改任务或停用技能；并可用自定义指标检查是否真正读了技能。公开预览当前支持 antigravity-cli harness、Gemini 模型与经 Model Garden 的 Claude 模型，默认每次运行一台 16 vCPU 虚拟机、最多 10 个任务并行。</p>
+    <h2>要点</h2><ul><li>Harbor 是 Apache-2.0 开源框架，任务文件夹含 `instruction.md`、`environment/Dockerfile`、`task.toml`、`tests/test.sh`，以 ATIF 记录轨迹；支持 40+ harness、本地/云/自建 Kubernetes（容器编排平台）运行。</li><li>Gemini 平台评估服务公开预览：在用户自己的 Google Cloud 项目用 gVisor 沙箱运行 Harbor，结果检查 + 轨迹指标、数据集不可变修订版本与排行榜。</li><li>6 个报销任务对比：`gemini-3.8-flash` 与 `gemini-4-argon` 在无技能 Revision 1 均 0/6、带 `expense-policy/SKILL.md` 的 Revision 2 均 6/6。</li><li>轨迹细节：无技能 36 次试验中 30 次找到 600 秒上限、3 次触内存上限、1 次停下要政策、仅 2 次靠猜；带技能 36 次均先打开技能；无技能输入 Token 至少高 30 倍。</li><li>边界：这是 Google Cloud 公开预览功能的官方文章（掘金编译），本次只读译文与文中链接，未打开 Colab、Harbor 仓库或调用 Gemini 平台；当前仅支持 antigravity-cli、Gemini 与 Model Garden 上的 Claude，默认 16 vCPU、最多 10 任务并行。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你给 wayfinder/DSH 加技能、提示词和记忆时，最怕「加了不知道有没有用、删了不知道会不会坏」；这篇文章把技能对比测试做成可执行流程：固定任务、Docker 与检查脚本，只换带/不带被测技能的两个修订版本，看通过率与轨迹来判断该改描述、改指令还是停用技能。今天 1 小时可打开配套 Colab 笔记本或用 Harbor CLI（命令行工具）在本地跑一个最小任务集；重点验三件事：你自己的测试脚本在「什么都不做」和「参考解法」下是否得 0 与满分、无技能时智能体是找不到规则还是猜错、有技能时它是否真的先读 `SKILL.md` 再动手。边界：这是 Google Cloud 公开预览功能的官方文章（掘金编译），本次只读译文与文中链接，未打开 Colab、Harbor 仓库或调用 Gemini 平台；公开预览仅支持 antigravity-cli harness、Gemini 模型与通过 Model Garden 使用的 Claude 模型，每次运行默认 16 vCPU 虚拟机、最多 10 个任务并行，后续能力以官方文档为准。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7723231933267312655" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7723231933267312655</a></p>
     <div class="who">雷达简报 2026-12-27 · 条目 2026-12-27-06</div>
   </div>
 </div>
