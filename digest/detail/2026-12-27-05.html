@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>蚂蚁百灵开源 Ling-3.3-flash：百万词元上下文、5600 亿参数的原生多模态模型 · 雷达详情</title>
+<title>openJiuwen 轨迹诊断：让智能体的执行轨迹能归因、会思考 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>蚂蚁百灵开源 Ling-3.3-flash：百万词元上下文、5600 亿参数的原生多模态模型</h1>
+      <h1>openJiuwen 轨迹诊断：让智能体的执行轨迹能归因、会思考</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-27-05" data-date="2026-12-27" data-t="蚂蚁百灵开源 Ling-3.3-flash：百万词元上下文、5600 亿参数的原生多模态模型"
-        data-o="蚂蚁开源的百万词元上下文原生多模态模型" data-hd="1">☆</button>
+        data-id="2026-12-27-05" data-date="2026-12-27" data-t="openJiuwen 轨迹诊断：让智能体的执行轨迹能归因、会思考"
+        data-o="给智能体长任务轨迹做归因并给出改进建议" data-hd="1">☆</button>
     </div>
-    <div class="lead">蚂蚁开源的百万词元上下文原生多模态模型</div>
+    <div class="lead">给智能体长任务轨迹做归因并给出改进建议</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost slow">1 小时（读 Hugging Face 模型卡并试可用的推理/量化版本；本地全量 5600 亿参数需多卡）</span>
-      <span class="src">cn:infoq</span>
+      <span class="cost slow">1 小时（注册 openJiuwen AgentOS 并开启实验功能，选一段开启后的新轨迹跑诊断）</span>
+      <span class="src">cn:qbitai</span>
     </div>
-    <img src="https://static001.geekbang.org/infoq/23/231d32c0f2f4696ef8bb30ad66f784bf.png · https://static001.geekbang.org/infoq/92/92f0a7d4e7292fa4b25670f930e8fcb7.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>InfoQ 12-26 报道，蚂蚁百灵 12-26 发布并开源新一代原生多模态模型 Ling-3.3-flash（开源地址 `https://huggingface.co/inclusionAI/Ling-3.3-flash`）。它与上一代 Ling-3.2-flash 一样采用 MoE（混合专家，按输入只激活部分参数）架构，总参数 5600 亿、每个 Token（词元，模型读写文本的基本单位）激活 250 亿参数，支持 100 万 Token 上下文，可原生处理文本、图像和视频输入；重点升级复杂智能体任务执行、多模态理解与长上下文推理。</p><p>评测方面，Artificial Analysis 的 Intelligence Index v5.1.1 中综合得分从上一代 30 分升到 41 分，按蚂蚁公布的发布时排名为全球开放权重模型第二、开源 Flash 模型第一；同评测的单任务平均输出 Token 从 26.7 万降到 19.5 万（约减少 27%）。文章还列出 AutomationBench-AA v1.5 平均目标完成度 78.7%、FrontierCode-AA 2.0 从 17.4% 升到 23.9%、Terminal-Bench 4.1 得 61.1%（高于 GPT-6.2 Sol 与 Claude Opus 5.5）；并称已完成平头哥真武系列 AI 芯片适配，在蚂蚁阿福、灵光等产品规模化部署，目前已在 Hugging Face 开源。</p>
-    <h2>要点</h2><ul><li>12-26 发布并开源，Hugging Face 仓库 `inclusionAI/Ling-3.3-flash`。</li><li>架构与规格：MoE 总参数 5600 亿、每 Token 激活 250 亿，100 万 Token 上下文，原生文本/图像/视频输入。</li><li>Artificial Analysis Intelligence Index v5.1.1：30 → 41 分；单任务平均输出 Token 26.7 万 → 19.5 万（约 -27%）。</li><li>其他评测：AutomationBench-AA v1.5 平均目标完成度 78.7%；FrontierCode-AA 2.0 17.4% → 23.9%；Terminal-Bench 4.1 61.1%；称已适配平头哥真武芯片。</li><li>边界：数字来自蚂蚁公布与 Artificial Analysis 榜单，本次只读 InfoQ 12-26 原文（经 r.jina.ai 镜像），未打开 Hugging Face 页面、未下载权重或跑评测；全量 5600 亿参数本地推理需多卡。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你选模型时既要看复杂任务完成质量，也要看 Token 账单与上下文长度；Ling-3.3-flash 把 100 万上下文与原生的文本/图像/视频输入放进一个开放权重 Flash 档模型，且在综合分提升 11 分的同时输出 Token 少约 27%，值得进候选清单。今天先花时间看 Hugging Face 模型卡与许可证、确认是否有可用的推理 API 或量化版本，再决定是否用你自己的视频/图像理解或长文档任务做一次小样本对照。边界：数字主要来自蚂蚁公布与 Artificial Analysis 榜单，本次只读 InfoQ 12-26 原文（经 r.jina.ai 镜像），未打开 Hugging Face 页面、未下载权重或跑评测；5600 亿总参数的本地推理需要多卡，实际吞吐与价格要按你的硬件/供应商复核，Terminal-Bench 61.1% 的对比口径也需自己看榜单。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://www.infoq.cn/article/2OXBHwpRX0p9QPiGV1Te" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/2OXBHwpRX0p9QPiGV1Te</a></p>
+    <img src="https://i.qbitai.com/wp-content/uploads/2026/12/b81af2959fdfb48ad486912c95161784.png · https://i.qbitai.com/wp-content/uploads/2026/12/59d08fcb6d053b2c674126dad63060c5.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>量子位 12-26 报道，openJiuwen 的 HyperAgent 架构中，自演进引擎（RSI Engine，递归自我改进引擎）以任务轨迹和反馈为输入提出并验证改进；为了避免在「只知道结果不理想、说不清错在哪一步」时盲目试错，openJiuwen 的 RSI 原生 AgentOS（智能体操作系统）正式上线「轨迹诊断」。它分四个阶段：轨迹摘要（按运行时记录的 Agent 与轮次切分片段，逐层汇总，保留原始步骤范围与回查入口）、任务解析（从用户原话确认要求，从工具记录识别交付物）、诊断分析（规则扫描执行异常，用团队提出的 Reward Engine（奖励引擎，按硬性要求与评分细则评估交付质量，证据不足标「未知」）并结合执行异常信号）、归因分析（沿线索定位相关 Agent/轮次/片段，按步骤范围读取原始工具调用、参数与返回值，给出故障定位与改进建议：修正当前交付、补 Skill（技能说明）步骤或检查项、沉淀经验）。</p><p>文章给出三个场景：把 Python 图片去背景工具迁 Rust，诊断发现拍照/粘贴输入与保存/分享输出缺口，并给出迁移技能改进建议；产品出厂审核中 M043 工单附件 HTTP 410 导致误扣，诊断回查发现 10:45 换件、11:20 通过整机复检（QC-243），按建议更新核查技能后第二轮凭 QC-243 放行、M042 因报告早于换件仍暂扣；单文件三维塔防诊断发现发电站被毁后未触发失败结算，并建议拉近开场镜头、标出可建塔位置。团队统计 10 次诊断（选区 139 至 3853 个轨迹节点，含同一局狼人杀会话的不同选区）耗时中位数约 11.2 分钟，其中 7 次 139–1689 节点约 5.8–11.6 分钟、同一会话 3 个较长选区约 22.7–33.6 分钟；单次诊断 Token 用量中位数约 294 万，为原任务所选轨迹 Token 用量的 12%–77%，8 次低于一半。上手路径：设置→实验功能→开启「启用轨迹诊断」（仅支持开启后新产生轨迹），任务交付后点「轨迹分析→诊断轨迹」按时间窗口/Agent 泳道/全部轨迹选范围，完成后在「诊断详情」看评分、问题与原始证据，再到「诊断建议」采纳条目交回 Agent 继续改。</p>
+    <h2>要点</h2><ul><li>openJiuwen AgentOS 上线「轨迹诊断」，四阶段：轨迹摘要、任务解析、诊断分析、归因分析；引入 Reward Engine（奖励引擎）评估交付质量。</li><li>10 次诊断：选区 139–3853 节点，耗时中位数约 11.2 分钟；较长选区 22.7–33.6 分钟；单次 Token 中位数约 294 万，占原执行 12%–77%（8 次低于一半）。</li><li>三个案例：Python 去背景工具迁 Rust 补齐输入/输出；出厂审核追查 HTTP 410 误扣并更新技能；三维塔防补失败结算与可建塔提示。</li><li>上手：设置→实验功能→启用轨迹诊断（仅新轨迹），会话右上角「轨迹分析→诊断轨迹」选范围，在诊断详情/建议中采纳后交回 Agent。</li><li>边界：团队自述案例与统计，非独立评测；本次只读量子位 12-26 原文，未打开 AgentOS、GitHub（代码托管平台）或论文（arXiv（论文预印本网站）:2610.22915v2）；只支持开启后新轨迹。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你在 wayfinder 与 DSH 里最缺的不是再跑一遍任务，而是任务跑完后能定位「哪一步真的影响了结果」并把教训写回技能或检查项；轨迹诊断把分层摘要、回查原始工具参数与返回值、交付物评分和可采纳建议串成一步，和自动改脚手架的 Harness²（12-26 正文 03）相比更偏「先把一次失败讲清楚」。今天 1 小时可在 openJiuwen AgentOS 开实验功能（注意只对开启后新轨迹生效），挑一条最近的长任务跑一次，重点看归因是否有原始步骤证据、建议能否直接转成技能改动、11.2 分钟/294 万 Token 的量级是否可接受。边界：这是 openJiuwen 产品功能与团队自述案例，非独立评测；本次只读量子位 12-26 原文，未打开 AgentOS、GitHub 或论文；长选区耗时 22.7–33.6 分钟，Token 占比与效果需用自己的任务复测。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://www.qbitai.com/2026/12/519664.html" target="_blank" rel="noopener noreferrer">https://www.qbitai.com/2026/12/519664.html</a></p>
     <div class="who">雷达简报 2026-12-27 · 条目 2026-12-27-05</div>
   </div>
 </div>
