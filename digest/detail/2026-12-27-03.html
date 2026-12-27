@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>腾讯元宝搜索：给智能体的搜索接口，支持技能、模型上下文协议与网页接口（HTTP）接入 · 雷达详情</title>
+<title>Berryon：用 tldraw 画布与节点时间线搭开源 AI 创作工作台 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>腾讯元宝搜索：给智能体的搜索接口，支持技能、模型上下文协议与网页接口（HTTP）接入</h1>
+      <h1>Berryon：用 tldraw 画布与节点时间线搭开源 AI 创作工作台</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-27-03" data-date="2026-12-27" data-t="腾讯元宝搜索：给智能体的搜索接口，支持技能、模型上下文协议与网页接口（HTTP）接入"
-        data-o="把腾讯元宝搜索接成智能体可调用的搜索工具" data-hd="1">☆</button>
+        data-id="2026-12-27-03" data-date="2026-12-27" data-t="Berryon：用 tldraw 画布与节点时间线搭开源 AI 创作工作台"
+        data-o="用无限画布、节点时间线和智能体做开源创作台" data-hd="1">☆</button>
     </div>
-    <div class="lead">把腾讯元宝搜索接成智能体可调用的搜索工具</div>
+    <div class="lead">用无限画布、节点时间线和智能体做开源创作台</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost fast">15 分钟（登录腾讯元宝搜索控制台开通并建 API Key，用技能、模型上下文协议或 HTTP 接一种方式）</span>
-      <span class="src">cn:infoq</span>
+      <span class="cost fast">15 分钟（需 Git 与 Docker Compose v2.20+，3 行命令本地启动看 4 个示例；接自己的模型 Key 再配 .env 或设置面板）</span>
+      <span class="src">cn:juejin</span>
     </div>
-    <img src="https://static001.geekbang.org/infoq/35/35feef2838e275faeffee89616c7228d.png · https://static001.geekbang.org/infoq/04/046ae2da4b0c5168c47612c4fddb1fcc.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>InfoQ 12-26 文章分析腾讯元宝搜索：一款面向大模型构建的 AI 原生搜索引擎。Artificial Analysis 的搜索 API（程序调用接口）测评中，旗舰版综合得分 82 分、BrowseComp 准确率 92%；通用版综合 80 分、平均每项任务成本约 0.022 美元；通用版与旗舰版平均完成一项测评任务分别约 19.0 秒与 20.6 秒。文章介绍其目标从相关性（Relevance）延伸到效用（Utility），用针对具体查询的 Rubric（评分准则）从信息覆盖度、权威性、时效性、内容质量评估文档，并优化召回、排序与文档选择；技术上有 FineGist 把长文档提前压缩为可复用表示、单篇文档 KV（键值缓存）存储降到约 1/135，Gist Selector 压缩候选表示供轻量模型联合筛选；两周线上小流量实验中人工对比 GSB（好/一样/差对比）提升 11.30%。</p><p>接入上，开发者可先登录腾讯元宝搜索控制台、开通服务并创建 API Key（接口密钥），然后选 Skill（技能，给支持技能的智能体安装说明与脚本，例如 SkillHub 上的 tencent-yuanbao-standard-search）、MCP（模型上下文协议，把搜索当标准化工具调用，示例地址 `https://api.wsa.cloud.tencent.com/Mcp`）或 HTTP API（直接 POST 到 `https://api.wsa.cloud.tencent.com/SearchPro`）；GitHub 仓库 `Tencent/TencentYuanbaoSearch` 提供接入指引与调用示例。价格方面，通用版 4 元/千次调用、旗舰版 26 元/千次调用，每月 2000 次免费额度。文章实测用 WorkBuddy 做天津蓟州旅行规划（约 4 分钟，预算 3600–4100 元），以及用 Codex 与 Obsidian 更新「机器人贸易和出口管制」主题知识库，Agent 读取元宝搜索 Skill 后直接调用已连接的 MCP 工具，筛选 36 条来源形成研究文件。</p>
-    <h2>要点</h2><ul><li>Artificial Analysis 搜索 API 测评：旗舰版综合 82 分、BrowseComp 准确率 92%；通用版 80 分、每任务成本约 0.022 美元；两项平均耗时 19.0 秒与 20.6 秒。</li><li>接入方式：Skill（SkillHub 安装）、MCP（streamableHttp + Bearer API Key，工具名 SearchPro）、HTTP API（POST `https://api.wsa.cloud.tencent.com/SearchPro`），均需控制台开通并创建 API Key。</li><li>价格：通用版 4 元/千次、旗舰版 26 元/千次，每月 2000 次免费；GitHub 仓库 `Tencent/TencentYuanbaoSearch`。</li><li>技术点：Rubric（评价准则）驱动的召回/排序/文档选择，FineGist 把单篇文档 KV 存储降到约 1/135，Gist Selector 压缩候选；两周小流量实验 GSB 提升 11.30%。</li><li>边界：这是 InfoQ 12-26 的评测与技术分析，分数与 GSB 为文章口径；本次只读 InfoQ 原文（经 r.jina.ai（把网页转成纯文本的代理镜像）镜像），未打开控制台、GitHub 或调用 API。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你在 wayfinder 或 DSH（DeepSeek 的智能体运行时）里迟早要给智能体接联网搜索，元宝搜索把技能、模型上下文协议、HTTP 三种接法都摊开，且每月 2000 次免费、通用版 4 元/千次的门槛适合先量成本；今天 15 分钟在已有智能体里按文档只接一种方式（优先技能或模型上下文协议），拿一个需要多跳检索的真实问题试，重点看中文与垂直信源（携程、美团、腾讯地图等）的召回、返回正文质量、单次调用成本与延迟。边界：这是 InfoQ 12-26 的评测与技术分析，Artificial Analysis 分数与 GSB 是文章口径；本次只读 InfoQ 原文（经 r.jina.ai 镜像），未打开控制台、GitHub 或调用 API；实际效果与配额变化要自己复核，且搜索接口本身不是视频/图像生成能力。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://www.infoq.cn/article/CrVallmuqpOvyiz984ft" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/CrVallmuqpOvyiz984ft</a></p>
+    <img src="https://p9-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/d24b02da0ad84e2e82aacf9ab6467bd3~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAgaG93ZWxsOA==:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798893304&amp;x-signature=30djIEfyDTaBGcSUs%2FJ24BMJpUc%3D · https://p9-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/fa6a72fa0dda45d0b255c48290a9dddd~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAgaG93ZWxsOA==:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798893304&amp;x-signature=N7XUN7F1AebvYBYf3kWXo%2B94jyc%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>掘金 12-26 作者 howell8 发布团队自建并日常使用的开源双画布工作台 Berryon（AGPL-3.0（一种要求衍生作品同样开源的许可证）协议，TypeScript Monorepo（单仓库多包），仓库 `Berryon/berryon`）。前端设计画布基于 tldraw（开源画布库），左侧 Design Agent 带 Skill（技能说明）预设与上下文引用，可从一张产品照生成不同布光与佩戴视角，并把主图、人像与局部特写并排排成提案板；Beta 视频画布把文字 Brief、关键帧图片与多个视频镜头节点连线，下方内嵌多轨时间线，支持单镜头起止裁剪、Cut/Fade 转场、配乐音量、SRT 字幕与浏览器端直接导出 MP4；Flow Agent 输入一句短片需求（例如 3 镜头奢华香水广告），会在画布上自动生成并连好 7 个节点（Creative Brief → 3 个 Keyframe → 3 个带运镜提示词的 Video 节点）。</p><p>架构采用 API（程序调用接口）驱动的零显卡 BYOK（自带模型密钥）方案，四层分别是 React 19 + tldraw 的空间客户端、Hono + Drizzle/PostgreSQL + Better Auth 的编排与状态控制面、双轨异步执行与存储面，以及统一模型路由层。自部署轨道用 `apps/worker` + PostgreSQL 16 + RustFS（兼容 S3 的对象存储），2 vCPU 笔记本或轻量服务器即可运行，用户 Key 经 AES-256-GCM 本地加密落盘；边缘 Serverless（无服务器）轨道用 Cloudflare Workflows 承担持久化多步编排，媒体字节走 Direct R2 Fast-Path，Sharp/Pango/FFmpeg 隔离到独立原生媒体管线。统一模型路由层通过 APIMart 与 fal.ai 覆盖 35+ 主流生图与视频模型（Nano Banana 2/3、GPT Image 2.6、Seedream 5.5、FLUX.2/3、Seedance 2.5/2.6、Veo 3.1、Kling、HappyWan 等），Agent 推理兼容 DeepSeek、OpenAI、Anthropic、MiniMax、OpenRouter 与 Ollama。</p><p>工程细节集中在两类难题：空间 Agent 用经过服务端校验的轻量资源引用（asset ID / 对象句柄）取代 Base64/Blob 内联字节，配合 `context-budget.ts` 与 `reference-continuity.ts` 支持 10+ 轮连续精修，并有执行中途纠偏（Runtime Steering）、协议守卫与输出复核、相对布局与等待前端 tldraw 确认落盘的 Ack 机制；异步生成用 6 态有限状态机加 `stateVersion` 乐观锁（`succeeded`/`failed`/`cancelled` 为不可逆终态），并配 `ProviderLaneLease` 通道租约（按 `laneKey` 限流、`leaseToken` 防过期 Worker 脑裂写入、FNV-1a 确定性抖动指数退避）应对 429、Webhook 乱序重放与轮询/回调并发。文章给出 3 行命令（`git clone`、`cd`、`sh scripts/setup-selfhost.sh`）拉起完整服务，打开 `http://localhost:8080/examples/` 可免 Key 看 4 个示例项目。</p>
+    <h2>要点</h2><ul><li>开源地址 `github.com/Berryon/berryon`，AGPL-3.0；三行命令 + Docker Compose v2.20+ 本地起 Web、Hono API、Worker、PostgreSQL 16 与 RustFS，`http://localhost:8080/examples/` 免 Key 看 4 个示例。</li><li>双画布：tldraw 无限设计画布 + AI Design Agent；Beta 视频节点画布连文字分镜、关键帧与多镜头节点，内嵌多轨时间线并支持浏览器端导出 MP4。</li><li>Flow Agent：一句短片需求自动生成并连好 7 个节点（Creative Brief → 3 Keyframe → 3 Video）；示例含 3 镜头香水广告。</li><li>状态一致性：6 态乐观锁状态机（带 `stateVersion`，终态不可逆）+ `ProviderLaneLease` 通道租约 + 确定性抖动指数退避。</li><li>边界：本次只读掘金 12-26 全文，未打开 GitHub 仓库、未安装或运行 Docker；视频画布仍为 Beta，本地权重/LoRA 调优仍建议 ComfyUI；AGPL-3.0 商业集成前需核对许可证。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你的内容平台正在从线性对话流转向空间画布与多镜头视频节点，Berryon 把「无限设计画布 → 节点式视频画布 → 浏览器时间线导出」和可自部署架构直接开源出来，比只看概念图更能对照自己的画布与生成任务状态机；今天 15 分钟只要有 Git 与 Docker Compose v2.20+，按文章 3 行命令本地起服务，打开 `http://localhost:8080/examples/` 无需先填 Key 就能看 4 个示例项目，重点看 Agent 资源引用解耦、执行中途纠偏、相对布局等待前端确认、6 态状态机与通道租约是否适合你的画布节点与异步生成链路。边界：本次只读掘金 12-26 全文，未打开 GitHub 仓库、未安装或运行 Docker；视频画布仍为 Beta，本地开源权重与 LoRA（低秩适配）调优仍建议用 ComfyUI；AGPL-3.0 许可证在商业集成前需确认合规。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7723236085778513962" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7723236085778513962</a></p>
     <div class="who">雷达简报 2026-12-27 · 条目 2026-12-27-03</div>
   </div>
 </div>
