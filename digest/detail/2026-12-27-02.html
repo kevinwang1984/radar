@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent Doctor：一条命令排查智能体工具与技能配置故障 · 雷达详情</title>
+<title>腾讯元宝搜索：给智能体的搜索接口，支持技能、模型上下文协议与网页接口（HTTP）接入 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>Agent Doctor：一条命令排查智能体工具与技能配置故障</h1>
+      <h1>腾讯元宝搜索：给智能体的搜索接口，支持技能、模型上下文协议与网页接口（HTTP）接入</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-27-02" data-date="2026-12-27" data-t="Agent Doctor：一条命令排查智能体工具与技能配置故障"
-        data-o="一条命令排查智能体工具与技能配置故障" data-hd="1">☆</button>
+        data-id="2026-12-27-02" data-date="2026-12-27" data-t="腾讯元宝搜索：给智能体的搜索接口，支持技能、模型上下文协议与网页接口（HTTP）接入"
+        data-o="把腾讯元宝搜索接成智能体可调用的搜索工具" data-hd="1">☆</button>
     </div>
-    <div class="lead">一条命令排查智能体工具与技能配置故障</div>
+    <div class="lead">把腾讯元宝搜索接成智能体可调用的搜索工具</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost fast">15 分钟（装 Node.js 20+ 与 Git，先跑 --demo，再在自己的项目跑 --project-only）</span>
-      <span class="src">cn:juejin</span>
+      <span class="cost fast">15 分钟（登录腾讯元宝搜索控制台开通并建 API Key，用技能、模型上下文协议或 HTTP 接一种方式）</span>
+      <span class="src">cn:infoq</span>
     </div>
-    
-    <h2>摘要 · 译自原文</h2><p>掘金 12-26 作者郭小铭介绍自己开源的命令行工具 Agent Doctor：在同一台机器上装了 Codex、Claude Code 和 Cursor 等编码智能体时，排查一个 MCP（模型上下文协议，让智能体调用外部工具的标准接口）服务往往要先弄清它读的是哪份配置，Agent Doctor 把能在本地判断的问题集中列出来。安装 Node.js 20+ 与 Git 后，先运行 `npx --yes github:simonguo/agent-doctor --demo --lang zh` 看内置演示（不读用户配置），再在项目里运行 `npx --yes github:simonguo/agent-doctor . --project-only --verbose --lang zh`；去掉 `--project-only` 还会读取用户级配置。</p><p>诊断分三类：第一，启动程序和脚本分开查，命令不在 PATH 报 `mcp.command`，Node.js 或 Python 相对脚本路径失效报 `mcp.script`（只检查文件是否存在，不执行脚本）；第二，检查当前进程能否找到配置里引用的环境变量（`mcp.env`），比如 Codex 的 `bearer_token_env_var`，工具只判断变量是否存在、不验证凭据是否有效；第三，检查不同目录技能 YAML 头部同名、Claude 目录名与技能别名冲突，并对指向同一文件的符号链接去重。扫描默认只读、不访问 MCP 端点；只有显式 `--fix` 才会尝试修复特定项目技能缺失的名称，并先留备份，遇到名称冲突就跳过；可用 `--json --redact` 隐藏路径、服务名和变量名后再分享报告。</p>
-    <h2>要点</h2><ul><li>开源项目 `simonguo/agent-doctor`，作者郭小铭；先跑 `npx --yes github:simonguo/agent-doctor --demo --lang zh` 看演示，再跑 `npx --yes github:simonguo/agent-doctor . --project-only --verbose --lang zh` 扫项目。</li><li>检查 `mcp.command`（命令不在 PATH）、`mcp.script`（Node.js/Python 相对脚本文件不存在）、`mcp.env`（当前进程找不到环境变量，不验证凭据）。</li><li>检查技能 YAML 头部同名、Claude 目录名与别名冲突，符号链接去重；`--json --redact` 脱敏。</li><li>默认只读、不访问 MCP 端点；仅 `--fix` 修复特定项目技能缺失名称并先备份，遇名称冲突跳过。</li><li>边界：本次只读掘金 12-26 全文，未打开 GitHub（代码托管平台）仓库、未运行工具；它不能替代真实 MCP 连接与凭据测试。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你每天同时用 Codex、Claude Code 或 Cursor 查一个 MCP 服务时，最早卡住的往往不是服务本身，而是它读了哪份配置、环境变量在桌面客户端里是否可见、技能目录有没有同名冲突；Agent Doctor 把这些本地能判断的问题集中列出，15 分钟能先跑演示再扫自己的项目，重点看它能否复现你遇到过的「MCP 启动失败」、相对脚本路径失效、终端有环境变量而桌面客户端没有三类问题，以及 `--fix` 的备份是否可靠。边界：这是工具作者的掘金说明，本次只读文章，未打开 GitHub 仓库、未运行工具；它不执行脚本、不验证凭据有效性、也不访问 MCP 端点，不能替代真实连接测试，同名冲突与符号链接去重等行为需自己用最小配置验证。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7723236085778726954" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7723236085778726954</a></p>
+    <img src="https://static001.geekbang.org/infoq/35/35feef2838e275faeffee89616c7228d.png · https://static001.geekbang.org/infoq/04/046ae2da4b0c5168c47612c4fddb1fcc.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>InfoQ 12-26 文章分析腾讯元宝搜索：一款面向大模型构建的 AI 原生搜索引擎。Artificial Analysis 的搜索 API（程序调用接口）测评中，旗舰版综合得分 82 分、BrowseComp 准确率 92%；通用版综合 80 分、平均每项任务成本约 0.022 美元；通用版与旗舰版平均完成一项测评任务分别约 19.0 秒与 20.6 秒。文章介绍其目标从相关性（Relevance）延伸到效用（Utility），用针对具体查询的 Rubric（评分准则）从信息覆盖度、权威性、时效性、内容质量评估文档，并优化召回、排序与文档选择；技术上有 FineGist 把长文档提前压缩为可复用表示、单篇文档 KV（键值缓存）存储降到约 1/135，Gist Selector 压缩候选表示供轻量模型联合筛选；两周线上小流量实验中人工对比 GSB（好/一样/差对比）提升 11.30%。</p><p>接入上，开发者可先登录腾讯元宝搜索控制台、开通服务并创建 API Key（接口密钥），然后选 Skill（技能，给支持技能的智能体安装说明与脚本，例如 SkillHub 上的 tencent-yuanbao-standard-search）、MCP（模型上下文协议，把搜索当标准化工具调用，示例地址 `https://api.wsa.cloud.tencent.com/Mcp`）或 HTTP API（直接 POST 到 `https://api.wsa.cloud.tencent.com/SearchPro`）；GitHub 仓库 `Tencent/TencentYuanbaoSearch` 提供接入指引与调用示例。价格方面，通用版 4 元/千次调用、旗舰版 26 元/千次调用，每月 2000 次免费额度。文章实测用 WorkBuddy 做天津蓟州旅行规划（约 4 分钟，预算 3600–4100 元），以及用 Codex 与 Obsidian 更新「机器人贸易和出口管制」主题知识库，Agent 读取元宝搜索 Skill 后直接调用已连接的 MCP 工具，筛选 36 条来源形成研究文件。</p>
+    <h2>要点</h2><ul><li>Artificial Analysis 搜索 API 测评：旗舰版综合 82 分、BrowseComp 准确率 92%；通用版 80 分、每任务成本约 0.022 美元；两项平均耗时 19.0 秒与 20.6 秒。</li><li>接入方式：Skill（SkillHub 安装）、MCP（streamableHttp + Bearer API Key，工具名 SearchPro）、HTTP API（POST `https://api.wsa.cloud.tencent.com/SearchPro`），均需控制台开通并创建 API Key。</li><li>价格：通用版 4 元/千次、旗舰版 26 元/千次，每月 2000 次免费；GitHub 仓库 `Tencent/TencentYuanbaoSearch`。</li><li>技术点：Rubric（评价准则）驱动的召回/排序/文档选择，FineGist 把单篇文档 KV 存储降到约 1/135，Gist Selector 压缩候选；两周小流量实验 GSB 提升 11.30%。</li><li>边界：这是 InfoQ 12-26 的评测与技术分析，分数与 GSB 为文章口径；本次只读 InfoQ 原文（经 r.jina.ai（把网页转成纯文本的代理镜像）镜像），未打开控制台、GitHub 或调用 API。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你在 wayfinder 或 DSH（DeepSeek 的智能体运行时）里迟早要给智能体接联网搜索，元宝搜索把技能、模型上下文协议、HTTP 三种接法都摊开，且每月 2000 次免费、通用版 4 元/千次的门槛适合先量成本；今天 15 分钟在已有智能体里按文档只接一种方式（优先技能或模型上下文协议），拿一个需要多跳检索的真实问题试，重点看中文与垂直信源（携程、美团、腾讯地图等）的召回、返回正文质量、单次调用成本与延迟。边界：这是 InfoQ 12-26 的评测与技术分析，Artificial Analysis 分数与 GSB 是文章口径；本次只读 InfoQ 原文（经 r.jina.ai 镜像），未打开控制台、GitHub 或调用 API；实际效果与配额变化要自己复核，且搜索接口本身不是视频/图像生成能力。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://www.infoq.cn/article/CrVallmuqpOvyiz984ft" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/CrVallmuqpOvyiz984ft</a></p>
     <div class="who">雷达简报 2026-12-27 · 条目 2026-12-27-02</div>
   </div>
 </div>
