@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cloudflare TEPD 分离架构：把分词与视觉编码拆出预填充 · 雷达详情</title>
+<title>harness-engineering：把反复踩的编码智能体坑变成仓库规则 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>Cloudflare TEPD 分离架构：把分词与视觉编码拆出预填充</h1>
+      <h1>harness-engineering：把反复踩的编码智能体坑变成仓库规则</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-28-04" data-date="2026-12-28" data-t="Cloudflare TEPD 分离架构：把分词与视觉编码拆出预填充"
-        data-o="把分词与视觉编码拆出预填充，降多模态延迟" data-hd="1">☆</button>
+        data-id="2026-12-28-04" data-date="2026-12-28" data-t="harness-engineering：把反复踩的编码智能体坑变成仓库规则"
+        data-o="把编码智能体反复犯的错变成仓库规则" data-hd="1">☆</button>
     </div>
-    <div class="lead">把分词与视觉编码拆出预填充，降多模态延迟</div>
+    <div class="lead">把编码智能体反复犯的错变成仓库规则</div>
     <div class="metaline">
-      <span class="chip cn">中文</span>
-      <span class="cost slow">1 小时（读架构与基准；先用 Workers AI 端点发一次多模态请求，自建需 vLLM 补丁与多卡）</span>
-      <span class="src">cn:juejin</span>
+      <span class="chip other">其他</span>
+      <span class="cost fast">15 分钟（npx skills 安装到技能目录，在一个仓库按六项清单试一轮；未安装验证）</span>
+      <span class="src">weekly:skills-sitemap-diff</span>
     </div>
-    <img src="https://p9-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/1649101b53704f8aad26099417b6988d~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5o6Y6YeR5a6J5Lic5bC8:q75.awebp?rk3s=f64ab15b&amp;x-expires=1799016157&amp;x-signature=KKhq6ju9hZO3pJVnHc8ebj7uXEk%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>掘金 12-27 译文（原文为 Cloudflare 官方博客 12-23 文章《Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation》，作者 Kaushik Chatterjee、Kevin Flansburg）介绍 TEPD（tokenize-encode-prefill-decode，分词—编码—预填充—解码）分离架构。Cloudflare Workers AI 原先用 PD（预填充（prefill，一次性读入整段提示）/解码（decode，逐个生成新标记）分离）服务开放权重大模型，但分词是 CPU 密集型、视觉编码器与语言模型争抢 GPU 显存，且编码器缓存只在单 pod 内复用。TEPD 把 CPU 分词与 GPU 视觉编码从 prefill 拆成独立服务：分词服务用 vLLM 的 `launch render` 入口与 Rust 的 `fastokens 0.3.5` 字节对编码（BPE）分词器；编码器以 `--mm-encoder-only` 模式运行在专用 GPU 上；一个 Rust 负载均衡器调度各阶段，复现 vLLM 的分页哈希做 KV（键值）缓存感知路由，用 Rust 的 KV Lookup 服务订阅 ZeroMQ 事件维护缓存索引（约 10 GiB 内存跟踪约 7.45 亿个 Mooncake 缓存键，查找延迟 p95 为 5 毫秒），并跳过已被缓存前缀覆盖的图片编码；每个 prefill GPU 预留 4 GiB 视觉嵌入缓冲区，且修复了 vLLM 连接器的嵌入泄漏并向上游提交补丁。</p><p>在 DeepSeek-V4.1-Flash-1214 的生产流量切换后，p95 首 token 时间（TTFT，从请求到收到第一个输出 token 的时间）从 10.31 秒降到 4.96 秒（-51.9%），每秒处理提示 token 增加 24.2%，p99 prefill 排队时间从 4.43 秒降到 2.20 秒，L1 缓存命中率从 33.84% 升到 51.02%，L3 从 76.05% 升到 85.69%，提示吞吐从每秒 5.34M token 升到 6.63M；对前缀已缓存的多模态请求跳过 92.36% 的编码器调用。文章还给出实验数字：分词吞吐从 1 副本每秒 5.25M 输入 token 线性扩到 6 副本 29.13M；并发 32 时 TEPD 的请求吞吐是 PD 的 4.2 倍（按每块活跃 GPU 计 3.1 倍），p90 首 token 时间从 3.16 秒降到 0.49 秒（-84%），编码图片数从 1,485 降到 278（-81%）；QuALITY 基准上 GPU 缓存命中率从 58.2% 升到 87.3%，Mooncake 加载占比从 33.2% 降到 5.0%，引擎排队时间从 83 毫秒降到 13 毫秒，p90 prefill 时间从 593 毫秒降到 448 毫秒，p90 首 token 时间从 783 毫秒降到 698 毫秒。</p><p>边界：本次只读掘金 12-27 译文全文，未打开 Cloudflare 博客原文、vLLM 的 PR（合并请求，#62802 与 #72012）或调用 Workers AI 端点；所有数字都是 Cloudflare 生产与基准测试口径。文章称今天就可以在 Workers AI 上试用基于 vLLM 的 TEPD 部署，未来几周会推广到目录中其余模型，并正与 SGLang 团队合作把改动提交上游；自建需要多卡、Mooncake 与 vLLM 补丁，只用托管 API 的收益取决于供应商是否采用同类架构。</p>
-    <h2>要点</h2><ul><li>TEPD 在 PD 分离之外再拆出分词与视觉编码：分词服务用 vLLM `launch render` 加 Rust `fastokens 0.3.5`（BPE 字节对编码），编码器用 vLLM `--mm-encoder-only` 跑在专用 GPU。</li><li>DeepSeek-V4.1-Flash-1214 生产结果：p95 首 token 时间 10.31 秒 → 4.96 秒（-51.9%），提示 token 吞吐 +24.2%，p99 prefill 排队 4.43 秒 → 2.20 秒，前缀已缓存多模态请求跳过 92.36% 的编码器调用。</li><li>基准结果：并发 32 时 TEPD 请求吞吐为 PD 的 4.2 倍（每活跃 GPU 3.1 倍），p90 首 token 时间 3.16 秒 → 0.49 秒，编码图片数 1,485 → 278（-81%）；QuALITY 上 GPU 缓存命中 58.2% → 87.3%、Mooncake 加载占比 33.2% → 5.0%。</li><li>关键组件：Rust 负载均衡器按 KV 缓存前缀路由；KV Lookup 服务订阅 ZeroMQ 事件，在约 10 GiB 内存跟踪约 7.45 亿个 Mooncake 缓存键，p95 5 毫秒；每块 prefill GPU 预留 4 GiB 视觉嵌入缓冲区；上游补丁 vLLM #62802、#72012。</li><li>边界：本次只读掘金 12-27 译文，未打开 Cloudflare 原文、PR 或调用 Workers AI；数字为 Cloudflare 生产/基准口径；自建需多卡与 Mooncake/vLLM 补丁，托管用户收益取决于供应商部署。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你做 AIGC 平台的多模态生成与引擎接入，迟早要回答「图片/视频理解请求的成本与尾延迟卡在分词、视觉编码还是预填充」；Cloudflare 把 TEPD 拆成可独立扩容的 CPU 分词、GPU 视觉编码、prefill 与 decode，并给出可复用的 KV 缓存感知路由、跳过重复编码与 4 GiB 视觉嵌入缓冲区做法，不只是 benchmark 数字。今天 1 小时先读架构与基准，直接用 Workers AI 的 DeepSeek-V4.1-Flash-1214 端点发一次带图请求，重点看带缓存前缀的多模态请求是否跳过重复编码、TTFT 是否符合你的预期；如果自建，再看他们提交给 vLLM 的补丁与 Mooncake 分布式 KV 缓存是否值得迁。边界：本次只读掘金 12-27 译文（Cloudflare 博客 12-23 的中文翻译），未打开 Cloudflare 博客原文、vLLM PR（#62802、#72012）或调用 Workers AI 端点；数字是 Cloudflare 生产与基准测试口径，自建需要多卡、Mooncake 与 vLLM 补丁，只用托管 API 的话收益取决于供应商是否已采用同类架构。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7723749196335415336" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7723749196335415336</a></p>
+    
+    <h2>摘要 · 译自原文</h2><p>skills.sh 差分榜今天新增的 harness-engineering 技能来自 github/awesome-copilot 仓库（仓库 42,500 星，技能页显示 690 次安装，首次收录于 6-16）。它把 Harness（包在模型外的运行脚手架）定义为 `Instructions + Constraints + Feedback + Memory + Evaluation + Governance`（指令 + 约束 + 反馈 + 记忆 + 评估 + 治理），用来把编码智能体反复犯的错变成仓库里的长期资产：为 GitHub Copilot（微软的代码补全与智能体工具）或其他编码智能体补仓库级说明、规则与护栏，记录已知失败路径和防止复发的检查，为项目规则增加轻量漂移检查，以及审查、刷新或更新现有智能体脚手架。</p><p>安装命令为 `npx skills add https://github.com/github/awesome-copilot --skill harness-engineering`；技能页显示三项安全审计里 Gen Agent Trust Hub 与 Socket 通过、Snyk 给出警告（Warn）。页面展示的 SKILL.md（技能说明文件）只到触发条件与开头公式，后续步骤没有展开；本次未安装、未打开仓库全文。</p>
+    <h2>要点</h2><ul><li>定义：Harness = Instructions + Constraints + Feedback + Memory + Evaluation + Governance（指令 + 约束 + 反馈 + 记忆 + 评估 + 治理）。</li><li>适用场景：让仓库对 GitHub Copilot 等编码智能体更可靠；补长期说明、仓库规则与护栏；记录已知失败路径与复发检查；为项目规则加轻量漂移检查；审查/刷新已有脚手架。</li><li>安装：`npx skills add https://github.com/github/awesome-copilot --skill harness-engineering`；页面显示 690 安装、仓库 42,500 星、首次收录 6-16。</li><li>审计：Gen Agent Trust Hub 通过、Socket 通过、Snyk 警告（Warn）。</li><li>边界：本次只读 skills.sh 页面展示的 SKILL.md 摘要与安装/审计信息，未安装、未展开全文或仓库；它是流程模板，效果取决于是否把失败路径写成可执行检查。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你每天用 DSH（DeepSeek Harness，DeepSeek 的智能体运行时）、Claude Code 与 Codex 写代码，也在 Gitea 上跑 wayfinder，最烦的往往不是模型不会写，而是同一个坑隔天又踩一次；这条技能把「错一次→补一条仓库规则与检查→下次不再犯」做成可安装、可复查的流程，和今天 Claude Code 之父说的「把 Harness 做薄」正好是一体两面：薄的是通用脚手架，厚的是仓库自己的约束与检查。今天 15 分钟安装后，挑一个最近反复返工的仓库，照它的六项清单（指令、约束、反馈、记忆、评估、治理）列出已有与缺失项，先补一条失败路径与对应检查，观察下周同类错误是否减少。边界：本次只读了 skills.sh 页面展示的 SKILL.md 摘要、安装量与审计状态，未安装、未展开完整技能正文或打开仓库；首次收录是 6-16 并非今天新发布，Snyk 有警告，安装前建议先看全文与仓库；它是流程模板，不是一键修复工具，效果取决于你是否真的把失败路径写成可执行检查。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://www.skills.sh/github/awesome-copilot/harness-engineering" target="_blank" rel="noopener noreferrer">https://www.skills.sh/github/awesome-copilot/harness-engineering</a></p>
     <div class="who">雷达简报 2026-12-28 · 条目 2026-12-28-04</div>
   </div>
 </div>
