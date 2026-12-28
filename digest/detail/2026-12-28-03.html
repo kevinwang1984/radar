@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pydantic AI 可信智能体基础能力：给消息标权威，防技能提权 · 雷达详情</title>
+<title>MiniMax-H3 白模动作迁移排查：发黑、网点与手指重影怎么修 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>Pydantic AI 可信智能体基础能力：给消息标权威，防技能提权</h1>
+      <h1>MiniMax-H3 白模动作迁移排查：发黑、网点与手指重影怎么修</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-28-03" data-date="2026-12-28" data-t="Pydantic AI 可信智能体基础能力：给消息标权威，防技能提权"
-        data-o="给智能体消息标来源与权威，防权限提升" data-hd="1">☆</button>
+        data-id="2026-12-28-03" data-date="2026-12-28" data-t="MiniMax-H3 白模动作迁移排查：发黑、网点与手指重影怎么修"
+        data-o="修好 AI 让角色跳舞时的发黑与重影" data-hd="1">☆</button>
     </div>
-    <div class="lead">给智能体消息标来源与权威，防权限提升</div>
+    <div class="lead">修好 AI 让角色跳舞时的发黑与重影</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost slow">1 小时（读文章与文档；可用 uvx pydantic-ai-pax 起一个最小会话验证）</span>
+      <span class="cost fast">15 分钟（已有 ComfyUI + MiniMax-H3 动作迁移流程时直接按表改参数；首次配环境需另花时间）</span>
       <span class="src">cn:juejin</span>
     </div>
-    
-    <h2>摘要 · 译自原文</h2><p>掘金 12-27 译文（原文为 Pydantic 官方 12-24 文章《Bitter Lesson-proof primitives for building trustworthy agents》，作者 Douwe Maan，约 30 分钟阅读）介绍 Pydantic AI 在 12-22 发布 Harness 1.0 与终端智能体 Pax 1.0 时，核心新增的一组「让智能体可信」的基础能力。背景是模型变强后 Harness（包在模型外的运行脚手架）会越做越薄（「苦涩的教训」），但框架把消息历史在自身、网关、模型 API（程序调用接口）之间转换时，可能丢掉对话中途的系统消息、把系统消息降级成用户文本、或把系统消息提到开头，从而造成权限提升与提示注入；另一个常见坑是用户自带技能（Skills）或 MCP（模型上下文协议）服务器时，技能描述与工具定义默认以系统运营方权威交给模型。Pydantic AI 的做法是给消息片段加类型、来源（`source`）与权威（`authority`：`operator` 运营方、`user` 用户、`none` 外部数据），并在 MCP、Skills、LocalWorkspace 等能力上加 `authority` 字段，新增 `CapabilityPart`、`@agent.state`、`@capability.state` 等 API，把「用户提供的技能/MCP」限制在用户权威而不是运营方权威；对不支持对话中途系统消息的提供商/模型提供自己的转换与回退，并给 MCP 工具调用加了桥接工具。</p><p>文章引用微软 Freehand 论文（`arXiv:2612.02442`）称，把 `shell`（命令行环境）、模型自己的记忆和计量器交给模型、其余一切让模型决定，在 5 个领域与 3 个前沿模型家族上同时做到更好、更便宜、更快，并超过每个模型的第一方 Harness 以及 OpenCode、Pi、DeepSeek Harness，但在较低档模型上第一方 Harness 又重新胜出；作者据此判断 2027 年框架的主要责任会从「给模型加能力」转向「保证模型的世界模型准确」。文中还引用几组规模数字：Anthropic 称任一时刻活跃智能体数量是员工的 8 倍，截至 10 月 72% 的智能体在 10 人以上团队（3 月为 1%）；OpenAI 称对研究人员本人评为最需要做对的决定，研究人员正确选出其智能体所做之事的比例为 51%（随机基线 33%）；12-22 METR 独立评估后，Anthropic 可扩展监督负责人 Samuel Marks 称内部智能体每天互发消息量超过 Reddit 每日评论。Pydantic 称测试过的 2026 年末框架与 SDK 都有同类缺陷并提交了缺陷报告，Harness 与 Pax 已建立在这些基础能力上；可用 `uvx pydantic-ai-pax` 试，`/workspace` 选远程沙箱、`/computer-use` 做电脑操作，并可用自己的 Claude Code 或 Codex 订阅。</p><p>边界：本次读了掘金 12-27 译文全文与 Pydantic 官方 12-24 原文（官方页后段被截断），未打开 Harness 仓库或文档、未运行 `uvx pydantic-ai-pax`。文中「测试过的框架都有同类缺陷」「最可信、最可靠」是 Pydantic 自述，Freehand 与各实验室的规模数字来自论文、官方披露或访谈，需要自己复验。</p>
-    <h2>要点</h2><ul><li>Pydantic AI Harness 与终端智能体 Pax 1.0 于 12-22 发布；Harness SDK 已有 100+ 能力与集成、12+ 沙箱与持久化执行引擎；预设含 `Coder()` 与 `Freehand()`；可运行 `uvx pydantic-ai-pax`。</li><li>核心基础能力：`CapabilityPart` 等类型化消息片段带 `source` 与 `authority`（`operator`/`user`/`none`）；MCP、Skills、LocalWorkspace 等能力新增 `authority` 字段；`@agent.state`、`@capability.state` 与 `get_state` 钩子；历史按追加方式维护，MCP 支持工具桥接。</li><li>典型风险：框架/网关丢弃或降级对话中途系统消息、把系统消息提到开头、把不可信文本伪装成系统标签；用户仓库加载的技能或 MCP 默认带运营方权威，会导致权限提升。</li><li>Freehand 论文 arXiv:2612.02442：给模型 shell、自身记忆与计量器，在 5 个领域 × 3 个前沿模型家族上更好/更便宜/更快，超过 OpenCode、Pi、DeepSeek Harness 等，较低档模型上第一方 Harness 重新胜出；文中规模背景包括 Anthropic 活跃智能体为员工 8 倍、10 月 72% 智能体在 10 人以上团队，OpenAI 关键决定识别正确率 51%（随机 33%）。</li><li>边界：Pydantic 自述已向多个框架/SDK 提交缺陷报告；本次读掘金 12-27 译文与 Pydantic 官方 12-24 原文（后段截断），未打开仓库/文档、未运行 `uvx pydantic-ai-pax`；「最可信」等为厂商自述，需自行复验。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你在 wayfinder 与 DSH 里封装或调用 MCP 服务、给智能体加载技能时，权限问题不只在「能不能访问这条记录」，还在「这段文字是谁说的、模型把它当成系统指令还是普通数据」；这篇文章把来源与权威做成类型化的消息片段和 `authority` 字段，能直接拿来检查自己的技能目录、MCP 工具定义与中间网关是否会把用户内容抬成系统指令。今天 1 小时读译文与官方文档，或用 `uvx pydantic-ai-pax` 起一个最小会话，再对照检查一个自有 MCP 服务器/技能：系统规则、用户输入、工具返回与外部数据是否分得清，用户提供的技能/MCP 是否被限制了权威，历史转换有没有把中途系统消息丢弃或提到开头。边界：本次读了掘金 12-27 译文全文与 Pydantic 官方 12-24 原文（官方页后段被截断），未打开 Harness 仓库/文档、未运行 `uvx pydantic-ai-pax`；「测试过的框架都有同类缺陷」与「最可信」是 Pydantic 自述，Freehand 的数字来自论文，实际效果要自己复验。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7723587974281986088" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7723587974281986088</a></p>
+    <img src="https://p6-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/def98ec977a347ba9dc8db5ec6a7e770~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5bCP6ZSF6aWt:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798996167&amp;x-signature=CTRibxU3SRb3%2Be5uSYqjCoQxMFg%3D · https://p6-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/9916293042ed41ea8863d767ec08d0a1~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5bCP6ZSF6aWt:q75.awebp?rk3s=f64ab15b&amp;x-expires=1798996167&amp;x-signature=wpJwGhPDZHjbME0WP3FdjEqOiVM%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>掘金 12-27 作者小锅饭记录用 MiniMax-H3（Ref2VA INT8，在 ComfyUI（节点式本地生成工作流工具）的 L20 环境运行）做白模（用纯白人体模型代替真人示范动作的视频）动作迁移的排查过程：输入白模视频、女孩图片与富士山风景图，让角色按蝴蝶步跳舞，结果参考图里的晴天变成傍晚，天空和湖面出现小黑点与固定网纹，女孩抬手指向樱花时手指与袖口粘在一起，额头和眼睛还有两层重影。作者先用同一段约 7.3 秒、448×800、24 帧/秒的蝴蝶步（共 175 帧）逐项改单一变量，找出三处直接相关的设置。</p><p>第一步把 CFG（分类器自由引导强度，控制提示词对画面的牵引强弱）从 2.65 调到 1，保持人物、背景、动作、随机种子与 14 步生成不变：天空变亮、小黑点变淡，每隔 16 像素重复出现的固定网纹指标从 3.150 降到 0.578（约 -82%），但手指仍和袖口粘在一起。作者回到 CFG 2.65 的另一版，从负向提示词里只删掉「白色背景 / white background」，整段视频平均亮度从 73 升到 93（0–255），脸与远处雪山也亮了。第二步在 CFG=1 下把 Euler 14 步换成 6 步采样反而更糟（手指没画好、额头和眼睛像叠了两张脸），保留 6 步并开启 Pika Fast LoRA（低秩适配，一种轻量模型补丁权重，强度 1.0）后，食指清晰、脸部双层轮廓合到一起；作者还比较了 INT8 与 Sol FP16 两种视频解码器，旧画面平均亮度 61.1 与 61.8，排除了解码器导致发黑的可能。</p><p>最终参数表：CFG 2.65→1；采样方案 Euler 14 步→Euler 6 步配对应时间表；时间偏移 shift 6/3→12/3；Pika Fast LoRA 关闭→开启（强度 1.0）；动作迁移 LoRA v2.0（强度 1.0）与视频解码器 INT8 不变；复测白模用 mannequin-master 制作，主实验 TARA 强度 2、参考权重 0.8、种子 1245。作者强调这是单案例对照，两组实验只比较各自左右图，无法单独判断 TARA 或完整参考是否必要；文中数值是作者自测，本次只读掘金全文，未打开文内 GitHub（代码托管平台）与 Hugging Face（模型托管平台）链接、未运行 ComfyUI。</p>
+    <h2>要点</h2><ul><li>现象：白模动作迁移后晴天变傍晚、天空/湖面出现小黑点与网纹，手指与袖口粘连、额头和眼睛重影。</li><li>第一步：CFG 2.65→1（其余不变），固定网纹指标 3.150→0.578（约 -82%）；或保留 CFG 2.65 只删负向词「白色背景」，平均亮度 73→93。</li><li>第二步：CFG=1 时 Euler 14 步→6 步更糟；6 步 + 开启 Pika Fast LoRA（强度 1.0）后手指清晰、脸部轮廓合并。</li><li>最终参数：CFG 1、Euler 6 步配套时间表、shift 12/3、Pika Fast LoRA 开；动作迁移 LoRA v2.0 与 INT8 解码器不变。</li><li>边界：作者单案例自测（7.3 秒、448×800、24 帧/秒、175 帧），未打开 mannequin-master/LoRA 链接或运行 ComfyUI；两组对照不能单判 TARA 与完整参考是否必要。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你做视频生成与自动分镜，白模动作迁移的「晴天变傍晚、满屏网点、手指重影」是上线前最常被当成模型抽卡放弃的废片；这篇文章把问题拆成可复现的单变量对照——先调 CFG、再删负向词、最后补采样与 Pika Fast LoRA——并给出亮度与网纹指标，适合直接对照你自己的 MiniMax-H3 流水线排查。今天 15 分钟如果你已有 ComfyUI 与 MiniMax-H3 动作迁移环境，就照最终参数表改一遍，先看同一帧的天空与手指；如果没有现成环境，先把它当成排查顺序与参数清单保存，别急着重装整套权重。边界：这是作者单案例自测（L20 上 7.3 秒、448×800、24 帧/秒、175 帧平均），文中明确说两组实验只比较各自左右图，无法单独判断 TARA 强度 2 或完整参考权重 0.8 是否必要；本次只读掘金 12-27 全文，未打开文中链接的 mannequin-master 仓库或 Hugging Face LoRA 权重、未运行 ComfyUI，参数与指标需在你自己的模型版本与素材上复测。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7723582310914834482" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7723582310914834482</a></p>
     <div class="who">雷达简报 2026-12-28 · 条目 2026-12-28-03</div>
   </div>
 </div>
