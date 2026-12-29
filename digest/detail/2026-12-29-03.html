@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent 变笨不是模型的锅：把约束从规则文件搬到路径与 linter · 雷达详情</title>
+<title>Happy Shrimp V2.0：Suno 国产平替？7 首歌实测 3 首唱串了词 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>Agent 变笨不是模型的锅：把约束从规则文件搬到路径与 linter</h1>
+      <h1>Happy Shrimp V2.0：Suno 国产平替？7 首歌实测 3 首唱串了词</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-29-03" data-date="2026-12-29" data-t="Agent 变笨不是模型的锅：把约束从规则文件搬到路径与 linter"
-        data-o="把编码约束从规则文件搬进文件名与检查" data-hd="1">☆</button>
+        data-id="2026-12-29-03" data-date="2026-12-29" data-t="Happy Shrimp V2.0：Suno 国产平替？7 首歌实测 3 首唱串了词"
+        data-o="国产 AI 音乐生成，网页和命令行都能用" data-hd="1">☆</button>
     </div>
-    <div class="lead">把编码约束从规则文件搬进文件名与检查</div>
+    <div class="lead">国产 AI 音乐生成，网页和命令行都能用</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost fast">15 分钟（先挑一条语法级禁令改成 lint 规则/hook；全量盘点约 1 小时）</span>
+      <span class="cost fast">15 分钟（网页端试听与提交 1–2 首；CLI 自动出歌需 Standard/Pro 会员）</span>
       <span class="src">cn:juejin</span>
     </div>
-    
-    <h2>摘要 · 译自原文</h2><p>掘金 12-28 作者 ENCI 的实践文从「Agent（智能体）是不是越用越笨」这个问题出发，给出两个更可能的来源：一是规则的时间错位——rules（规则文件）是给两三代之前模型写的，新模型已内置这些默认行为，常驻规则反而稀释注意力；二是位置错误——写在 Markdown（一种轻量文本标记格式）规则文件里的禁令只是建议，模型可能遵守也可能不遵守，没有执行机制。文章引用 Anthropic 2026 年 7 月重建 Claude Code 上下文时对 Opus 5 这一代删掉 80% 以上 system prompt（系统提示词）且编码评测没有可测量损失的说法，以及 Ratchet 的对照实验：同一条禁令写在规则文件里，写 npm lockfile（包依赖锁定文件）与 `.env` 敏感文件都是 5/5 全违规；改成 hook（挂在工具调用链上强制拦截的钩子）后分别是 0/5 与 1/5。</p><p>解法分两层。第一层把语义约束编码进文件路径或后缀：agent 读路径就知道约束，不用打开文件；例子包括热路径（每帧都跑的高频代码）用 `.hot` 后缀、接口契约层用 `contract-` 前缀、只许在主机跑的目录加 `.mainframe.`。第二层把语法级禁令做成 lint（静态检查工具，不跑代码、扫源码就报问题）或 hook：平时零 Token（词元，模型读写文本的基本单位）成本、违规瞬间报错，并且每条报错文案写全「错在哪、为什么、改成什么」，相当于只在违规时加载的规则文件。文章给出三类内容的迁移清单（常驻 rules 只留机器判不了的硬约束与安全红线、名字能承载的进路径、机器判得了的进 lint），并说迁移顺序应从 lint 倒着做，因为前两步每做一条 token 直接下降；文末附带可直接复制的 `eslint-hot-rules.mjs`（对 `**/*.hot.js` 禁用 `new` 与对象字面量）和一段可复用的迁移提示词。</p><p>边界：文章引用了多篇外部文章与工具数据，包括 Anthropic 删 80% system prompt、Ratchet 的 5/5 与 0/5、codemyrules 的 56 次运行 0 违规、约 1.8ms/次调用、7 个规则文件常驻约 2.4 万 token 等；这些是作者转述的他人数据或工具口径，不是本文独立实验，也未打开文中的 gitcode 脚本链接与外部链接逐一核验。Anthropic 80% 删减口径与 12-28 简报里的 Claude Code 之父访谈一致。</p>
-    <h2>要点</h2><ul><li>两个病因：旧 rules 写给旧模型、稀释注意力；Markdown 禁令只是建议，没有执行机制。</li><li>对照数据：规则文件里写禁令，写 npm lockfile 与 `.env` 均 5/5 违规；换成 hook 后为 0/5 与 1/5。</li><li>第一层：把约束写进文件名/路径，如 `.hot`（热路径）、`contract-`（契约层）、`.mainframe.`（主机限定），读路径即知。</li><li>第二层：语法级禁令写成 lint/hook，报错文案写全「错在哪 + 为什么 + 改成什么」；迁移从 lint 开始倒着做。</li><li>边界：80% 删减、5/5、0/5、56 次 0 违规、2.4 万 token 均为二手引用或他人工具数据；未打开外部脚本链接。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你每天用 DSH（DeepSeek Harness，DeepSeek 的智能体运行时）、Claude Code 与 Codex 改 wayfinder，规则文件越堆越长是眼前就会遇到的成本问题；这篇给的是「先做 lint 迁移、再改文件名、最后才留常驻 rules」的可执行顺序，还带一份可复用的迁移提示词。今天 15 分钟先从 AGENTS.md/CLAUDE.md 里挑一条语法级禁令（例如禁止某个 API 或某种写法），按文中示例写成 ESLint（JavaScript 的静态检查工具）规则或 hook，报错文案写全三句话；硬约束与安全红线仍留在常驻层。边界：文章是作者个人实践与二手引用，Anthropic 的 80% system prompt 删除来自其引用的报道（12-28 简报的 Claude Code 之父访谈也提到过同一口径），Ratchet、codemyrules 的 5/5、0/5、56 次 0 违规、约 1.8ms/次与 2.4 万 token（词元，模型读写文本的基本单位）都是被引工具或他人数据，不是本文独立实验；本次只读掘金全文，未打开文中的 gitcode 脚本与外部链接。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7724244067425697802" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7724244067425697802</a></p>
+    <img src="https://p3-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/2f1e71d5b75e475bb85330ab26776d5d~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg546L6Iul6aOO:q75.awebp?rk3s=f64ab15b&amp;x-expires=1799117397&amp;x-signature=I0hMi2VdKQoijMFRa%2FKXTNKVuNM%3D · https://p3-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/5609d8f0056440eabb109b9810f46b53~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg546L6Iul6aOO:q75.awebp?rk3s=f64ab15b&amp;x-expires=1799117397&amp;x-signature=J3aKNLI1OVjfHyXbOEzXU9Q1BYo%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>掘金 12-29 作者王若风实测了 Happy Shrimp V2.0 的音乐生成：先用问舟 A2Make 写 7 份带 `[Intro]`、`[Verse]`、`[Pre-Chorus]`、`[Chorus]`、`[Hook]`、`[Bridge]`、`[Outro]` 等结构标记的歌词，再在 Happy Shrimp 创作中心（happyshrimp.cn/create）生成 7 首不同风格的作品，分别是女声流行、快速说唱、抒情慢板、摇滚、电子舞曲、叙事民谣与国风 Trap，列表里模型版本均标着 V2.0。文章还逐首解释各标记的作用，并把原始提示词、歌词与试听时间点放在一起对照。</p><p>结果里最明显的问题是串词：7 首里有 3 首（《秒针》《午夜信号》《巷口的猫》）唱了别的歌的歌词，反复出现《追光的人啊》里的「背包里装着没写完的诗」等句子；《信纸》动态范围 LRA（整首歌较响与较轻段落的落差）15.7 LU（响度单位），第二遍「一点点」处理最好，是作者最愿意单曲循环的一首；《半糖 trap》在 00:49 的「谁能把我定义」后抽空伴奏再切说唱，融合感最好；《野火》两遍副歌几乎一样，LRA 只有 2.9 LU。作者还试了 HappyShrimp CLI（命令行工具）：浏览器授权登录国内站后，免费账号调用 `quote` 查价与 `history` 查历史都返回 `MEMBERSHIP_REQUIRED`，需要 Standard 或 Pro 会员；网页端免费账号填同一条提示词能看到 HS V2.0、1 首 20 积分的估价（未点生成、未扣分），也就是说经 MCP（模型上下文协议，让智能体调用外部工具的接口）让助手自动查价或出歌同样要过会员门槛。</p><p>边界：7 首都是单次生成，每种风格只试听了一版，不能代表模型整体上限；创作列表描述只显示前 512 个字符，无法确认提交瞬间的完整提示词与歌词栏内容，因此 3 首串词的原因（输入残留、提交 bug 或模型本身）没有定论；文章里的 LRA 用 FFmpeg 的 EBU R128 滤镜测量，包含下载文件末尾的 AI 提示音，不能单独用来评判唱功；本次只读了掘金全文，没有登录、试听或实际生成歌曲。</p>
+    <h2>要点</h2><ul><li>方法：用 7 种带 `[Intro]`/`[Verse]`/`[Chorus]`/`[Hook]`/`[Bridge]` 等标记的歌词，在 Happy Shrimp 创作中心压测 7 种风格，模型版本 V2.0。</li><li>串词问题：3/7 首（《秒针》《午夜信号》《巷口的猫》）唱了别家歌词，混入《追光的人啊》的句子；原因未定。</li><li>听感细节：《信纸》LRA 15.7 LU、第二遍「一点点」最好；《半糖 trap》00:49 伴奏抽空后切说唱；《野火》LRA 2.9 LU。</li><li>入口与门槛：网页端免费账号可见 HS V2.0 一首 20 积分估价；CLI 的 `quote`/`history` 对免费账号返回 `MEMBERSHIP_REQUIRED`，需 Standard/Pro。</li><li>边界：单次生成、每风格仅一版；描述只显示前 512 字符；本次未实际打开应用或生成歌曲。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你的内容平台如果评估 AI（人工智能）音乐/音频生成，或要给画布工作流接一个国产音乐模型，这篇给了一套可复现的评测方法：用带结构标记的歌词和 7 种风格压测，头尾核对是否串词，记录 LRA 与积分成本；今天先花 15 分钟在网页端用免费积分试听 1–2 首，重点验歌词串词，以及提交页只显示前 512 个字符、无法确认提交全文的问题；如果打算让 AI 助手经 MCP（模型上下文协议，让智能体调用外部工具的接口）调用 CLI 自动出歌，先确认会员门槛与积分价。不要把它当已定型生产方案：7 首都是单次生成，3 首串词原因未定（输入残留、提交 bug 或模型本身），且每种风格只听了单次结果。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7724247547989344296" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7724247547989344296</a></p>
     <div class="who">雷达简报 2026-12-29 · 条目 2026-12-29-03</div>
   </div>
 </div>
