@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>当智能体来写代码：重建 Microsoft Photos 的经验 · 雷达详情</title>
+<title>JiuwenRouter：把模型路由细化到每一步，质量不降费用降 66.5% · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>当智能体来写代码：重建 Microsoft Photos 的经验</h1>
+      <h1>JiuwenRouter：把模型路由细化到每一步，质量不降费用降 66.5%</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-29-04" data-date="2026-12-29" data-t="当智能体来写代码：重建 Microsoft Photos 的经验"
-        data-o="微软用智能体重写 Photos 前端的工程经验" data-hd="1">☆</button>
+        data-id="2026-12-29-04" data-date="2026-12-29" data-t="JiuwenRouter：把模型路由细化到每一步，质量不降费用降 66.5%"
+        data-o="按每一步需要挑模型，在质量不降下省成本" data-hd="1">☆</button>
     </div>
-    <div class="lead">微软用智能体重写 Photos 前端的工程经验</div>
+    <div class="lead">按每一步需要挑模型，在质量不降下省成本</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost slow">1 小时（读完案例，对照自己仓库补一条审查技能或一个可复现基准）</span>
-      <span class="src">cn:juejin</span>
+      <span class="cost slow">1 小时（读榜单与算法说明，克隆 `model-router` 跑通 passthrough 示例；主力加权算法仍是桩）</span>
+      <span class="src">cn:qbitai</span>
     </div>
-    <img src="https://p9-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/ff562e67899f4d1181111e33918ddaca~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5o6Y6YeR5a6J5Lic5bC8:q75.awebp?rk3s=f64ab15b&amp;x-expires=1799103258&amp;x-signature=sWlbsa0ktraWGdeNd%2BjcZfAlTbU%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>掘金 12-28 作者掘金安东尼编译 Microsoft Command Line 12-22 的团队复盘（原作者 Gaia Carini、Andrew Koltz、Roger Lueder）。微软在 2026 年 3 月的一次黑客松上决定从头做一个只为桌面设计的 Photos（Windows 11 照片应用），由 AI 智能体构建和维护；一周内出现可用版本，3 月 18 日切换到新代码库，开始五周就有 1,021 次提交，主要由 AI 智能体写成；团队从 Claude Code 起步，5 月转向 GitHub Copilot（微软的代码补全与智能体工具），同时使用 Anthropic 和 OpenAI 的模型。他们保留了原有数据平台，重做用户看到和操作的那一层；核心应用没有使用 UI（用户界面）框架（少数与微软其他团队合作的功能例外），新的 Gallery（相册总览）改用 WebGL（浏览器里的显卡绘图接口）绘制照片，使一千张与十万张照片的页面规模保持一致。早期也遇到缩略图滚动后不再加载等严重缺陷，一次加上数百个测试也意味着数百个新测试可能失败，团队一度比黑客松期间更慢，随后让每位工程师负责整套系统并加强应用外壳、视图与共享代码的边界。</p><p>文章重点在验证与知识库。团队写下约 30 项技能（针对具体工作、可反复使用的说明）：有的让智能体启动并操作运行中的应用、截图、读取遥测，用内容已知的测试照片库检查实际显示而不是只看编译通过；有的把截图、Figma（设计工具）链接或文字描述变成使用现有组件与设计令牌的代码；另一项在拉取请求前并行运行六类专职审查者（无障碍、本地化、设计令牌、层级边界、窗格消息、SQL）。Gallery 有一个约 47,000 张本地照片的滚动基准，分开测主线程渲染机会（动画帧回调间隔）、工作积压（绘制与缩略图上传的 CPU 时间）与缩略图是否真的出现，且只在多次运行结果互不重叠且差距大于同版本自比噪声时才报差异。8 月一次评审登记了 6 个缺陷，其中 SQLite（轻量数据库）启动时短暂报告只读导致空白缩略图的问题，修复为换新连接重试并补上恢复成功与重试耗尽的测试，8 月 20 日当天合并。6 月起数百个工作项由智能体从待办列表自动接手，10 月以来收到约 3,700 条应用内反馈。</p><p>边界：这是微软团队自述的案例稿，1,021 次提交、约 30 项技能、47,000 张照片、3,700 条反馈等数字都是团队口径，不是独立评测；原文为 Microsoft Command Line 12-22 的 Deep Dive，本次读的是掘金 12-28 全文译文，未打开原文链接；文章没有公开对应仓库、API（程序调用接口）或可安装技能，译文中的图片为掘金转存。</p>
-    <h2>要点</h2><ul><li>规模与节奏：2026-03 黑客松一周出可用版本，3-18 切新代码库，开始五周 1,021 次提交主要由 AI 智能体写成；从 Claude Code 起步，5 月转 GitHub Copilot。</li><li>技术选择：核心应用几乎不用 UI 框架；Gallery 改用 WebGL 绘制；早期遇到缩略图不加载等问题，后由每位工程师负责整套系统。</li><li>知识库与审查：约 30 项技能覆盖启动应用/截图/读遥测、设计转代码、PR 前六类并行审查（无障碍、本地化、设计令牌、层级边界、窗格消息、SQL）。</li><li>可复现验证：约 47,000 张照片滚动基准，分测主线程、积压、缩略图出现，并设噪声阈值；SQLite 只读缺陷 8-20 当天修复补测。</li><li>边界：团队自述案例，非独立评测；未公开仓库/API/技能；本次读掘金译文，未打开原文。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你正用 DSH、Codex 与 Claude Code 在 wayfinder 上做多步骤改造，这篇是目前少见的「生产级大规模智能体编码」复盘，结论不是「让智能体多写」，而是「智能体能写多快，取决于你能多快验证」：约 30 项技能、六类并行审查者、带噪声阈值的可复现基准、智能体自己的失败记录，这些都能直接对照你仓库缺的那一块。今天 1 小时读完，挑一项先抄：给 PR（合并请求）加一组专职审查技能、给关键页面加一个可复现的性能基准、或建一个智能体完成任务后记录「什么有效、卡在哪」的流程。边界：这是微软团队自述的案例稿（原文在 Microsoft Command Line 12-22，本次读的是掘金 12-28 译文），1,021 次提交、30 项技能、47,000 张照片、3,700 条反馈等数字都是团队口径，不是独立评测；文章没有公开对应仓库、API（程序调用接口）或可安装技能，译文里嵌入的图片是掘金转存，未打开原文链接。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7724226930019287080" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7724226930019287080</a></p>
+    <img src="https://i.qbitai.com/wp-content/uploads/2026/12/90416596f3fbd37e4ea54b8a745c6482.webp · https://i.qbitai.com/wp-content/uploads/2026/12/0df5e761966ac8215d1b11d4c45c9fb9.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>量子位 12-28 获授权刊载的 openJiuwen 介绍显示，JiuwenRouter 系列在两个公开模型路由评测中领先。在 LLMRouterBench 性能与成本榜（13 个候选模型、AIME 等 10 个数据集、每轮 3,738 题、5 个随机种子取平均），JiuwenRouter 每轮平均分 66.25% 不低于榜上最强单模型的 65.96%，每轮费用从 125.60 美元降到 42.03 美元，成本节省率 66.54% 排第一；质量优先档平均分 69.77%，比最强单模型高 5.78%，每轮费用 119.50 美元；14 档配置全部落在成本—质量帕累托前沿（不能被成本更低且得分不低的方案替代），榜单估算的帕累托距离约 0.000。算法上，预测层估计每个候选模型的「相对优势」（该模型得分减去这道题上所有可用模型的平均分）与单题费用，决策层只用带费用权重 λ（可调参数）的线性打分选模型，预测层训练一次即固定，调 λ 就能得到不同预算档位，不用逐档重训。</p><p>在 TwinRouterBench 动态榜（SWE-bench Verified（一个软件工程任务基准）固定 100 道题，mini-swe-agent 在断网容器运行，单题 250 步、3 美元预算，未解出的题每题计 0.60 美元罚金），JiuwenRouterV3 解出 80 题，解决率在 6 个上榜条目中最高，模型费用 17.80 美元最低（含未解罚金共 29.80 美元）。全部 6,777 次调用里基础档承担六成以上、费用只占两成多，顶档全程只调用 27 次；27 道用过顶档的题解出 20 道，未用顶档的 73 道解出 60 道。Step 级版本在每次模型推理前估计当前步骤需要四档中的哪一档能力，并计入风险、费用、未来两次调用成本与切换代价；停滞检测看最近 12 个事件，命令与反馈组合重复出现 3 次以上等算停滞，命中后先切换普通模型，顶档只介入一步且单题累计估价不超过 0.145 美元；文章举例 Django 13512 在第 19 步交给模型 B（冷写估价约 0.064 美元，占整题 102 次调用费用的 22%），模型 B 加上 `PYTHONIOENCODING=utf-8` 后跑通，最终补丁通过 3 项目标测试与 32 项回归测试。</p><p>开源仓库为 openJiuwen-ai/model-router（Apache-2.0，一种宽松开源许可证），README（项目说明文件，中文版经 raw.gitcode 镜像）说明它用 Rust（一种系统编程语言）workspace 与 PyO3（把 Python 调用接到 Rust 的绑定层）分层实现协议、状态、算法与运行时，宿主调用 `Router::route` 拿决策、自己调模型、再 `report` 反馈；README 同时说明仓库目前是按蓝图搭起来的骨架：passthrough 决策、memory 排除 hint 与 ReAct 集成测试可用，加权、信号、ensemble、rule_cascade 当前会退化成选第一个，RemoteState 尚未发送 gRPC（远程过程调用）、完整 Python 绑定仍是骨架。边界：这是 openJiuwen 获授权刊载的团队稿，榜单为 12-22 截图快照，产品化集成与真实业务降本幅度文中明确说仍需按场景评估；本次未克隆、编译或运行基准，GitHub 直连被网络拦截。</p>
+    <h2>要点</h2><ul><li>榜单成绩：LLMRouterBench 平均分 66.25% ≥ 最强单模型 65.96%，每轮费用 125.60→42.03 美元（省 66.54%）；质量优先档 69.77%（+5.78%），14 档全在帕累托前沿。</li><li>Step 级成绩：TwinRouterBench 的 SWE-bench Verified 100 题解出 80 题，模型费用 17.80 美元最低（含未解罚金 29.80 美元）；6,777 次调用中顶档只调 27 次。</li><li>算法要点：预测层估计相对优势与费用，决策层用带 λ 的线性打分；预测与决策分离，同一套预测支持 14 档预算。</li><li>Step 级：每次推理前估四档能力需求，计入风险、费用、未来两次调用与切换代价；停滞先切普通模型，顶档只介入一步（单题估价上限 0.145 美元）。</li><li>仓库与边界：`openJiuwen-ai/model-router` 为 Apache-2.0，Rust+PyO3；README 说明加权算法、远程状态 gRPC 仍是骨架；本次未克隆或运行，榜单为团队稿。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你的内容平台和 wayfinder 都会遇到「多步骤任务该用贵模型还是便宜模型」的取舍：任务级路由只在开始时选一次，而智能体一次任务常有几十上百次工具调用，中途报错和反复尝试才是浪费大头；JiuwenRouter 的 Step 级思路、预测/决策分离、停滞时先切普通模型这些设计，能直接拿来做你自建路由或模型调度的对照。今天 1 小时读完榜单与算法说明，再打开仓库看 `passthrough` 示例与 `x_router` 档位映射，重点确认它现在能用的部分与仍是桩（占位实现）的部分，别把榜单分数直接当你的业务降本。边界：这是 openJiuwen 获授权刊载的团队稿，榜单数据是 12-22 截图快照，产品化集成与真实业务降本幅度文中明确说仍需按场景评估；本次读量子位全文与 model-router 仓库 README（经 raw.gitcode 镜像，GitHub 直连被网络拦截），README 说明加权、信号、集成等算法当前会退化成选第一个、RemoteState 尚未发送 gRPC（远程过程调用）、完整 Python 绑定仍是骨架；未克隆、编译或运行基准。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://www.qbitai.com/2026/12/519915.html" target="_blank" rel="noopener noreferrer">https://www.qbitai.com/2026/12/519915.html</a></p>
     <div class="who">雷达简报 2026-12-29 · 条目 2026-12-29-04</div>
   </div>
 </div>
