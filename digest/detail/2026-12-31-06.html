@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trapman：给 AI 攻击智能体准备的无限蜜罐迷宫 · 雷达详情</title>
+<title>验收全绿，页面空白：给 AI 智能体计划模式加结构约束与产物验收 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>Trapman：给 AI 攻击智能体准备的无限蜜罐迷宫</h1>
+      <h1>验收全绿，页面空白：给 AI 智能体计划模式加结构约束与产物验收</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-31-06" data-date="2026-12-31" data-t="Trapman：给 AI 攻击智能体准备的无限蜜罐迷宫"
-        data-o="给 AI 攻击智能体准备的无限蜜罐迷宫" data-hd="1">☆</button>
+        data-id="2026-12-31-06" data-date="2026-12-31" data-t="验收全绿，页面空白：给 AI 智能体计划模式加结构约束与产物验收"
+        data-o="给 AI 智能体计划模式加结构约束与产物验收" data-hd="1">☆</button>
     </div>
-    <div class="lead">给 AI 攻击智能体准备的无限蜜罐迷宫</div>
+    <div class="lead">给 AI 智能体计划模式加结构约束与产物验收</div>
     <div class="metaline">
-      <span class="chip tool">小而美</span>
-      <span class="cost fast">15 分钟（Node.js 20+ 本地 `npm start` 与 `npm run sim`；公网部署另需独立服务器与域名）</span>
-      <span class="src">hn:show</span>
+      <span class="chip cn">中文</span>
+      <span class="cost slow">1 小时（读全文并对照自己的计划模式与验收表；克隆仓库另计）</span>
+      <span class="src">cn:juejin</span>
     </div>
-    <img src="https://github.com/colombo-77/Trapman/raw/main/docs/banner.svg · https://github.com/colombo-77/Trapman/raw/main/docs/network-map.svg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>Trapman 是一个开源（Apache-2.0（一种宽松开源许可证））的确定性低交互蜜罐网络（honeynet，由假服务组成的陷阱网络）与焦油坑（tarpit，故意拖住攻击者、消耗其时间与模型 token（词元）的陷阱）：它扮演一家虚构货运公司，每个服务只泄露一点线索（地址、低权限访问令牌（token）、交接便条），每条线索又打开下一个服务，循环无尽；没有 shell（命令行执行环境）、没有真实系统、无外部依赖、无出站连接，只需 Node.js（一种 JavaScript 运行环境）20 或更新版本。它针对 ARTEX 这类 AI 攻击智能体（会自主扫描服务、跟随线索的自动攻击工具）；README 称作者只在自有服务器上放过 ARTEX 做测试，与 ARTEX 无关，也不推荐使用 ARTEX。运行 `npm start` 后迷宫在 `http://tarnwick.localhost:8088`、仪表盘在 `http://localhost:9091`（需要首启显示的访问令牌），另有 `npm run sim` 脚本访客、`npm test` 与 `docker compose up --build`（Docker 为容器运行环境）。</p><p>设置项包括 `TRAP_ADAPT=1` 按固定规则自适应（访客反复猜的名字过几分钟长出来、首次进入的主机偏向访客喜欢的题材、老访客看到新线索）、`TRAP_FIREWALL=1` 拦截明显攻击、`TRAP_CAPTURE=1` 全量抓包、`TRAP_COMPACT=1` 改成约 360 台机器的「真实规模公司」模式。README 列出的规模与能力：13 类服务（合作方 API、源码托管、构建服务器、对象存储、仪表盘、服务注册表、保险库、网络清单、员工目录、邮件存档、支付网关、远程访问、数据库控制台）；默认网络清单列出 48,384 台主机、24 个站点；仪表盘估算攻击者消耗的模型 token、区分 AI 智能体与线索脚本，并跟踪同一运营者；示例访客日志走到 1,329 台主机、深度 28 层。所有主机、人物、记录与令牌都从密钥 `data/secret` 计算出来而不落盘，同一请求永远得到同一答案；被抓住的令牌会标出它被发给了哪个会话，换地址使用会把两个地址关联起来。</p><p>边界：本次读 GitHub README（经 r.jina.ai 镜像），未克隆、未运行、未部署，也未实际验证拦截效果或仪表盘估算。部署到公网需要独立服务器、独立域名与 Cloudflare（域名解析与防护服务）DNS，仪表盘只应留在本地回环（loopback，仅本机可访问的地址）并通过 SSH（安全外壳远程登录协议）隧道访问；全量抓包含个人数据（IP（网络地址）等），日志留存需按当地法规处理；Trapman 是被动陷阱，不会主动扫描或反查访客，目标不是帮你测试自己的智能体，而是拖住外部攻击智能体。</p>
-    <h2>要点</h2><ul><li>定位：Apache-2.0，确定性低交互蜜罐网络 + 焦油坑；扮演虚构货运公司；无 shell、无出站连接、无依赖，Node.js 20+；针对 ARTEX 类 AI 攻击智能体。</li><li>快速跑：`npm start` → 迷宫 `http://tarnwick.localhost:8088`、仪表盘 `http://localhost:9091`；`npm run sim`、`npm test`、`docker compose up --build`。</li><li>规模与机制：13 类服务；默认清单 48,384 台主机/24 站点；线索永远指向下一台；仪表盘估算 token、区分 AI 智能体与脚本、跟踪同一运营者；示例日志 1,329 台/深度 28。</li><li>开关：`TRAP_ADAPT=1` 自适应、`TRAP_FIREWALL=1` 拦截、`TRAP_CAPTURE=1` 全量抓包、`TRAP_COMPACT=1` 约 360 台真实规模公司模式。</li><li>边界：本次未克隆/运行/部署；公网需独立服务器/域名/Cloudflare；仪表盘留本地；抓包含个人数据；不测试你自己的智能体。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你日常把智能体接进代码托管、工具与工作流，前两天的「全球金融系统遭遇 AI 攻击潮」也说明攻击者已在用智能体与工具配置；Trapman 给了一个 15 分钟能在本机跑起来的观察样本：你可以看一个 AI 攻击智能体如何被线索牵着走、如何被工具与权限诱导、哪些日志能区分智能体与普通扫描器，从而反过来检查你给智能体开的权限、凭据与出网范围该收到多紧。重点看它的仪表盘如何估算 token、`TRAP_CAPTURE=1` 抓到什么、`TRAP_FIREWALL=1` 拦截什么，以及它明确不做的边界（被动陷阱、不主动扫描、不测试你自己的智能体）。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://github.com/colombo-77/trapman" target="_blank" rel="noopener noreferrer">https://github.com/colombo-77/trapman</a></p>
+    <img src="https://p6-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/ea04dc8fe269439999382805a962517c~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5qiK5bCP6IKG:q75.awebp?rk3s=f64ab15b&amp;x-expires=1799286535&amp;x-signature=wbJmG3%2B%2BomOl55vE3gZJccdNhhw%3D · https://p6-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/34396eb0d1ee4ccc8c0fca341bf30eda~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5qiK5bCP6IKG:q75.awebp?rk3s=f64ab15b&amp;x-expires=1799286535&amp;x-signature=k%2B8g%2Bn4w1NWFCxEVY%2BWlDWrMopQ%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>掘金 12-31 文章讲作者开源的 DeepSeeker-Code（VSCode 扩展 + 终端 CLI 共用一个引擎）在换模型（智谱 glm-5.3 或企业网关 DeepSeek）后，计划模式只读调研阶段出现失控：同一道真实任务跑了 66、46、81 轮才出方案。加软提醒（三次全被忽略）、强提醒（一次当轮照做一次）与改提示词都无效，说明提醒对一个「不在想」的模型没有落点；最后靠四件事改结构：方案边调研边写进磁盘文件（计划模式下只有这一个文件能写，提交方案就是读这个文件）、拿不准就问用户、满 45 轮且最近 15 轮新目标占比低于 40% 连续两轮就暂停读取并让用户决定、把调研目标从「把一切查实」降到「出一份能拍板的方案」。同一任务同一模型降到 16、26、30 轮；glm-5.3-flash 一句软提醒就够。</p><p>随后发现模型仍不写方案文件，而是把整份方案塞进提交工具的 `plan` 参数：前两跑做的恰是工具定义让它做的事——`exit_plan_mode` 的 `plan` 是必填参数，说明写「完整的实现方案」，工具说明还写「计划模式下你只能读取与搜索」，这两句随每次请求发给模型；把 `plan` 改为可选并重写说明「方案在文件里」后解决。路径只第 1 轮给过、模型到第 16–30 轮才动笔时早忘了，于是自己编路径；在用到的那一刻与写错被拒的提示里再给一次路径后就对了。作者总结：模型听的是每次请求都带的定义，不是只说一次的提醒。</p><p>验收复盘：流程修好后跑了 6 次真实任务，过程指标全过，但没人打开过产物。把 13 跑（旧代码 7、新代码 6）的转录按文件操作重放，重建了全部最终产物；需求点覆盖 91%–98% 全合格，但只有 2/13 能直接合入项目。最差一跑商品/日报表格用了 ant-design-vue 2.2.8 根本没有的 `#bodyCell` 插槽，表体空白；三层文件级检查（需求点、语法、模板编译）全放过，因为工作区副本没装依赖跑不了项目自己的类型检查，且 13 跑里有 9 跑抄了代码库里一处坏先例；60 轮止损帽把唯一发现问题的验证阶段截断。新验收表在过程指标外加三项产物检查：需求点覆盖、项目自己的类型检查（「找不到名字」必须为零）、对照实际依赖版本读库源码做写法审计；还发现检查器内存耗尽崩溃被脚本记成「0 个错误」，修好后过滤旧检查器误报的规则又吞掉「调用了没导入的函数」真错，于是改成按「导入或声明过」判定并用已知有错样本验证过滤器。作者也列出未解决项：官方接口未做同任务对比、每模型每边只有 3 跑、13 跑里 4 跑只做机械检查、两个新机制未在真机触发。这些改动随扩展 1.0.93 与 CLI 1.0.91 发布，项目开源。边界：本次只读掘金全文，未克隆或运行。</p>
+    <h2>要点</h2><ul><li>症状：换 glm-5.3 或企业网关 DeepSeek 后，计划模式只读调研同一任务跑 66/46/81 轮才出方案；软/强提醒与改提示词基本无效。</li><li>结构修复：方案边调研边写盘、拿不准先问、45 轮且近 15 轮新目标占比 &lt;40% 连续两轮就停、目标降为「能拍板的方案」；同一任务降到 16/26/30 轮。</li><li>工具定义：`exit_plan_mode` 的 `plan` 从必填改可选并写明「方案在文件里」；路径在用到时与拒绝提示里再给一次。</li><li>产物验收：13 跑重建产物，需求点覆盖 91%–98% 但仅 2/13 可直接合入；最差一跑因 ant-design-vue 2.2.8 无 `#bodyCell` 插槽页面空白；13 跑里 9 跑抄了代码库坏先例。</li><li>检查器教训：OOM 崩溃被记成 0 错误，误报过滤又吞真错；新增需求点、项目类型检查、按实际依赖版本写法审计三项；本次未克隆或运行。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你日常用 DSH（DeepSeek Harness，DeepSeek 的智能体运行时）、Claude Code 与 Codex 改 wayfinder 和内容平台前端，「验收全绿但页面空白」的风险同样存在；这篇给出可直接抄的清单：让方案落盘并在用到时重给路径、给验收表加产物检查、把项目依赖装进工作区副本、按实际依赖版本审计写法、用已知有错样本验证检查器没有把崩溃或过滤误报当零错误。今天 1 小时读全文并检查你自己的计划模式与验收脚本，重点复现「过程指标全绿不等于产物能用」和「代码库坏先例会传染」；需要代码可直接克隆 DeepSeeker-Code。边界：作者自测样本小（每个模型每边 3 跑），官方接口未做同任务对比，两个新机制未在真机触发；本次只读掘金全文，未克隆或运行。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7724985308610248730" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7724985308610248730</a></p>
     <div class="who">雷达简报 2026-12-31 · 条目 2026-12-31-06</div>
   </div>
 </div>
