@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TinyASR：浏览器里离线跑的 75 语种轻量语音识别 · 雷达详情</title>
+<title>Trapman：给 AI 攻击智能体准备的无限蜜罐迷宫 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>TinyASR：浏览器里离线跑的 75 语种轻量语音识别</h1>
+      <h1>Trapman：给 AI 攻击智能体准备的无限蜜罐迷宫</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-31-03" data-date="2026-12-31" data-t="TinyASR：浏览器里离线跑的 75 语种轻量语音识别"
-        data-o="浏览器里离线跑 75 种语言的轻量语音识别" data-hd="1">☆</button>
+        data-id="2026-12-31-03" data-date="2026-12-31" data-t="Trapman：给 AI 攻击智能体准备的无限蜜罐迷宫"
+        data-o="给 AI 攻击智能体准备的无限蜜罐迷宫" data-hd="1">☆</button>
     </div>
-    <div class="lead">浏览器里离线跑 75 种语言的轻量语音识别</div>
+    <div class="lead">给 AI 攻击智能体准备的无限蜜罐迷宫</div>
     <div class="metaline">
       <span class="chip tool">小而美</span>
-      <span class="cost fast">15 分钟（打开 HF Space 用浏览器录音或上传示例试转写；本地集成 Rust/C API 另计）</span>
-      <span class="src">hf:spaces-trending</span>
+      <span class="cost fast">15 分钟（Node.js 20+ 本地 `npm start` 与 `npm run sim`；公网部署另需独立服务器与域名）</span>
+      <span class="src">hn:show</span>
     </div>
-    
-    <h2>摘要 · 译自原文</h2><p>TelegramMessenger 开源的 tinyasr 是一个轻量语音识别（ASR，把语音转成文字）库与 INT4（4 位整数精度，用更少位数存权重以压缩体积）量化的 Zipformer（一种语音识别模型架构）模型集：每个模型压缩后约 30–38 MiB（兆字节），覆盖 75 种语言与文字变体，运行时约占 100–120 MiB 内存；提供 Rust（一种系统编程语言）库、C API（C 语言接口）与 WebAssembly（WASM，在浏览器里运行的低级字节码）版本，手机、桌面与浏览器都能本地跑。Hugging Face（模型与演示托管平台）上的 Space（在线演示页）`mrfakename/tinyasr` 用同一套 WASM 构建，浏览器里直接录音或上传文件，音频不上传，模型下载一次后留在浏览器缓存。</p><p>功能上，它支持流式识别并实时更新当前句，对已完成录音再跑一遍更准的全上下文（full-context）第二遍；输出自带标点、大小写、词级时间戳，超过 300 字自动分段（700 KB 的 tinypar），内置 Silero VAD（语音活动检测）与回合结束检测；同库的 tinylid 支持 78 种口语语言识别（约 4 MiB）。模型卡称在 Galaxy Z Fold7 上约 39–48 倍实时、Apple M5 Pro 上约 120–155 倍实时、Chrome 的 WASM 上约 60–65 倍实时（完整上下文第二遍、beam=4（搜索时保留 4 条候选路径的解码设置））；基准中简体中文 FLEURS（公开语音测试集）词错误率 10.0%、繁体 9.0%，英语 FLEURS 词错误率 7.8%、字错误率 3.4%、Common Voice 17（公开语音测试集）词错误率 11.7%。模型训练数据主要是 YODAS v3（一个公开语音数据集，CC 许可的 YouTube 音频），VAD 使用 Silero VAD。</p><p>边界：本次读了 Hugging Face 模型卡、GitHub README 与 Space 说明（经 r.jina.ai 镜像），未在浏览器实际录音、上传音频或下载模型，也未在你自己的素材上复测准确率与速度。许可证有两处口径：模型卡与 GitHub 写 Apache-2.0，Space 说明写 GPL-3.0（一种要求衍生作品同样开源的许可证，其 wasm 目录来自作者库），商用前需核对具体文件与衍生代码；自动语言识别对相近或冷门语言可能认错，可手动选语言；基准与速度均为作者口径。</p>
-    <h2>要点</h2><ul><li>体量：约 30–38 MiB/模型，75 种语言与文字变体，运行时约 100–120 MiB 内存；INT4 Zipformer；Rust/C API/WASM。</li><li>功能：流式 + 全上下文二遍；标点、大小写、词级时间戳、超过 300 字自动分段；Silero VAD、回合结束检测；78 语种口语识别 tinylid。</li><li>速度与基准：标称约 39–48 倍（Z Fold7）、120–155 倍（M5 Pro）、60–65 倍（Chrome WASM）实时；简体中文 FLEURS 词错误率 10.0%，英语 7.8%。</li><li>入口：HF Space 浏览器试用；HF 模型卡 `TelegramMessenger/TinyASR`；源码 `dkaraush/tinyasr`。</li><li>边界：本次未实际测试；模型卡/GitHub 写 Apache-2.0、Space 写 GPL-3.0，商用前核对；自动语言识别可能认错。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你做视频、口播与画布工作流，字幕、转写、对白分离和本地离线语音输入都会用到 ASR；TinyASR 把完整识别包压到约 30–38 MiB、内存约 100–120 MiB，还能在浏览器本地跑、音频不出本机，适合评估「端侧字幕」「隐私敏感的客户素材转写」「离线会议/口播草稿」这几类场景。今天 15 分钟打开 HF Space 用你自己的中英文录音试一遍，重点看中文 FLEURS 10% 词错误率在你的口音、背景音乐和多人对话上是否够用，以及标点、时间戳和自动分段能否直接喂给你的剪辑时间线。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://huggingface.co/TelegramMessenger/TinyASR" target="_blank" rel="noopener noreferrer">https://huggingface.co/TelegramMessenger/TinyASR</a></p>
+    <img src="https://github.com/colombo-77/Trapman/raw/main/docs/banner.svg · https://github.com/colombo-77/Trapman/raw/main/docs/network-map.svg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>Trapman 是一个开源（Apache-2.0（一种宽松开源许可证））的确定性低交互蜜罐网络（honeynet，由假服务组成的陷阱网络）与焦油坑（tarpit，故意拖住攻击者、消耗其时间与模型 token（词元）的陷阱）：它扮演一家虚构货运公司，每个服务只泄露一点线索（地址、低权限访问令牌（token）、交接便条），每条线索又打开下一个服务，循环无尽；没有 shell（命令行执行环境）、没有真实系统、无外部依赖、无出站连接，只需 Node.js（一种 JavaScript 运行环境）20 或更新版本。它针对 ARTEX 这类 AI 攻击智能体（会自主扫描服务、跟随线索的自动攻击工具）；README 称作者只在自有服务器上放过 ARTEX 做测试，与 ARTEX 无关，也不推荐使用 ARTEX。运行 `npm start` 后迷宫在 `http://tarnwick.localhost:8088`、仪表盘在 `http://localhost:9091`（需要首启显示的访问令牌），另有 `npm run sim` 脚本访客、`npm test` 与 `docker compose up --build`（Docker 为容器运行环境）。</p><p>设置项包括 `TRAP_ADAPT=1` 按固定规则自适应（访客反复猜的名字过几分钟长出来、首次进入的主机偏向访客喜欢的题材、老访客看到新线索）、`TRAP_FIREWALL=1` 拦截明显攻击、`TRAP_CAPTURE=1` 全量抓包、`TRAP_COMPACT=1` 改成约 360 台机器的「真实规模公司」模式。README 列出的规模与能力：13 类服务（合作方 API、源码托管、构建服务器、对象存储、仪表盘、服务注册表、保险库、网络清单、员工目录、邮件存档、支付网关、远程访问、数据库控制台）；默认网络清单列出 48,384 台主机、24 个站点；仪表盘估算攻击者消耗的模型 token、区分 AI 智能体与线索脚本，并跟踪同一运营者；示例访客日志走到 1,329 台主机、深度 28 层。所有主机、人物、记录与令牌都从密钥 `data/secret` 计算出来而不落盘，同一请求永远得到同一答案；被抓住的令牌会标出它被发给了哪个会话，换地址使用会把两个地址关联起来。</p><p>边界：本次沿用今早已核验的 GitHub README 记录（本轮直连被非公网地址拦截），未克隆、未运行、未部署，也未实际验证拦截效果或仪表盘估算。部署到公网需要独立服务器、独立域名与 Cloudflare（域名解析与防护服务）DNS，仪表盘只应留在本地回环（loopback，仅本机可访问的地址）并通过 SSH（安全外壳远程登录协议）隧道访问；全量抓包含个人数据（IP（网络地址）等），日志留存需按当地法规处理；Trapman 是被动陷阱，不会主动扫描或反查访客，目标不是帮你测试自己的智能体，而是拖住外部攻击智能体。</p>
+    <h2>要点</h2><ul><li>定位：Apache-2.0，确定性低交互蜜罐网络 + 焦油坑；扮演虚构货运公司；无 shell、无出站连接、无依赖，Node.js 20+；针对 ARTEX 类 AI 攻击智能体。</li><li>快速跑：`npm start` → 迷宫 `http://tarnwick.localhost:8088`、仪表盘 `http://localhost:9091`；`npm run sim`、`npm test`、`docker compose up --build`。</li><li>规模与机制：13 类服务；默认清单 48,384 台主机/24 站点；线索永远指向下一台；仪表盘估算 token、区分 AI 智能体与脚本、跟踪同一运营者；示例日志 1,329 台/深度 28。</li><li>开关：`TRAP_ADAPT=1` 自适应、`TRAP_FIREWALL=1` 拦截、`TRAP_CAPTURE=1` 全量抓包、`TRAP_COMPACT=1` 约 360 台真实规模公司模式。</li><li>边界：本次未克隆/运行/部署；公网需独立服务器/域名/Cloudflare；仪表盘留本地；抓包含个人数据；不测试你自己的智能体。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你日常把智能体接进代码托管、工具与工作流，前两天的「全球金融系统遭遇 AI 攻击潮」与今天的 Gemini 代码被盗都说明攻击面在扩大；Trapman 给了一个 15 分钟能在本机跑起来的观察样本：你可以看一个 AI 攻击智能体如何被线索牵着走、如何被工具与权限诱导、哪些日志能区分智能体与普通扫描器，从而反过来检查你给智能体开的权限、凭据与出网范围该收到多紧。重点看它的仪表盘如何估算 token、`TRAP_CAPTURE=1` 抓到什么、`TRAP_FIREWALL=1` 拦截什么，以及它明确不做的边界（被动陷阱、不主动扫描、不测试你自己的智能体）。边界：沿用今早已核验的 README 记录（本轮直连被非公网地址拦截），未克隆、运行或部署；公网部署需独立服务器、独立域名与 Cloudflare DNS，全量抓包含个人数据。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://github.com/colombo-77/trapman" target="_blank" rel="noopener noreferrer">https://github.com/colombo-77/trapman</a></p>
     <div class="who">雷达简报 2026-12-31 · 条目 2026-12-31-03</div>
   </div>
 </div>
