@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>雷达简报 2026-12-30</title>
+<title>雷达简报 2026-12-31</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -192,19 +192,19 @@ details.rej[open] summary::before{content:"▾ "}
   <div class="drift">⚠️ 本地技能补丁漂移：implement、code-review（详情：radar\skill-drift.md）</div>
   <div class="head">
     <div class="kickerrow">
-      <span class="kicker">雷达简报 · 2026-12-30</span>
+      <span class="kicker">雷达简报 · 2026-12-31</span>
       <button class="themebtn" id="themebtn" type="button">◐ 自动</button>
     </div>
-    <h1>7 条 · 先扫，再展开</h1>
-    <div class="strap">候选 209 条 / 36 源（35 成功，其中 4 个 0 条 · 1 源失败）· 新增 188 条 · seen 21 条 · 正文 7 条 · 折叠 1 条 · 中概股 0（market:hxc 0 条，整节不出现）· 预判回看 0（没有预判账本）· 财富拾贝 0（源失败）· 砍掉 201 条。</div>
+    <h1>6 条 · 先扫，再展开</h1>
+    <div class="strap">候选 201 条 / 36 源（32 成功，其中 3 个 0 条 · 4 源失败）· 新增 180 条 · seen（往期已出现）21 条 · 正文 6 条 · 折叠 1 条 · 中概股 1 · 预判回看 0（没有预判账本）· 财富拾贝 0（源失败）· 砍掉 193 条。</div>
     <div class="segs">
-      <button class="seg" data-f="all" aria-pressed="true">全部 7</button>
+      <button class="seg" data-f="all" aria-pressed="true">全部 6</button>
       <button class="seg" data-f="fast" aria-pressed="false">15 分钟 5</button>
       <button class="seg" data-f="tool" aria-pressed="false">技能工具 0</button>
       <button class="seg" data-f="fav" aria-pressed="false">★ 收藏 <span id="favn">0</span></button>
     </div>
   </div>
-  <div class="count" id="cnt">显示 7 / 7 条</div>
+  <div class="count" id="cnt">显示 6 / 6 条</div>
   <details class="favbox" id="favbox" style="display:none">
     <summary>我的收藏 <span id="favcnt">0</span></summary>
     <div class="favlist" id="favlist"></div>
@@ -215,8 +215,34 @@ details.rej[open] summary::before{content:"▾ "}
       <summary class="hit">
         <span class="n">01</span>
         <span class="tt">
-          <span class="t1">Codex Cloud：在 iPhone 上直接做 App 并实时预览</span>
-          <span class="t1b">用 iPhone 的 Codex 做并预览 App</span>
+          <span class="t1">OpenDirector：开源 AI 视频工作台，智能体和你共用同一工程</span>
+          <span class="t1b">让 AI 智能体和你在同一画布剪视频</span>
+          <span class="t2">
+            <span class="chip cn">中文</span>
+            <span class="cost fast">15 分钟</span>
+            <span class="src">cn:juejin</span>
+          </span>
+        </span>
+        <span class="car">›</span>
+        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
+          data-id="2026-12-31-01" data-date="2026-12-31" data-t="OpenDirector：开源 AI 视频工作台，智能体和你共用同一工程"
+          data-o="让 AI 智能体和你在同一画布剪视频" data-hd="0">☆</button>
+      </summary>
+      <div class="det">
+        <span class="k">是什么</span>ThinkFlowLab 开源的 OpenDirector（GitHub 仓库 ThinkFlowLab/OpenDirector，Apache-2.0（一种宽松开源许可证），最新 v0.1.11 于 2026-12-27 发布；掘金 12-30 文章称约 1.3K Star（收藏数））是一个 AI 视频编辑器：从一段脚本或素材开始，让 AI 智能体（Agent，能自主拆步骤并调用工具的 AI 程序）分镜（storyboard，把剧本拆成可逐镜生成的镜头表）、生成镜头、替换角色；你随时切到画布接管改台词、挑版本、排时间线，最后导出 MP4（常见视频文件格式）。同一个可编辑工程里可以混用 HappyWan、Kling 4.5 Preview、Muse Video 2、Seedance 2.6、MAGI-2、MiniMax-H3 等视频模型，也可接自托管的 vLLM-Omni（一个多模态模型推理服务）和本地模型；工程、素材、编辑历史与模型密钥都留在本机，只把提示词和参考素材发给配置好的模型服务。另有 DOCX（Word 文档格式）剧本转可编辑分镜表、角色替换工坊、HappyWan Edit/FastH3 局部重拍/去字幕/延长、Motion Studio（动态图形编辑）、结构参考与分镜草图、角色音色记忆。
+        <span class="k">为什么值得你花时间</span>你的业务直接做视频生成、自动分镜、画布节点与引擎接入；OpenDirector 把「Agent 聊天生成 → 画布精修 → 时间线导出」放进同一个工程，而且明确提供三种接入口：命令行工具 `opendirector`、MCP（Model Context Protocol，模型上下文协议，一种让智能体调用外部工具与工程文件的接口）`opendirector mcp`，以及 DeepSeek Harness（DSH，DeepSeek 的智能体运行时）桌面端插件 `dsh-opendirector`——你可以在 DSH 里给剧本让它分镜、生成片段、排时间线，再从侧边栏打开同一工程精修、配乐、导出。它还支持 macOS（Apple Silicon）与 Windows（x64/ARM64）桌面端，或 Docker（容器运行环境）部署到 NAS（网络存储服务器）/Linux 服务器；今天 15 分钟下载桌面端打开《我们还能赢》示例工程即可对照它的工程结构、画布交互与模型抽象，不用先接模型。
+        <span class="k">上手成本</span>15 分钟（下载桌面端并打开示例工程；接模型生成需自备接口密钥与配置模型连接）
+        <span class="k">入口</span><a href="https://github.com/ThinkFlowLab/OpenDirector" target="_blank" rel="noopener noreferrer">https://github.com/ThinkFlowLab/OpenDirector</a>
+        
+      </div>
+    </details>
+
+    <details class="row" data-fast="1" data-tool="0">
+      <summary class="hit">
+        <span class="n">02</span>
+        <span class="tt">
+          <span class="t1">Qwen-Audio-4：阿里新一代语音合成、识别与实时对话模型</span>
+          <span class="t1b">阿里新一代语音合成、识别与实时对话模型</span>
           <span class="t2">
             <span class="chip cn">中文</span>
             <span class="cost fast">15 分钟</span>
@@ -225,41 +251,15 @@ details.rej[open] summary::before{content:"▾ "}
         </span>
         <span class="car">›</span>
         <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-30-01" data-date="2026-12-30" data-t="Codex Cloud：在 iPhone 上直接做 App 并实时预览"
-          data-o="用 iPhone 的 Codex 做并预览 App" data-hd="1">☆</button>
+          data-id="2026-12-31-02" data-date="2026-12-31" data-t="Qwen-Audio-4：阿里新一代语音合成、识别与实时对话模型"
+          data-o="阿里新一代语音合成、识别与实时对话模型" data-hd="1">☆</button>
       </summary>
       <div class="det">
-        <span class="k">是什么</span>量子位 12-29 报道，OpenAI 给 Codex 增加了「在 iPhone 上直接开发、实时预览和修改 iPhone 应用」的功能：打开手机版 ChatGPT，在最右栏进入 Codex 并选择 Cloud，用自然语言描述想要的 App，云端会搭建并在聊天窗口旁给出可实时交互的预览，不用在本机安装苹果开发工具 Xcode；账号有默认云端环境时连代码仓库都不用选，桌面端与网页端新建任务时选 Work in &gt; Cloud 同理。报道同时列出限制：功能面向拥有 Codex Cloud 访问权限的 ChatGPT Plus、Pro 和 Business 用户，支持 iPhone 与 iPad 应用预览，安卓和 Apple Watch 暂不支持；原生应用的编译、代码签名和真机安装仍离不开装有 Xcode 的 Mac；自定义云环境第一次要在桌面端或网页端创建并发布；云端虚拟机状态默认最长保留 7 天。
-        <span class="k">为什么值得你花时间</span>你平时用 DSH（DeepSeek Harness，DeepSeek 的智能体运行时）、Claude Code 与 Codex 改 wayfinder 和内容平台前端，「有个小工具想法，先掏出手机做个可交互原型」能直接省掉开电脑配环境的半小时；今天如果你已有 Plus/Pro/Business 账号，花 15 分钟在手机端试一个只读小页面或内部工具原型，确认实时预览、侧边栏会话与默认云环境的体验；重点核对它不能替你完成真机安装与签名，也别把云端临时环境当成长期部署。边界：本次只读量子位 12-29 全文，未打开 OpenAI 官方文档或实际使用 Codex Cloud。
-        <span class="k">上手成本</span>15 分钟（已有 Plus/Pro/Business 账号且在 Codex Cloud 覆盖范围时在手机端试用；真机安装仍需 Mac + Xcode）
-        <span class="k">入口</span><a href="https://help.openai.com/en/articles/20001545-using-codex-cloud" target="_blank" rel="noopener noreferrer">https://help.openai.com/en/articles/20001545-using-codex-cloud</a>
-        <a class="more" href="detail/2026-12-30-01.html">读详情（翻译 + 要点）→</a>
-      </div>
-    </details>
-
-    <details class="row" data-fast="0" data-tool="0">
-      <summary class="hit">
-        <span class="n">02</span>
-        <span class="tt">
-          <span class="t1">HOpt：找出智能体框架悄悄破坏提示缓存的 11 个问题</span>
-          <span class="t1b">找出智能体框架里悄悄破坏提示缓存的问题</span>
-          <span class="t2">
-            <span class="chip cn">中文</span>
-            <span class="cost slow">1 小时</span>
-            <span class="src">cn:juejin</span>
-          </span>
-        </span>
-        <span class="car">›</span>
-        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-30-02" data-date="2026-12-30" data-t="HOpt：找出智能体框架悄悄破坏提示缓存的 11 个问题"
-          data-o="找出智能体框架里悄悄破坏提示缓存的问题" data-hd="1">☆</button>
-      </summary>
-      <div class="det">
-        <span class="k">是什么</span>UT-InfraAI 开源的 HOpt（Apache-2.0）是一个多智能体系统与命令行工具，专门找智能体框架（agent harness，包在模型外拼提示词、管工具和对话历史的那层程序）里让提示缓存（prompt cache，让推理引擎复用相同前缀已算好的 KV 状态、即键值状态，省掉重复计算）失效的写法：例如滑动历史窗口、清掉空文本块时顺手删掉缓存标记、末尾是图片或 PDF 时跳过标记、单轮追加内容块超出回看窗口。它在 Nanobot、OpenCode、Qwen Code 和 pi 四个框架中找到 11 个问题（5 个缺陷、6 个错失的优化），按各自触发负载回放真实接口估算，修复后 API（程序调用接口）成本降低 5.8% 到 80.3%；典型如 Nanobot 在只有工具调用、没有文本的轮次里丢掉历史缓存标记，修复后测试负载成本降 80.3%，Qwen Code 在 ACP（一种让编辑器等客户端与编码智能体通信的协议）、serve 或 SDK 模式下用户消息以图片或 PDF 结尾时跳过缓存标记，修复后降 25.9%。仓库提供 `hopt scan` 单轮扫描与 `hopt watch` 多轮跟踪，交互演示用模拟调查展示 Researcher（研究员智能体）、Selector（选择器）、Executor（执行者）以及宿主检查、独立 Reviewer（审查者）与盲测复测三道关卡；实时扫描需要 macOS 或 Linux、Git、Go 1.26.5+、Python 3.12+、Docker（容器运行环境）、`gh` 与 Claude Code 登录，付费回放默认关闭。
-        <span class="k">为什么值得你花时间</span>你的内容平台和 wayfinder 天天用智能体框架，提示缓存的账很直接：同一段系统提示、工具定义和对话历史反复重发，前缀一旦被框架的滑动窗口或清理逻辑打断，就会按未缓存的高价重算；HOpt 给了一套可复用的排查方法（三个研究员并行找假设、执行者在容器里复现、宿主和独立智能体验证补丁不改变行为）和一个开源仓库，今天花 1 小时先看交互演示与 README，再把仓库里的离线 quickstart 提示词交给你的编码智能体跑一遍（只需 Git 与 Python 3.12+，不连真实接口），对照你正在用的框架看请求前缀在哪些函数里被改写；确认值得再在受信任仓库或隔离环境里跑 `hopt scan`。边界：文章的 11 项数字是团队在各自触发负载上的估算、不是所有会话的平均，节省幅度取决于实际前缀复用；完整扫描要给智能体主机文件与 Docker 权限并计入用量，付费回放虽默认关闭但开会花钱；本次读了掘金 12-30 译文全文与 GitHub README（经 r.jina.ai 镜像），未克隆、未运行扫描、未调用任何接口。
-        <span class="k">上手成本</span>1 小时（先看交互演示与 README、跑离线 quickstart；完整扫描需 macOS/Linux、Go 1.26.5+、Python 3.12+、Docker、`gh` 与 Claude Code 登录，付费回放默认关闭）
-        <span class="k">入口</span><a href="https://github.com/UT-InfraAI/hopt" target="_blank" rel="noopener noreferrer">https://github.com/UT-InfraAI/hopt</a>
-        <a class="more" href="detail/2026-12-30-02.html">读详情（翻译 + 要点）→</a>
+        <span class="k">是什么</span>阿里 12-30 发布 Qwen-Audio-4 系列，含 Live（实时全双工语音交互，能边说边听、结合上下文与停顿决定何时接话）、TTS（Text-to-Speech，语音合成）与 ASR（Automatic Speech Recognition，语音识别）三款专项模型；三款均通过千问 AI 平台 API（程序调用接口）提供，文中称定价低于业界前沿模型，Live 每分钟低至 0.18 元，也可通过 CosyVoice（阿里语音体验入口）直接体验。TTS 支持 138 种语言、24 种方言与 7 种中英文口音，提供韵律美化与相似度增强两种复刻模式，可独立控制音色与说话风格、生成时长、情绪与重音；文中给出的影视级多角色语音评测 DRAMA-Eval 里，中文 CER（字错误率）2.16%、英文 WER（词错误率）3.69%，称均为参评模型最低。ASR 支持 153 种语言，16 个重点语种平均错误率较上代下降 42.2%，支持多人会谈分角色实时转写，并引入视觉上下文（结合共享屏幕的 PPT、文档识别专业术语），可将口语整理成书面语；文中称已在千问办公、钉钉规模上线。Live 在 FDB 全双工评测三大真实场景六项指标中拿下五项第一，称超过 GPT-Live-1.2 与 SeedDuplex；前后台协同可在实时交流中执行复杂任务，支持语音随时补充、修改或取消，主打语音编程（Voice Coding）。后训练部分在平头哥真武 810 芯片上完成，单卡每小时可处理 465 万 token（词元，模型读写文本的基本单位）与 60 小时语音。
+        <span class="k">为什么值得你花时间</span>你的内容平台做视频、配音、口播、字幕与自动分镜，语音这条链路的选型可以直接拿这三款来比：TTS 的 138 语种、情绪/重音/时长控制与声音复刻覆盖影视配音与短视频；ASR 的 153 语种、实时分角色转写与视觉上下文对会议、剪辑转写、对白分离有用；Live 的全双工与前后台协同则关系到你在画布里做实时语音交互或语音驱动工作流的选型。今天 15 分钟先用千问平台或 CosyVoice 拿一段中英混排、带数字与专有名词的稿子试听，再用一段多人对话试转写，重点看中文 CER/WER、角色分离与延迟是否满足你的管线，再决定是否替换现有接口。
+        <span class="k">上手成本</span>15 分钟（已有千问平台账号并配好密钥时调用接口或 CosyVoice 试听；新账号需先申请密钥）
+        <span class="k">入口</span><a href="https://www.qbitai.com/2026/12/520085.html" target="_blank" rel="noopener noreferrer">https://www.qbitai.com/2026/12/520085.html</a>
+        <a class="more" href="detail/2026-12-31-02.html">读详情（翻译 + 要点）→</a>
       </div>
     </details>
 
@@ -267,86 +267,8 @@ details.rej[open] summary::before{content:"▾ "}
       <summary class="hit">
         <span class="n">03</span>
         <span class="tt">
-          <span class="t1">Stem Fission：把一首歌拆成人声、鼓、贝斯和其他乐器</span>
-          <span class="t1b">把一首歌拆成人声、鼓、贝斯和其他乐器</span>
-          <span class="t2">
-            <span class="chip tool">小而美</span>
-            <span class="cost fast">1 小时</span>
-            <span class="src">hn:show</span>
-          </span>
-        </span>
-        <span class="car">›</span>
-        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-30-03" data-date="2026-12-30" data-t="Stem Fission：把一首歌拆成人声、鼓、贝斯和其他乐器"
-          data-o="把一首歌拆成人声、鼓、贝斯和其他乐器" data-hd="1">☆</button>
-      </summary>
-      <div class="det">
-        <span class="k">是什么</span>Meta FAIR 在 GitHub 开源的 Stem Fission（facebookresearch/stem-fission，代码与权重均为 MIT（一种宽松开源许可证））是音乐源分离模型：输入一首歌，输出人声（vocals）、鼓（drums）、贝斯（bass）和其他乐器（other）四条立体声分轨；v1-Large 为 1034M 参数、权重约 4.1GB，bf16（16 位浮点精度）推理约需 7GB 显存（显卡内存）；v1-Small 为 444M 参数、1.8GB 存储、约 4GB 显存，官方称比 Large 快约 40 倍；另有 dereverb-v1-Large（909M 参数）把孤立人声拆成 vocals 与 reverb。安装用 `uv tool install --python 3.12 git+https://github.com/facebookresearch/stem-fission`，运行 `stem-fission song.wav` 即写出四轨 WAV（一种无损音频文件格式）；模型按 8 秒重叠分块，quality 可选 medium/high/highest，Large 每轨一个网络、只分离某一轨时约省到三分之一时间，Small 四轨联合分离。README 称人类听者对输出质量的平均评分可与真实分轨持平。
-        <span class="k">为什么值得你花时间</span>你的内容平台只要碰音乐、音频或视频二创，分轨就是伴奏提取、混音、翻唱/Remix（混音再创作）与自动字幕对齐的底层能力；Stem Fission 是 MIT 可商用、4GB 显存就能跑 Small 的新选择，今天花 1 小时装好命令行、拿一首自己的歌跑 Small，重点听人声残留、`other` 残差与 8 秒分块边界有没有咔哒声，再决定是否接入生产管线或用 Large 离线跑。边界：需要 Python（一种编程语言）3.11+，官方推荐 GPU；参考实现未针对速度优化；本次只读仓库 README（经 r.jina.ai 镜像），未安装、未下载权重或跑模型，听感与显存需在你自己的机器上复核。
-        <span class="k">上手成本</span>1 小时（Python 3.11+ 与至少 4GB 显存 GPU；安装约 15 分钟，跑完一首歌视长度）
-        <span class="k">入口</span><a href="https://github.com/facebookresearch/stem-fission" target="_blank" rel="noopener noreferrer">https://github.com/facebookresearch/stem-fission</a>
-        <a class="more" href="detail/2026-12-30-03.html">读详情（翻译 + 要点）→</a>
-      </div>
-    </details>
-
-    <details class="row" data-fast="0" data-tool="0">
-      <summary class="hit">
-        <span class="n">04</span>
-        <span class="tt">
-          <span class="t1">MAGI-2：482B 音视频生成模型开源权重与代码</span>
-          <span class="t1b">开源 482B 音视频生成模型的全套权重和代码</span>
-          <span class="t2">
-            <span class="chip cn">中文</span>
-            <span class="cost slow">半天</span>
-            <span class="src">cn:qbitai</span>
-          </span>
-        </span>
-        <span class="car">›</span>
-        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-30-04" data-date="2026-12-30" data-t="MAGI-2：482B 音视频生成模型开源权重与代码"
-          data-o="开源 482B 音视频生成模型的全套权重和代码" data-hd="1">☆</button>
-      </summary>
-      <div class="det">
-        <span class="k">是什么</span>Sand.ai 在 12-29 开源 MAGI-2 基础模型权重与推理代码（GitHub SandAI-org/MAGI-2，Hugging Face 的 sand-ai/MAGI-2）。模型为 482B 参数的混合专家架构（MoE，每个词元（token，模型读写文本的基本单位）只激活部分参数，这里约 27B），40 层、隐藏维度 6144，支持文生视频（T2V）、首帧图生视频（I2V）以及图片/视频/音频参考生成（R2V）；直接输出 540p 或 720p、25 或 12.5fps 的视频与 44.1kHz 立体声音频，16 步去噪且不用 CFG（分类器自由引导，一种用提示词强弱控制生成方向的技巧）。仓库写需要 8 张每张约 240GB 显存的 GPU，主模型权重约 965GB，还要加载 Qwen3.5-27B 文本编码器、Wan2.2 VAE（变分自编码器，负责画面编解码）、εar-VAE 音频 VAE 与 Turbo-VAED 视频解码器；提供 Docker（容器打包工具）镜像 `sandai/magi-2`，vLLM-Omni 与 SGLang 已适配，vLLM-Omni 支持 FP8/NVFP4（8/4 位浮点精度）量化与分层卸载，面向 80GB+ 显卡。许可证为 MAGI Model Community License：非商业免费，任何商业使用（含内部评估或对外托管）需另行书面授权，也不得用模型或输出训练、微调、蒸馏其他模型。
-        <span class="k">为什么值得你花时间</span>你的业务直接做视频生成与内容平台，MAGI-2 的 API 与账单已在 11-27、12-01 评过；今天新增的是可下载的权重与推理代码，意味着可以自己做量化、蒸馏、推理加速与私有数据评测，不再只依赖托管接口。但 965GB 权重与 8 张约 240GB 显存 GPU 的门槛说明它不是 15 分钟本地玩具；今天花半天读仓库、许可证与依赖，评估是否值得排 GPU 集群做概念验证，重点看商业授权限制、540p/720p 的显存与耗时，以及 vLLM-Omni 对 80GB 卡的量化支持。边界：本次读了量子位 12-29 原文；仓库 README 细节沿用今早已核验记录（本次镜像重试失败），未下载权重、未运行；文章写「8 张 288GB 显存、单卡峰值 210GB」，仓库写「8 张约 240GB、峰值约 195GB/233GB」，以仓库为准。
-        <span class="k">上手成本</span>半天（读仓库、许可证与依赖；实际推理需 8 张约 240GB 显存 GPU 与约 965GB 权重下载）
-        <span class="k">入口</span><a href="https://github.com/SandAI-org/MAGI-2" target="_blank" rel="noopener noreferrer">https://github.com/SandAI-org/MAGI-2</a>
-        <a class="more" href="detail/2026-12-30-04.html">读详情（翻译 + 要点）→</a>
-      </div>
-    </details>
-
-    <details class="row" data-fast="1" data-tool="0">
-      <summary class="hit">
-        <span class="n">05</span>
-        <span class="tt">
-          <span class="t1">Kanti TTS：254KB 的纯 CPU 英语语音合成模型</span>
-          <span class="t1b">254KB 的离线英语语音合成模型</span>
-          <span class="t2">
-            <span class="chip tool">小而美</span>
-            <span class="cost fast">15 分钟</span>
-            <span class="src">hn:show</span>
-          </span>
-        </span>
-        <span class="car">›</span>
-        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-30-05" data-date="2026-12-30" data-t="Kanti TTS：254KB 的纯 CPU 英语语音合成模型"
-          data-o="254KB 的离线英语语音合成模型" data-hd="1">☆</button>
-      </summary>
-      <div class="det">
-        <span class="k">是什么</span>Show HN 12-29（211 分）的 Kanti Tiny 是一个开源英语神经文本转语音（TTS，把文字读成声音）模型：语音、引擎、词典和规则合计 254KB（259,878 字节，其中语音权重 189,893 字节），纯 C99（C 语言标准）实现，输出 24kHz 单声道；代码与权重采用 Apache-2.0（一种宽松开源许可证），可商用。同一套 C99 引擎经 WebAssembly（在浏览器里运行的低级字节码）跑在官网，输入最多 160 字符即可试听；ESP32-C3（一种微控制器芯片）真机实测生成「Hello, I am Kanti.」约 9.96 秒，官方称每生成 1 秒语音约需 6 秒计算；Kanti Tiny 约需 0.5MB RAM（内存），ESP32-C3 构建约 287KB。官网还列出 Kanti Small（5.4MB 语音数据）的试听，权重称未来几天开放；本地可用 `pip install kanti-tts`、`npm install kanti-tts` 或克隆仓库后 `make kanti`、`./kanti &quot;Your coffee is ready.&quot; kanti.wav`。
-        <span class="k">为什么值得你花时间</span>你做内容平台不一定要把语音塞进单片机，但 Kanti Tiny 展示了「254KB 离线英语 TTS」的体积极限，可给离线设备、字幕配音、边缘交互或智能体本地语音输出提供参考；今天 15 分钟打开官网输入自己的句子试听，重点听英文数字、单位、专有名词读法是否准确，以及 24kHz 音质能否接受；再决定要不要在本地服务或 ESP32 上集成。边界：官方明确尚未做盲听评分，目前只有英语、不支持中文，别把它当生产配音方案；本次读了官网原文，未下载固件、未上板或本地运行。
-        <span class="k">上手成本</span>15 分钟（浏览器试听；本地 Python/命令行安装或板子烧录另计）
-        <span class="k">入口</span><a href="https://kantiai.com/" target="_blank" rel="noopener noreferrer">https://kantiai.com/</a>
-        <a class="more" href="detail/2026-12-30-05.html">读详情（翻译 + 要点）→</a>
-      </div>
-    </details>
-
-    <details class="row" data-fast="1" data-tool="0">
-      <summary class="hit">
-        <span class="n">06</span>
-        <span class="tt">
-          <span class="t1">PortraitOrbit：浏览器里给 3D 人像做表情和表演</span>
-          <span class="t1b">浏览器里给 3D 人像做表情和表演</span>
+          <span class="t1">TinyASR：浏览器里离线跑的 75 语种轻量语音识别</span>
+          <span class="t1b">浏览器里离线跑 75 种语言的轻量语音识别</span>
           <span class="t2">
             <span class="chip tool">小而美</span>
             <span class="cost fast">15 分钟</span>
@@ -355,52 +277,104 @@ details.rej[open] summary::before{content:"▾ "}
         </span>
         <span class="car">›</span>
         <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-30-06" data-date="2026-12-30" data-t="PortraitOrbit：浏览器里给 3D 人像做表情和表演"
-          data-o="浏览器里给 3D 人像做表情和表演" data-hd="1">☆</button>
+          data-id="2026-12-31-03" data-date="2026-12-31" data-t="TinyASR：浏览器里离线跑的 75 语种轻量语音识别"
+          data-o="浏览器里离线跑 75 种语言的轻量语音识别" data-hd="1">☆</button>
       </summary>
       <div class="det">
-        <span class="k">是什么</span>Hugging Face Space `rafaelcaricio/portrait-acting-studio`（12-22 创建，79 赞，Apache-2.0，静态网页，占用约 234MB 资源）是一个浏览器里的 3D 人像表演工作室：用 Hybrid Track 4（v6b）驱动带变形面部网格、照片级皮肤纹理和体积头发的 3D 人像，渲染走 WebGL 2（浏览器里的三维图形接口）。README 说明它默认从「Closed smile &amp; glances」开始，按空格暂停/继续，拖动可环绕、滚轮缩放，从下往上看并拖动可查看眨眼时的眼睑和睫毛；可选「Smile &amp; look around」或「Listening &amp; nodding」等表情，也可选表情缩略图、调面部与视线控制；打开 Eye contact 会让视线在头部移动时锁定镜头，关闭则恢复录制视线；还可以录制并导出一次表演。
-        <span class="k">为什么值得你花时间</span>你的平台做图像、视频与画布，如果以后要接数字人、口播或角色表演，这个 Space 是一个 15 分钟能看完的纯浏览器参考实现：它把表情预设、眼神锁定、环绕观察与录制导出做成可交互界面，Space 文件也公开了参考图、皮肤贴图、表情缩略图与头发/面部轨道数据，可对照它的表情参数怎么组织、能否变成你画布里的节点或视频生成前端。边界：这是社区演示，不是生产 API，README 没有说明独立模型权重或商用支持；本次直连与镜像被 CAPTCHA 拦，以下据今早已核验的 README 与 Space 元数据整理，未在浏览器实际打开、录制或导出，Apache-2.0 是否覆盖全部素材需自行核对。
-        <span class="k">上手成本</span>15 分钟（浏览器打开 Space 试用；需要支持 WebGL 2 的浏览器）
-        <span class="k">入口</span><a href="https://huggingface.co/spaces/rafaelcaricio/portrait-acting-studio" target="_blank" rel="noopener noreferrer">https://huggingface.co/spaces/rafaelcaricio/portrait-acting-studio</a>
-        <a class="more" href="detail/2026-12-30-06.html">读详情（翻译 + 要点）→</a>
+        <span class="k">是什么</span>TelegramMessenger 开源的 tinyasr 是一个轻量语音识别（ASR，把语音转成文字）库与 INT4（4 位整数精度，用更少位数存权重以压缩体积）量化的 Zipformer（一种语音识别模型架构）模型集：每个模型压缩后约 30–38 MiB（兆字节），覆盖 75 种语言与文字变体，运行时约占 100–120 MiB 内存；提供 Rust（一种系统编程语言）库、C API（C 语言接口）与 WebAssembly（WASM，在浏览器里运行的低级字节码）版本，手机、桌面与浏览器都能本地跑。功能包括流式识别实时更新当前句、对已完成录音再跑一遍更准的全上下文（full-context）第二遍、自动标点与大小写、词级时间戳、超过 300 字自动分段（700 KB 的 tinypar）、内置 Silero VAD（语音活动检测）与回合结束检测；同库的 tinylid 支持 78 种口语语言识别（约 4 MiB）。模型卡称在 Galaxy Z Fold7 上约 39–48 倍实时、Apple M5 Pro 上约 120–155 倍实时、Chrome 的 WASM 上约 60–65 倍实时（完整上下文第二遍、beam=4（搜索时保留 4 条候选路径的解码设置））；基准中简体中文 FLEURS（公开语音测试集）词错误率 10.0%、繁体 9.0%，英语 FLEURS 词错误率 7.8%、字错误率 3.4%。Hugging Face 上的 Space（在线演示页）`mrfakename/tinyasr` 用同一套 WASM 构建，浏览器里直接录音或上传文件，音频不上传。
+        <span class="k">为什么值得你花时间</span>你做视频、口播与画布工作流，字幕、转写、对白分离和本地离线语音输入都会用到 ASR；TinyASR 把完整识别包压到约 30–38 MiB、内存约 100–120 MiB，还能在浏览器本地跑、音频不出本机，适合评估「端侧字幕」「隐私敏感的客户素材转写」「离线会议/口播草稿」这几类场景。今天 15 分钟打开 HF Space 用你自己的中英文录音试一遍，重点看中文 FLEURS 10% 词错误率在你的口音、背景音乐和多人对话上是否够用，以及标点、时间戳和自动分段能否直接喂给你的剪辑时间线。
+        <span class="k">上手成本</span>15 分钟（打开 HF Space 用浏览器录音或上传示例试转写；本地集成 Rust/C API 另计）
+        <span class="k">入口</span><a href="https://huggingface.co/spaces/mrfakename/tinyasr" target="_blank" rel="noopener noreferrer">https://huggingface.co/spaces/mrfakename/tinyasr</a>
+        <a class="more" href="detail/2026-12-31-03.html">读详情（翻译 + 要点）→</a>
       </div>
     </details>
 
     <details class="row" data-fast="1" data-tool="0">
       <summary class="hit">
-        <span class="n">07</span>
+        <span class="n">04</span>
         <span class="tt">
-          <span class="t1">aiewf-eval：用 30 轮语音对话评测实时语音智能体</span>
-          <span class="t1b">用 30 轮语音对话测智能体首答延迟</span>
+          <span class="t1">Vite 开发服务器远程代码执行漏洞：今天查依赖并按分支升级</span>
+          <span class="t1b">升级 Vite，堵住开发服务器远程代码执行漏洞</span>
           <span class="t2">
-            <span class="chip people">跟人</span>
+            <span class="chip cn">中文</span>
             <span class="cost fast">15 分钟</span>
-            <span class="src">people:latent-space</span>
+            <span class="src">cn:juejin</span>
           </span>
         </span>
         <span class="car">›</span>
         <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-          data-id="2026-12-30-07" data-date="2026-12-30" data-t="aiewf-eval：用 30 轮语音对话评测实时语音智能体"
-          data-o="用 30 轮语音对话测智能体首答延迟" data-hd="1">☆</button>
+          data-id="2026-12-31-04" data-date="2026-12-31" data-t="Vite 开发服务器远程代码执行漏洞：今天查依赖并按分支升级"
+          data-o="升级 Vite，堵住开发服务器远程代码执行漏洞" data-hd="1">☆</button>
       </summary>
       <div class="det">
-        <span class="k">是什么</span>Latent Space 12-29 播客（76 分钟）采访 Daily 联合创始人、Deepgram 开源负责人 Kwindla Hultman Kramer，主题是「计算的未来是对话」：他围绕 AI Engineer World's Fair 的会议礼宾场景做语音基准，用户问「下一场该去哪个演讲」，系统要找到正确场次并给出房间号；目标是把首个答案词元的 95 分位（p95，95% 请求不超过该值）延迟控制在 1.5 秒内，但有些准确率很高的模型仍达不到，用户还要等第一段音频出来才听到回答。配套开源仓库 `kwindla/aiewf-eval`（MIT）是多轮对话评测框架，支持文本、实时音频与语音到语音模型；公开基准有 `aiwf_medium_context`（约 12K 词元知识库、30 轮脚本对话，含工具调用与音频）和更早的 `aiwf_long_context`（约 40K 词元），测量 TTFAT（首个用户可见答案词元或工具调用输出的时间）、语音 V2V（语音到语音延迟）、静音填充与回合切换，并按工具使用、指令遵循、知识库对齐、回合切换四个维度评分；README 给出 `uv sync`、`uv run multi-turn-eval run ...` 等复现命令与公开榜单，例如 gpt-5.6-terra（medium）通过率 99.9%、TTFAT P95 1569ms，gemini-3.7-flash（low）99.9%、1656ms，claude-sonnet-5-5（low）99.9%、2140ms，本地 qwen3.8-27b（NVFP4）95.1%、318ms。
-        <span class="k">为什么值得你花时间</span>如果你的内容平台或画布要加语音交互，选型不能只看模型准确率：这条播客强调 p95 首答延迟、首段音频前的等待和打断处理，仓库则给了可复现的 30 轮语音/文本评测方法；今天 15 分钟先看播客要点与 README 榜单，再决定是否用 `uv sync` 跑一两个模型（需要 Python 3.12+ 与各模型 API 密钥），把「听起来快」变成可比较的延迟与回合指标。边界：播客是访谈、榜单是仓库维护者口径；TTFAT 是服务端记录的服务时间，不是端到端语音延迟；本次读了播客页面与仓库 README（经 r.jina.ai 镜像），未运行基准、未配置任何接口密钥。
-        <span class="k">上手成本</span>15 分钟（读播客要点与榜单；实际跑评测需 Python 3.12+、uv 与对应模型接口密钥）
-        <span class="k">入口</span><a href="https://github.com/kwindla/aiewf-eval" target="_blank" rel="noopener noreferrer">https://github.com/kwindla/aiewf-eval</a>
-        <a class="more" href="detail/2026-12-30-07.html">读详情（翻译 + 要点）→</a>
+        <span class="k">是什么</span>掘金 12-30 文章汇总 6 个前端开发工具链漏洞，最严重的是 Vite（一个前端开发与打包工具）开发服务器（用 npm（Node.js 包管理器）的 `npm run dev` 启动的本地服务）的远程代码执行（RCE，攻击者可在你机器上运行任意代码）：Vite 解析器里的 `__vite-browser-external` 虚拟模块把来自 URL 的模块 ID 未转义地嵌入代码，攻击者可构造请求读取白名单外的本地文件，或借后台线程（Worker）与 `import.meta.glob` 的 eval（动态执行代码）机制在服务端执行代码。官方漏洞公告（编号 GHSA-p4f5-76q4-ffq7 / CVE-2026-140097）给出 CVSS（漏洞严重度评分）9.1，GitHub Advisory 已列入 CISA KEV（美国网络安全与基础设施安全局已知被利用漏洞目录），EPSS（漏洞被利用概率评分）59.478%、99 百分位；受影响版本按分支为 4.0.0–6.4.5、7.0.0–7.3.7、8.0.0–8.1.6、8.2.0–8.2.4、8.3.0–8.3.6，修复版本为 6.4.6、7.3.8、8.1.7、8.2.5、8.3.7，vite-plus 为 1.5.1。掘金文章称「只要跑 `npm run dev` 并访问恶意网页就可能中招」，但官方公告明确限定攻击条件是显式用 `--host` 或 `server.host` 把开发服务器暴露到网络；未暴露到网络的默认本地开发不在影响条件内，这一点以官方公告为准。文章还列出 Rollup 任意文件写入（&lt;4.59.0）、picomatch ReDoS（正则表达式拒绝服务，&lt;2.3.2）、PostCSS 任意文件读取（&lt;8.5.31）、parse5 拒绝服务（DoS，&lt;8.1.1）、semver ReDoS（&lt;6.3.2）等开发/构建阶段问题（未逐个核对 GHSA）。
+        <span class="k">为什么值得你花时间</span>你现在做内容平台前端、画布页面和各种原型，本地开发多半就跑着 Vite 开发服务器；这个洞已经不是「理论风险」——已进入美国 CISA 已知被利用目录、利用概率评分 99 百分位，而且修复只是按分支升级一个包。今天 15 分钟先在你的项目里查 `package.json`（项目依赖清单）与 lock 文件（依赖锁定文件）里的 vite 版本，顺手用 `npm audit`（Node.js 包管理器的依赖安全检查）看其余 5 个依赖，再按分支升到 6.4.6/7.3.8/8.1.7/8.2.5/8.3.7 之一；同时检查有没有给 `npm run dev` 配 `--host` 或 `server.host`，如果有，升级前先别在不可信网络里开着。
+        <span class="k">上手成本</span>15 分钟（查 `package.json` 与 lock 文件、按分支升级 Vite 及相关依赖；先看 `npm audit` 与官方公告）
+        <span class="k">入口</span><a href="https://github.com/advisories/GHSA-p4f5-76q4-ffq7" target="_blank" rel="noopener noreferrer">https://github.com/advisories/GHSA-p4f5-76q4-ffq7</a>
+        <a class="more" href="detail/2026-12-31-04.html">读详情（翻译 + 要点）→</a>
+      </div>
+    </details>
+
+    <details class="row" data-fast="0" data-tool="0">
+      <summary class="hit">
+        <span class="n">05</span>
+        <span class="tt">
+          <span class="t1">Copilot Fusion：让 Copilot 按轮次自动挑模型、控成本</span>
+          <span class="t1b">让 Copilot 按任务轮次自动挑模型省钱</span>
+          <span class="t2">
+            <span class="chip cn">中文</span>
+            <span class="cost slow">1 小时</span>
+            <span class="src">cn:infoq</span>
+          </span>
+        </span>
+        <span class="car">›</span>
+        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
+          data-id="2026-12-31-05" data-date="2026-12-31" data-t="Copilot Fusion：让 Copilot 按轮次自动挑模型、控成本"
+          data-o="让 Copilot 按任务轮次自动挑模型省钱" data-hd="1">☆</button>
+      </summary>
+      <div class="det">
+        <span class="k">是什么</span>GitHub Copilot Fusion 是 GitHub 的多模型编排功能（按每一轮任务自动选择工作流、模型与推理强度），已在所有 Copilot 套餐可用：更新客户端后在模型选择器选 Copilot Fusion，再选 Standard、High 或 Max 三档推理强度。GitHub 博客称它在 Artificial Analysis（独立模型评测机构）编程智能体指数 v2.1 排第一（60 分），每任务 4.13 美元、7.7M token（词元，模型读写文本的基本单位）、30 分钟，对比 Claude Code + Claude Opus 5.5（max）的 12.61 美元、15.9M token、66 分钟，成本低约 67%、token 约一半、时间不到一半；官方 Terminal-Bench 4.1（终端任务基准）解决率 71.2%，领先 Opus 5.5 与 Fable 5.2 各 5.4 个百分点。它按轮次在三种工作流里选：单一（Single，一个模型处理）、级联（Cascade，便宜模型先做，只读评审打 1–5 分，低于 3 分交更强模型修）、评审（Critique，一个模型起草、最多三个不同模型家族批评、原模型修订）；设计重点是提示缓存（prompt cache，让推理服务复用相同前缀已算好的 KV（键值）状态、避免每轮重打历史）：早期遥测同一模型家族连续轮次只有约十分之一完全命中缓存，而单模型独立跑时接近十分之九；Fusion 用一个根模型持有对话、评审只回反馈不接管上下文、默认保留当前根模型，只在任务真正变化时才换，在线实验里根模型切换比例从 52% 降到 37%，Fusion Max 在指数上缓存命中率 95%。InfoQ 12-30 译文同时转述用户反馈的两面：有人称 Fusion High 在同一任务上烧掉更多额度、模型搭配要么太弱要么太强、希望禁用某些模型；也有人称几周使用后模型选择不错；团队称正在做更细粒度控制。
+        <span class="k">为什么值得你花时间</span>你在 Gitea（代码托管平台）上跑 wayfinder、日常用 DSH 与编码智能体，多模型编排和提示缓存正是你评估「一个智能体到底该固定用一个模型，还是按轮次路由」时会碰到的架构问题；这篇把三种工作流、成本数字、缓存命中率与用户吐槽都摆出来了，今天 1 小时如果你已有 Copilot 套餐，就挑一个真实任务分别用 Fusion Standard/High/Max 与单模型跑一遍，对比账单、改对文件的次数、切模型后的上下文一致性与被强制选弱模型的体验；没有套餐就当作方法论文读，把「根模型持有上下文、评审不接管、只在任务变化时换」抄进你自己的智能体编排评估清单。
+        <span class="k">上手成本</span>1 小时（读博客与译文，并用一个真实任务对照 Fusion 三档与单模型成本；需已有 Copilot 套餐）
+        <span class="k">入口</span><a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/" target="_blank" rel="noopener noreferrer">https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/</a>
+        <a class="more" href="detail/2026-12-31-05.html">读详情（翻译 + 要点）→</a>
+      </div>
+    </details>
+
+    <details class="row" data-fast="1" data-tool="0">
+      <summary class="hit">
+        <span class="n">06</span>
+        <span class="tt">
+          <span class="t1">Trapman：给 AI 攻击智能体准备的无限蜜罐迷宫</span>
+          <span class="t1b">给 AI 攻击智能体准备的无限蜜罐迷宫</span>
+          <span class="t2">
+            <span class="chip tool">小而美</span>
+            <span class="cost fast">15 分钟</span>
+            <span class="src">hn:show</span>
+          </span>
+        </span>
+        <span class="car">›</span>
+        <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
+          data-id="2026-12-31-06" data-date="2026-12-31" data-t="Trapman：给 AI 攻击智能体准备的无限蜜罐迷宫"
+          data-o="给 AI 攻击智能体准备的无限蜜罐迷宫" data-hd="1">☆</button>
+      </summary>
+      <div class="det">
+        <span class="k">是什么</span>colombo-77 开源的 Trapman（Apache-2.0）是一个确定性、低交互的蜜罐网络（honeynet，由假服务组成的陷阱网络）与焦油坑（tarpit，故意拖住攻击者、消耗其时间与模型 token（词元）的陷阱）：它扮演一家虚构货运公司，每个服务泄露一点线索（地址、低权限访问令牌（token）、交接便条），每条线索又打开下一个服务，循环无尽；没有 shell（命令行执行环境）、没有真实系统、无外部依赖、无出站连接，只需 Node.js 20 或更新版本。它针对 ARTEX 这类 AI 攻击智能体（会自主扫描服务、跟随线索的自动攻击工具）；README 称作者只在自有服务器上放过 ARTEX 做测试，且与 ARTEX 无关、不推荐使用 ARTEX。运行 `npm start` 后迷宫在 `http://tarnwick.localhost:8088`、仪表盘在 `http://localhost:9091`（需要首启显示的访问令牌），另有 `npm run sim` 脚本访客、`npm test` 与 `docker compose up --build`（Docker 为容器运行环境）。设置项包括 `TRAP_ADAPT=1` 按固定规则自适应、`TRAP_FIREWALL=1` 拦截明显攻击、`TRAP_CAPTURE=1` 全量抓包、`TRAP_COMPACT=1` 改成约 360 台机器的「真实规模公司」模式。README 列出的规模与能力：13 类服务（合作方 API、源码托管、构建服务器、对象存储、仪表盘、服务注册表、保险库、网络清单、员工目录、邮件存档、支付网关、远程访问、数据库控制台）；默认网络清单列出 48,384 台主机、24 个站点；仪表盘估算攻击者消耗的模型 token、区分 AI 智能体与线索脚本，并跟踪同一运营者；示例访客日志走到 1,329 台主机、深度 28 层。
+        <span class="k">为什么值得你花时间</span>你日常把智能体接进代码托管、工具与工作流，前两天的「全球金融系统遭遇 AI 攻击潮」也说明攻击者已在用智能体与工具配置；Trapman 给了一个 15 分钟能在本机跑起来的观察样本：你可以看一个 AI 攻击智能体如何被线索牵着走、如何被工具与权限诱导、哪些日志能区分智能体与普通扫描器，从而反过来检查你给智能体开的权限、凭据与出网范围该收到多紧。重点看它的仪表盘如何估算 token、`TRAP_CAPTURE=1` 抓到什么、`TRAP_FIREWALL=1` 拦截什么，以及它明确不做的边界（被动陷阱、不主动扫描、不测试你自己的智能体）。
+        <span class="k">上手成本</span>15 分钟（Node.js 20+ 本地 `npm start` 与 `npm run sim`；公网部署另需独立服务器与域名）
+        <span class="k">入口</span><a href="https://github.com/colombo-77/trapman" target="_blank" rel="noopener noreferrer">https://github.com/colombo-77/trapman</a>
+        <a class="more" href="detail/2026-12-31-06.html">读详情（翻译 + 要点）→</a>
       </div>
     </details>
   <div class="empty" id="empty" style="display:none">这个筛选下没有条目。</div>
   
+  <div class="wealth"><h4>中概股 · 美股收盘 <a href="detail/2026-12-31-csi.html">详情 ›</a></h4><ul><li>金龙 5194.63 -0.89%（纳指 -0.83%）｜恒指 +1.01%｜恒科 +0.37%｜费半 -1.54%</li><li>京东：美股 26.54 -0.54%／港股 106.10 -1.03%</li><li>互联网：阿里(US) -0.12% 阿里(HK) +0.87% 拼多多 -2.42% 网易 +0.29% 百度 -1.41% B站 +4.04% 美团 +1.38% 腾讯 +1.32%</li><li>判断：港股互联网（恒指 +1.01%、恒科 +0.37%，腾讯 +1.32%、美团 +1.38%、B站 +4.04%）明显强于美股中概（金龙 -0.89%，拼多多 -2.42%、百度 -1.41%），京东美股与港股同步下跌；在纳指 -0.83%、费半 -1.54% 的科技风险偏好偏弱背景下，这更像资金在两地互联网之间做分化，短期看港股强势能否延续，风险是美股中概不跟随就可能只是单日轮动；当天财富拾贝源失败，没有当日复盘可交叉验证。</li></ul></div>
   
-  
-  <div class="fold">还有 1 条：① **知情 · 全球金融系统遭遇 AI 攻击潮**：InfoQ 12-29 报道，12-24 夜间国内银企直联业务遭网络攻击，黑客侵入企业办公和财务系统、修改代码后通过日常付款通道向银行发送划款指令，波及 50 多家第三方支付机构银企直联业务涉及的结算账户，至少一家企业出现资金损失（知情人士称「大几百万元」）；12-25 金蝶、用友等厂商建议客户关闭银企直联自动付款、恢复银行端人工审核。报道还列出 9 月底以来韩国 25,727 条个人信息泄露、拉美超过 400 个金融目标被同一套 AI 攻击系统盯上、美国信安金融集团服务中断 12 天等案例，并称攻击者已把 Claude Code 会话历史、智能体工具配置与多智能体系统用于入侵，但目前没有证据表明国内事件涉及银行加密算法被破解——没有可执行入口，作为「每开放一项能操作真实业务的权限，谁来在损失前拦住滥用」的知情风险信号看（https://www.infoq.cn/article/UdNAhSydKP6rOIIKSIFW）。</div>
+  <div class="fold">还有 1 条：① **知情 · Anthropic 用开源科研工具后限制原作者使用 Claude，并对 8 项猜想申请专利**：量子位 12-29 报道，AlphaFold2 论文合著者、首尔大学副教授 Martin Steinegger 因疫苗设计问题被 Claude 以安全过滤「Paused（已暂停）」拦下，他早在 9 月生命科学验证计划（LSVP）上线首日就申请权限、三个月未获批；同时 Anthropic 的「Claude 猜想（Claude Conjectures）」项目用他团队开源的 Foldseek 等工具发现了新 DNA 切割酶，270 条公开猜想中已有 8 项被递交专利申请，1 亿美元验证奖金的资助协议第 3.4/3.5 条还要求申请者接受研究计划不保密、且不得因 Anthropic 独立开展相似研究索赔；老马宣布实验室计划部署 DeepSeek-V4.1-Flash（据《Nature》、LinkedIn 与 X 帖文转述，未独立核验）——没有可执行入口，作为「闭源模型厂商既是工具提供方又是科研竞争者时，你的数据、署名与商业授权边界」的知情风险信号看（https://www.qbitai.com/2026/12/520049.html）。</div>
   <div class="foot">
-    <b>每源今日条数</b><br>✅ hf-org:deepseek-ai 3（2 条 seen） · ✅ hf-org:Qwen 3（1 条 seen） · ✅ hf-org:zai-org 3 · ✅ hf-org:MiniMaxAI 3（2 条 seen） · ✅ hf-org:moonshotai 3（2 条 seen） · ✅ vendor:openai 15（2 条 seen） · ✅ vendor:deepmind 10（1 条 seen） · ✅ vendor:mistral 10（2 条 seen） · ✅ skills:trending 0（今天 0 条，非失败） · ✅ repo:anthropics/claude-code 3 · ✅ repo:openai/codex 3 · ✅ repo:google-gemini/gemini-cli 3 · ✅ repo:github/spec-kit 3 · ✅ repo:sst/opencode 3 · ✅ repo:modelcontextprotocol/servers 3 · ✅ repo:mattpocock/skills 3 · ✅ repo:deepseek-ai/deepseek-harness 3 · ✅ commit:deepseek-ai/deepseek-harness 6 · ✅ docs:deepseek-api 0（今天没变化，非死源） · ✅ hn:show 12（1 条 seen；正文 03、05） · ✅ hf:spaces-trending 20（3 条 seen；正文 06） · ✅ people:simonwillison 12 · ✅ hn:stories 10（2 条 seen） · ✅ cn:juejin 10（正文 02） · ✅ cn:sspai 10 · ✅ cn:qbitai 10（正文 01、04） · ✅ cn:infoq 10（折叠 ①） · ✅ market:hxc 0（今天 0 条，休市或数据未更新；中概股整节不出现） · ✅ market:verify 0（没有预判账本；预判回看整节不出现） · ✅ people:latent-space 6（1 条 seen；正文 07） · ✅ people:interconnects 6（1 条 seen） · ✅ people:hf-blog 8（1 条 seen） · ✅ people:import-ai 5 · ✅ people:baoyu 5 · ✅ people:one-useful-thing 5 · ❌ people:xhs-财富拾贝 0（失败：chrome dump 无输出（exit=0））
-    <details class="rej"><summary>被过滤器砍掉的 24 条（信任雷达的依据）</summary>
-        <div class="rejrow"><span class="t">3 条</span><span class="r">2 条 seen（DeepSeek-V4.1-Flash-1214、DeepSeek-V4.1-Flash）；DeepSeek-V4.1-Flash-1017 是 10-17 旧版</span></div><div class="rejrow"><span class="t">3 条</span><span class="r">1 条 seen（Qwen4-35B-A3B）；Qwen4-35B-A3B-FP8 是 8 位精度变体；Qwen-Image-2.1-Turbo 是 10-09 旧版</span></div><div class="rejrow"><span class="t">3 条</span><span class="r">GLM-5.4 及 BF16/FP8（16/8 位浮点精度）变体均为 12-01 旧发布，GLM-5.4 权重 11-25 已评</span></div><div class="rejrow"><span class="t">3 条</span><span class="r">2 条 seen（MiniMax-H3-Image-PE、H3-Image）；MiniMax-M3.1-Flash 是 10-17 旧版</span></div><div class="rejrow"><span class="t">3 条</span><span class="r">2 条 seen（Kimi-K3.1-Pro、Kimi-K3）；Kimi-K2.7-Code 是 06-11 旧版</span></div><div class="rejrow"><span class="t">15 条</span><span class="r">2 条 seen（Intelligent UI、GPT-Live-1.2）；Animating worlds 12-23 预览且 12-28 已进砍表；其余安全案例、加拿大办公室、Voyager、GPT-Ada 物理/游戏、Hebbia 与 Qodo 客户案例、GPT-6.2 Cyber、人工监督、Marketing 插件等旧闻或无 AIGC 内容平台可执行入口</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">1 条 seen（实时安全监督）；Gemini Live 1/Duplex 1 与 Lyria 4 已评；其余 Gemini Titanium、Gemini 4 科研、Decision 2、电网、转写、AlphaFold Kinome、密码分析防护等旧发布、科研或安全垂类</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">2 条 seen（Mistral 5、Multimodal Embed）；其余 Discovery 科研、Crash Dynamics、Keyrings/TextOrca 水印、内容真实性、GLM-5.4 上云、Voxtral Transcribe 3、Studio/Le Chonk 等科研、旧闻或分发</span></div><div class="rejrow"><span class="t">24 条</span><span class="r">全是版本号、nightly（每夜构建）、RC（候选发布版）、alpha（内部测试版）、preview（预览版）流水（规则 7）</span></div><div class="rejrow"><span class="t">6 条</span><span class="r">全是提交流水（规则 7）</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">1 条 seen（Open-source Pixel Art games harness）；正文 03 Stem Fission、05 Kanti TTS 已占 2 席；其余为 HN（Hacker News，技术社区）情绪追踪页、Inferrax（12-24 正文 04 已评）、柏林墙三维重建、Say Sans、Home Assistant 触屏硬件、gpucc、Windows 3.1 WebAssembly、Wikimile、Rarewords，非 AIGC 入口或已评</span></div><div class="rejrow"><span class="t">19 条</span><span class="r">3 条 seen（Local LLM Leaderboard、harness-leaderboard、diffusers.js）；正文 06 PortraitOrbit；其余为旧模型、旧演示与社区实验页（Myspace、Wan2.2 LoRA、pi-H3ROS、换脸、Qwen-Image-Edit、neutts-mini、Krea2T、wan2-2-i2v、capabilities-index、smol-training-playbook、ActionMeshV2、Viggle、Ora、pi-H3、qwen-image-uncensored、zerogpu wan2-2 等），无新可执行入口</span></div><div class="rejrow"><span class="t">12 条</span><span class="r">全是 12-23 至 12-30 的 Datasette Advent 回顾、引语、静态站、Jarvis 与版本发布，与 AIGC 开发入口距离远</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">2 条 seen（Claude Desktop 设备扫描、Umber-Finch-check 同事件）；其余为 Claude 争议、移除扫描功能、律师/击杀权限/JSON 输出/Ask HN 等讨论，无仓库/接口/技能新入口，且同事件 12-28/12-29 已评</span></div><div class="rejrow"><span class="t">9 条</span><span class="r">正文 02 HOpt；其余 9 条为开发者沙龙回顾与广州站议题征集、机器学习梯度下降、freefall UI 自动化（开源桌面操控，但实测成功率偏低、与内容平台距离远）、TRAE 终端奶蛙、AI Code Review 通过率实测（只有提示词模板，无公开仓库/接口/现成技能入口）、自我核算条款随笔、Gemini 密码分析防护译文、AI 协作搭 K8s，均非本周可执行入口或与 AIGC 内容平台距离远</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">全为生活、消费、效率应用与系统工具（TypingVE、派早报、社区速递、INFTYLAB、LightLog、派评、教育、BetterTouchTool、国补等），仅派早报涉及 Claude 设备扫描且同事件已评，无 AIGC 可执行入口</span></div><div class="rejrow"><span class="t">8 条</span><span class="r">正文 01 Codex Cloud、04 MAGI-2；其余 8 条为 RoboScience Dodopod 机器人、DeepSeek 作者访谈、年销百万新势力、太初元碁低空、通用物理基础模型、Gemini 数学红线、JiuwenRouter（12-29 正文 04 已评）、MiniMax Bunny（12-26 折叠 ① 已评）</span></div><div class="rejrow"><span class="t">9 条</span><span class="r">折叠 ① 为全球金融 AI 攻击潮；其余 9 条为 Claude 设备扫描（12-28/12-29 已评）、2027 企业数据与人才、Cloudflare 支出限额、Devframe、AICon 预告、出海企业自建 Agent、语义漂移、Snowflake 业务本体、Pinterest Guardian，均无本业可执行入口</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">1 条 seen（AI Media in 2026，12-29 折叠 ① 已评）；正文 07 为 aiewf-eval/Deepgram；其余 #DeClaude（Claude 设备扫描同事件）、Goodfire 访谈、Greptile 访谈、Agent Oversight 均已评或无可执行入口</span></div><div class="rejrow"><span class="t">6 条</span><span class="r">1 条 seen（Anthropic 限制开放科学）；其余 2026 年度回顾、HF 下载量、Latest open artifacts #26、ML 新人建议、RSI 人为因素，均为观点/通讯，无新入口</span></div><div class="rejrow"><span class="t">8 条</span><span class="r">1 条 seen（LFM3-DFlash2）；其余 Microduck 机器人仿真、Qwen4 harness adapters（12-19 正文 04 已评）、Molmo 3 vLLM、Granite Switch 4.1.2、AI 评测生态报告、SmolSwarm（12-18 正文 07 已评）、Memo Series 安全政策，无新入口或已评</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">全为 11–12 月通讯（Import AI 480–484），旧闻或无可执行入口</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">全为 08–10 月旧文（NotebookLM 视频提示词、桃花源记、电商智能体、AI 原生思维、Warp 自我进化），旧闻</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">全为 10–12 月观点文章（Machines I Built in My Sleep、组织 AI 差距、Fable 5.2、30 个月图表、The Dot and the Swarm），旧文或无入口</span></div>
+    <b>每源今日条数</b><br>❌ hf-org:deepseek-ai 0（失败：fetch failed (ENOTFOUND)） · ❌ hf-org:Qwen 0（失败：fetch failed (UND_ERR_CONNECT_TIMEOUT)） · ❌ hf-org:zai-org 0（失败：fetch failed (ENOTFOUND)） · ✅ hf-org:MiniMaxAI 3（2 条 seen） · ✅ hf-org:moonshotai 3（2 条 seen） · ✅ vendor:openai 15（2 条 seen） · ✅ vendor:deepmind 10（1 条 seen） · ✅ vendor:mistral 10（2 条 seen） · ✅ skills:trending 0（今天 0 条，非失败） · ✅ repo:anthropics/claude-code 3 · ✅ repo:openai/codex 3 · ✅ repo:google-gemini/gemini-cli 3 · ✅ repo:github/spec-kit 3 · ✅ repo:sst/opencode 3 · ✅ repo:modelcontextprotocol/servers 3 · ✅ repo:mattpocock/skills 3 · ✅ repo:deepseek-ai/deepseek-harness 3 · ✅ commit:deepseek-ai/deepseek-harness 6 · ✅ docs:deepseek-api 0（今天没变化，非死源） · ✅ hn:show 12（4 条 seen；正文 06） · ✅ hf:spaces-trending 20（3 条 seen；正文 03） · ✅ people:simonwillison 12 · ✅ hn:stories 10（2 条 seen） · ✅ cn:juejin 10（正文 01、04） · ✅ cn:sspai 10 · ✅ cn:qbitai 10（正文 02；折叠 ①） · ✅ cn:infoq 10（正文 05） · ✅ market:hxc 1（中概股） · ✅ market:verify 0（没有预判账本；预判回看整节不出现） · ✅ people:latent-space 6（1 条 seen） · ✅ people:interconnects 6（1 条 seen） · ✅ people:hf-blog 8（1 条 seen） · ✅ people:import-ai 5 · ✅ people:baoyu 5 · ✅ people:one-useful-thing 5 · ❌ people:xhs-财富拾贝 0（失败：页面里没有 `__INITIAL_STATE__`（页面初始化数据变量）（可能被风控拦了））
+    <details class="rej"><summary>被过滤器砍掉的 21 条（信任雷达的依据）</summary>
+        <div class="rejrow"><span class="t">3 条</span><span class="r">2 条 seen（MiniMax-H3-Image-PE、MiniMax-H3-Image）；MiniMax-M3.1-Flash 是 10-17 旧版</span></div><div class="rejrow"><span class="t">3 条</span><span class="r">2 条 seen（Kimi-K3.1-Pro、Kimi-K3）；Kimi-K2.7-Code 是 06-11 旧版</span></div><div class="rejrow"><span class="t">15 条</span><span class="r">2 条 seen（Intelligent UI、GPT-Live-1.2）；Animating worlds 与 A Sonnet for Another Machine 12-23 且 12-24 至 12-28 已进砍表；其余安全案例、加拿大办公室、Voyager、GPT-Ada 物理/游戏、Hebbia 与 Qodo 客户案例、GPT-6.2 Cyber、人工监督、Marketing 插件等旧闻或无 AIGC 内容平台可执行入口</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">1 条 seen（实时安全监督）；Gemini Live 1/Duplex 1、Lyria 4、Gemini Titanium、Gemini 4 科研、Decision 2、电网、转写、AlphaFold Kinome 均为往期已评、旧发布、科研或安全垂类</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">2 条 seen（Mistral 5、Multimodal Embed）；其余 Discovery 科研、Crash Dynamics、Keyrings/TextOrca 水印、内容真实性、GLM-5.4 上云、Voxtral Transcribe 3、Studio/Le Chonk 等科研、旧闻或分发</span></div><div class="rejrow"><span class="t">24 条</span><span class="r">全是版本号、nightly（每夜构建）、RC（候选发布版）、alpha（内部测试版）、preview（预览版）流水（规则 7）</span></div><div class="rejrow"><span class="t">6 条</span><span class="r">全是提交流水（规则 7）</span></div><div class="rejrow"><span class="t">11 条</span><span class="r">4 条 seen（Kanti TTS、Stem Fission、像素艺术游戏 harness、Rogue）；正文 06 Trapman；其余柏林墙三维重建、Windows 3.1 WebAssembly、Home Assistant 触屏硬件、墨尔本三维公交、gpucc、Wikimile、Rejigged 为非 AIGC 入口或往期已进砍表</span></div><div class="rejrow"><span class="t">19 条</span><span class="r">3 条 seen（Local LLM Leaderboard、harness-leaderboard、PortraitOrbit）；正文 03 TinyASR；其余 Myspace、Wan2.2 I2V LoRA、bfs-best-face-swap、neutts-mini-1、Qwen-Image-Edit-Rapid-AIO、wan2-2-i2v-v3jm、Krea2T-Revamped、Qwen-Image-2.1-viggle-turbo、capabilities-index（12-27 至 12-30 已进砍表）、smol-training-playbook、ActionMeshV2、simready-glb-viewer、pi-H3、zerogpu wan2-2、Ora、Omni-Image-Editor 为旧模型、旧演示或社区实验页，无新可执行入口</span></div><div class="rejrow"><span class="t">12 条</span><span class="r">全是 12-24 至 12-30 的引语、Datasette Advent 回顾、Datasette 插件/版本发布与 Jarvis 体验记录；Jarvis 只是个人语音控制 3D 打印的记录，无仓库/接口入口</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">2 条 seen（Anthropic 员工确认木马、Umber-Finch-check）；其余 Claude Opus 5.6 擅自改项目、移除防欺诈测试、律师吐槽、移除设备扫描、kill 权限、Ask HN RL 环境、HN 隐藏提交、Glistening Summit 均为 Claude 设备扫描后续/Anthropic 争议讨论，12-28/12-29 已评，无新可执行入口</span></div><div class="rejrow"><span class="t">8 条</span><span class="r">正文 01 OpenDirector、04 Vite 漏洞；其余 CatchAdmin V5.4.2 通用 CMS 安全更新、jquick-pdf 保密承诺书教程、2026 年度总结、楚墓帛书、Orca 保姆级教程（Orca 本体 12-21 正文 01 已评）、深入浅出 Ponytail - 2（10-24 正文 03 已评）、2026 年终总结、企业级消息推送架构，均非 AIGC 可执行新入口或已评</span></div><div class="rejrow"><span class="t">10 条</span><span class="r">全为生活、消费、效率应用与系统工具（咖啡、年度作品、播客、TypingVE、LightLog、派评、拍品、社区速递等），仅派早报涉及 Claude 设备扫描且 12-28/12-29 已评，无 AIGC 可执行入口</span></div><div class="rejrow"><span class="t">8 条</span><span class="r">正文 02 Qwen-Audio-4、折叠 ① Anthropic 开源工具/专利争议；其余空间相机、国产 GPU 晶圆、元点机器人 5000 台量产、高德 ABot-Sim 0、小米 Xiaomi-Robotics-2、B站 AI 无限竞技场年度报告、周鸿祎 360 防御体系（12-30 折叠同事件后续）、OpenAI 初代机器人负责人访谈，均为机器人/硬件/行业报告/观点，无 AIGC 可执行新入口</span></div><div class="rejrow"><span class="t">9 条</span><span class="r">正文 05 Copilot Fusion；其余摩尔线程 S6000（硬件厂商发布，无 AIGC 可执行入口）、AICon 跨界共创现场、周鸿祎智能体攻防、Anthropic 工程负责人警告访谈、AI 说「做完了」客户验收随笔、OPC 订单、AI 时代主体性、TanStack Start 1.0 稳定版（前端框架非 AIGC）、还不卸载 Claude（设备扫描同事件已评），均无仓库/接口/现成技能入口</span></div><div class="rejrow"><span class="t">6 条</span><span class="r">1 条 seen（AI Media in 2026，12-29 折叠 ① 已评）；其余医疗智能体访谈、AINews 2027 主题预测、The Future of Computing Is a Conversation（12-30 正文 07 同篇）、DeClaude（设备扫描同事件）、Goodfire 访谈（12-26/12-27 已进砍表），均无可执行新入口</span></div><div class="rejrow"><span class="t">6 条</span><span class="r">1 条 seen（Anthropic 限制开放科学）；其余 2026 年度回顾、HF 下载量能否当成功指标、Latest open artifacts #26（12-14 旧）、ML 新人建议、RSI 人为因素，均为观点/通讯，无新入口</span></div><div class="rejrow"><span class="t">8 条</span><span class="r">1 条 seen（LFM3 DFlash2）；其余 Microduck 机器人仿真、Qwen4 harness adapters（12-19 正文 04 已评）、Molmo 3 vLLM、Granite Switch 4.1.2、AI 评测生态报告、SmolSwarm（12-18 正文 07 已评）、Memo Series 安全政策，无新入口或已评</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">全为 11–12 月通讯（Import AI 480–484），旧闻或无可执行入口</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">全为 08–10 月旧文（NotebookLM 视频提示词、桃花源记、电商智能体、AI 原生思维、Warp 自我进化），旧闻</span></div><div class="rejrow"><span class="t">5 条</span><span class="r">全为 10–12 月观点文章（Machines I Built in My Sleep、组织 AI 差距、Fable 5.2、30 个月图表、The Dot and the Swarm），旧文或无入口</span></div>
       </details>
   </div>
 </div>
