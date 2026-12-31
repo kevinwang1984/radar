@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Copilot Fusion：让 Copilot 按轮次自动挑模型、控成本 · 雷达详情</title>
+<title>Storybook 11：人与编码智能体共享的 UI 组件工作台 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>Copilot Fusion：让 Copilot 按轮次自动挑模型、控成本</h1>
+      <h1>Storybook 11：人与编码智能体共享的 UI 组件工作台</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2026-12-31-05" data-date="2026-12-31" data-t="Copilot Fusion：让 Copilot 按轮次自动挑模型、控成本"
-        data-o="让 Copilot 按任务轮次自动挑模型省钱" data-hd="1">☆</button>
+        data-id="2026-12-31-05" data-date="2026-12-31" data-t="Storybook 11：人与编码智能体共享的 UI 组件工作台"
+        data-o="人与编码智能体共享的 UI 组件工作台" data-hd="1">☆</button>
     </div>
-    <div class="lead">让 Copilot 按任务轮次自动挑模型省钱</div>
+    <div class="lead">人与编码智能体共享的 UI 组件工作台</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost slow">1 小时（读博客与译文，并用一个真实任务对照 Fusion 三档与单模型成本；需已有 Copilot 套餐）</span>
+      <span class="cost slow">1 小时（在现有 Storybook 项目升级并试用无界面 CLI 与技能；需 Node 环境、git 仓库与必要的 Vitest/Vite 插件）</span>
       <span class="src">cn:infoq</span>
     </div>
-    <img src="https://blog.github.com/media/blog/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/diagram.png · https://blog.github.com/media/blog/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/AA.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>GitHub Copilot Fusion 是 GitHub 的多模型编排功能（按每一轮任务自动选择工作流、模型与推理强度），已在所有 Copilot 套餐可用：更新客户端后在模型选择器选 Copilot Fusion，再选 Standard、High 或 Max 三档推理强度。GitHub 博客称它在 Artificial Analysis（独立模型评测机构）编程智能体指数 v2.1 排第一（60 分），每任务 4.13 美元、7.7M token（词元，模型读写文本的基本单位）、30 分钟，对比 Claude Code + Claude Opus 5.5（max）的 12.61 美元、15.9M token、66 分钟，成本低约 67%、token 约一半、时间不到一半；官方 Terminal-Bench 4.1（终端任务基准）解决率 71.2%，领先 Opus 5.5 与 Fable 5.2 各 5.4 个百分点，总评测成本 2.0k 美元对 4.7k/16.5k。它按轮次在三种工作流里选：单一（Single，一个模型处理，大部分轮次停在这里）、级联（Cascade，便宜模型先做，只读评审打 1–5 分，低于 3 分交更强模型修）、评审（Critique，一个模型起草、最多三个不同模型家族批评、原模型修订）。</p><p>设计重点是提示缓存（prompt cache，让推理服务复用相同前缀已算好的 KV（键值）状态、避免每轮重打历史）：GitHub 早期遥测显示，同一模型家族连续轮次只有约十分之一能完全命中缓存，而单模型独立跑时接近十分之九，原因是工作在不同角色间移动时对话前缀变了。Fusion 的应对是一个根模型持有对话，评审与批评者只回反馈不接管主上下文；有后续轮次时默认保留当前根模型与工作流形状，只在任务真正变化时才换；在线实验中根模型切换比例从 52% 降到 37%，Fusion Max 在 Artificial Analysis 指数上的缓存命中率 95%。InfoQ 12-30 译文同时转述用户反馈的两面：有人称 Fusion High 在同一任务上烧掉更多额度、模型搭配要么太弱要么太强、希望禁用某些模型；也有人称几周使用后模型选择不错；团队称正在做更细粒度控制。</p><p>边界：本次读了 GitHub 博客原文（经 r.jina.ai 镜像）与 InfoQ 译文，未订阅 Copilot、未实际选择 Fusion 跑任务；榜单是 Artificial Analysis 12-04 的独立评测但由 GitHub 引用，Terminal-Bench 为官方榜；用户反馈来自 Reddit（海外社区）帖转述，不是系统评测；促销到 2026-12-31 付费套餐模型费 7 折，按标准模型价计费，实际账单以你的套餐与组织策略为准；Copilot Fusion 不是新仓库，也不是可自建的 API（程序调用接口）。</p>
-    <h2>要点</h2><ul><li>定位：GitHub Copilot 的多模型编排功能，所有 Copilot 套餐可用，选 Copilot Fusion 加 Standard/High/Max。</li><li>评测：Artificial Analysis 编程智能体指数 v2.1 第一（60 分），每任务 4.13 美元、7.7M token、30 分钟；比 Claude Code + Opus 5.5 Max 省 67% 成本、token 约一半、时间不到一半。</li><li>工作流：Single / Cascade（便宜模型先做，评审 1–5 分，低于 3 分强模型修）/ Critique（最多 3 个不同模型批评后原模型改）。</li><li>缓存与路由：根模型持有上下文；默认保留当前模型；根模型切换从 52% 降到 37%；Fusion Max 缓存命中率 95%。</li><li>边界：本次未实际使用；用户反馈好坏参半；非开源仓库/可自建接口；促销到 12-31。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你在 Gitea（代码托管平台）上跑 wayfinder、日常用 DSH 与编码智能体，多模型编排和提示缓存正是你评估「一个智能体到底该固定用一个模型，还是按轮次路由」时会碰到的架构问题；这篇把三种工作流、成本数字、缓存命中率与用户吐槽都摆出来了，今天 1 小时如果你已有 Copilot 套餐，就挑一个真实任务分别用 Fusion Standard/High/Max 与单模型跑一遍，对比账单、改对文件的次数、切模型后的上下文一致性与被强制选弱模型的体验；没有套餐就当作方法论文读，把「根模型持有上下文、评审不接管、只在任务变化时换」抄进你自己的智能体编排评估清单。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://www.infoq.cn/article/8xlyYhoZUpMfGU5ZyjFh" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/8xlyYhoZUpMfGU5ZyjFh</a></p>
+    
+    <h2>摘要 · 译自原文</h2><p>开源 UI 组件工作台 Storybook 的维护方 Chromatic 发布 Storybook 11，定位为「人类与智能体共享的 UI 组件工作台」，并把项目重心转向把 AI 编码智能体作为工具的一等公民用户。Storybook 11 为编码智能体提供四个官方工作流技能（`component-docs`、`write-stories`、`test-stories`、`ui-review`）、一个通过 `storybook tools` 命令调用的新无界面 CLI、通过稳定的 CSF 4 工厂 API 实现的类型化组件用例，以及覆盖 React、Vue、Angular、Web Components 和 Svelte 的「智能体就绪」文档生成能力。官方插件面向 Claude Code 和 Codex，这些技能也可通过 skills.sh 安装。</p><p>开发者无需提前启动 Storybook 即可使用这些技能，官方称这适合多个智能体并行工作的 git-worktree 并行工作流；不过某些操作仍需要服务器：UI 评审需要一个正在运行的 Storybook 开发服务器（智能体可自行启动），组件测试需要 Vitest 插件和 Vite，无障碍检查则需要无障碍插件。Storybook 10 中引入的 MCP 服务器仍然受支持，但发布公告建议大多数本地场景下使用技能。公告引用的一项厂商基准显示：在一个带有设计系统的应用中，使用 Opus 5 执行 650 次任务，当智能体使用这些技能后，任务完成速度最多提升 41%、token 消耗最多减少 31%、代码最多精简 16%，复用现有组件时错误数量大约减少一半；这些是团队自己的基准结果，不一定适用于其他项目。InfoQ 的译文同时引用 AI Daily News 的分析：「更好的上下文并不能神奇地生成正确的 UI，需求本身可能就存在歧义。」</p><p>版本变化与升级：CSF 4 从预览版转为稳定版，用工厂 API 替代 CSF 3 的类型断言；React 的文档生成从 `react-docgen` 切换到 `react-component-meta`，Vue 改用 `vue-component-meta`，Angular 新增 `@storybook/angular-vite` 包（由 Analog.js 维护者与 Angular 核心团队共同开发）；Svelte 凭借对 Svelte 5 和 SvelteKit 3 的支持晋升为核心框架，Astro 通过社区项目 Storybook Astro 获得支持。Storybook 10 项目可用 `npx storybook@latest upgrade` 升级并自动迁移，再用 `npx storybook automigrate csf-factories` 增量采用新 API；`@storybook/test-runner` 与 Storybook 11 不兼容，必须迁移到 `@storybook/addon-vitest`；遗留的 `argTypeTargetsV7` 和 `disallowImplicitActionsInRenderV8` 标志已从主配置移除，`parameters.componentSubtitle` 改为 `parameters.docs.subtitle`。边界：本次读了 InfoQ 12-31 译文（经 r.jina.ai 镜像），未打开官方迁移指南、未升级或运行基准。</p>
+    <h2>要点</h2><ul><li>定位：Storybook 11 为 Chromatic 发布的「人与智能体共享的 UI 组件工作台」，面向 React、Vue、Angular、Web Components、Svelte。</li><li>智能体能力：四个官方技能 `component-docs`、`write-stories`、`test-stories`、`ui-review`；新无界面 CLI `storybook tools`；官方插件面向 Claude Code 与 Codex，技能也可由 skills.sh 安装。</li><li>运行条件：用技能不必先启动 Storybook，但 UI 评审需运行中的开发服务器、组件测试需 Vitest 插件与 Vite、无障碍检查需对应插件；MCP 服务器仍支持但公告建议本地优先用技能。</li><li>版本变化：CSF 4 工厂 API 稳定；React 用 `react-component-meta`、Vue 用 `vue-component-meta`、Angular 新增 `@storybook/angular-vite`；Svelte 5 与 SvelteKit 3 升核心框架；升级用 `npx storybook@latest upgrade` 与 `automigrate csf-factories`，`@storybook/test-runner` 需迁 `@storybook/addon-vitest`。</li><li>基准与边界：官方引用 650 次任务、速度最高 +41%、token 最多 -31%、代码最多 -16%、复用组件错误约减半（厂商自测口径）；本次未升级或运行。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你的内容平台前端与画布页面如果已有组件体系，Storybook 11 把组件文档、stories（组件用例）、测试与 UI 评审做成编码智能体可调用的技能，并给无界面 CLI 方便多个智能体并行工作；今天 1 小时在一个现有项目或新示例里升级并试用 `storybook tools` 与 `write-stories`、`ui-review`，重点验证它能否少读组件源码、生成的用例与测试是否可靠、以及与你项目 Vue/React 版本和现有 addon 的兼容性；如果你没有 Storybook 或组件库很小，这条的主要价值是参考它把 agent 技能与组件工作台结合的接口设计，不必为了它先引入 Storybook。边界：本次读了 InfoQ 12-31 译文（经 r.jina.ai 镜像），未升级项目、未安装技能或运行基准；文中速度、token 与代码精简数字是团队自己的 650 次任务基准，不一定适用于你的项目。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://www.infoq.cn/article/Sa38hhtJwuwAYudziL4m" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/Sa38hhtJwuwAYudziL4m</a></p>
     <div class="who">雷达简报 2026-12-31 · 条目 2026-12-31-05</div>
   </div>
 </div>
