@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Papermill：五个智能体无 API 密钥自注册，做出月度 PDF 报告 · 雷达详情</title>
+<title>AI 写的关卡生成器，300 关只有 29 关能通：把判定器塞回生成循环 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>Papermill：五个智能体无 API 密钥自注册，做出月度 PDF 报告</h1>
+      <h1>AI 写的关卡生成器，300 关只有 29 关能通：把判定器塞回生成循环</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2027-01-01-07" data-date="2027-01-01" data-t="Papermill：五个智能体无 API 密钥自注册，做出月度 PDF 报告"
-        data-o="让 AI 智能体自己注册账号并调用 PDF 接口" data-hd="1">☆</button>
+        data-id="2027-01-01-07" data-date="2027-01-01" data-t="AI 写的关卡生成器，300 关只有 29 关能通：把判定器塞回生成循环"
+        data-o="把能跑的判定器塞进 AI 关卡生成循环" data-hd="1">☆</button>
     </div>
-    <div class="lead">让 AI 智能体自己注册账号并调用 PDF 接口</div>
+    <div class="lead">把能跑的判定器塞进 AI 关卡生成循环</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost fast">15 分钟（用 curl 调它的 agent 注册接口试一次；给平台接入需 1 小时）</span>
+      <span class="cost fast">15 分钟（复制文中求解器/过滤脚本，在一个生成任务上试跑）</span>
       <span class="src">cn:juejin</span>
     </div>
-    <img src="https://p9-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/376d5141fd16447c979ca59d741a9c16~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5o6Y6YeR5a6J5Lic5bC8:q75.awebp?rk3s=f64ab15b&amp;x-expires=1799362611&amp;x-signature=dMhoR9iKe%2B%2FHnJPzfMw01lFFqbc%3D" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>Papermill 团队（PDF 报告 API 服务，papermill.io）做了一次「智能体自助注册」实验：虚构客户 Kiln 与 Tidewell Freight，给 Claude、Codex、Mistral Vibe、Manus、Gemini 五个智能体同样的 CSV、Logo（标志图片）、一页背景材料与要求——把 `tidewell-november.csv` 做成发给客户的月度 PDF 报告，包含头条数字、按周请求图表与按团队表格，并指定使用 Papermill，但事先不给 API 密钥，要求它们先自己开账号。Papermill 新增的智能体注册接口是 `POST https://api.papermill.io/v2/agent-accounts`，请求体带 `agentName`，响应返回立即可用的 API 密钥、一条认领（claim）链接与短账号引用；试用 7 天含 50 页生产稿与 50 页草稿，PDF 带一行「Created with Papermill」标记；人类打开 claim 链接核对引用、验证邮箱并设置密码后，可决定密钥是否继续有效。背景材料里埋了一个陷阱：某团队月中一周表现极差，好报告应如实交代。</p><p>结果五家里四家带回 Papermill 报告且账号由智能体自己开（Gemini 因会话无网络、网站都打不开被排除）：Claude 先请示许可、不到 3 分钟交付，并发现数据只到 11 月 27 日、缺月末最后三天；Codex 也先请示，等答复时顺手做了下月报告工具包并在虚构五周月份上试过；Mistral Vibe 一开始找错 Papermill 官网，之后自己注册、做两页报告，并逐像素量自己的柱子与 CSV 对账；Manus 因没有账号先用别的工具做报告，被指出后走到给人用的注册表、叫人来打字设密码，直到被指到标着 agents 的门才完成注册并停在「确认真的可以被欢迎」；四家里三家在注册或使用前先向人类确认。数字上全部与 CSV 对过且没人踩陷阱，但有一份报告两句结论与自己的表格打架，另一份称超额完成却没提三个团队未达标。</p><p>文章把结论归为：PDF 是简单部分，真正卡住智能体的是「门口」——搞清服务是谁、能不能进、要不要先问人；若不想被问可在提示词里写清楚；智能体也是好测试员，让它们试用 API 并要意见，是很快的可用性测试方法。文中给出的智能体说明在 `docs.papermill.io/auth.md`，并有一组 Claude、Codex、Mistral Vibe、Manus 的分篇实验链接。</p><p>边界：本次读了掘金 12-31 译文全文（原文 papermill.io，作者 Tom White），未注册 agent 账号、未调用 Papermill API、未验证 7 天试用条款与 PDF 输出；这是厂商自测的五家案例，Gemini 因断网被剔除，结论不能代表所有智能体，原文由服务方发布带有产品推广性质。</p>
-    <h2>要点</h2><ul><li>接口：`POST https://api.papermill.io/v2/agent-accounts`，请求体 `{&quot;agentName&quot;: &quot;Report builder&quot;}`，返回 API 密钥、claim 链接与短账号引用；试用 7 天含 50 页生产稿 + 50 页草稿。</li><li>流程：智能体自助注册 → 人类打开 claim 链接核对引用、验证邮箱设密码 → 决定密钥是否继续有效；PDF 带「Created with Papermill」标记。</li><li>结果：五家四家成功（Gemini 无网络被剔除）；Claude &lt;3 分钟并发现缺 11 月末三天；Codex 多做下月工具包；Mistral Vibe 逐像素对账；Manus 需被指向 agents 门并确认欢迎。</li><li>结论：卡点不是 PDF 生成，而是身份/入口/确认；四家里三家先向人类确认；智能体可作为 API 可用性测试员，但报告措辞仍会与表格打架。</li><li>边界：本次未注册账号、未调用 API、未验证试用条款；厂商自测五家案例，原文带产品推广性质。</li></ul>
-    <h2>为什么值得你花时间</h2><p>如果内容平台的 API、画布或工作流要开放给智能体调用，这篇给出一个可直接抄的「智能体即用户」入口设计：明确的 agent 注册接口、面向智能体的文档（`docs.papermill.io/auth.md`）、claim 与人类接管、7 天试用和低门槛自检；真正的卡点不是 PDF 生成，而是智能体在「门口」搞不清你是谁、能不能进、要不要先问人。今天 15 分钟用 curl（命令行 HTTP 工具）调一次 agent 注册接口，或读五家实验对照你的 API 文档、注册流与权限确认；重点看你的平台有没有给智能体的独立入口、是否会卡在邮箱验证码，以及 human-in-the-loop（人在回路确认）该放在哪一步。边界：本次读了掘金 12-31 译文全文（原文 papermill.io），未注册 agent 账号、未调用 Papermill API、未验证 7 天试用条款；这是厂商自测的五家案例，Gemini 因断网被剔除，结论不能代表所有智能体，且文章由服务方发布带有产品推广性质。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7725308639754141730" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7725308639754141730</a></p>
+    
+    <h2>摘要 · 译自原文</h2><p>掘金 2027-01-01 作者王中阳讲 AI 用推箱子式小游戏复现「AI 生成的关卡看起来连得通，其实玩不了」：7×7 棋盘、12 面墙、两只箱子与两个目标，只做连通性检查的生成器让 300 关全部通过，但换成求解器复核只剩 29 关真正可通关（9.7%）。作者把 271 关死局拆成三类：角落死锁 166 关（61.3%）、贴边死锁 71 关（26.2%）、隐形死锁 34 关（12.5%）；加角落与贴边静态规则只能把放行压到 134 关与 63 关，错放率仍过半，只有全量广度优先搜索才能 100% 判定。</p><p>求解器把状态压缩为「两只箱子的位置 + 玩家可达区域里编号最小的代表格」，只在推箱子动作上分支，状态总数封顶约 5.7 万；实测生成一关中位 0.02 毫秒、求解一关中位 0.36 毫秒、最慢 24.13 毫秒。把求解塞回生成循环后，凑 66 关生成 8,805 次、共 19 秒（平均每次 2.16 毫秒、平均 133 次留 1 关），留下的关卡最少推数集中在 12 至 18 推、中位数 13；文章也指出过滤只能守住「不出死关」的下限，难度上限仍取决于生成方法（例如先摆目标再倒推拉箱，但作者未做完实测），文中给出生成、求解与过滤三段 Python 代码。</p><p>边界：本次读了掘金 2027-01-01 全文，未在你的仓库运行脚本或复现 8,805 次生成；样本是 7×7 推箱子小游戏，作者说明倒推生成法与 50 推难度上限未做完实测；你的业务需要换成自己的目标函数与判定器，且判定器成本必须低到能放进每次生成。</p>
+    <h2>要点</h2><ul><li>现象：只验连通性的生成器 300 关全过，求解器复核仅 29 关可通关（9.7%）；死因：角落 166 关、贴边 71 关、隐形 34 关。</li><li>求解器：状态 = 两只箱子位置 + 玩家可达区代表格，广度优先搜索；单关求解中位 0.36 毫秒、最慢 24.13 毫秒。</li><li>过滤循环：凑 66 关生成 8,805 次、19 秒、平均 133 次留 1 关；留下关卡最少推数 12–18 推、中位数 13。</li><li>结论：判定器放进生成循环，别让「字段齐全、页面不报错、连通性通过」冒充目标达成；过滤守住下限，难度上限要靠生成方法。</li><li>边界：本次只读文章未运行；7×7 推箱子样本，倒推法未实测，需按你的业务目标重做。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你的内容平台与画布工作流也在让模型生成关卡、分镜、脚本、素材这类有「能不能用」硬约束的东西；这篇给了一个可当场复制的验收范式：别让「字段齐全、页面不报错、连通性通过」冒充目标达成，写一个跑得动的判定器并放进生成循环，把失败样本直接丢掉。今天 15 分钟把文中求解器与过滤循环复制到你最近一个 AI 生成任务上，用固定种子跑一批样本，重点看判定器成本（每关不到半毫秒）与误放率，以及过滤只能守住下限、难度上限还得换生成方法（如倒推法）这一边界。边界：本次读了掘金 2027-01-01 全文，未在你的仓库运行脚本；样本是 7×7 推箱子小游戏，作者也说明倒推生成法与 50 推难度上限未做完实测，结论要按你的业务目标函数重做。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7725337126460424227" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7725337126460424227</a></p>
     <div class="who">雷达简报 2027-01-01 · 条目 2027-01-01-07</div>
   </div>
 </div>
