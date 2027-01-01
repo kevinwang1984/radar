@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ARD 1.0 与 Banyan：让智能体按统一协议发现工具、技能与开放数据 · 雷达详情</title>
+<title>Qwen-Audio-4：阿里新一代语音模型，语音合成登顶全球第一 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>ARD 1.0 与 Banyan：让智能体按统一协议发现工具、技能与开放数据</h1>
+      <h1>Qwen-Audio-4：阿里新一代语音模型，语音合成登顶全球第一</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2027-01-01-03" data-date="2027-01-01" data-t="ARD 1.0 与 Banyan：让智能体按统一协议发现工具、技能与开放数据"
-        data-o="让智能体按统一协议发现工具、技能与开放数据" data-hd="1">☆</button>
+        data-id="2027-01-01-03" data-date="2027-01-01" data-t="Qwen-Audio-4：阿里新一代语音模型，语音合成登顶全球第一"
+        data-o="阿里新一代语音模型，含实时对话、语音合成与识别" data-hd="1">☆</button>
     </div>
-    <div class="lead">让智能体按统一协议发现工具、技能与开放数据</div>
+    <div class="lead">阿里新一代语音模型，含实时对话、语音合成与识别</div>
     <div class="metaline">
-      <span class="chip people">跟人</span>
-      <span class="cost fast">15 分钟（把免密钥 MCP 端点加到现有客户端试搜；自建内部目录另计）</span>
-      <span class="src">people:hf-blog</span>
+      <span class="chip cn">中文</span>
+      <span class="cost fast">15 分钟（通过 CosyVoice 或千问 AI 平台试用；调 API 需平台密钥）</span>
+      <span class="src">cn:qbitai</span>
     </div>
-    <img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/agentic-resource-discovery/banyan-pipeline.svg · https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/agentic-resource-discovery/banyan-efficiency.svg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>Hugging Face 12-30 发布 Agentic Resource Discovery（ARD，智能体资源发现）1.0 与 Open Knowledge Format（OKF，开放知识格式），并把 Banyan 发现服务托管到 Hugging Face、与 Hugging Face Discover 联邦。ARD 1.0 用 AI Catalog（`/.well-known/ai-catalog.json`）统一每个条目（MCP 服务、Agent Skill（智能体技能）、Spaces 或数据集），带发布者绑定的 `urn:air` 标识、语义多版本解析与 `trustManifests`（贡献者身份、来源与合规声明）；通过 JSON-LD（带语义上下文的 JSON 格式）`@context` 扩展词表，支持由注册表暴露 `POST /search` 并在联邦查询时保留 `source` 归属与按边界隔离凭据。OKF 则用 Markdown（纯文本标记格式）加 frontmatter 描述数据变量：衡量什么、单位与注意事项、来源与查询模板，不复制底层数据表，智能体拿到变量卡后直接向原始发布方取实时数字；ARD 按媒体类型封装，所以同一套发现层既能搜工具、技能，也能搜数据集，公开与私有目录通用。</p><p>Banyan 当前覆盖 125,000 多个公开变量，来自美国人口普查局、各国统计局、Data Commons、SEC EDGAR、Eurostat（欧盟统计局）、NOAA ERDDAP、世界银行、联合国 SDG、美联储 G.17、美国财政部等；搜索索引跑在一个标准 Hugging Face CPU Space 上，用 BAAI/bge-small-en-v1.5 与预计算的 float16 向量，不依赖外部 API 密钥、查询不离开该 Space。使用方式包括：把 `https://huggingface-banyan-search.hf.space/mcp` 作为远程 Streamable HTTP MCP 服务器加到客户端（无需 API 密钥）；用 `hf discover` 或 `POST /search` 查询 ARD 1.0；把 `huggingface/banyan-okf` 的 Markdown 语料同步到磁盘交给本地编码智能体；或参考 Space 实现搭内部 ARD 1.0 目录并按调用方权限联邦公网。博客以「苹果 2023 年研发费是否超过西班牙全国」为例，智能体拿到 OKF 变量卡后直接调 SEC 与世行接口，得出苹果 29.915B 美元、西班牙约 24.2B 美元。</p><p>基准上，博客称在 18 道多步公开数据题、每模型 5 次共 720 次试验的设置下，给智能体实时发现能力后平均耗时从 130.8 秒降到 45.9 秒（−65%），上下文与输出 token 从 41.2k 降到 18.3k（−56%），跨轮累计输入 token 少 83%，包含发现推理的平均成本从 4.30 美分降到 2.15 美分（−50%），各模型准确率持平或提高。边界：本次读了 Hugging Face 12-30 博客（经 r.jina.ai 镜像），未连接 MCP 端点、未调用 Banyan 或查询；基准由 Hugging Face 提供，当前变量以公共统计数据为主，不覆盖媒体/内容素材库；OKF 描述需要各发布方或内部团队自行生成与维护。</p>
-    <h2>要点</h2><ul><li>ARD 1.0：用 AI Catalog（`/.well-known/ai-catalog.json`）、`urn:air` 标识、语义版本与 `trustManifests` 统一描述 MCP 服务、Skill、Spaces 与数据集；支持 JSON-LD 扩展与 `POST /search` 联邦。</li><li>OKF：用 Markdown + frontmatter 描述变量含义、单位、注意事项与查询方式，不复制底层表，智能体回到原始发布方取实时数据。</li><li>Banyan：125,000+ 公开变量（美国人口普查局、各国统计局、SEC EDGAR、Eurostat、世界银行等）；MCP 端点免密钥；索引跑在 CPU Space，BAAI/bge-small-en-v1.5 + float16 预计算向量。</li><li>基准：18 道多步题、720 次试验，平均耗时 130.8s→45.9s（−65%）、token 41.2k→18.3k（−56%）、累计输入 token −83%、推理成本 4.30¢→2.15¢（−50%）。</li><li>边界：本次未连接 MCP 或查询；当前数据以公共统计为主，非媒体素材库；基准为 Hugging Face 口径。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你在做内容平台与智能体工作流，迟早要把工具、技能、数据集和内部资产目录暴露给智能体；ARD/OKF 给了一个可参考的标准形状：用统一目录描述「有什么能力/数据、怎么调、来源与权限」，智能体运行时检索而不是把几百个工具塞进上下文。今天 15 分钟把上面的 MCP 端点加到你的 MCP 客户端，问一道公开数据题，或把 `huggingface/banyan-okf` 的 Markdown 语料同步到本地让编码智能体直接搜；重点看中文数据源的覆盖、检索精度、以及内部私有目录如何按权限联邦。边界：本次读了 Hugging Face 12-30 博客（经 r.jina.ai 镜像），未连接 MCP 端点、未调用 Banyan 或查询；基准由 Hugging Face 提供，当前 125,000 个变量以公共统计数据为主，不是媒体/内容素材库。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://huggingface.co/blog/agentic-resource-discovery" target="_blank" rel="noopener noreferrer">https://huggingface.co/blog/agentic-resource-discovery</a></p>
+    <img src="https://i.qbitai.com/wp-content/uploads/2026/12/ff339a6a2843f03dab041779d208bb90.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>阿里 12-30 发布 Qwen-Audio-4 系列三款专项模型：Live（实时交互）、TTS（语音合成）与 ASR（语音识别）。Qwen-Audio-4-Live 是原生全双工实时语音模型，能结合对话上下文、语气与停顿自主判断何时倾听、接话或主动介入，称在覆盖自然接话与停顿处理等三大真实场景的 FDB 全双工评测六项指标中五项超过 GPT-Live-1.2 与 SeedDuplex；它采用前后台协同架构，可在保持实时交流的同时执行复杂任务，并支持用户随时用语音补充、修改或取消任务（语音编程场景）。Qwen-Audio-4-TTS 覆盖 138 种语言、24 种方言并新增 7 种中英文口音，称在影视级多角色语音演绎评测 DRAMA-Eval 中中文 CER（字错误率）2.16%、英文 WER（词错误率）3.69% 均为参评模型最低；它提供韵律美化与相似度增强两种复刻模式，可独立控制声音特征与说话风格，支持时长、情绪与重音控制。Qwen-Audio-4-ASR 支持 153 种语言与多人实时分角色转写，16 个重点语种平均错误率较上代下降 42.2%，并能引入共享屏幕的 PPT/文档视觉上下文辅助识别专业术语与缩写，还可把口语润色成更条理的书面语。</p><p>文章称 Qwen-Audio-4 三款模型均通过千问 AI 平台提供 API（程序调用接口）服务，定价低于业界前沿模型，其中 Qwen-Audio-4-Live 每分钟低至 0.18 元；用户也可通过 CosyVoice 直接体验新模型。训练方面，文章称部分后训练在阿里自研平头哥真武 810 AI 芯片上完成，单卡每小时可处理 465 万 token（词元，计费与上下文长度单位）与 60 小时语音，初步实现语言模型与声学模型联合训练向国产算力平台迁移。该文由阿里提供、量子位获授权转载，文内榜单与数字均为阿里口径。</p><p>边界：本次只读量子位 12-30 转载的阿里稿件全文，未打开阿里官方文档或千问控制台、未申请密钥、未调用 API、未用 CosyVoice 试听，也未独立复测 TTS 音质、声音复刻相似度与 ASR 准确率；声音复刻涉及肖像/声音授权与内容合规，商用前需核对平台条款、可用区域、配额与实际价格。</p>
+    <h2>要点</h2><ul><li>三款模型：Live 原生全双工实时语音（FDB 六项指标五项第一，支持语音改任务）；TTS 覆盖 138 种语言、24 种方言、7 种中英文口音，中文 CER 2.16%、英文 WER 3.69%；ASR 支持 153 种语言与实时分角色转写，重点语种错误率降 42.2%。</li><li>能力细节：TTS 提供韵律美化/相似度增强两种复刻模式，可控制时长、情绪与重音；ASR 可用 PPT/文档视觉上下文辅助专业术语识别并润色成书面语；Live 可边聊边执行复杂任务。</li><li>开放与价格：三款模型通过千问 AI 平台提供 API，Qwen-Audio-4-Live 每分钟低至 0.18 元；也可通过 CosyVoice 直接体验。</li><li>其他：部分后训练在平头哥真武 810 芯片完成，单卡每小时处理 465 万 token 与 60 小时语音。</li><li>边界：本次未打开官方文档、未申请密钥、未调用接口或试听；榜单为阿里口径，声音复刻商用前需核对授权与合规。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你的内容平台做视频生成、口播、配音与自动分镜，TTS 的多语种/方言/情绪控制与 ASR 的多语种、分角色、视觉上下文直接关系字幕、配音、访谈转写和有声书制作；今天 15 分钟如果你有千问 AI 平台密钥或 CosyVoice 入口，就拿同一段内容试中文情绪与时长控制、一段带 PPT 的会议录音做分角色转写，重点听音质、复刻相似度与口音覆盖，核对 API 定价、可用区域与声音克隆授权。边界：本次只读量子位 12-30 转载的阿里稿件全文，未打开阿里官方文档或千问控制台、未调用 API、未用 CosyVoice；榜单与评测数字为阿里口径，未独立复测，商用前需确认声音复刻与内容合规。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://www.qbitai.com/2026/12/520085.html" target="_blank" rel="noopener noreferrer">https://www.qbitai.com/2026/12/520085.html</a></p>
     <div class="who">雷达简报 2027-01-01 · 条目 2027-01-01-03</div>
   </div>
 </div>
