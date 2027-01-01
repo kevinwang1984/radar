@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DeskDive：给编码智能体装上眼睛和手的开源桌面操作层 · 雷达详情</title>
+<title>Picgrep：本地图片版 ripgrep，给编码智能体按物体、OCR 与 CLIP 搜图 · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>DeskDive：给编码智能体装上眼睛和手的开源桌面操作层</h1>
+      <h1>Picgrep：本地图片版 ripgrep，给编码智能体按物体、OCR 与 CLIP 搜图</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2027-01-01-01" data-date="2027-01-01" data-t="DeskDive：给编码智能体装上眼睛和手的开源桌面操作层"
-        data-o="给编码智能体装眼睛和手的桌面操作层" data-hd="1">☆</button>
+        data-id="2027-01-01-01" data-date="2027-01-01" data-t="Picgrep：本地图片版 ripgrep，给编码智能体按物体、OCR 与 CLIP 搜图"
+        data-o="本地按物体、文字与语义搜图的命令行工具" data-hd="1">☆</button>
     </div>
-    <div class="lead">给编码智能体装眼睛和手的桌面操作层</div>
+    <div class="lead">本地按物体、文字与语义搜图的命令行工具</div>
     <div class="metaline">
-      <span class="chip cn">中文</span>
-      <span class="cost fast">15 分钟（装单二进制跑 self-check/doctor 并连到现有编码智能体；首次需授屏幕录制与辅助功能权限）</span>
-      <span class="src">cn:juejin</span>
+      <span class="chip tool">小而美</span>
+      <span class="cost fast">15 分钟（Windows PowerShell 安装并从 skills 挂到编码智能体；CLIP 模型需另装）</span>
+      <span class="src">hn:show</span>
     </div>
-    <img src="https://github.com/lymvista/DeskDive/raw/main/assets/deskdive-demo.gif · https://github.com/lymvista/DeskDive/raw/main/assets/deskdive-benchmarks.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-    <h2>摘要 · 译自原文</h2><p>DeskDive 是 lymvista 开源的桌面操作层（self-check 自称 OpenAI Skydive 的原生 Rust 替代品，许可证 MIT OR Apache-2.0），目标是把截屏、定位界面元素、移动鼠标与敲键盘这套「眼睛和手」交给用户已有的编码智能体和模型。它编译成单个二进制，官方发布体积 14.8–19.5 MiB，覆盖 Linux（X11 与 Wayland）、macOS、Windows；通过 stdio MCP（模型上下文协议）可接入 Claude Code、Codex、OpenCode、Cursor、Antigravity、GitHub Copilot CLI 六种宿主，也可从 DeskDive 启动 14 种已装 CLI（命令行工具），或者把 brain 指向本地 Ollama（127.0.0.1）并设 `max_session_micro_usd = 0` 断掉计费云调用。文章称项目上线约 10 天 GitHub Star 数达到 6,153。</p><p>安全设计上，DeskDive 把策略放在模型之外：移动鼠标或按键会立刻暂停自动化并释放按住的键；高风险动作弹本地 Confirm 门禁，MCP 工具与远程模型不能替用户点击；提供 Standard、Reduced、Unattended（仅本地启动且一切换暂停就降级）、Guide（只高亮不点击）、Watch（被动监控）五种模式；数据默认只走 127.0.0.1、::1、localhost，接云 API 时才发送去掉 HUD（悬浮控制条）的画面、提示词与可选麦克风音频。README 实测：Linux X11 1080p 截屏 5.74 毫秒、Stop 确认 10.74 毫秒；macOS Apple Silicon 接管延迟 p50 5.6–10.6 毫秒、Vision OCR（光学字符识别）60.7 毫秒；Windows x64 Esc 释放 2.6 毫秒、UIA 焦点检查 69.1 毫秒。Wayland 目前仅支持截屏，macOS 未签名/未公证并需屏幕录制与辅助功能权限，Windows 仍在走生产签名与 SmartScreen（系统安全提示）流程。</p><p>安装可走 Linux/macOS 脚本或 Windows PowerShell 脚本，也可以从 GitHub Releases 下载并核对 SHA256SUMS；首次先跑 `deskdive self-check`（严格离线）与 `deskdive doctor --json`，再用 `deskdive connect claude-code` 等命令挂载，或 `deskdive ui` 选 Dry run 模式先预览再切正式执行。边界：本次读了掘金 12-31 全文与 GitHub README（经 r.jina.ai 镜像），未下载二进制、未连接本机智能体、未实际控制桌面；文章与 README 的性能、Star 数均为项目方口径，第三方安全审计与签名状态需以仓库 SECURITY.md 为准。</p>
-    <h2>要点</h2><ul><li>定位：MIT OR Apache-2.0 开源原生 Rust 桌面操作层，给编码智能体补截屏、定位与鼠标键盘能力；单个二进制 14.8–19.5 MiB，支持 Linux（X11/Wayland）、macOS、Windows。</li><li>接入：stdio MCP 接 Claude Code、Codex、OpenCode、Cursor、Antigravity、GitHub Copilot CLI；可启动 14 种已装 CLI；可接本地 Ollama 并设 `max_session_micro_usd = 0` 断云调用。</li><li>安全：五种模式（Standard/Reduced/Unattended/Guide/Watch）；移动鼠标或按键即暂停并释放按键；高风险动作需本地 Confirm 点击，MCP 无法代点；默认数据不出本机。</li><li>实测与限制：X11 1080p 截屏 5.74 毫秒、Stop 10.74 毫秒；Windows Esc 释放 2.6 毫秒；Wayland 仅截屏；macOS 未签名未公证；Windows 签名流程中。</li><li>快速上手：安装后 `deskdive self-check`、`deskdive doctor --json`，再 `deskdive connect &lt;宿主&gt;`；本次未下载、未连接、未实控桌面。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你做内容平台前端与画布页面，经常需要智能体复现窄屏布局 bug、走查导出流程或盯构建日志；DeskDive 不替换你的编码智能体，只给它补上「看屏幕和点鼠标」的手脚，且不绑定 OpenAI 模型、可用本地 Ollama 离线跑。今天 15 分钟装二进制跑 `deskdive self-check`、`deskdive doctor --json`，再 `deskdive connect claude-code` 或 codex，在 Dry run 模式让它找一个浏览器搜索框；重点验权限申请、Confirm 门禁、暂停响应，以及它对屏幕内容的访问边界。边界：本次读了掘金 12-31 全文与 GitHub README（经 r.jina.ai 镜像），未下载二进制、未连接本机智能体、未实际控制桌面；macOS 需自行授屏幕录制与辅助功能权限，Windows 需过 SmartScreen（系统安全提示），Wayland 原生输入未完成。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://juejin.cn/post/7725342908622356534" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7725342908622356534</a></p>
+    <img src="https://github.com/sunmodza/picgrep/raw/main/docs/assets/demo_contact_sheet.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>Picgrep 是 sunmodza 开源的 MIT 许可工具，定位是「ripgrep for images」，面向终端、CI（持续集成）与 AI 编码智能体：单个二进制加本地 ONNX（开放神经网络交换格式，用来在本机运行模型）模型，在电脑上按物体数量、空间位置、质量/颜色、OCR（光学字符识别）正则、开放词 CLIP（一种把图片与文字匹配的模型）与相似图搜索图片；100% 本地、离线可用、只读、无遥测。查询示例包括 `picgrep -r &quot;cat{2} on sofa -dog&quot; ./photos`、`-dark text:/Error 500/ @top`、`-blur person text:/INV-\d+/`、`--top 10 '-blur clip:&quot;wild animals in nature&quot; -person'` 与 `--similar ./ref.jpg`；支持 `--contact-sheet` 把命中项拼成带标注的缩略图总览交给视觉模型，也支持 `--json`、路径、计数与退出码。项目提供 agent skill（智能体技能，`npx skills add sunmodza/picgrep`）、官方 MCP Registry 上的 MCP（模型上下文协议，让智能体调用外部工具的标准接口）服务（`picgrep mcp`，9 个工具）以及 Homebrew、Scoop、Cargo、Docker 等安装方式。</p><p>项目方在 README（项目说明文件）给出的 AgenticBench-V1 基准（未修改的 pi-coding-agent，Claude Haiku 5.5、GPT-6 Luna、Qwen4 35B 三个模型，共 45 次实时试验，每模型每配置每任务只跑一次）称：Agent + picgrep Skill 的准确率 F1 0.953、通过率 100%、总 token（词元，计费与上下文长度单位）1.61M（比朴素 Agent 少 3.2 倍）、打开图片 50 张（少 7.8 倍）、API 成本 $0.087（便宜 1.8 倍）、平均 45.2 秒（快 1.85 倍）；排除类查询 token 少 26.5 倍且不打开原始图片。CPU-only 的 Intel Core Ultra 7 270K Plus 上，1,000 张图冷启动 CLIP 搜索 15.54 秒、内存 263 MB；5,000 张图缓存重查 174 毫秒、18 MB 内存。安装脚本、模型包与自定义 ONNX 模型（可从 Hugging Face 拉取）都在 README；模型包中既有 MIT/Apache-2.0，也有 AGPL 3.0、NVIDIA-NonCommercial、Research-Only（仅研究）等许可，可用 `--commercial-only` 只选商用安全模型。</p><p>边界：本次读了 HN Show 候选与 GitHub README（经 r.jina.ai（把网页转成纯文本的代理镜像）镜像），未安装、未跑查询或基准，也未在你手头的中文界面截图上验证 OCR 与物体识别准确率；基准数字由项目方提供，每个模型每个配置只跑一次，不能替代你自己的素材测试；安装脚本会下载二进制与模型包，企业环境需先核对许可与离线安装方式。</p>
+    <h2>要点</h2><ul><li>定位：MIT 许可、单二进制、本地离线的图片搜索工具；支持物体数量/逻辑/排除、位置区域、质量颜色、OCR 正则、CLIP 开放词与相似图。</li><li>Agent 接入：`npx skills add sunmodza/picgrep` 挂 Skill；`picgrep mcp` 提供 9 个 MCP 工具；`--contact-sheet` 把命中项拼一张总览图再交给视觉模型。</li><li>基准：45 次实时试验中 F1 0.953、通过率 100%、总 token 1.61M（少 3.2 倍）、打开图片 50 张（少 7.8 倍）、成本 $0.087、45.2 秒；排除类查询 token 少 26.5 倍。</li><li>性能：5,000 张图缓存重查 174 毫秒、内存 18 MB；1,000 张图 CLIP 冷启动 15.54 秒、263 MB；支持 JPEG/PNG/WebP/GIF/HEIC 与 16 种相机 RAW。</li><li>边界：本次未安装未实测；模型包许可不一，`--commercial-only` 只选 MIT/Apache-2.0；基准为项目方单次试验口径。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你的内容平台有大量图片资产、UI（用户界面）截图与差异图，让视觉模型逐张看既慢又烧 token；Picgrep 可以先在本机按物体、文字和相似度筛出少量候选，再把一张总览图交给模型，直接对应「素材库检索」「回归测试找错误截图」「找重复图」三类场景。今天 15 分钟在 Windows PowerShell 用一行安装脚本装好，跑 `picgrep -r &quot;text:/Error 500/ @top&quot; ./screenshots` 或 `--similar` 试一批你手头的中文界面截图，重点看 OCR 对中文与截断文本的准确率、模型包许可证、以及是否真的少开图省钱。边界：本次读了 HN Show 候选与 GitHub README（经 r.jina.ai 镜像），未安装、未跑查询或基准；基准与速度均为项目方口径，45 次试验每个模型每个配置只跑一次；不同模型包有 AGPL/NonCommercial/Research-Only（非商用/仅研究）许可，`--commercial-only` 只选 MIT/Apache-2.0 模型。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://github.com/sunmodza/picgrep" target="_blank" rel="noopener noreferrer">https://github.com/sunmodza/picgrep</a></p>
     <div class="who">雷达简报 2027-01-01 · 条目 2027-01-01-01</div>
   </div>
 </div>
