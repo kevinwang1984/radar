@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>meow-ai-arena：把 15 集模型对抗赛的题目、裁判与 bot 全开源 · 雷达详情</title>
+<title>Exact：Expo 团队的智能体原生跨平台应用框架（Rust 与 Contract） · 雷达详情</title>
 <script>
 (function(){var m='auto';try{m=localStorage.getItem('radar.theme')||'auto'}catch(e){}
 var d=(m==='dark')||(m!=='light'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -219,22 +219,22 @@ details.rej[open] summary::before{content:"▾ "}
   </div>
   <div class="wrap">
     <div class="titlerow">
-      <h1>meow-ai-arena：把 15 集模型对抗赛的题目、裁判与 bot 全开源</h1>
+      <h1>Exact：Expo 团队的智能体原生跨平台应用框架（Rust 与 Contract）</h1>
       <button class="star" type="button" aria-pressed="false" aria-label="收藏这一条"
-        data-id="2027-01-02-04" data-date="2027-01-02" data-t="meow-ai-arena：把 15 集模型对抗赛的题目、裁判与 bot 全开源"
-        data-o="让模型写游戏机器人互打的开源评测场" data-hd="1">☆</button>
+        data-id="2027-01-02-04" data-date="2027-01-02" data-t="Exact：Expo 团队的智能体原生跨平台应用框架（Rust 与 Contract）"
+        data-o="一套源码构建多平台、方便智能体编写验证的应用框架" data-hd="1">☆</button>
     </div>
-    <div class="lead">让模型写游戏机器人互打的开源评测场</div>
+    <div class="lead">一套源码构建多平台、方便智能体编写验证的应用框架</div>
     <div class="metaline">
       <span class="chip cn">中文</span>
-      <span class="cost fast">15 分钟（浏览器看回放或任选一集读 README；本地挑战需 Python 3.10+ 与 g++）</span>
-      <span class="src">cn:qbitai</span>
+      <span class="cost slow">1 小时（读译文与 GitHub README；本地按 README 装 Rust/Bun 并跑 Web 示例另需 1 小时以上）</span>
+      <span class="src">cn:infoq</span>
     </div>
-    
-    <h2>摘要 · 译自原文</h2><p>量子位 2026-12-31 报道 B 站「AI 无限竞技场」升级大模型评测榜单，细分出编程开发、画面生成、实用提效三大场景，顺着排名可找到 UP 主原始实测视频；文章称该专区自 9 月 16 日上线累计超 3 亿播放、00 后创作者占五成、2026 年 UP 主围绕近 300 个主题考了全球 135 款大模型，AI 测评投稿量同比增长 461%、播放量同比增长 261%，生活与兴趣类测评平均播放量是学术跑分类的 2.5 倍。文章举例 UP 主喵了个猫了个咪了个猫把《桥梁建造师》变成「和珅造桥」让 9 个模型限时 90 分钟设计最省钱的桥，单期 551.3 万播放，并把提示词、代码与裁判脚本在 GitHub 开源、搭了收录 17 万局比赛的在线平台；另一位 UP 主望月星逸开源《AI 十项全能》用 13 道题横评 35 个模型。文章还提到模型厂商主动找 UP 主参与内测、共同出题。</p><p>对应的开源仓库是 `chen-006/meow-ai-arena`（MIT 许可，一种宽松开源许可证），README 说明这是视频系列「AI 算法对抗大赛」的全部比赛材料：让一群模型拿到一字不差的同一句提示词，各自在约 60–150 分钟内写游戏 bot（这里指模型写出的自动对战程序）或完成设计/布阵任务，再扔进同一赛场打几千到十万局。仓库现有 15 集与 1 个特别篇，涵盖圈地（30,000 局）、炸弹人（8,930 局）、夺旗（32,010 局）、外交（3 局）、仓储调度双人接力优化老代码、坦克大战（27,840 局，上下半场）、光轮对战（5,713 局）、屎山优化、2v2 足球（8,280 局）、造桥（6 关 + 捣蛋车攻防）、纸上谈兵（945 局）、回旋镖个人/团队赛（32,904 / 10,600 + 54,000 局）、TPU 训练足球 AI（18,216 局）、电梯埋雷（8 个模型藏 bug 与找雷盲评）、武林大会（20 个模型格斗 bot，108,672 局）与《名将杀》特别篇；每集目录含 `prompt.md` 原题、`CONDITIONS.md`（工具/版本/思考档/中断与事故完整记录）、`workspace/` 选手包与本地裁判、`bots/` 各模型原样代码、`results/` 逐局结果、`replays/` 精选回放、`tournament/` 复现脚本与 `challenge.py` 一键挑战。网页版 arena.meowllm.top 不用安装即可看回放或与 AI 写的 bot 对打；本地装 Python 3.10+ 与 g++ 后双击 start.cmd，或在某集目录运行 `python challenge.py 你的bot.cpp`，几分钟后得到你在所有 AI 中的排名。评分按集不同：0–100 归一化、Bradley–Terry 实力值（根据两两胜负估计实力）、隐藏负载加速比、关卡造价与对抗加权等；主办方强调不同集分数不能直接比较、每个模型只测一次，agent harness（智能体运行框架）、思考档、接入渠道都会影响成绩（第 3 集附加实验显示同一模型只换工具实力值能差 120 分以上）。仓库整体 MIT，例外是第 4 集依赖的 diplomacy 包（AGPL-3.0 或更高，网络服务也需开源的许可证）、回放地图的 jDip（GPL）与社区比赛自带许可。</p><p>边界：本次读了量子位 12-31 报道与 GitHub 仓库 README（经 r.jina.ai 镜像），没有克隆仓库、没有编译任何一集的引擎、没有运行 bot 或赛事、也没有打开网页版；播放量、投稿增长与模型厂商找 UP 主内测等均为量子位文章口径，仓库内成绩均为主办方按各自规则产生，不能直接代表你的业务任务。</p>
-    <h2>要点</h2><ul><li>开源仓库：`https://github.com/chen-006/meow-ai-arena`，MIT 许可，15 集 +《名将杀》特别篇；含题目、prompt 原文、各模型原样代码、逐局结果、评分脚本、回放与一键挑战。</li><li>赛制：同一句提示词让 9–20 个模型在约 60–150 分钟内写 bot 或做设计/调度/训练任务；物理引擎或裁判脚本跑几千到 108,672 局；网页版 arena.meowllm.top 免安装看回放/对打。</li><li>上手：本地需 Python 3.10+ 与 g++；双击 start.cmd 或 `python challenge.py 你的bot.cpp` 用自己 bot 挑战 AI；也可直接打开各集 `replays/` 下的 HTML 回放。</li><li>评分与公平性：按集用 0–100 归一化、Bradley–Terry 实力值、隐藏负载加速比等，不同集不可直接比；每模型只测一次，harness/思考档/渠道影响显著（同模型换工具可差 120+ 分）。</li><li>许可与边界：整仓 MIT，第 4 集 diplomacy 包为 AGPL-3.0+、jDip 地图为 GPL、社区比赛另有许可；本次未克隆、未编译、未运行，报道数字为量子位口径。</li></ul>
-    <h2>为什么值得你花时间</h2><p>你选模型时容易被综合跑分带偏，这套开源赛场把「同一提示词、真实裁判、逐局可复现」全摊开，MIT 许可允许你把题目、裁判或评分脚本迁到自己的内容平台任务做小规模横评——例如让几个模型写分镜脚本、画布节点代码或素材处理脚本，用能跑的判定器而不是人工感觉打分，也能直接看模型在「写代码—对打—复盘改进」中的实际短板。今天 15 分钟打开 arena.meowllm.top 或任选一集读 README/回放，挑与你业务接近的集看模型表现；想动手就装 Python 3.10+ 与 g++ 跑 start.cmd 用自己的 bot 挑战 AI；重点看单次测试的偶然性、harness 对成绩的影响、以及 MIT 之外第 4 集的 AGPL/GPL（GPL 也是要求衍生作品开源的许可证）许可边界。边界：本次读了量子位 12-31 报道与 GitHub README（经 r.jina.ai 镜像），未克隆仓库、未编译引擎、未跑 bot 或赛事，也未打开网页版；文中播放量、投稿增长等为量子位口径。</p>
-    <h2>原文</h2><p><a class="src-link" href="https://www.qbitai.com/2026/12/520322.html" target="_blank" rel="noopener noreferrer">https://www.qbitai.com/2026/12/520322.html</a></p>
+    <img src="https://github.com/expo/exact/raw/main/apps/softwear/storefront.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <h2>摘要 · 译自原文</h2><p>Expo 团队开源的 Exact 是一个基于 Rust（一种编译型系统编程语言）的「智能体原生」跨平台应用框架，用一套源码构建 Web、iOS、macOS、Android（安卓）、Windows、Linux 与终端应用。它把所有平台共用的界面场景写进一种基于缩进、强类型的 Contract（契约语言）——用来声明 UI（用户界面）、数据结构、查询与同步写入，布局与样式用 CSS 方案处理；Contract 刻意不支持递归循环、隐式副作用链与重渲染悬崖，编译器在构建期就能知道全部依赖，只更新发生变化的部分。普通应用逻辑用 TypeScript（一种给 JavaScript 加类型检查的编程语言，移动端编译为可在 `ibex3` 上执行的 `.ibc` 以支持快速热重载与 OTA（空中下载）更新，Web 端编译为普通 ESM（浏览器原生模块格式））或 Rust（性能敏感代码、原生绑定、确定性逻辑），也可纯 Rust 构建。各平台尽量保持原生：Web 用 DOM/CSS，iOS 用 UIKit，macOS 用 AppKit，Android 用原生控件；另有自研像素级渲染器，支持 GPU 着色器、动画与游戏，并提供访问底层原生视图的通道。为智能体内置确定性时钟、UI 树与布局几何检查、源码溯源、截图与无障碍树，编译器报错会按需提示语法而不是占用上下文窗口。InfoQ 2027-01-02 译文还引用 Reddit 用户试用：用 AI 智能体把一个 10 项功能的 React Native 应用迁到 Exact，生成约 8,600 行 Contract 与 TypeScript，同时提醒刚发布、仍有视觉小 bug、不建议大型企业与主力应用立刻迁移。项目采用 MIT 许可，状态为 early preview（早期预览），最成熟的是 iOS、Web 与 macOS，Android、Windows 与终端「可试用」，Linux 仍在开发中。</p><p>边界：本次读了 InfoQ 译文与 GitHub README（项目说明文件，均经 r.jina.ai（把网页转成纯文本的代理镜像）镜像），未克隆仓库、未安装 Rust 与 Bun（一种 JavaScript 运行时与包管理器）、未运行任何示例或迁移；Reddit 试用与 8,600 行代码均为他人自述，框架仍在早期预览，平台支持与构建工具链可能快速变化。</p>
+    <h2>要点</h2><ul><li>定位：Expo 团队开源、MIT 许可的智能体原生跨平台框架，一套源码覆盖 Web、iOS、macOS、Android、Windows、Linux 与终端；处于 early preview。</li><li>语言与运行时：Contract 声明界面/状态/路由/查询/同步写入，编译为 Rust 运行时计划；普通逻辑用 TypeScript（移动端 `.ibc`/`ibex3`，Web 端 ESM）或 Rust。</li><li>智能体友好：内置确定性时钟、UI 树、布局几何、源码溯源、截图与无障碍树；编译错误按需给出语法提示，减少上下文占用。</li><li>平台状态：iOS、Web、macOS 最成熟；Android、Windows、终端可试用；Linux 开发中；原生控件（DOM/UIKit/AppKit/Android 控件）+ 自研像素渲染器与 GPU 着色器。</li><li>上手与边界：需 Git、Rust、Bun 并 `cargo install` CLI，首次构建较久；Reddit 用户把 React Native 应用迁入生成约 8,600 行代码但遇视觉小 bug，不建议主力应用立刻迁移；本次未克隆、未安装、未运行。</li></ul>
+    <h2>为什么值得你花时间</h2><p>你在做 AIGC 内容平台与画布工作流，Exact 给了一条不同的客户端架构路线：一套 Contract + TypeScript/Rust 同时覆盖 Web 与原生端，并把「让智能体检查 UI 树、布局、截图、用确定性时钟步进」做进框架，比让智能体盲改前端更可控；如果团队未来要做原生客户端、桌面端或交互 Demo，值得提前知道这套方案。今天 1 小时读 InfoQ 译文与 GitHub README，重点看 Contract 的约束能否承载画布/时间线这类复杂交互、各平台成熟度差距、Rust + Bun（一种 JavaScript 运行时与包管理器）+ 各平台工具链的构建成本，以及试用反馈里的视觉 bug 与迁移风险；不要直接拿 alpha（内部测试版）框架迁移主力应用。边界：本次读了 InfoQ 译文与 GitHub README（均经 r.jina.ai 镜像），未克隆仓库、未安装 Rust/Bun、未运行任何示例或迁移；Reddit 迁移案例是他人自述，框架仍在早期预览。</p>
+    <h2>原文</h2><p><a class="src-link" href="https://www.infoq.cn/article/gmJL3rYjeTjzGHulm9qf?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/gmJL3rYjeTjzGHulm9qf?utm_source=rss&amp;utm_medium=article</a></p>
     <div class="who">雷达简报 2027-01-02 · 条目 2027-01-02-04</div>
   </div>
 </div>
